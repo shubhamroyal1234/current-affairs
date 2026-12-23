@@ -144,13 +144,14 @@ h1{
 /* lists */
 .rows{list-style:none;margin:0;padding:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px)}
 .rows li + li{border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 14px;transition:background .16s}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;padding:9px 14px;transition:background .16s}
 .item:hover{background:var(--accent-soft)}
-.item-main{display:block;min-width:0}
+.item-main{display:block;min-width:0;grid-column:1;grid-row:2}
+.item-when{grid-column:1;grid-row:1}
 .item-when{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .item-title{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item-actions{display:flex;gap:6px;flex:0 0 auto}
+.item-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.item-actions{display:flex;gap:6px;flex:0 0 auto;grid-column:2;grid-row:1 / span 2}
 .act{font-size:12.5px;font-weight:600;padding:5px 13px;border-radius:999px;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:opacity .16s, border-color .16s, color .16s}
 .act-read{color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-2))}
 .act-read:hover{opacity:.88}
@@ -170,12 +171,8 @@ h1{
 .group-head h3{font-size:14.5px;font-weight:700;color:var(--ink);margin:0;letter-spacing:-.01em}
 
 
-/* inside the split, stack month above the title so titles keep their width */
-.col .item{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}
-.col .item-when{grid-column:1;grid-row:1}
-.col .item-main{grid-column:1;grid-row:2}
-.col .item-actions{grid-column:2;grid-row:1 / span 2}
-.col .item-sub{white-space:normal;overflow:visible;text-overflow:clip}
+.stack{padding:26px 0 40px;max-width:820px}
+.stack .group + .group{margin-top:26px}
 /* page head */
 .page-head{padding:64px 0 10px}
 .page-head h1{font-size:clamp(32px,5vw,48px);margin:14px 0 12px}
