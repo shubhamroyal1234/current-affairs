@@ -32,7 +32,7 @@
         : '<span class="act act-quiz is-off" aria-disabled="true" title="No quiz for this one yet">Quiz</span>';
       actions = '<a class="act act-read" href="' + esc(item.href) + '"' + attrs + ">Read</a>" + quiz;
     }
-    return '<li class="item">' +
+    return '<li class="item" data-cls="' + esc(cls) + '" data-title="' + esc(item.title) + '">' +
       '<span class="item-main">' +
         '<span class="item-when">' + esc(item.month || "") + "</span>" +
         '<span class="item-title">' + esc(item.title) + "</span>" +
@@ -110,6 +110,20 @@
       el.innerHTML = '<li class="item is-empty">The list could not load. Refresh the page.</li>';
     });
   }
+
+  // analytics: a note was opened from a Read button
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(".act-read") : null;
+    if (!a) { return; }
+    var li = a.closest(".item");
+    var cls = li ? (li.getAttribute("data-cls") || "") : "";
+    if (window.gaEvent) {
+      window.gaEvent("note_opened", {
+        note_title: li ? (li.getAttribute("data-title") || "") : "",
+        class_name: cls ? cls.charAt(0).toUpperCase() + cls.slice(1) : ""
+      });
+    }
+  });
 
   fetch("content.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
