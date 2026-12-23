@@ -319,14 +319,78 @@
  },
  "rojgar": {
   "monthlyNotes": [],
-  "dailyNotes": [],
-  "dailyQuiz": [],
+  "dailyNotes": [
+   {
+    "month": "22 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/rojgar/daily/Rojgar-22-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "23 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/rojgar/daily/Rojgar-23-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-23"
+   }
+  ],
+  "dailyQuiz": [
+   {
+    "date": "22 Dec 2026",
+    "month": "22 Dec 2026",
+    "title": "22 Dec 2026 quiz",
+    "href": "files/rojgar/daily-quiz/rojgar-2026-12-22-quiz.html",
+    "note": "16 questions · 20 seconds per question",
+    "added": "2026-12-23"
+   },
+   {
+    "date": "23 Dec 2026",
+    "month": "23 Dec 2026",
+    "title": "23 Dec 2026 quiz",
+    "href": "files/rojgar/daily-quiz/rojgar-2026-12-23-quiz.html",
+    "note": "18 questions · 20 seconds per question",
+    "added": "2026-12-23"
+   }
+  ],
   "monthlyQuiz": []
  },
  "crazyxyz": {
   "monthlyNotes": [],
-  "dailyNotes": [],
-  "dailyQuiz": [],
+  "dailyNotes": [
+   {
+    "month": "22 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/crazyxyz/daily/CrazyGk-22-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "23 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/crazyxyz/daily/CrazyGk-23-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-23"
+   }
+  ],
+  "dailyQuiz": [
+   {
+    "date": "22 Dec 2026",
+    "month": "22 Dec 2026",
+    "title": "22 Dec 2026 quiz",
+    "href": "files/crazyxyz/daily-quiz/crazyxyz-2026-12-22-quiz.html",
+    "note": "10 questions · 20 seconds per question",
+    "added": "2026-12-23"
+   },
+   {
+    "date": "23 Dec 2026",
+    "month": "23 Dec 2026",
+    "title": "23 Dec 2026 quiz",
+    "href": "files/crazyxyz/daily-quiz/crazyxyz-2026-12-23-quiz.html",
+    "note": "10 questions · 20 seconds per question",
+    "added": "2026-12-23"
+   }
+  ],
   "monthlyQuiz": []
  }
 }
