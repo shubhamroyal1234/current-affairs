@@ -2,39 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About · Shubham Kumar</title>
 <meta name="description" content="Shubham Kumar - B.Tech Computer Science, IES University Bhopal. Current affairs notes and tests.">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html">
-      <span class="mark">S</span>
-      <b>Shubham Kumar</b>
-    </a>
+    <a class="brand" href="index.html"><span class="mark">S</span><b>Shubham Kumar</b></a>
     <nav class="nav">
       <a href="index.html">Home</a>
       <a href="parcham.html">Parcham</a>
       <a href="utkarsh.html">Utkarsh</a>
       <a class="active" href="about.html">About</a>
     </nav>
+    <button class="icon-btn" id="theme" aria-label="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+    </button>
   </div>
 </header>
 
 <main class="wrap">
 
-  <section class="about-head">
-    <div class="kicker">About</div>
-    <h1>Shubham Kumar</h1>
-    <p class="role">B.Tech Computer Science · IES University, Bhopal</p>
+  <section class="page-head">
+    <div class="pill rise"><span class="dot"></span>About</div>
+    <h1 class="rise d1">Shubham Kumar</h1>
+    <p class="sub rise d2">B.Tech Computer Science · IES University, Bhopal</p>
   </section>
 
-  <section class="about-cols">
-    <div>
+  <section class="about-grid">
+    <div class="rise d3">
       <p>
         I'm from Patna, Bihar, and I'm doing my B.Tech in Computer Science at IES University, Bhopal.
       </p>
@@ -46,27 +49,27 @@
         and agreements, and the economy numbers worth remembering. Those are the ones I pull out and
         keep as short notes, with the dates in place.
       </p>
-      <blockquote>
+      <div class="quote">
         Reading is one thing, remembering is another. A test tells you what actually stayed.
-      </blockquote>
+      </div>
       <p>
         I'm preparing for railway and other competitive exams myself, so the notes are written the way
         I need them - short, direct, nothing to decode.
       </p>
-      <div class="about-actions">
-        <a class="btn primary" href="mailto:shubhamroyals10@gmail.com">Email me</a>
-        <a class="btn ghost" href="parcham.html">See the notes</a>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:shubhamroyals10@gmail.com">Email me <span>→</span></a>
+        <a class="btn btn-glass" href="parcham.html">See the notes</a>
       </div>
     </div>
 
-    <aside class="facts">
+    <aside class="facts rise d4">
       <h2>At a glance</h2>
       <dl>
         <dt>Studying</dt><dd>B.Tech, Computer Science</dd>
         <dt>Home</dt><dd>Patna, Bihar</dd>
         <dt>Language</dt><dd>Hindi</dd>
         <dt>Email</dt><dd><a href="mailto:shubhamroyals10@gmail.com">shubhamroyals10@gmail.com</a></dd>
-        <dt>Instagram</dt><dd><a href="https://www.instagram.com/shubhamroyal1234">@shubhamroyal1234</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/shubhamroyal1234" target="_blank" rel="noopener">@shubhamroyal1234</a></dd>
       </dl>
     </aside>
   </section>
@@ -86,5 +89,25 @@
   </div>
 </footer>
 
+<nav class="tabbar">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg>
+    Home
+  </a>
+  <a href="parcham.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 4.5L12 12 3.5 7.5Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/></svg>
+    Parcham
+  </a>
+  <a href="utkarsh.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg>
+    Utkarsh
+  </a>
+  <a class="active" href="about.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+    About
+  </a>
+</nav>
+
+<script>document.getElementById('theme').addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}});</script>
 </body>
 </html>
