@@ -20,22 +20,25 @@
     return map;
   }
 
-  function itemHtml(item, cls, quizHref) {
+  function itemHtml(item, cls, quizHref, mode) {
     var ext = isExternal(item.href) || isPdf(item.href);
     var attrs = ext ? ' target="_blank" rel="noopener"' : "";
-    var quiz = quizHref
-      ? '<a class="act act-quiz" href="' + esc(quizHref) + '">Quiz</a>'
-      : '<span class="act act-quiz is-off" aria-disabled="true" title="No quiz for this one yet">Quiz</span>';
+    var actions;
+    if (mode === "quiz") {
+      actions = '<a class="act act-start" href="' + esc(item.href) + '">Start quiz</a>';
+    } else {
+      var quiz = quizHref
+        ? '<a class="act act-quiz" href="' + esc(quizHref) + '">Quiz</a>'
+        : '<span class="act act-quiz is-off" aria-disabled="true" title="No quiz for this one yet">Quiz</span>';
+      actions = '<a class="act act-read" href="' + esc(item.href) + '"' + attrs + ">Read</a>" + quiz;
+    }
     return '<li class="item">' +
       '<span class="item-main">' +
         '<span class="item-when">' + esc(item.month || "") + "</span>" +
         '<span class="item-title">' + esc(item.title) + "</span>" +
         (item.note ? '<span class="item-sub">' + esc(item.note) + "</span>" : "") +
       "</span>" +
-      '<span class="item-actions">' +
-        '<a class="act act-read" href="' + esc(item.href) + '"' + attrs + ">Read</a>" +
-        quiz +
-      "</span></li>";
+      '<span class="item-actions">' + actions + "</span></li>";
   }
 
   function paint(C) {
@@ -48,9 +51,10 @@
 
       var quizKey = QUIZ_FOR[key];
       var quizzes = quizKey ? quizMap(C, cls, quizKey) : {};
+      var mode = (key === "monthlyQuiz" || key === "dailyQuiz") ? "quiz" : "note";
 
       ul.innerHTML = items.length
-        ? items.map(function (it) { return itemHtml(it, cls, quizzes[keyOf(it)]); }).join("")
+        ? items.map(function (it) { return itemHtml(it, cls, quizzes[keyOf(it)], mode); }).join("")
         : '<li class="item is-empty">Nothing added yet.</li>';
     });
 
@@ -78,7 +82,7 @@
         });
       });
       all.sort(function (a, b) { return String(b.it.added || "").localeCompare(String(a.it.added || "")); });
-      ul.innerHTML = all.slice(0, n).map(function (x) { return itemHtml(x.it, x.cls, x.quiz); }).join("");
+      ul.innerHTML = all.slice(0, n).map(function (x) { return itemHtml(x.it, x.cls, x.quiz, "note"); }).join("");
     });
   }
 
