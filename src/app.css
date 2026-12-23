@@ -106,12 +106,20 @@ button{font:inherit;color:inherit}
 /* per-class identity ------------------------------------------------------- */
 .theme-parcham{--accent:#b45309;--accent-ink:#ffffff;--accent-soft:rgba(180,83,9,.10);--wash:rgba(245,158,11,.10)}
 .theme-utkarsh{--accent:#0f766e;--accent-ink:#ffffff;--accent-soft:rgba(15,118,110,.10);--wash:rgba(13,148,136,.10)}
+.theme-rojgar{--accent:#be123c;--accent-ink:#ffffff;--accent-soft:rgba(190,18,60,.10);--wash:rgba(244,63,94,.10)}
+.theme-crazyxyz{--accent:#1d4ed8;--accent-ink:#ffffff;--accent-soft:rgba(29,78,216,.10);--wash:rgba(59,130,246,.10)}
 [data-theme="dark"] .theme-parcham{--accent:#fbbf24;--accent-ink:#1c1206;--accent-soft:rgba(251,191,36,.15);--wash:rgba(251,191,36,.07)}
 [data-theme="dark"] .theme-utkarsh{--accent:#2dd4bf;--accent-ink:#04211d;--accent-soft:rgba(45,212,191,.15);--wash:rgba(45,212,191,.07)}
+[data-theme="dark"] .theme-rojgar{--accent:#fb7185;--accent-ink:#2a0810;--accent-soft:rgba(251,113,133,.15);--wash:rgba(251,113,133,.07)}
+[data-theme="dark"] .theme-crazyxyz{--accent:#60a5fa;--accent-ink:#08122a;--accent-soft:rgba(96,165,250,.15);--wash:rgba(96,165,250,.07)}
 .class-card.parcham{--accent:#b45309;--accent-ink:#ffffff;--accent-soft:rgba(180,83,9,.10);--wash:rgba(245,158,11,.10)}
 .class-card.utkarsh{--accent:#0f766e;--accent-ink:#ffffff;--accent-soft:rgba(15,118,110,.10);--wash:rgba(13,148,136,.10)}
+.class-card.rojgar{--accent:#be123c;--accent-ink:#ffffff;--accent-soft:rgba(190,18,60,.10);--wash:rgba(244,63,94,.10)}
+.class-card.crazyxyz{--accent:#1d4ed8;--accent-ink:#ffffff;--accent-soft:rgba(29,78,216,.10);--wash:rgba(59,130,246,.10)}
 [data-theme="dark"] .class-card.parcham{--accent:#fbbf24;--accent-ink:#1c1206;--accent-soft:rgba(251,191,36,.16);--wash:rgba(251,191,36,.07)}
 [data-theme="dark"] .class-card.utkarsh{--accent:#2dd4bf;--accent-ink:#04211d;--accent-soft:rgba(45,212,191,.16);--wash:rgba(45,212,191,.07)}
+[data-theme="dark"] .class-card.rojgar{--accent:#fb7185;--accent-ink:#2a0810;--accent-soft:rgba(251,113,133,.16);--wash:rgba(251,113,133,.07)}
+[data-theme="dark"] .class-card.crazyxyz{--accent:#60a5fa;--accent-ink:#08122a;--accent-soft:rgba(96,165,250,.16);--wash:rgba(96,165,250,.07)}
 
 /* hero -------------------------------------------------------------------- */
 .hero{padding:76px 0 12px;max-width:760px}
@@ -178,7 +186,17 @@ button{font:inherit;color:inherit}
 .class-count{font-size:12.5px;color:var(--muted);font-weight:550}
 .class-card h3{font-size:21px;font-weight:670;letter-spacing:-.02em;margin-bottom:6px}
 .class-card p{font-size:14.5px;color:var(--muted);line-height:1.55}
+.chip-soon{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:4px 9px;
+}
 .class-latest{display:block;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.soon-note{
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+  padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
+  font-size:13px;font-weight:650;
+}
+.soon-note::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .class-latest b{color:var(--ink-soft);font-weight:600}
 .class-go{
   display:inline-flex;align-items:center;gap:6px;margin-top:16px;
@@ -286,10 +304,10 @@ button{font:inherit;color:inherit}
   }
   .tabbar a{
     display:flex;flex-direction:column;align-items:center;gap:4px;
-    font-size:10.5px;font-weight:600;color:var(--muted);
-    padding:6px 12px;border-radius:16px;
+    font-size:9.5px;font-weight:600;color:var(--muted);
+    padding:6px 8px;border-radius:14px;
   }
-  .tabbar a svg{width:19px;height:19px}
+  .tabbar a svg{width:18px;height:18px}
   .tabbar a.active{color:var(--accent);background:var(--accent-soft)}
   body{padding-bottom:84px}
   .hero{padding:44px 0 8px}
