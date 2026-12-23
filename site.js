@@ -72,9 +72,7 @@
                      Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
         label = (full[daily[1]] || daily[1]) + " " + daily[2];
       }
-      el.innerHTML = label
-        ? 'Latest · <b>' + esc(label) + "</b>"
-        : 'Nothing added yet';
+      el.innerHTML = label ? 'Latest · <b>' + esc(label) + "</b>" : "";
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-card-count]"), function (el) {
@@ -84,7 +82,7 @@
       var bits = [];
       if (notes) bits.push(notes + (notes === 1 ? " note" : " notes"));
       if (tests) bits.push(tests + (tests === 1 ? " test" : " tests"));
-      el.textContent = bits.length ? bits.join(" · ") : "No files yet";
+      el.textContent = bits.length ? bits.join(" · ") : "0 notes · 0 tests";
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-latest]"), function (ul) {
