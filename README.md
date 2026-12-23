@@ -1,43 +1,51 @@
-# Shubham Kumar · Current Affairs Notes
+# Shubham Kumar · Current Affairs
 
-My own website - current affairs notes for every month, and short tests on the same topics.
+My own site: current affairs notes and tests for two classes - Parcham and Utkarsh.
+Each class has monthly notes, daily notes, monthly quizzes and daily quizzes.
 
-## What is in here
+## Files
 
-| File | What it is |
+| File / folder | What it is |
 |---|---|
 | `index.html` | Home page |
-| `notes.html` | List of all months' notes |
-| `notes/may-2026.html` | May 2026 notes |
-| `notes/apr-2026.html` | April 2026 notes |
-| `quiz.html` | List of all tests |
-| `quiz/may-2026.html` | 10-question test (one file, loads nothing from outside) |
+| `parcham.html`, `utkarsh.html` | The two class sections |
 | `about.html` | About me |
-| `assets/style.css` | Styling for the whole site |
-| `assets/mark.svg` | Small logo (favicon) |
+| `style.css` | Styling for the whole site |
+| `mark.svg` | Small logo (favicon) |
+| `content.js` | **The list of every note and test.** Add a file here and it shows up on the site |
+| `site.js` | Draws those lists on the pages (no need to touch) |
+| `files/parcham/monthly/` | Parcham monthly notes, as PDF |
+| `files/parcham/daily/` | Parcham daily notes, as PDF |
+| `files/utkarsh/monthly/`, `files/utkarsh/daily/` | Same for Utkarsh |
+| `parcham-quiz-*.html` | The full-set tests, one file per month |
 
-## Adding a new month
+## Adding a note (PDF)
 
-1. **Notes:** copy `notes/may-2026.html` to `notes/jun-2026.html`, change the month at the top,
-   and write your topics below. The note text is in Hindi; the page around it is in English.
-2. **Quiz:** copy `quiz/may-2026.html` to `quiz/jun-2026.html`.
-   Near the top of the script there is `var QS = [...]` - put your questions in it:
-   `q` = question, `opts` = the four options, `ans` = number of the right option (0 = A, 1 = B, 2 = C, 3 = D),
-   `point` = the main point. The timer, the palette, the scoring and the three tabs all keep working.
-3. **List them:** add one card each to `notes.html` and `quiz.html`, like the ones already there.
+1. Upload the PDF into the right folder, for example `files/parcham/monthly/jun-2026.pdf`.
+   On GitHub: open that folder, **Add file → Upload files**, drop the PDF, **Commit changes**.
+2. Open `content.js` and add one line to the right list:
 
-## Publishing on GitHub Pages (one time)
+```js
+{ month: "June 2026", title: "June 2026 current affairs", href: "files/parcham/monthly/jun-2026.pdf", note: "PDF", added: "2026-12-28" }
+```
 
-1. Create a new repository on GitHub called `current-affairs`, set it to Public.
-2. Upload all the files in this folder (or push them with `git push`).
-3. In the repository open **Settings → Pages**, set Source to `Deploy from a branch`,
-   Branch to `main` and folder to `/ (root)`, then Save.
-4. In a minute or two the site is live at:
-   `https://shubhamroyal1234.github.io/current-affairs/`
+That is all - the file appears on the class page and in Latest.
 
-To add a month later, just upload the new file - the site updates on its own.
+A PDF opens in the browser for reading (tap it and it reads in the tab). If a month gets old
+and the repo gets heavy, upload that PDF to Google Drive instead and put the Drive link in `href`.
 
-## Notes
+## Adding a test
 
-- Every quiz is a separate, complete file - nothing is loaded from outside, it works offline too.
-- Name, email and other details are in `about.html`; change them there.
+Upload the quiz HTML file to the top folder (e.g. `parcham-quiz-jul-2026.html`) and add a line
+to `monthlyQuiz` in `content.js` with its path as `href`.
+
+## Size
+
+GitHub Pages allows about 1 GB per site. Each monthly PDF is about 10 MB, so a full year of both
+classes is roughly 240 MB plus the tests. When it gets close, move the oldest months to Drive and
+change their `href` to the Drive link - nothing else on the site has to change.
+
+## Publishing
+
+Settings → Pages → Source: `Deploy from a branch`, Branch `main`, folder `/ (root)`, Save.
+The site is live at `https://shubhamroyal1234.github.io/current-affairs/`.

@@ -35,34 +35,34 @@
 
   <section class="block" style="margin-top:34px">
     <div class="block-head">
-      <h2>Daily notes</h2>
-      <span class="count">0</span>
-    </div>
-    <div class="empty">Nothing added yet.</div>
-  </section>
-
-  <section class="block">
-    <div class="block-head">
       <h2>Monthly notes</h2>
-      <span class="count">0</span>
+      <span class="count" data-count="utkarsh.monthlyNotes">0</span>
     </div>
-    <div class="empty">Nothing added yet.</div>
+    <ul class="rows" data-list="utkarsh.monthlyNotes"></ul>
   </section>
 
   <section class="block">
     <div class="block-head">
-      <h2>Daily quiz</h2>
-      <span class="count">0</span>
+      <h2>Daily notes</h2>
+      <span class="count" data-count="utkarsh.dailyNotes">0</span>
     </div>
-    <div class="empty">Nothing added yet.</div>
+    <ul class="rows" data-list="utkarsh.dailyNotes"></ul>
   </section>
 
   <section class="block">
     <div class="block-head">
       <h2>Monthly quiz</h2>
-      <span class="count">0</span>
+      <span class="count" data-count="utkarsh.monthlyQuiz">0</span>
     </div>
-    <div class="empty">Nothing added yet.</div>
+    <ul class="rows" data-list="utkarsh.monthlyQuiz"></ul>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>Daily quiz</h2>
+      <span class="count" data-count="utkarsh.dailyQuiz">0</span>
+    </div>
+    <ul class="rows" data-list="utkarsh.dailyQuiz"></ul>
   </section>
 
 </main>
@@ -80,5 +80,7 @@
   </div>
 </footer>
 
+<script src="content.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

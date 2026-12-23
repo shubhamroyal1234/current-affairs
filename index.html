@@ -32,7 +32,7 @@
     <h1>Current affairs notes, both classes.</h1>
     <p class="sub">
       I'm Shubham Kumar, B.Tech CSE at IES University, Bhopal. I keep the current affairs of both
-      classes here - daily and monthly notes, and a test on the same topics.
+      classes here - daily and monthly notes, and the tests built from them.
     </p>
     <div class="cta">
       <a class="btn primary" href="parcham.html">Parcham class</a>
@@ -46,13 +46,13 @@
     </div>
     <div class="class-grid">
       <a class="class-card" href="parcham.html">
-        <div class="class-top"><span class="chip">Parcham</span><span class="class-count">2 notes · 6 tests</span></div>
+        <div class="class-top"><span class="chip">Parcham</span><span class="class-count" data-card-count="parcham">—</span></div>
         <h2>Parcham class</h2>
         <p>Daily notes, monthly notes, daily quizzes and monthly quizzes.</p>
         <span class="class-go">Open Parcham →</span>
       </a>
       <a class="class-card" href="utkarsh.html">
-        <div class="class-top"><span class="chip">Utkarsh</span><span class="class-count">No files yet</span></div>
+        <div class="class-top"><span class="chip">Utkarsh</span><span class="class-count" data-card-count="utkarsh">—</span></div>
         <h2>Utkarsh class</h2>
         <p>Daily notes, monthly notes, daily quizzes and monthly quizzes.</p>
         <span class="class-go">Open Utkarsh →</span>
@@ -64,29 +64,7 @@
     <div class="block-head">
       <h2>Latest</h2>
     </div>
-    <ul class="rows">
-      <li>
-        <a class="row" href="parcham-note-may-2026.html">
-          <span class="row-when">Parcham · Notes</span>
-          <span><span class="row-title">May 2026 current affairs</span><span class="row-sub">6 sections · 5 min read</span></span>
-          <span class="row-go">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="parcham-quiz-jun-2026.html">
-          <span class="row-when">Parcham · Test</span>
-          <span><span class="row-title">June 2026 full set · 485 questions</span><span class="row-sub">Every question from the book · answer and main point at the end</span></span>
-          <span class="row-go">→</span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="parcham-quiz-feb-2026.html">
-          <span class="row-when">Parcham · Test</span>
-          <span><span class="row-title">February 2026 full set · 380 questions</span><span class="row-sub">Every question from the book · answer and main point at the end</span></span>
-          <span class="row-go">→</span>
-        </a>
-      </li>
-    </ul>
+    <ul class="rows" data-latest="3"></ul>
   </section>
 
 </main>
@@ -104,5 +82,7 @@
   </div>
 </footer>
 
+<script src="content.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

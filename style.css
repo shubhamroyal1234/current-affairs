@@ -188,3 +188,4 @@ blockquote{
 .count{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:1px 9px;border-radius:999px;margin-left:auto;font-variant-numeric:tabular-nums}
 .empty{padding:20px 2px;color:var(--muted);font-size:14.5px;border-bottom:1px solid var(--line)}
 .section-note{color:var(--muted);font-size:15px;margin:6px 0 0;max-width:60ch}
+.empty-row{padding:18px 2px 4px;color:var(--muted);font-size:14.5px;list-style:none}
