@@ -58,6 +58,25 @@
         : '<li class="item is-empty">Nothing added yet.</li>';
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll("[data-card-latest]"), function (el) {
+      var cls = el.getAttribute("data-card-latest");
+      var newest = null;
+      list(C, cls, "monthlyNotes").concat(list(C, cls, "dailyNotes")).forEach(function (it) {
+        var t = Date.parse(it.month || "");
+        if (!newest || (!isNaN(t) && t > newest.t)) { newest = { t: isNaN(t) ? -Infinity : t, month: it.month }; }
+      });
+      var label = newest && newest.month ? newest.month : "";
+      var daily = /^\d+\s+([A-Za-z]+)\s+(\d{4})$/.exec(label);
+      if (daily) {
+        var full = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June",
+                     Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
+        label = (full[daily[1]] || daily[1]) + " " + daily[2];
+      }
+      el.innerHTML = label
+        ? 'Latest · <b>' + esc(label) + "</b>"
+        : 'Nothing added yet';
+    });
+
     Array.prototype.forEach.call(document.querySelectorAll("[data-card-count]"), function (el) {
       var cls = el.getAttribute("data-card-count");
       var notes = list(C, cls, "monthlyNotes").length + list(C, cls, "dailyNotes").length;
