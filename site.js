@@ -104,7 +104,7 @@
   }
 
   function fail() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-list], [data-latest], [data-daily-videos]"), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-list], [data-latest]"), function (el) {
       el.innerHTML = '<li class="item is-empty">The list could not load. Refresh the page.</li>';
     });
   }
@@ -123,116 +123,8 @@
     }
   });
 
-  // Daily videos: one row per day, carrying that day's video (and notes when they come)
-  var DAYS_PER = 12;
-  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-  var MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var VIDEO_SKIP = /weekly|revision|complete|month|maha|special|live/i;
-
-  // the current-affairs date a daily video carries, e.g. "24 Dec 2026"
-  function dayOfTitle(title) {
-    var t = String(title || "");
-    if (!/daily current affairs/i.test(t) || VIDEO_SKIP.test(t)) return null;
-    var m = /(\d{1,2})\s+([A-Za-z]{3,9})/.exec(t);
-    if (!m) return null;
-    var mi = MONTHS[m[2].slice(0, 3).toLowerCase()];
-    if (mi == null) return null;
-    var at = m.index + m[0].length;
-    var y = /(20\d{2})/.exec(t.slice(at, at + 40));
-    if (!y) return null;
-    return parseInt(m[1], 10) + " " + MON_SHORT[mi] + " " + y[1];
-  }
-
-  function dateOf(label) {
-    var m = /^(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})$/.exec(String(label || "").trim());
-    if (!m) return null;
-    var mi = MONTHS[m[2].slice(0, 3).toLowerCase()];
-    if (mi == null) return null;
-    return Date.UTC(+m[3], mi, +m[1]);
-  }
-
-  function watchBtn(id) {
-    return '<a class="act act-watch" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">' +
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 7.5v9l7.5-4.5Z"/></svg>Watch</a>';
-  }
-
-  function dailyRow(r, cls) {
-    var actions = "";
-    if (r.href) {
-      var attrs = (isExternal(r.href) || isPdf(r.href)) ? ' target="_blank" rel="noopener"' : "";
-      actions += '<a class="act act-read" href="' + esc(r.href) + '"' + attrs + ">Read</a>";
-    }
-    if (r.video) actions += watchBtn(r.video);
-    var title = r.title || "Daily current affairs";
-    return '<li class="item" data-cls="' + esc(cls) + '" data-title="' + esc(title) + '">' +
-      '<span class="item-main">' +
-        '<span class="item-when">' + esc(r.month) + "</span>" +
-        '<span class="item-title">' + esc(title) + "</span>" +
-      "</span>" +
-      '<span class="item-actions">' + actions + "</span></li>";
-  }
-
-  function paintDaily(C, V) {
-    var ul = document.querySelector("[data-daily-videos]");
-    if (!ul) return;
-    var cls = ul.getAttribute("data-daily-videos") || "crazyxyz";
-    var more = document.querySelector("[data-video-more]");
-    var rows = {}, order = [];
-
-    ((C && C[cls] && C[cls].dailyNotes) || []).forEach(function (n) {
-      var key = String(n.month || "").trim();
-      if (!key || rows[key]) return;
-      rows[key] = { month: key, title: n.title, href: n.href, video: null };
-      order.push(key);
-    });
-
-    var pack = (V && V[cls]) || null;
-    ((pack && pack.videos) || []).forEach(function (v) {
-      var key = dayOfTitle(v.title);
-      if (!key) return;
-      if (!rows[key]) {
-        rows[key] = { month: key, title: "Daily current affairs", href: "", video: v.id };
-        order.push(key);
-      } else if (!rows[key].video) {
-        rows[key].video = v.id;
-      }
-    });
-
-    order.sort(function (a, b) { return (dateOf(b) || 0) - (dateOf(a) || 0); });
-
-    var badge = document.querySelector("[data-video-count]");
-    if (badge) badge.textContent = order.length;
-    if (!order.length) {
-      ul.innerHTML = '<li class="item is-empty">Nothing added yet.</li>';
-      return;
-    }
-
-    var shown = 0;
-    function batch() {
-      var next = order.slice(shown, shown + DAYS_PER);
-      ul.insertAdjacentHTML("beforeend", next.map(function (k) { return dailyRow(rows[k], cls); }).join(""));
-      shown += next.length;
-      if (!more) return;
-      if (shown >= order.length) {
-        more.hidden = true;
-      } else {
-        more.hidden = false;
-        more.textContent = "Show " + Math.min(DAYS_PER, order.length - shown) + " more days";
-      }
-    }
-    batch();
-    if (more) more.addEventListener("click", batch);
-  }
-
-  var contentP = fetch("content.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-  var videosP = document.querySelector("[data-daily-videos]")
-    ? fetch("videos.json", { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; })
-    : Promise.resolve(null);
-
-  Promise.all([contentP, videosP])
-    .then(function (res) { paint(res[0]); paintDaily(res[0], res[1]); })
+  fetch("content.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(paint)
     .catch(fail);
 })();
