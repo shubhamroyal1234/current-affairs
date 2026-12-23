@@ -141,21 +141,23 @@ h1{
 .class-card:hover .class-go span{transform:translateX(4px)}
 .class-go span{transition:transform .2s}
 
-/* rows */
-.rows{list-style:none;margin:0;padding:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px)}
+/* lists */
+.rows{list-style:none;margin:0;padding:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px)}
 .rows li + li{border-top:1px solid var(--line)}
-.row{
-  display:grid;grid-template-columns:132px minmax(0,1fr) 24px;gap:18px;align-items:center;
-  padding:16px 20px;text-decoration:none;color:inherit;transition:background .18s;
-}
-.row:hover{background:var(--accent-soft)}
-.row-when{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.row-title{display:block;font-size:16.5px;font-weight:650;letter-spacing:-.01em;transition:color .18s}
-.row:hover .row-title{color:var(--accent)}
-.row-sub{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
-.row-go{color:var(--muted);opacity:.5;transition:transform .18s, opacity .18s}
-.row:hover .row-go{opacity:1;transform:translateX(3px)}
-.empty{padding:18px 20px;color:var(--muted);font-size:14.5px}
+.item{display:flex;align-items:center;gap:12px;padding:9px 14px;transition:background .16s}
+.item:hover{background:var(--accent-soft)}
+.item-main{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.item-when{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;flex:0 0 auto;min-width:80px}
+.item-title{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.item-sub{font-size:12.5px;color:var(--muted);flex-basis:100%;margin-top:-3px;padding-left:90px}
+.item-actions{display:flex;gap:6px;flex:0 0 auto}
+.act{font-size:12.5px;font-weight:600;padding:5px 13px;border-radius:999px;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:opacity .16s, border-color .16s, color .16s}
+.act-read{color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-2))}
+.act-read:hover{opacity:.88}
+.act-quiz{color:var(--ink);border-color:var(--line);background:transparent}
+.act-quiz:hover{border-color:var(--accent);color:var(--accent)}
+.act-quiz.is-off{opacity:.35;border-style:dashed;cursor:default}
+.item.is-empty{padding:16px 14px;color:var(--muted);font-size:14px;display:block}
 
 /* page head */
 .page-head{padding:64px 0 10px}
@@ -233,9 +235,12 @@ h1{
   h1{font-size:clamp(30px,8.4vw,40px);letter-spacing:-.03em}
   .sub{font-size:16.5px}
   .section{padding:26px 0}
-  .row{grid-template-columns:minmax(0,1fr) 20px;gap:4px 12px;padding:15px 16px}
-  .row-when{grid-column:1/-1;font-size:10.5px}
-  .row-go{grid-row:2;grid-column:2}
+  .item{padding:8px 11px;gap:6px}
+  .item-when{min-width:0;font-size:9.5px}
+  .item-title{font-size:14px;flex-basis:100%}
+  .item-sub{display:none}
+  .item-actions{gap:4px}
+  .act{padding:4px 9px;font-size:11.5px}
   .page-head{padding:42px 0 4px}
   .class-card{padding:22px;border-radius:22px}
   .tabbar{display:flex}

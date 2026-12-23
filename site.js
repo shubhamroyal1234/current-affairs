@@ -1,6 +1,8 @@
 (function () {
   var LABELS = { monthlyNotes: "Notes", dailyNotes: "Notes", dailyQuiz: "Test", monthlyQuiz: "Test" };
   var TITLES = { monthlyNotes: "Monthly notes", dailyNotes: "Daily notes", dailyQuiz: "Daily quiz", monthlyQuiz: "Monthly quiz" };
+  // a note list pairs with the quiz list of the same shape
+  var QUIZ_FOR = { monthlyNotes: "monthlyQuiz", dailyNotes: "dailyQuiz" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -9,30 +11,47 @@
   }
   function isExternal(href) { return /^https?:/i.test(href || ""); }
   function isPdf(href) { return /\.pdf($|\?)/i.test(href || ""); }
-  function target(href) {
-    return href;
+  function list(C, cls, key) { return (C[cls] && C[cls][key]) || []; }
+  function keyOf(item) { return (item.month || "").trim().toLowerCase(); }
+
+  function quizMap(C, cls, quizKey) {
+    var map = {};
+    list(C, cls, quizKey).forEach(function (q) { map[keyOf(q)] = q.href; });
+    return map;
   }
-  function rowHtml(item, when) {
+
+  function itemHtml(item, cls, quizHref) {
     var ext = isExternal(item.href) || isPdf(item.href);
     var attrs = ext ? ' target="_blank" rel="noopener"' : "";
-    return '<li><a class="row" href="' + esc(target(item.href)) + '"' + attrs + ">" +
-      '<span class="row-when">' + esc(when || item.month || "") + "</span>" +
-      '<span><span class="row-title">' + esc(item.title) + "</span>" +
-      (item.note ? '<span class="row-sub">' + esc(item.note) + "</span>" : "") +
+    var quiz = quizHref
+      ? '<a class="act act-quiz" href="' + esc(quizHref) + '">Quiz</a>'
+      : '<span class="act act-quiz is-off" aria-disabled="true" title="No quiz for this one yet">Quiz</span>';
+    return '<li class="item">' +
+      '<span class="item-main">' +
+        '<span class="item-when">' + esc(item.month || "") + "</span>" +
+        '<span class="item-title">' + esc(item.title) + "</span>" +
+        (item.note ? '<span class="item-sub">' + esc(item.note) + "</span>" : "") +
       "</span>" +
-      '<span class="row-go">→</span></a></li>';
+      '<span class="item-actions">' +
+        '<a class="act act-read" href="' + esc(item.href) + '"' + attrs + ">Read</a>" +
+        quiz +
+      "</span></li>";
   }
-  function list(C, cls, key) { return (C[cls] && C[cls][key]) || []; }
 
   function paint(C) {
     Array.prototype.forEach.call(document.querySelectorAll("[data-list]"), function (ul) {
       var parts = ul.getAttribute("data-list").split(".");
-      var items = list(C, parts[0], parts[1]);
-      var countEl = document.querySelector('[data-count="' + ul.getAttribute("data-list") + '"]');
+      var cls = parts[0], key = parts[1];
+      var items = list(C, cls, key);
+      var countEl = document.querySelector('[data-count="' + cls + "." + key + '"]');
       if (countEl) countEl.textContent = items.length;
+
+      var quizKey = QUIZ_FOR[key];
+      var quizzes = quizKey ? quizMap(C, cls, quizKey) : {};
+
       ul.innerHTML = items.length
-        ? items.map(function (it) { return rowHtml(it); }).join("")
-        : '<li class="empty">Nothing added yet.</li>';
+        ? items.map(function (it) { return itemHtml(it, cls, quizzes[keyOf(it)]); }).join("")
+        : '<li class="item is-empty">Nothing added yet.</li>';
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-card-count]"), function (el) {
@@ -50,19 +69,22 @@
       var all = [];
       ["parcham", "utkarsh"].forEach(function (cls) {
         Object.keys(TITLES).forEach(function (key) {
-          list(C, cls, key).forEach(function (it) { all.push({ cls: cls, key: key, it: it }); });
+          list(C, cls, key).forEach(function (it) {
+            if (key === "monthlyQuiz" || key === "dailyQuiz") return; // Latest shows notes only
+            var quizKey = QUIZ_FOR[key];
+            var quizzes = quizKey ? quizMap(C, cls, quizKey) : {};
+            all.push({ cls: cls, key: key, it: it, quiz: quizzes[keyOf(it)] });
+          });
         });
       });
       all.sort(function (a, b) { return String(b.it.added || "").localeCompare(String(a.it.added || "")); });
-      ul.innerHTML = all.slice(0, n).map(function (x) {
-        return rowHtml(x.it, (x.cls === "parcham" ? "Parcham" : "Utkarsh") + " · " + LABELS[x.key]);
-      }).join("");
+      ul.innerHTML = all.slice(0, n).map(function (x) { return itemHtml(x.it, x.cls, x.quiz); }).join("");
     });
   }
 
   function fail() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-list], [data-latest]"), function (el) {
-      el.innerHTML = '<li class="empty">The list could not load. Refresh the page.</li>';
+      el.innerHTML = '<li class="item is-empty">The list could not load. Refresh the page.</li>';
     });
   }
 
