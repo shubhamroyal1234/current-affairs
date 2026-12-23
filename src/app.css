@@ -279,6 +279,22 @@ button{font:inherit;color:inherit}
 .act-quiz{background:transparent;color:var(--ink-soft);border-color:var(--line-strong)}
 .act-quiz:hover{border-color:var(--accent);color:var(--accent)}
 .act-quiz.is-off{opacity:.4;border-style:dashed;cursor:default;border-color:var(--line)}
+
+/* Crazy Gk Trick daily videos --------------------------------------------- */
+.act-watch{background:transparent;color:var(--ink-soft);border-color:var(--line-strong);gap:6px}
+.act-watch:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.act-watch svg{width:12px;height:12px;flex:0 0 auto}
+.group-note{font-size:13px;color:var(--muted);margin:-2px 0 12px}
+.group-note a{color:var(--accent);font-weight:620}
+.group-note a:hover{text-decoration:underline}
+.video-more{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.more-btn{
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:620;cursor:pointer;
+  transition:border-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.more-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.more-btn[hidden]{display:none}
 .item.is-empty{padding:22px 16px;color:var(--muted);font-size:14px;display:block}
 
 /* scrollable list box ----------------------------------------------------- */
