@@ -1,165 +1,199 @@
 {
-  "parcham": {
-    "monthlyNotes": [],
-    "dailyNotes": [
-      {
-        "month": "23 Dec 2026",
-        "title": "Daily current affairs",
-        "href": "files/parcham/daily/Parcham-23-Dec-2026-Daily-CA.pdf",
-        "note": "PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "22 Dec 2026",
-        "title": "Daily current affairs",
-        "href": "files/parcham/daily/Parcham-22-Dec-2026-Daily-CA.pdf",
-        "note": "PDF",
-        "added": "2026-12-22"
-      }
-    ],
-    "dailyQuiz": [],
-    "monthlyQuiz": [
-      {
-        "month": "June 2026",
-        "title": "Full set · 485 questions",
-        "href": "parcham-quiz-jun-2026.html",
-        "note": "Every question from the book · one minute per question",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "May 2026",
-        "title": "Full set · 550 questions",
-        "href": "parcham-quiz-may-2026.html",
-        "note": "Every question from the book · one minute per question",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "April 2026",
-        "title": "Full set · 450 questions",
-        "href": "parcham-quiz-apr-2026.html",
-        "note": "Every question from the book · one minute per question",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "March 2026",
-        "title": "Full set · 420 questions",
-        "href": "parcham-quiz-mar-2026.html",
-        "note": "Every question from the book · one minute per question",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "February 2026",
-        "title": "Full set · 380 questions",
-        "href": "parcham-quiz-feb-2026.html",
-        "note": "Every question from the book · one minute per question",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "January 2026",
-        "title": "Full set · 399 questions",
-        "href": "parcham-quiz-jan-2026.html",
-        "note": "Every question from the book · one minute per question",
-        "added": "2026-12-23"
-      }
-    ]
-  },
-  "utkarsh": {
-    "monthlyNotes": [
-      {
-        "month": "November 2026",
-        "title": "November 2026 current affairs",
-        "href": "files/parcham/monthly/nov-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "October 2026",
-        "title": "October 2026 current affairs",
-        "href": "files/parcham/monthly/oct-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "September 2026",
-        "title": "September 2026 current affairs",
-        "href": "files/parcham/monthly/sep-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "August 2026",
-        "title": "August 2026 current affairs",
-        "href": "files/parcham/monthly/aug-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "July 2026",
-        "title": "July 2026 current affairs",
-        "href": "files/parcham/monthly/jul-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "June 2026",
-        "title": "June 2026 current affairs",
-        "href": "files/parcham/monthly/jun-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "May 2026",
-        "title": "May 2026 current affairs",
-        "href": "files/parcham/monthly/may-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "April 2026",
-        "title": "April 2026 current affairs",
-        "href": "files/parcham/monthly/apr-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "March 2026",
-        "title": "March 2026 current affairs",
-        "href": "files/parcham/monthly/mar-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "February 2026",
-        "title": "February 2026 current affairs",
-        "href": "files/parcham/monthly/feb-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "January 2026",
-        "title": "January 2026 current affairs",
-        "href": "files/parcham/monthly/jan-2026.pdf",
-        "note": "Daily CA, all days · PDF",
-        "added": "2026-12-23"
-      }
-    ],
-    "dailyNotes": [
-      {
-        "month": "23 Dec 2026",
-        "title": "Daily current affairs",
-        "href": "files/utkarsh/daily/Utkarsh-23-Dec-2026-Daily-CA.pdf",
-        "note": "PDF",
-        "added": "2026-12-23"
-      },
-      {
-        "month": "22 Dec 2026",
-        "title": "Daily current affairs",
-        "href": "files/utkarsh/daily/Utkarsh-22-Dec-2026-Daily-CA.pdf",
-        "note": "PDF",
-        "added": "2026-12-22"
-      }
-    ],
-    "dailyQuiz": [],
-    "monthlyQuiz": []
-  }
+ "parcham": {
+  "monthlyNotes": [],
+  "dailyNotes": [
+   {
+    "month": "23 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/parcham/daily/Parcham-23-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "22 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/parcham/daily/Parcham-22-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-22"
+   }
+  ],
+  "dailyQuiz": [
+   {
+    "date": "23 Dec 2026",
+    "month": "23 Dec 2026",
+    "title": "23 Dec 2026 quiz",
+    "href": "files/parcham/daily-quiz/parcham-2026-12-23-quiz.html",
+    "note": "8 questions · 8 minutes",
+    "added": "2026-12-23"
+   },
+   {
+    "date": "22 Dec 2026",
+    "month": "22 Dec 2026",
+    "title": "22 Dec 2026 quiz",
+    "href": "files/parcham/daily-quiz/parcham-2026-12-22-quiz.html",
+    "note": "6 questions · 6 minutes",
+    "added": "2026-12-23"
+   }
+  ],
+  "monthlyQuiz": [
+   {
+    "month": "June 2026",
+    "title": "Full set · 485 questions",
+    "href": "parcham-quiz-jun-2026.html",
+    "note": "Every question from the book · one minute per question",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "May 2026",
+    "title": "Full set · 550 questions",
+    "href": "parcham-quiz-may-2026.html",
+    "note": "Every question from the book · one minute per question",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "April 2026",
+    "title": "Full set · 450 questions",
+    "href": "parcham-quiz-apr-2026.html",
+    "note": "Every question from the book · one minute per question",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "March 2026",
+    "title": "Full set · 420 questions",
+    "href": "parcham-quiz-mar-2026.html",
+    "note": "Every question from the book · one minute per question",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "February 2026",
+    "title": "Full set · 380 questions",
+    "href": "parcham-quiz-feb-2026.html",
+    "note": "Every question from the book · one minute per question",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "January 2026",
+    "title": "Full set · 399 questions",
+    "href": "parcham-quiz-jan-2026.html",
+    "note": "Every question from the book · one minute per question",
+    "added": "2026-12-23"
+   }
+  ]
+ },
+ "utkarsh": {
+  "monthlyNotes": [
+   {
+    "month": "November 2026",
+    "title": "November 2026 current affairs",
+    "href": "files/parcham/monthly/nov-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "October 2026",
+    "title": "October 2026 current affairs",
+    "href": "files/parcham/monthly/oct-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "September 2026",
+    "title": "September 2026 current affairs",
+    "href": "files/parcham/monthly/sep-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "August 2026",
+    "title": "August 2026 current affairs",
+    "href": "files/parcham/monthly/aug-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "July 2026",
+    "title": "July 2026 current affairs",
+    "href": "files/parcham/monthly/jul-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "June 2026",
+    "title": "June 2026 current affairs",
+    "href": "files/parcham/monthly/jun-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "May 2026",
+    "title": "May 2026 current affairs",
+    "href": "files/parcham/monthly/may-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "April 2026",
+    "title": "April 2026 current affairs",
+    "href": "files/parcham/monthly/apr-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "March 2026",
+    "title": "March 2026 current affairs",
+    "href": "files/parcham/monthly/mar-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "February 2026",
+    "title": "February 2026 current affairs",
+    "href": "files/parcham/monthly/feb-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "January 2026",
+    "title": "January 2026 current affairs",
+    "href": "files/parcham/monthly/jan-2026.pdf",
+    "note": "Daily CA, all days · PDF",
+    "added": "2026-12-23"
+   }
+  ],
+  "dailyNotes": [
+   {
+    "month": "23 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/utkarsh/daily/Utkarsh-23-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-23"
+   },
+   {
+    "month": "22 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/utkarsh/daily/Utkarsh-22-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-22"
+   }
+  ],
+  "dailyQuiz": [
+   {
+    "date": "23 Dec 2026",
+    "month": "23 Dec 2026",
+    "title": "23 Dec 2026 quiz",
+    "href": "files/utkarsh/daily-quiz/utkarsh-2026-12-23-quiz.html",
+    "note": "10 questions · 10 minutes",
+    "added": "2026-12-23"
+   },
+   {
+    "date": "22 Dec 2026",
+    "month": "22 Dec 2026",
+    "title": "22 Dec 2026 quiz",
+    "href": "files/utkarsh/daily-quiz/utkarsh-2026-12-22-quiz.html",
+    "note": "10 questions · 10 minutes",
+    "added": "2026-12-23"
+   }
+  ],
+  "monthlyQuiz": []
+ }
 }
