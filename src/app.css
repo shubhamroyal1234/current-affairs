@@ -325,6 +325,23 @@ button{font:inherit;color:inherit}
 }
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 
+/* ask for notes ------------------------------------------------------------ */
+.request{padding:8px 0 56px}
+.request-card{
+  display:grid;gap:18px;padding:26px 26px 24px;border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,rgba(79,70,229,.07),transparent 62%),var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+@media(min-width:760px){.request-card{grid-template-columns:1.4fr auto;align-items:center;gap:26px}}
+.request-card h2{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.request-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:54ch}
+.request-actions{display:flex;flex-wrap:wrap;gap:10px}
+.request-actions .btn{gap:8px}
+.request-actions svg{width:15px;height:15px;flex:0 0 auto}
+.btn-outline{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn-outline:hover{background:var(--accent-soft);transform:translateY(-1px)}
+
+
 /* footer ------------------------------------------------------------------ */
 .site-footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 34px;color:var(--muted);font-size:13.5px}
 .footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
