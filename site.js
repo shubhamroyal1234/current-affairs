@@ -10,11 +10,10 @@
   function isExternal(href) { return /^https?:/i.test(href || ""); }
   function isPdf(href) { return /\.pdf($|\?)/i.test(href || ""); }
   function target(href) {
-    if (isPdf(href)) return "pdf.html?f=" + encodeURIComponent(href);
     return href;
   }
   function rowHtml(item, when) {
-    var ext = isExternal(item.href);
+    var ext = isExternal(item.href) || isPdf(item.href);
     var attrs = ext ? ' target="_blank" rel="noopener"' : "";
     return '<li><a class="row" href="' + esc(target(item.href)) + '"' + attrs + ">" +
       '<span class="row-when">' + esc(when || item.month || "") + "</span>" +
