@@ -145,6 +145,7 @@ button{font:inherit;color:inherit}
   font-size:clamp(15px,1.6vw,17.5px);line-height:1.62;color:var(--muted);max-width:62ch;
 }
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta .btn{padding:10px 16px;font-size:14px}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:600;
@@ -167,6 +168,11 @@ button{font:inherit;color:inherit}
 [data-theme="dark"] .btn-class.rojgar{--accent:#fb7185;--accent-ink:#2a0810}
 [data-theme="dark"] .btn-class.crazyxyz{--accent:#60a5fa;--accent-ink:#08122a}
 .lbl-short{display:none}
+/* Tablets: four pills do not fit one hero line, so pair them up. */
+@media(min-width:641px) and (max-width:900px){
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .cta .btn{justify-content:center}
+}
 /* Phones: four filled pills crowd the hero, so the two coming-soon classes go
    outline and the live classes keep the filled weight. */
 @media(max-width:640px){
