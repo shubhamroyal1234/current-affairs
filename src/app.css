@@ -155,6 +155,27 @@ button{font:inherit;color:inherit}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .btn-glass{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn-glass:hover{border-color:var(--line-strong);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+/* Hero CTAs carry their class colour, filled ----------------------------- */
+.btn-class{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow-sm)}
+.btn-class.parcham{--accent:#b45309;--accent-ink:#ffffff}
+.btn-class.utkarsh{--accent:#0f766e;--accent-ink:#ffffff}
+[data-theme="dark"] .btn-class.parcham{--accent:#fbbf24;--accent-ink:#1c1206}
+[data-theme="dark"] .btn-class.utkarsh{--accent:#2dd4bf;--accent-ink:#04211d}
+.btn-class:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-class.rojgar{--accent:#be123c;--accent-ink:#ffffff}
+.btn-class.crazyxyz{--accent:#1d4ed8;--accent-ink:#ffffff}
+[data-theme="dark"] .btn-class.rojgar{--accent:#fb7185;--accent-ink:#2a0810}
+[data-theme="dark"] .btn-class.crazyxyz{--accent:#60a5fa;--accent-ink:#08122a}
+.lbl-short{display:none}
+/* Phones: four filled pills crowd the hero, so the two coming-soon classes go
+   outline and the live classes keep the filled weight. */
+@media(max-width:640px){
+  .btn-class.is-soon{background:transparent;color:var(--accent);border-color:var(--accent);box-shadow:none}
+  .btn-class.is-soon:hover{background:var(--accent-soft);box-shadow:none}
+  .cta .btn{padding:10px 15px;font-size:13.5px}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+}
 
 /* sections ---------------------------------------------------------------- */
 .section{padding:44px 0}
@@ -275,6 +296,7 @@ button{font:inherit;color:inherit}
   border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
   box-shadow:var(--shadow-sm);padding:20px 22px;
 }
+.gl-ico{width:15px;height:15px;margin-right:7px;vertical-align:-2px;color:var(--accent);flex:none}
 .quote{
   border-left:2px solid var(--accent);padding:2px 0 2px 16px;
   color:var(--ink-soft);font-size:15.5px;
