@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>23 दिसंबर 2026 करेंट अफेयर्स टेस्ट · रोजगार विद अंकित</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return /utkarsh/i.test(location.pathname) ? 'Utkarsh' : 'Parcham'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">करेंट अफेयर्स टेस्ट</div>
+  <div class="date">23 दिसंबर 2026 · रोजगार विद अंकित</div>
+  <h2 class="title">आज की क्लास के प्रश्न</h2>
+  <div class="chips">
+    <span class="chip">18 प्रश्न</span>
+    <span class="chip">360 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>23 दिसंबर 2026 · रोजगार विद अंकित</b><b id="timer">6:20:00</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">करेंट अफेयर्स टेस्ट</div>
+  <div class="date">23 दिसंबर 2026 · रोजगार विद अंकित</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"दूसरी एशियाई युवा तीरंदाजी चैंपियनशिप 2026 में भारत ने पदक तालिका में कौन सा स्थान हासिल किया है?","o":["पहला","तीसरा","चौथा","दूसरा"],"a":0,"f":"भारत ने कुल 19 पदक (10 स्वर्ण, 7 रजत, 2 कांस्य) जीतकर पहला स्थान पाया; आयोजन शारजाह (संयुक्त अरब अमीरात) में हुआ और चीन दूसरे स्थान पर रहा।"},{"q":"दिसंबर 2026 में जीआई टैग प्राप्त करने वाला राजस्थान का मसाला श्रेणी का पहला उत्पाद कौन सा है?","o":["नागौरी पान मेथी","मथानिया मिर्ची","कोटा डोरिया","बीकानेरी भुजिया"],"a":0,"f":"नागौरी पान मेथी राजस्थान का 25वां जीआई उत्पाद और मसाला श्रेणी में पहला है; इसका वैज्ञानिक नाम ट्राइगोनेला कॉर्निकुलेटा है और नागौर की छह तहसीलों में लगभग 7-8 हजार हेक्टेयर में इसकी खेती होती है। जीआई टैग 10 वर्ष के लिए मान्य होता है (अधिनियम 1999, प्रभावी 2003, पहला जीआई दार्जिलिंग चाय को)।"},{"q":"महिला यूरोपीय हैंडबॉल चैंपियनशिप 2026 जीतने के बाद 2028 लॉस एंजेल्स ओलंपिक के लिए प्रतियोगिता के माध्यम से क्वालीफाई करने वाला पहला देश कौन बना है?","o":["डेनमार्क","नॉर्वे","जर्मनी","फ्रांस"],"a":3,"f":"फ्रांस ने फाइनल में जर्मनी को हराकर खिताब जीता और 2028 लॉस एंजेल्स ओलंपिक के लिए खेल के जरिए क्वालीफाई करने वाला पहला देश बन गया।"},{"q":"ऑस्कर 2027 की लाइव एक्शन लघु फिल्म श्रेणी में शॉर्टलिस्ट होने वाली लद्दाख की पहली फिल्म कौन सी है?","o":["द ड्रैगन लेटर","आई एम मारियो","तेलवी","बूंग"],"a":0,"f":"14 मिनट की फिल्म 'द ड्रैगन लेटर' 99वें ऑस्कर की लाइव एक्शन शॉर्ट फिल्म श्रेणी में शॉर्टलिस्ट हुई 15 फिल्मों में शामिल है; निर्माता स्टैंजिन जिगमेट हैं, विजेता अभी घोषित नहीं हुआ।"},{"q":"भारत का पहला समर्पित दूरसंचार विनिर्माण क्षेत्र किस शहर में स्थापित किया जा रहा है?","o":["ग्वालियर","इंदौर","जबलपुर","भोपाल"],"a":0,"f":"मध्य प्रदेश के ग्वालियर की काउंटर मैग्नेट सिटी में; यह मध्य प्रदेश सरकार (51%) और भारत सरकार के दूरसंचार विभाग (49%) का संयुक्त उद्यम है, जिसमें केंद्र का सहयोग 493 करोड़ रुपये है।"},{"q":"चागोस द्वीप समूह को मॉरीशस को सौंपने की ब्रिटेन की योजना को किस देश ने चुनौती दी है?","o":["मॉरीशस","श्रीलंका","मालदीव","सेशेल्स"],"a":2,"f":"मालदीव के राष्ट्रपति मोहम्मद मुइज्जू ने ब्रिटिश प्रधानमंत्री से सीधी वार्ता की मांग करते हुए ऐतिहासिक दस्तावेज सौंपे; यह समूह माले से लगभग 500 किमी दक्षिण में 58 द्वीपों का है, जिसमें डिएगो गार्सिया पर अमेरिका-ब्रिटेन का प्रमुख सैन्य ठिकाना है।"},{"q":"एक ही कानून के तहत आधिकारिक राजध्वज, राजकीय प्रतीक और राजगीत को कानूनी मान्यता एवं संरक्षण देने वाला भारत का पहला राज्य कौन बना है?","o":["कर्नाटक","तेलंगाना","केरल","तमिलनाडु"],"a":0,"f":"कर्नाटक; 22 दिसंबर 2026 को विधानसभा में विधेयक पारित हुआ; राज्य ध्वज में ऊपर हल्दी (पीला) व नीचे कुमकुम (लाल) पट्टी, बीच में गंडभेरुंडा, अनुपात 3:2; राज्य गीत 'जय भारत जननिय तनुजाते' है; मुख्यमंत्री डी.के. शिवकुमार।"},{"q":"आठवें खेलो इंडिया युवा खेल 2026 की पदक तालिका में कौन सा राज्य शीर्ष स्थान पर रहा है?","o":["तमिलनाडु","हरियाणा","महाराष्ट्र","राजस्थान"],"a":2,"f":"महाराष्ट्र 54 स्वर्ण, 33 रजत व 45 कांस्य सहित कुल 132 पदकों के साथ शीर्ष पर; आयोजन तेलंगाना में 11-22 दिसंबर तक हुआ, शुभंकर 'नीलामणि' था; सातवें संस्करण की मेजबानी बिहार ने की थी।"},{"q":"यूनेस्को की विश्व धरोहर अस्थाई सूची में शामिल बिहार की प्राचीन शैलकृत गुफाएं किन पहाड़ियों पर स्थित हैं?","o":["कैमूर और विंध्य","बराबर और नागार्जुनी","राजगीर और गिरियक","पारसनाथ और नेतरहाट"],"a":1,"f":"बराबर एवं नागार्जुनी पहाड़ियों की गुफाएं अस्थाई सूची में शामिल हुईं, जिससे भारत की अस्थाई सूची में कुल 82 प्रविष्टियां हो गईं; स्थाई सूची में 45वां स्थान सारनाथ और 44वां मराठा सैन्य परिदृश्य को मिला था।"},{"q":"इलेक्ट्रमा 2027 के 17वें संस्करण का आयोजन किस संगठन द्वारा किया जा रहा है?","o":["भारत विद्युत एवं इलेक्ट्रॉनिक्स निर्माता संघ (IEEMA)","भारतीय उद्योग परिसंघ (CII)","नासकॉम","फिक्की"],"a":0,"f":"भारत विद्युत एवं इलेक्ट्रॉनिक्स निर्माता संघ (IEEMA) द्वारा; 20-24 फरवरी 2027 तक इंडिया एक्सपो सेंटर, ग्रेटर नोएडा में; यह विश्व की सबसे बड़ी स्वतंत्र विद्युत उद्योग प्रदर्शनी है और थीम 'हार्नेसिंग द पावर ऑफ AI' है।"},{"q":"मुख्य न्यायाधीश सूर्यकांत ने 22 दिसंबर 2026 को किन दो न्यायाधीशों को सर्वोच्च न्यायालय के न्यायाधीश पद की शपथ दिलाई है?","o":["न्यायमूर्ति संजीव खन्ना एवं न्यायमूर्ति बी.आर. गवई","न्यायमूर्ति दीपांकर दत्ता एवं न्यायमूर्ति ऋषिकेश राय","न्यायमूर्ति अश्विनी कुमार मिश्रा एवं न्यायमूर्ति के.एम. नटराजन","न्यायमूर्ति पंकज मिथल एवं न्यायमूर्ति ए.एस. ओका"],"a":2,"f":"न्यायमूर्ति अश्विनी कुमार मिश्रा और न्यायमूर्ति के.एम. नटराजन को अनुच्छेद 124(2) के तहत शपथ दिलाई गई; इसके बाद सर्वोच्च न्यायालय में न्यायाधीशों की स्वीकृत संख्या 38 (मुख्य न्यायाधीश सहित) हो गई।"},{"q":"22 दिसंबर 2026 को राष्ट्रीय गणित दिवस के अवसर पर श्रीनिवास रामानुजन की कौन सी जयंती मनाई गई?","o":["139वीं","137वीं","138वीं","140वीं"],"a":0,"f":"139वीं जयंती; दिसंबर 2011 में तत्कालीन प्रधानमंत्री मनमोहन सिंह ने चेन्नई के मद्रास विश्वविद्यालय में रामानुजन की 125वीं जयंती के अवसर पर 22 दिसंबर को राष्ट्रीय गणित दिवस मनाने की घोषणा की थी।"},{"q":"वर्ष 2015 के बाद पहली बार MERS-CoV संक्रमण के तीन मामले किस देश में पुष्ट हुए हैं?","o":["दक्षिण कोरिया","मिस्र","सऊदी अरब","चीन"],"a":3,"f":"चीन में 18 दिसंबर को तीन मामलों की पुष्टि हुई और एक की मृत्यु हुई; WHO को इसकी जानकारी दी गई; तीनों मरीजों ने बीमार पड़ने से पहले दो सप्ताह में यात्रा नहीं की थी; इससे पहले 2015 में ग्वांगडोंग में मामला आया था।"},{"q":"BBC स्पोर्ट्स पर्सनैलिटी ऑफ द ईयर 2026 का पुरस्कार किसने जीता है?","o":["हैरी केन","टाडेज पोगाकार","लुईस हैमिल्टन","जूड बेलिंगहैम"],"a":0,"f":"इंग्लैंड की पुरुष फुटबॉल टीम के कप्तान हैरी केन को; घोषणा 13 दिसंबर को मीडिया सिटी यूके, सैलफोर्ड में हुई; उनसे पहले केवल पांच फुटबॉलर यह सम्मान पा चुके हैं।"},{"q":"ब्रिटेन का कौन सा विश्वविद्यालय अगस्त 2027 से भारत में अपना पहला शाखा परिसर शुरू करने की घोषणा कर चुका है?","o":["यूनिवर्सिटी ऑफ ऑक्सफोर्ड","यूनिवर्सिटी ऑफ एक्सेटर","यूनिवर्सिटी ऑफ कैंब्रिज","यूनिवर्सिटी ऑफ लीड्स"],"a":1,"f":"यूनिवर्सिटी ऑफ एक्सेटर हरियाणा के गुरुग्राम में अगस्त 2027 से अपना पहला भारतीय परिसर शुरू करेगा; विश्वविद्यालय अनुदान आयोग (UGC) से लेटर ऑफ इंटेंट मिल चुका है।"},{"q":"अखिल भारतीय फुटबॉल महासंघ के अध्यक्ष पद पर प्रफुल्ल पटेल का निर्वाचन किस कार्यकाल के लिए हुआ है?","o":["2026 से 2028","2026 से 2030","2026 से 2029","2025 से 2029"],"a":1,"f":"प्रफुल्ल पटेल चौथी बार निर्विरोध अध्यक्ष चुने गए, उनका कार्यकाल 2026 से 2030 तक का है; साथ ही 15 सदस्यीय कार्यकारी समिति का गठन हुआ।"},{"q":"वर्ष 2026 में भारत में स्थापित नए ग्रीन फील्ड वैश्विक क्षमता केंद्रों में कौन सा शहर शीर्ष पर रहा है?","o":["हैदराबाद","पुणे","चेन्नई","बेंगलुरु"],"a":0,"f":"हैदराबाद में 20 नए केंद्र खुले, उसके बाद बेंगलुरु में 14, पुणे में 6, चेन्नई में 2 तथा मुंबई व दिल्ली में एक-एक; निवेश में अमेरिका की हिस्सेदारी 70% और यूरोप की 24% रही।"},{"q":"पहले ब्रिक्स फोकस फिल्म महोत्सव 2026 का आयोजन किस विषय पर आधारित है?","o":["शांति के लिए सिनेमा","तकनीक के लिए सिनेमा","युवाओं के लिए सिनेमा","जलवायु के लिए सिनेमा"],"a":0,"f":"थीम 'शांति के लिए सिनेमा'; यह तीन दिवसीय महोत्सव 21-23 दिसंबर तक नेशनल स्कूल ऑफ ड्रामा, नई दिल्ली में हुआ, जिसमें 23 देशों की फिल्में शामिल रहीं।"}];
+var TOTAL_TIME = 360;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
