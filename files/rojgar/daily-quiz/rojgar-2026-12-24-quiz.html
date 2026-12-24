@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>24 दिसंबर 2026 करेंट अफेयर्स टेस्ट · रोजगार विद अंकित</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return /utkarsh/i.test(location.pathname) ? 'Utkarsh' : 'Parcham'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">करेंट अफेयर्स टेस्ट</div>
+  <div class="date">24 दिसंबर 2026 · रोजगार विद अंकित</div>
+  <h2 class="title">आज की क्लास के प्रश्न</h2>
+  <div class="chips">
+    <span class="chip">21 प्रश्न</span>
+    <span class="chip">420 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>24 दिसंबर 2026 · रोजगार विद अंकित</b><b id="timer">6:20:00</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">करेंट अफेयर्स टेस्ट</div>
+  <div class="date">24 दिसंबर 2026 · रोजगार विद अंकित</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"दक्षिण अफ्रीका के विरुद्ध वनडे श्रृंखला में 3-0 क्लीन स्वीप के दौरान किस भारतीय बल्लेबाज ने 15वां शतक लगाकर महिला वनडे में सर्वाधिक शतकों के रिकॉर्ड की बराबरी की?","o":["स्मृति मंधाना","शेफाली वर्मा","जेमिमा रोड्रिग्स","हरमनप्रीत कौर"],"a":0,"f":"स्मृति मंधाना ने 15वां वनडे शतक लगाकर मेग लैनिंग के रिकॉर्ड की बराबरी की; भारत ने दक्षिण अफ्रीका को 3-0 से हराया और शेफाली वर्मा (131 रन) प्लेयर ऑफ द मैच व प्लेयर ऑफ द सीरीज रहीं।"},{"q":"भारत की आधिकारिक सांख्यिकी प्रणाली के आधुनिकीकरण के लिए केंद्रीय मंत्रिमंडल ने किस योजना को मंजूरी दी है?","o":["समर्थ योजना","प्रगति योजना","संख्यांक योजना","विस्तार योजना"],"a":3,"f":"विस्तार योजना (विकसित भारत इनिशिएटिव फॉर स्टैटिस्टिकल ट्रांसफॉर्मेशन, एनालिटिक्स एंड रिसर्च); पांच वर्ष के लिए 2026-27 से 2030-31 तक, कुल 4371 करोड़ रुपये; लागू करने वाला मंत्रालय सांख्यिकी एवं कार्यक्रम कार्यान्वयन मंत्रालय।"},{"q":"इंदिरा गांधी शांति, निरस्त्रीकरण और विकास पुरस्कार 2026 के लिए किसे चुना गया है?","o":["अजीम प्रेम जी","शिवशंकर मेनन","रतन टाटा","ग्रासा मार्शेल"],"a":0,"f":"विप्रो के संस्थापक अध्यक्ष अजीम प्रेम जी को; चयन पूर्व राष्ट्रीय सुरक्षा सलाहकार शिवशंकर मेनन की अध्यक्षता वाली अंतरराष्ट्रीय निर्णायक मंडली ने किया; 2025 का पुरस्कार मोजांबिक की ग्रासा मार्शेल को मिला था।"},{"q":"संशोधित GOV.in ऐप स्टोर किस मंत्रालय ने लॉन्च किया है?","o":["इलेक्ट्रॉनिक्स एवं आईटी राज्य मंत्रालय (उत्तर प्रदेश)","गृह मंत्रालय","शिक्षा मंत्रालय","इलेक्ट्रॉनिक्स एवं सूचना प्रौद्योगिकी मंत्रालय"],"a":3,"f":"इलेक्ट्रॉनिक्स एवं सूचना प्रौद्योगिकी मंत्रालय (MeitY) ने दिसंबर में; इसमें 23 क्षेत्रों और सभी 36 राज्यों व केंद्रशासित प्रदेशों के 2180 सत्यापित सरकारी ऐप हैं; यह पुराने मोबाइल सेवा स्टोर का अपडेटेड रूप है और apps.gov.in पर उपलब्ध है।"},{"q":"दिसंबर 2026 में नई स्थायी विधानसभा भवन का उद्घाटन किस राज्य में किया गया?","o":["मेघालय","मिजोरम","त्रिपुरा","नागालैंड"],"a":0,"f":"मेघालय में 22 दिसंबर 2026 को न्यू शिलांग टाउनशिप में; उद्घाटन मुख्यमंत्री कॉनराड संगमा ने किया, विधानसभा अध्यक्ष थॉमस ए. संगमा हैं; 9 जनवरी 2001 को पुराना भवन जल जाने के बाद लगभग 25 वर्षों में मेघालय को स्थायी विधानसभा भवन मिला।"},{"q":"अरिंदम बागची को किस देश में भारत का अगला उच्चायुक्त नियुक्त किया गया है?","o":["श्रीलंका","नेपाल","मॉरीशस","बांग्लादेश"],"a":0,"f":"श्रीलंका में; इससे पहले वे जिनेवा में संयुक्त राष्ट्र में भारत के स्थायी प्रतिनिधि थे, जहां अब अमित कुमार की नियुक्ति हुई है; बांग्लादेश में दिनेश त्रिवेदी और चीन में विक्रम दोराईस्वामी हैं।"},{"q":"दिल्ली उच्च न्यायालय ने दिल्ली मेट्रो में महिला यात्रियों के यौन उत्पीड़न को पुलिस और मेट्रो अधिकारियों के लिए किस प्रकार की चुनौती बताया है?","o":["केवल कानूनी चुनौती","मामूली प्रशासनिक चुनौती","केवल तकनीकी चुनौती","गंभीर एवं व्यापक चुनौती"],"a":3,"f":"गंभीर एवं व्यापक चुनौती; न्यायमूर्ति मनप्रीत सिंह अरोड़ा की पीठ ने रामनिवास बनाम राज्य मामले में कहा कि सार्वजनिक परिवहन पर ऐसे अपराध दो व्यक्तियों का निजी विवाद नहीं, बल्कि सभी महिलाओं व समग्र समाज की सुरक्षा से जुड़े हैं।"},{"q":"16वें वित्त आयोग चक्र (2026-27 से 2030-31) के लिए कायर विकास योजना को जारी रखने हेतु केंद्र सरकार ने कितना बजट मंजूर किया है?","o":["45.90 करोड़ रुपये","4590 करोड़ रुपये","145.90 करोड़ रुपये","459.03 करोड़ रुपये"],"a":3,"f":"459.03 करोड़ रुपये; यह सूक्ष्म, लघु एवं मध्यम उद्यम मंत्रालय की केंद्रीय क्षेत्र की योजना है जो कायर बोर्ड के माध्यम से पूरे देश में लागू होती है; राशि डिजिटल प्रशासन, निर्यात और निगरानी व्यवस्था पर खर्च होगी; 16वें वित्त आयोग के अध्यक्ष अरविंद पनगढ़िया हैं।"},{"q":"राष्ट्रीय यूरिया नीति 2026 के तहत स्वीकृत छह ब्राउन फील्ड परियोजनाओं से भारत की घरेलू यूरिया उत्पादन क्षमता में प्रतिवर्ष कितनी वृद्धि होगी?","o":["76.2 लाख मीट्रिक टन","12.7 लाख मीट्रिक टन","50 लाख मीट्रिक टन","100 लाख मीट्रिक टन"],"a":0,"f":"76.2 लाख मीट्रिक टन; छह ब्राउन फील्ड यूरिया संयंत्र बनेंगे, प्रत्येक की क्षमता लगभग 12.7 लाख मीट्रिक टन; कुल निवेश लगभग 54,000 करोड़ रुपये (प्रति परियोजना लगभग 9,000 करोड़)।"},{"q":"पीएलआई ऑटो योजना ने 30 सितंबर 2026 तक निर्धारित निवेश लक्ष्य को पार करते हुए कुल कितना वास्तविक निवेश आकर्षित किया है?","o":["52,806 करोड़ रुपये","42,500 करोड़ रुपये","35,000 करोड़ रुपये","25,938 करोड़ रुपये"],"a":0,"f":"52,806 करोड़ रुपये, जबकि लक्ष्य 42,500 करोड़ रुपये था; योजना 23 सितंबर 2021 को 25,938 करोड़ रुपये के साथ पांच वर्ष (2022-23 से 2026-27) के लिए भारी उद्योग मंत्रालय ने शुरू की थी।"},{"q":"किस स्पेसएक्स मिशन ने एक ही उड़ान में कक्षीय रॉकेट के दोनों चरणों की सफल पुनर्प्राप्ति करने वाले दुनिया के पहले मिशन का गौरव हासिल किया है?","o":["स्टारशिप फ्लाइट 10","ड्रैगन क्रू 9","फाल्कन 9 फ्लाइट 12","स्टारशिप फ्लाइट 16"],"a":3,"f":"स्टारशिप फ्लाइट 16 ने 21-22 दिसंबर 2026 को स्टारबेस, दक्षिण टेक्सास से उड़ान भरकर बूस्टर और शिप दोनों की वापसी कर दिखाई; यह किसी कक्षीय रॉकेट के दोनों चरणों की पूर्ण रिकवरी करने वाला विश्व का पहला मिशन बना।"},{"q":"लक्ष्मीनारायण अंतरराष्ट्रीय पुरस्कार 2026 से किन्हें सम्मानित किया गया है?","o":["हेमा मालिनी और ओम बिरला","अमिताभ बच्चन और एस. जयशंकर","वी.वी. रामा सुब्रमण्यम और सावित्री जिंदल","हेमा मालिनी और वी.वी. रामा सुब्रमण्यम"],"a":3,"f":"अभिनेत्री हेमा मालिनी और पूर्व CVC वी.वी. रामा सुब्रमण्यम को; यह 36वां लक्ष्मीनारायण अंतरराष्ट्रीय पुरस्कार है और चेन्नई की रसिका एंड रंजनी सभा देती है।"},{"q":"निजी दूरसंचार उद्योग से आकर BSNL का नेतृत्व करने वाले पहले वरिष्ठ अधिकारी कौन बने हैं?","o":["तरुण छाबड़ा","अरुण कुमार","पी.के. पुरवार","आर.के. उपाध्याय"],"a":0,"f":"तरुण छाबड़ा भारत संचार निगम लिमिटेड (BSNL) के अध्यक्ष एवं प्रबंध निदेशक बने; वे नोकिया इंडिया के पूर्व कंट्री हेड रहे हैं और निजी दूरसंचार क्षेत्र से आने वाले पहले ऐसे अधिकारी हैं; उनका कार्यकाल तीन वर्ष का है।"},{"q":"अरुणाचल प्रदेश की पहली टॉय ट्रेन 'लोहित एक्सप्रेस' किस स्थान पर शुरू की गई है?","o":["पासीघाट","तेजू","तवांग","ईटानगर"],"a":1,"f":"लोहित जिले के तेजू बॉटेनिकल पार्क में 21 दिसंबर को; यह उत्तर पूर्व सीमांत रेलवे के सहयोग से शुरू हुई और इसका ट्रैक लगभग 2 किलोमीटर का नैरो गेज है।"},{"q":"स्लीमनाबाद सुरंग ने भारत की किस श्रेणी में सबसे लंबी सुरंग होने का गौरव हासिल किया है?","o":["रेल सुरंग","गुरुत्व प्रवाह आधारित जल सुरंग","सड़क सुरंग","मेट्रो सुरंग"],"a":1,"f":"यह भारत की सबसे लंबी गुरुत्व प्रवाह (ग्रेविटी फ्लो) जल सुरंग है; मध्य प्रदेश के कटनी जिले में बरगी बांध के नीचे विंध्य पर्वतमाला के नीचे 20-40 मीटर गहराई पर बनी है, लंबाई 11.85 किमी और लागत 1686 करोड़ रुपये; 16 दिसंबर को जल प्रवाह परीक्षण हुआ और 45 वर्षों बाद नर्मदा का पानी भिंड क्षेत्र तक पहुंचा।"},{"q":"30 नवंबर 2026 तक भारत की गैर-जीवाश्म ईंधन आधारित स्थापित विद्युत क्षमता कितनी हो गई है?","o":["400 गीगावाट","250.48 गीगावाट","500 गीगावाट","318.48 गीगावाट"],"a":3,"f":"318.48 गीगावाट; 2030 तक 500 गीगावाट का लक्ष्य है (कॉप26 का पंचामृत लक्ष्य); गैर-जीवाश्म ऊर्जा क्षमता में भारत विश्व में चीन और अमेरिका के बाद तीसरे स्थान पर है।"},{"q":"दिल्ली निजी विश्वविद्यालय विधेयक 2026 के तहत प्रत्येक नए निजी विश्वविद्यालय में दिल्ली के निवासियों के लिए कितने प्रतिशत सीटें आरक्षित रखने का प्रावधान है?","o":["15 प्रतिशत","25 प्रतिशत","33 प्रतिशत","50 प्रतिशत"],"a":1,"f":"25 प्रतिशत सीटें दिल्ली के निवासियों के लिए आरक्षित होंगी और 75 प्रतिशत सीटों पर सामान्य प्रतिस्पर्धा होगी; इन आरक्षित सीटों में 5 प्रतिशत विद्यार्थियों को पूरी फीस में छूट, 10 प्रतिशत को 50 प्रतिशत और 10 प्रतिशत को 25 प्रतिशत छूट का प्रावधान है।"},{"q":"70वीं अखिल भारतीय पुलिस ड्यूटी मीट 2026-27 में समग्र चैंपियनशिप जीतकर आंध्र प्रदेश मुख्यमंत्री ट्रॉफी किस राज्य की पुलिस ने हासिल की है?","o":["आंध्र प्रदेश","कर्नाटक","तमिलनाडु","तेलंगाना"],"a":3,"f":"तेलंगाना पुलिस ने; उसे पुलिस फोटोग्राफी में पहला तथा कंप्यूटर जागरूकता, बम निरोधक जांच और पुलिस वीडियोग्राफी में दूसरा स्थान मिला।"},{"q":"करावली उत्सव 2026-27 का आयोजन किस राज्य में किया जा रहा है?","o":["केरल","कर्नाटक","गोवा","तमिलनाडु"],"a":1,"f":"कर्नाटक में; यह 44 दिवसीय सांस्कृतिक एवं पर्यटन महोत्सव है जो 19 दिसंबर से शुरू हुआ और दक्षिण कन्नड़ जिला प्रशासन तथा कर्नाटक पर्यटन विभाग इसे आयोजित करते हैं; मुख्यमंत्री डी.के. शिवकुमार हैं।"},{"q":"आईसीसी महिला वनडे बल्लेबाजी रैंकिंग में सातवीं बार विश्व की नंबर एक बल्लेबाज बनने वाली भारतीय खिलाड़ी कौन हैं?","o":["शेफाली वर्मा","स्मृति मंधाना","हरमनप्रीत कौर","दीप्ति शर्मा"],"a":1,"f":"स्मृति मंधाना; वे दक्षिण अफ्रीका की लॉरा वोल्वार्ट को पीछे छोड़कर सातवीं बार शीर्ष पर पहुंचीं; भारतीय टीम की कप्तान के रूप में भी वे शीर्ष बल्लेबाज हैं।"},{"q":"बोइंग 757 मालवाहक विमान पर दुनिया का पहला 500 उड़ान चक्र निरीक्षण पूरा करने वाली कंपनी कौन सी बनी है?","o":["स्पाइसजेट","ब्लू डार्ट एविएशन","एयर इंडिया","इंडिगो"],"a":1,"f":"ब्लू डार्ट एविएशन ने दिसंबर 2026 में यह उपलब्धि हासिल की; यह विमान 1992 में बना था और बाद में यात्री विमान से मालवाहक विमान में परिवर्तित किया गया; रखरखाव कार्यक्रम शुरू होने के समय इसने लगभग 6900 उड़ान घंटे पूरे कर लिए थे।"}];
+var TOTAL_TIME = 420;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
