@@ -21,8 +21,9 @@
   }
 
   function itemHtml(item, cls, quizHref, mode) {
-    var ext = isExternal(item.href) || isPdf(item.href);
-    var attrs = ext ? ' target="_blank" rel="noopener"' : "";
+    // every Read opens in its own tab, PDFs included, so the notes page stays behind it
+    // and the back gesture lands on the notes rather than the browser's start page
+    var attrs = ' target="_blank" rel="noopener"';
     var actions;
     if (mode === "quiz") {
       actions = '<a class="act act-start" href="' + esc(item.href) + '">Start quiz</a>';
