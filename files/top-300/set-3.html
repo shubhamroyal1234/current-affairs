@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>RRB NTPC जीके — टॉप 250 रिवीजन · टॉप 250 रिवीजन — सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return /utkarsh/i.test(location.pathname) ? 'Utkarsh' : 'Parcham'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">करेंट अफेयर्स टेस्ट</div>
+  <div class="date">25 दिसंबर 2026 · टॉप 250 रिवीजन — सेट 3</div>
+  <h2 class="title">आज की क्लास के प्रश्न</h2>
+  <div class="chips">
+    <span class="chip">53 प्रश्न</span>
+    <span class="chip">1060 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>25 दिसंबर 2026 · टॉप 250 रिवीजन — सेट 3</b><b id="timer">6:20:00</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">करेंट अफेयर्स टेस्ट</div>
+  <div class="date">25 दिसंबर 2026 · टॉप 250 रिवीजन — सेट 3</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"पश्चिमी भारत में शासन करने वाले मैत्रक वंश की राजधानी कौन-सी थी?","o":["उज्जैन","वलभी (वाल्लभी)","मान्यखेत","कन्नौज"],"a":1,"f":"उत्तर: वलभी (वाल्लभी)"},{"q":"5वीं से 8वीं शताब्दी ईस्वी तक वलभी नगर किस राजवंश की राजधानी था?","o":["चालुक्य वंश","मैत्रक वंश","पुष्यभूति वंश","गुप्त वंश"],"a":1,"f":"उत्तर: मैत्रक वंश"},{"q":"प्राचीन भारत का कौन-सा विश्वविद्यालय हीनयान बौद्ध धर्म का प्रमुख केंद्र था, जिसकी तुलना ह्वेनसांग ने नालंदा से की?","o":["वलभी विश्वविद्यालय","ओदंतपुरी विश्वविद्यालय","विक्रमशिला विश्वविद्यालय","तक्षशिला विश्वविद्यालय"],"a":0,"f":"उत्तर: वलभी विश्वविद्यालय"},{"q":"उत्तर-गुप्तकाल में हर्षवर्धन ने थानेसर के बाद किस नगर को अपनी राजधानी बनाया?","o":["पाटलिपुत्र","कन्नौज","उज्जैन","प्रयाग"],"a":1,"f":"उत्तर: कन्नौज"},{"q":"उत्तर अटलांटिक संधि संगठन (NATO) की स्थापना किस वर्ष हुई?","o":["4 अप्रैल 1949","4 अप्रैल 1945","24 अक्टूबर 1949","26 जून 1945"],"a":0,"f":"उत्तर: 4 अप्रैल 1949"},{"q":"औद्योगिक नीति प्रस्ताव 1956 ने उद्योगों को कितने समूहों (अनुसूचियों) में वर्गीकृत किया?","o":["4 — अनुसूची A, B, C, D","5 — अनुसूची A से E","2 — अनुसूची A और B","3 — अनुसूची A (17), B (12), C"],"a":3,"f":"उत्तर: 3 — अनुसूची A (17), B (12), C"},{"q":"द्वितीय पंचवर्षीय योजना और औद्योगिक नीति प्रस्ताव 1956 में किस क्षेत्र को प्राथमिकता दी गई?","o":["निजी क्षेत्र","सार्वजनिक क्षेत्र","विदेशी निवेश","सहकारी क्षेत्र"],"a":1,"f":"उत्तर: सार्वजनिक क्षेत्र"},{"q":"द्वितीय पंचवर्षीय योजना की अवधि क्या थी?","o":["1961 से 1966","1951 से 1956","1956 से 1961","1948 से 1956"],"a":2,"f":"उत्तर: 1956 से 1961"},{"q":"औद्योगिक नीति प्रस्ताव 1956 की अनुसूची A में राज्य के लिए विशेष रूप से कितने उद्योग आरक्षित थे?","o":["24 उद्योग","12 उद्योग","17 उद्योग","7 उद्योग"],"a":2,"f":"उत्तर: 17 उद्योग"},{"q":"भारत में पहला औद्योगिक नीति प्रस्ताव किस वर्ष घोषित हुआ?","o":["1948","1956","1945","1951"],"a":0,"f":"उत्तर: 1948"},{"q":"लाइसेंस राज समाप्त करने वाली नई औद्योगिक नीति किस वर्ष लागू हुई?","o":["1978","1985","1991","1993"],"a":2,"f":"उत्तर: 1991"},{"q":"गुर्जर-प्रतिहार वंश के विस्तार के दौरान वत्सराज की राजधानी कौन-सा नगर बना?","o":["मान्यखेत","वलभी","उज्जैन","कन्नौज"],"a":2,"f":"उत्तर: उज्जैन"},{"q":"आठवीं शताब्दी में उत्तर भारत के बड़े भाग पर शासन कर कन्नौज को राजधानी बनाने वाला वत्सराज किस राजवंश का था?","o":["गुर्जर-प्रतिहार","चौहान","पाल","राष्ट्रकूट"],"a":0,"f":"उत्तर: गुर्जर-प्रतिहार"},{"q":"प्रसिद्ध 'ग्वालियर प्रशस्ति' किस गुर्जर-प्रतिहार शासक की उपलब्धियों का वर्णन करती है?","o":["महिपाल प्रथम","मिहिर भोज (भोज प्रथम)","वत्सराज","नागभट्ट द्वितीय"],"a":1,"f":"उत्तर: मिहिर भोज (भोज प्रथम)"},{"q":"कन्नौज पर नियंत्रण के लिए हुए प्रसिद्ध 'त्रिपक्षीय संघर्ष' में कौन-से तीन राजवंश शामिल थे?","o":["चोल, चेर और पांड्य","चौहान, गहड़वाल और चंदेल","गुप्त, वाकाटक और पल्लव","गुर्जर-प्रतिहार, पाल और राष्ट्रकूट"],"a":3,"f":"उत्तर: गुर्जर-प्रतिहार, पाल और राष्ट्रकूट"},{"q":"18वीं शताब्दी के उत्तरार्ध में संन्यासी विद्रोह मुख्य रूप से किस प्रांत में हुआ?","o":["पंजाब","मद्रास","महाराष्ट्र","बंगाल (और बिहार)"],"a":3,"f":"उत्तर: बंगाल (और बिहार)"},{"q":"संन्यासी-फकीर विद्रोह किस शताब्दी के उत्तरार्ध में आरंभ हुआ?","o":["19वीं शताब्दी","17वीं शताब्दी","18वीं शताब्दी","16वीं शताब्दी"],"a":2,"f":"उत्तर: 18वीं शताब्दी"},{"q":"बंकिम चंद्र चट्टोपाध्याय का उपन्यास 'आनंदमठ' (1882), जिसमें 'वंदे मातरम्' है, किस विद्रोह पर आधारित है?","o":["संन्यासी विद्रोह","इंडिगो विद्रोह","पबना विद्रोह","सिपाही विद्रोह"],"a":0,"f":"उत्तर: संन्यासी विद्रोह"},{"q":"बंगाल और बिहार में संन्यासी विद्रोह को लंबे सैन्य अभियानों से किस गवर्नर-जनरल ने दबाया?","o":["वारेन हेस्टिंग्स","लॉर्ड वेलेजली","लॉर्ड विलियम बेंटिक","लॉर्ड कॉर्नवॉलिस"],"a":0,"f":"उत्तर: वारेन हेस्टिंग्स"},{"q":"'देवी चौधुरानी' (1884) उपन्यास के लेखक कौन हैं, जिसका केंद्र संन्यासी विद्रोह की एक महिला नेता है?","o":["रवींद्रनाथ टैगोर","माइकल मधुसूदन दत्त","बंकिम चंद्र चट्टोपाध्याय","शरत चंद्र चट्टोपाध्याय"],"a":2,"f":"उत्तर: बंकिम चंद्र चट्टोपाध्याय"},{"q":"'एजेंडा 2030' के अंतर्गत सतत विकास लक्ष्यों (SDG) की कुल संख्या कितनी है?","o":["10","21","15","17"],"a":3,"f":"उत्तर: 17"},{"q":"सतत विकास किन तीन प्रमुख आयामों (स्तंभों) के संतुलन पर आधारित है?","o":["कृषि, उद्योग और सेवा","शिक्षा, स्वास्थ्य और रोजगार","आर्थिक वृद्धि, सामाजिक समावेशन और पर्यावरण संरक्षण","जल, वायु और भूमि"],"a":2,"f":"उत्तर: आर्थिक वृद्धि, सामाजिक समावेशन और पर्यावरण संरक्षण"},{"q":"1972 में प्रकाशित कौन-सी पुस्तक संसाधनों के अंधाधुंध दोहन के परिणामों पर वैश्विक बहस का कारण बनी?","o":["साइलेंट स्प्रिंग","द पॉपुलेशन बॉम्ब","अवर कॉमन फ्यूचर","द लिमिट्स टू ग्रोथ"],"a":3,"f":"उत्तर: द लिमिट्स टू ग्रोथ"},{"q":"दिल्ली सल्तनत काल में सैन्य अधिकारियों को नकद वेतन के बदले दिया गया भू-राजस्व क्षेत्र क्या कहलाता था?","o":["जागीर","मनसब","चौथ","इक्ता"],"a":3,"f":"उत्तर: इक्ता"},{"q":"दिल्ली सल्तनत में 'इक्ता व्यवस्था' को संस्थागत और व्यवस्थित रूप किस सुल्तान ने दिया?","o":["शमसुद्दीन इल्तुतमिश","कुतुबुद्दीन ऐबक","बलबन","फिरोजशाह तुगलक"],"a":0,"f":"उत्तर: शमसुद्दीन इल्तुतमिश"},{"q":"इक्ता व्यवस्था में इक्ता धारकों को किन नामों से जाना जाता था?","o":["जागीरदार, मनसबदार या अमीर","इक्तादार, मुक्ति या वली","सूबेदार, फौजदार या कोतवाल","दीवान, बख्शी या वजीर"],"a":1,"f":"उत्तर: इक्तादार, मुक्ति या वली"},{"q":"किस सुल्तान ने सैनिकों के लिए इक्ता व्यवस्था समाप्त कर उन्हें नकद वेतन देना शुरू किया?","o":["अलाउद्दीन खिलजी","इल्तुतमिश","बलबन","मुहम्मद बिन तुगलक"],"a":0,"f":"उत्तर: अलाउद्दीन खिलजी"},{"q":"दिल्ली सल्तनत की इक्ता व्यवस्था के समान वेतन के बदले भूमि आवंटन की मुगल व्यवस्था क्या कहलाती थी?","o":["जागीरदारी व्यवस्था","जमींदारी व्यवस्था","मनसबदारी व्यवस्था","रैयतवाड़ी व्यवस्था"],"a":0,"f":"उत्तर: जागीरदारी व्यवस्था"},{"q":"केरल में स्थित वह सबसे लंबी झील कौन-सी है, जिसका उत्तरी विस्तार कोल वेटलैंड्स से जुड़ा है और जो रामसर साइट है?","o":["सास्थमकोट्टा झील","अष्टमुडी झील","वेम्बनाड झील","पेरियार झील"],"a":2,"f":"उत्तर: वेम्बनाड झील"},{"q":"रामसर अभिसमय कब हस्ताक्षरित हुआ, जिसकी स्मृति में 2 फरवरी को विश्व आर्द्रभूमि दिवस मनाया जाता है?","o":["2 फरवरी 1965","2 फरवरी 1981","2 फरवरी 1971","2 फरवरी 1975"],"a":2,"f":"उत्तर: 2 फरवरी 1971"},{"q":"भारत में रामसर आर्द्रभूमि के रूप में सबसे पहले किन दो स्थलों को चिह्नित किया गया?","o":["वेम्बनाड और चिल्का","चिल्का झील (ओडिशा) और केवलादेव राष्ट्रीय उद्यान (राजस्थान)","सुंदरबन और लोकतक","कोल वेटलैंड्स और रेणुका"],"a":1,"f":"उत्तर: चिल्का झील (ओडिशा) और केवलादेव राष्ट्रीय उद्यान (राजस्थान)"},{"q":"क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा और सबसे छोटा रामसर आर्द्रभूमि स्थल क्रमशः कौन-से हैं?","o":["सुंदरबन और चिल्का","सुंदरबन (पश्चिम बंगाल) और रेणुका (हिमाचल प्रदेश)","वेम्बनाड और रेणुका","चिल्का और केवलादेव"],"a":1,"f":"उत्तर: सुंदरबन (पश्चिम बंगाल) और रेणुका (हिमाचल प्रदेश)"},{"q":"सिंधु घाटी सभ्यता का वह एकमात्र नगर कौन-सा है जहाँ ईंटों के स्थान पर मुख्य रूप से पत्थर का प्रयोग हुआ और नगर तीन भागों में विभाजित था?","o":["धोलावीरा (गुजरात)","मोहनजोदड़ो","लोथल","हड़प्पा"],"a":0,"f":"उत्तर: धोलावीरा (गुजरात)"},{"q":"हड़प्पा सभ्यता का वह नगर कौन-सा है जहाँ गढ़ (सिटाडेल) नहीं मिला और जहाँ से मुड़ी हुई ईंटें प्राप्त हुई हैं?","o":["चन्हूदड़ो (सिंध)","कालीबंगन","बनवाली","राखीगढ़ी"],"a":0,"f":"उत्तर: चन्हूदड़ो (सिंध)"},{"q":"मोहनजोदड़ो के विशाल स्नानागार को जलरोधक बनाने के लिए किस पदार्थ का प्रयोग किया गया था?","o":["टेराकोटा और ईंट","चूना और जिप्सम","प्राकृतिक डामर (बिटुमेन) और कोयला","सीमेंट और रेत"],"a":2,"f":"उत्तर: प्राकृतिक डामर (बिटुमेन) और कोयला"},{"q":"हड़प्पा और मोहनजोदड़ो क्रमशः किन नदियों के किनारे स्थित थे?","o":["घग्घर और सतलुज","सिंधु और रावी","रावी और सिंधु","ब्यास और रावी"],"a":2,"f":"उत्तर: रावी और सिंधु"},{"q":"प्रधानमंत्री सामाजिक सहायता योजना (पूर्व में NSAP) किस मंत्रालय के अधीन संचालित होती है?","o":["ग्रामीण विकास मंत्रालय","श्रम मंत्रालय","सामाजिक न्याय मंत्रालय","वित्त मंत्रालय"],"a":0,"f":"उत्तर: ग्रामीण विकास मंत्रालय"},{"q":"अक्टूबर 2026 में केंद्रीय मंत्रिमंडल ने इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना (IGNOAPS) का नया नाम क्या रखा?","o":["प्रधानमंत्री जीवन ज्योति योजना","प्रधानमंत्री वृद्धावस्था पेंशन योजना","प्रधानमंत्री वयोश्री योजना","प्रधानमंत्री वृद्धजन कल्याण योजना"],"a":1,"f":"उत्तर: प्रधानमंत्री वृद्धावस्था पेंशन योजना"},{"q":"इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना (IGNWPS) का नया नाम क्या है?","o":["प्रधानमंत्री विधवा पेंशन योजना","प्रधानमंत्री विधवा सहायता योजना","प्रधानमंत्री एकल महिला योजना","प्रधानमंत्री महिला सम्मान योजना"],"a":0,"f":"उत्तर: प्रधानमंत्री विधवा पेंशन योजना"},{"q":"असम में स्थित भारत का सबसे पुराना तेल क्षेत्र कौन-सा है, जहाँ 19वीं शताब्दी में व्यावसायिक तेल उत्पादन शुरू हुआ?","o":["रुद्रसागर","मोरान","डिगबोई","नाहरकटिया"],"a":2,"f":"उत्तर: डिगबोई"},{"q":"असम में स्थित विश्व की सबसे पुरानी लगातार चलने वाली डिगबोई तेल रिफाइनरी कब शुरू हुई?","o":["1923","1901","1947","1889"],"a":1,"f":"उत्तर: 1901"},{"q":"ध्रुपद गायन में परंपरागत रूप से किन दो वाद्यों का संगत के रूप में प्रयोग होता है?","o":["वीणा और मृदंग","सरोद और तबला","सितार और तबला","तानपुरा और पखावज"],"a":3,"f":"उत्तर: तानपुरा और पखावज"},{"q":"मुगल सम्राट अकबर के दरबारी संगीतज्ञ तानसेन मुख्य रूप से किस गायन शैली के प्रतिपादक थे?","o":["ठुमरी","खयाल","तराना","ध्रुपद"],"a":3,"f":"उत्तर: ध्रुपद"},{"q":"ध्रुपद की चार प्रमुख शैलियाँ (बानियाँ) कौन-सी हैं?","o":["खंडार, नौहार, आगरा और जयपुर","डागर, बनारस, ग्वालियर और किराना","गौरिया, खयाल, ठुमरी और तराना","गौरिया, खंडार, नौहार और डागरी"],"a":3,"f":"उत्तर: गौरिया, खंडार, नौहार और डागरी"},{"q":"जनवरी 2026 में संयुक्त राज्य अमेरिका ने किस प्रमुख वैश्विक स्वास्थ्य संगठन की सदस्यता औपचारिक रूप से समाप्त की?","o":["यूनिसेफ","विश्व बैंक","विश्व स्वास्थ्य संगठन (WHO)","अंतरराष्ट्रीय मुद्रा कोष"],"a":2,"f":"उत्तर: विश्व स्वास्थ्य संगठन (WHO)"},{"q":"विश्व स्वास्थ्य संगठन (WHO) की स्थापना कब हुई?","o":["24 अक्टूबर 1945","10 दिसंबर 1948","7 अप्रैल 1945","7 अप्रैल 1948"],"a":3,"f":"उत्तर: 7 अप्रैल 1948"},{"q":"विश्व स्वास्थ्य संगठन (WHO) का मुख्य कार्य क्या है?","o":["अंतरराष्ट्रीय व्यापार नियमन","शिक्षा का वित्तपोषण","अंतरराष्ट्रीय जन-स्वास्थ्य","मुद्रा नीति निर्धारण"],"a":2,"f":"उत्तर: अंतरराष्ट्रीय जन-स्वास्थ्य"},{"q":"किस अंतरराष्ट्रीय संगठन ने 1980 में चेचक (स्मॉलपॉक्स) के वैश्विक उन्मूलन की घोषणा की?","o":["रेड क्रॉस","यूनिसेफ","संयुक्त राष्ट्र महासभा","विश्व स्वास्थ्य संगठन (WHO)"],"a":3,"f":"उत्तर: विश्व स्वास्थ्य संगठन (WHO)"},{"q":"मूल अधिकारों के उल्लंघन पर नागरिक को सीधे उच्चतम न्यायालय जाने का अधिकार किस अनुच्छेद से मिलता है?","o":["अनुच्छेद 32","अनुच्छेद 14","अनुच्छेद 21","अनुच्छेद 226"],"a":0,"f":"उत्तर: अनुच्छेद 32"},{"q":"डॉ. भीमराव आंबेडकर ने किस अनुच्छेद को 'संविधान की आत्मा और हृदय' कहा था?","o":["अनुच्छेद 21","अनुच्छेद 19","अनुच्छेद 14","अनुच्छेद 32"],"a":3,"f":"उत्तर: अनुच्छेद 32"},{"q":"अवैध रूप से हिरासत में लिए गए व्यक्ति को न्यायालय के समक्ष प्रस्तुत करने के लिए कौन-सी रिट जारी होती है?","o":["उत्प्रेषण (सर्टिओरारी)","बंदी प्रत्यक्षीकरण (हेबियस कॉर्पस)","प्रतिषेध (प्रोहिबिशन)","परमादेश (मैंडेमस)"],"a":1,"f":"उत्तर: बंदी प्रत्यक्षीकरण (हेबियस कॉर्पस)"},{"q":"किसी लोक अधिकारी या सरकारी निकाय को उसका वैधानिक कर्तव्य पालन करने का आदेश देने के लिए कौन-सी रिट जारी होती है?","o":["परमादेश (मैंडेमस)","अधिकार-पृच्छा (को-वारंटो)","बंदी प्रत्यक्षीकरण","उत्प्रेषण"],"a":0,"f":"उत्तर: परमादेश (मैंडेमस)"},{"q":"'किस अधिकार से' के शाब्दिक अर्थ वाली, लोक पद पर दावे की वैधता जाँचने के लिए जारी होने वाली रिट कौन-सी है?","o":["प्रतिषेध","अधिकार-पृच्छा (को-वारंटो)","बंदी प्रत्यक्षीकरण","परमादेश"],"a":1,"f":"उत्तर: अधिकार-पृच्छा (को-वारंटो)"}];
+var TOTAL_TIME = 1060;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
