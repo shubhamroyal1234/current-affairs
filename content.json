@@ -220,6 +220,13 @@
   ],
   "dailyNotes": [
    {
+    "month": "25 Dec 2026",
+    "title": "Daily current affairs (yearly magazine launch session)",
+    "href": "files/utkarsh/daily/Utkarsh-25-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-25"
+   },
+   {
     "month": "24 Dec 2026",
     "title": "Daily current affairs",
     "href": "files/utkarsh/daily/Utkarsh-24-Dec-2026-Daily-CA.pdf",
@@ -242,6 +249,14 @@
    }
   ],
   "dailyQuiz": [
+   {
+    "date": "25 Dec 2026",
+    "month": "25 Dec 2026",
+    "title": "25 Dec 2026 quiz",
+    "href": "files/utkarsh/daily-quiz/utkarsh-2026-12-25-quiz.html",
+    "note": "10 questions · 20 seconds per question",
+    "added": "2026-12-25"
+   },
    {
     "date": "24 Dec 2026",
     "month": "24 Dec 2026",
