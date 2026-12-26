@@ -167,11 +167,11 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-labelledby", "ny-title");
     overlay.setAttribute("tabindex", "-1");
-    overlay.innerHTML = '<div class="ny-card">' +
+    overlay.innerHTML = '<div class="ny-scrim"></div>' +
+      '<div class="ny-inner">' +
         '<span class="ny-year">2027</span>' +
-        '<h2 class="ny-title" id="ny-title">नया साल मुबारक</h2>' +
-        '<p class="ny-line">आपकी हर मेहनत रंग लाए, और हर मुकाम आपका हो।</p>' +
-        '<p class="ny-sign">— शुभम कुमार</p>' +
+        '<h2 class="ny-title" id="ny-title">Happy New Year</h2>' +
+        '<p class="ny-line">May every hour you put in pay off, and every goal be yours.</p>' +
         '<button class="ny-btn" id="ny-continue" type="button">Click here to continue</button>' +
       '</div>';
     document.body.appendChild(overlay);
