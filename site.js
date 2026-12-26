@@ -141,19 +141,23 @@
    Everything is switched from the NEWYEAR block below; nothing else needs editing.
      on:false    -> the overlay never shows at all (that is the off switch)
      demo:true   -> shows right now, whatever today's date (this is the demo)
-     demo:false  -> shows only between `from` and `to` (local time), once per browser session
+     demo:false  -> shows only between `from` and `to` (Indian dates, Asia/Kolkata), once per browser session
 */
 (function () {
-  var NEWYEAR = { on: true, demo: true, from: "2026-12-31", to: "2027-01-02", key: "ca-ny-2027" };
+  var NEWYEAR = { on: true, demo: false, from: "2027-01-01", to: "2027-01-02", key: "ca-ny-2027" };
 
-  function day(s) {
+  // the dates below are Indian dates: compare the day in Asia/Kolkata (UTC+5:30, no daylight
+  // saving), never the browser's own clock or UTC, so it turns on at midnight IST wherever it is opened
+  function ymd(s) {
     var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ""));
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN;
+    return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : NaN;
+  }
+  function istToday() {
+    var d = new Date(Date.now() + 19800000); // UTC + 5:30
+    return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
   }
   function inWindow() {
-    var n = new Date();
-    var today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
-    var from = day(NEWYEAR.from), to = day(NEWYEAR.to);
+    var today = istToday(), from = ymd(NEWYEAR.from), to = ymd(NEWYEAR.to);
     if (!isNaN(from) && today < from) return false;
     if (!isNaN(to) && today > to) return false;
     return true;
