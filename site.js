@@ -136,3 +136,81 @@
     });
   }
 })();
+
+/* ---- New Year 2027 greeting overlay ----
+   Everything is switched from the NEWYEAR block below; nothing else needs editing.
+     on:false    -> the overlay never shows at all (that is the off switch)
+     demo:true   -> shows right now, whatever today's date (this is the demo)
+     demo:false  -> shows only between `from` and `to` (local time), once per browser session
+*/
+(function () {
+  var NEWYEAR = { on: true, demo: true, from: "2026-12-31", to: "2027-01-02", key: "ca-ny-2027" };
+
+  function day(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ""));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN;
+  }
+  function inWindow() {
+    var n = new Date();
+    var today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+    var from = day(NEWYEAR.from), to = day(NEWYEAR.to);
+    if (!isNaN(from) && today < from) return false;
+    if (!isNaN(to) && today > to) return false;
+    return true;
+  }
+
+  function show() {
+    var overlay = document.createElement("div");
+    overlay.className = "ny";
+    overlay.id = "ny-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "ny-title");
+    overlay.setAttribute("tabindex", "-1");
+    overlay.innerHTML = '<div class="ny-card">' +
+        '<span class="ny-year">2027</span>' +
+        '<h2 class="ny-title" id="ny-title">नया साल मुबारक</h2>' +
+        '<p class="ny-line">आपकी हर मेहनत रंग लाए, और हर मुकाम आपका हो।</p>' +
+        '<p class="ny-sign">— शुभम कुमार</p>' +
+        '<button class="ny-btn" id="ny-continue" type="button">Click here to continue</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var root = document.documentElement;
+    var prevOverflow = root.style.overflow;
+    var prevPad = document.body.style.paddingRight;
+    var gap = window.innerWidth - root.clientWidth; // scrollbar width, so the page behind does not jump
+    root.style.overflow = "hidden";
+    if (gap > 0) document.body.style.paddingRight = gap + "px";
+
+    var btn = document.getElementById("ny-continue");
+    function onKey(e) { if (e.key === "Escape" || e.key === "Esc") close(); }
+    function close() {
+      try { sessionStorage.setItem(NEWYEAR.key, "1"); } catch (e) {}
+      root.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPad;
+      document.removeEventListener("keydown", onKey);
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }
+    btn.addEventListener("click", close);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", onKey);
+    // focus the dialog itself, so the keyboard lands here without ringing the button
+    try { overlay.focus({ preventScroll: true }); } catch (e) { try { overlay.focus(); } catch (e2) {} }
+  }
+
+  function start() {
+    try {
+      if (!NEWYEAR.on) return;
+      if (window.top !== window.self) return; // never inside an embedded frame
+      var seen = false;
+      try { seen = sessionStorage.getItem(NEWYEAR.key) === "1"; } catch (e) {}
+      if (seen) return;
+      if (!NEWYEAR.demo && !inWindow()) return;
+      show();
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
