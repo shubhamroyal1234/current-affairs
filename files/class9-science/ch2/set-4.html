@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · कोशिका · सेट 4</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 4 · भाग 4 — कोशिका विभाजन, कोशिका सिद्धांत और पूरे अध्याय से प्रश्न</div>
+  <h2 class="title">अध्याय 2 · कोशिका — जीवन की निर्माण इकाई</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 4 · भाग 4 — कोशिका विभाजन, कोशिका सिद्धांत और पूरे अध्याय से प्रश्न</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 4 · भाग 4 — कोशिका विभाजन, कोशिका सिद्धांत और पूरे अध्याय से प्रश्न</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"कोशिका विभाजन क्या है?","o":["पूर्वविद्यमान कोशिकाओं से नई कोशिकाओं का बनना","कोशिका का बड़ा होना","कोशिका का मरना","कोशिका में जल का प्रवेश"],"a":0,"f":"कोशिका विभाजन वह प्रक्रिया है जिसके द्वारा पूर्वविद्यमान कोशिकाओं से नई कोशिकाएँ उत्पन्न होती हैं।"},{"q":"कोशिका विभाजन के दो प्रमुख प्रकार कौन-से हैं?","o":["समसूत्री और अर्धसूत्री विभाजन","विसरण और परासरण","समसूत्री और द्विगुणन","केंद्रकीय और कोशिकाद्रव्यीय"],"a":0,"f":"कोशिका विभाजन के दो प्रमुख प्रकार समसूत्री (mitosis) और अर्धसूत्री (meiosis) विभाजन हैं।"},{"q":"समसूत्री विभाजन किन कार्यों के लिए महत्वपूर्ण है?","o":["वृद्धि, मरम्मत, रखरखाव और अलैंगिक जनन","केवल लैंगिक जनन","केवल विविधता उत्पन्न करने के लिए","केवल भोजन संश्लेषण के लिए"],"a":0,"f":"समसूत्री विभाजन सामान्यतः वृद्धि, मरम्मत, रखरखाव और अलैंगिक जनन के लिए महत्वपूर्ण है।"},{"q":"अर्धसूत्री विभाजन किसके लिए महत्वपूर्ण है?","o":["लैंगिक जनन में आनुवंशिक विविधता के सृजन के लिए","वृद्धि के लिए","घाव भरने के लिए","जल परिवहन के लिए"],"a":0,"f":"अर्धसूत्री विभाजन लैंगिक जनन में युग्मक बनाता है और आनुवंशिक विविधता उत्पन्न करता है।"},{"q":"समसूत्री विभाजन से एक जनक कोशिका से कितनी संतति कोशिकाएँ बनती हैं?","o":["दो","चार","आठ","एक"],"a":0,"f":"समसूत्री विभाजन में एक जनक कोशिका से आनुवंशिक रूप से समान दो संतति कोशिकाएँ बनती हैं।"},{"q":"समसूत्री विभाजन में संतति कोशिकाओं को क्या मिलता है?","o":["जनक के समान डीएनए और गुणसूत्रों की समान संख्या","जनक से आधे गुणसूत्र","दोगुने गुणसूत्र","कोई गुणसूत्र नहीं"],"a":0,"f":"प्रत्येक नई कोशिका को जनक कोशिका के समान डीएनए और समान संख्या में गुणसूत्र मिलते हैं।"},{"q":"अर्धसूत्री विभाजन में एक जनक कोशिका से कितनी संतति कोशिकाएँ बनती हैं?","o":["चार","दो","आठ","छह"],"a":0,"f":"अर्धसूत्री विभाजन में जनक कोशिका दो बार विभाजित होकर चार संतति कोशिकाएँ बनाती है।"},{"q":"अर्धसूत्री विभाजन में प्रत्येक संतति कोशिका में गुणसूत्रों की संख्या कैसी होती है?","o":["जनक कोशिका की आधी","जनक के बराबर","जनक से दोगुनी","गुणसूत्र नहीं होते"],"a":0,"f":"प्रथम विभाजन में गुणसूत्रों की संख्या आधी हो जाती है; अतः प्रत्येक युग्मक में जनक से आधे गुणसूत्र होते हैं।"},{"q":"निषेचन के समय गुणसूत्रों की मूल संख्या कैसे पुनःस्थापित होती है?","o":["दो जीवों के युग्मक मिलकर","कोशिका दो बार विभाजित होकर","गुणसूत्र दोगुने होकर","कोशिका भित्ति बनकर"],"a":0,"f":"निषेचन के समय दो जीवों के युग्मक मिलते हैं, जिससे गुणसूत्रों की मूल संख्या पुनःस्थापित हो जाती है।"},{"q":"मनुष्य में अर्धसूत्री विभाजन कहाँ होता है?","o":["वृषण और अंडाशय की कोशिकाओं में","त्वचा की कोशिकाओं में","यकृत की कोशिकाओं में","रक्त कोशिकाओं में"],"a":0,"f":"मनुष्य में अर्धसूत्री विभाजन वृषण में शुक्राणु और अंडाशय में अंडाणु बनाने के लिए होता है।"},{"q":"पौधों में अर्धसूत्री विभाजन कहाँ होता है?","o":["परागकोश और अंडाशय में","जड़ और तने में","पत्तियों में","मूलरोम में"],"a":0,"f":"पौधों में अर्धसूत्री विभाजन परागकोश (नर भाग) में परागकण बनाने और अंडाशय (मादा भाग) में अंड कोशिकाएँ बनाने के लिए होता है।"},{"q":"सुकेंद्रकी कोशिकाएँ किस प्रक्रिया द्वारा अधिक नियंत्रित ढंग से विभाजित होती हैं?","o":["कोशिका चक्र","परासरण","विसरण","कोशिका संवर्धन"],"a":0,"f":"सुकेंद्रकी कोशिकाएँ कोशिका चक्र नामक प्रक्रिया द्वारा अधिक नियंत्रित और व्यवस्थित ढंग से विभाजित होती हैं।"},{"q":"प्याज के मूलाग्र की कोशिकाओं में विभाजन के अध्ययन के लिए कौन-सा अभिरंजक उपयोग होता है?","o":["एसीटो-कार्मिन","मेथिलीन ब्लू","सैफ्रेनीन","आयोडीन"],"a":0,"f":"मूलाग्र की जड़ों को एसीटो-कार्मिन अभिरंजक से अभिरंजित करके कोशिका विभाजन की अवस्थाएँ देखी जाती हैं।"},{"q":"प्रतिदिन मानव शरीर की लगभग कितनी प्रतिशत कोशिकाएँ प्रतिस्थापित होती हैं?","o":["लगभग 1 प्रतिशत","लगभग 10 प्रतिशत","लगभग 50 प्रतिशत","लगभग 0.01 प्रतिशत"],"a":0,"f":"प्रतिदिन सैकड़ों अरब कोशिकाएँ प्रतिस्थापित होती हैं, जो शरीर की कुल कोशिकाओं का लगभग 1 प्रतिशत है।"},{"q":"शरीर की वृद्धि मुख्यतः किस कारण होती है?","o":["कोशिकाएँ विभाजित होकर नई कोशिकाएँ बनाती हैं","कोशिकाएँ असीमित रूप से बड़ी हो जाती हैं","कोशिकाएँ मर जाती हैं","कोशिका भित्ति मोटी हो जाती है"],"a":0,"f":"कोशिकाएँ केवल एक निश्चित आकार तक बढ़ सकती हैं; शरीर की वृद्धि कोशिका विभाजन से नई कोशिकाएँ बनने से होती है।"},{"q":"कोशिका सिद्धांत का प्रस्ताव किसने दिया?","o":["श्लीडेन, श्वान और विरचो","रॉबर्ट हुक और ल्यूवेनहुक","गॉल्जी और वेंटर","हेबरलैंड्ट और शर्मा"],"a":0,"f":"श्लीडेन (1838), श्वान (1839) और विरचो (1855) के कार्यों ने मिलकर कोशिका सिद्धांत को निरूपित किया।"},{"q":"मैथियास श्लीडेन ने किस बारे में बताया?","o":["सभी पादप कोशिकाओं से बने होते हैं","सभी जंतु कोशिकाओं से बने होते हैं","नई कोशिकाएँ पूर्वविद्यमान से बनती हैं","कोशिका में माइटोकॉन्ड्रिया होता है"],"a":0,"f":"जर्मन वनस्पतिशास्त्री मैथियास श्लीडेन ने वर्ष 1838 में बताया कि सभी पादप कोशिकाओं से बने होते हैं।"},{"q":"थियोडोर श्वान ने किस बारे में पाया?","o":["सभी जंतु भी कोशिकाओं से बने होते हैं","पादप कोशिकाओं में भित्ति होती है","कोशिका विभाजन दो प्रकार का होता है","केंद्रक में डीएनए होता है"],"a":0,"f":"जर्मन प्राणिविज्ञानी थियोडोर श्वान ने वर्ष 1839 में पाया कि सभी जंतु भी कोशिकाओं से बने होते हैं।"},{"q":"रुडोल्फ विरचो ने कोशिका सिद्धांत का विस्तार किस कथन से किया?","o":["नई कोशिकाएँ केवल पूर्वविद्यमान कोशिकाओं से बनती हैं","सभी कोशिकाओं में केंद्रक होता है","कोशिकाएँ केवल जंतुओं में होती हैं","कोशिका की खोज 1665 में हुई"],"a":0,"f":"वर्ष 1855 में रुडोल्फ विरचो ने कहा कि नई कोशिकाएँ केवल पूर्व विद्यमान कोशिकाओं से बनती हैं।"},{"q":"क्लासिकल कोशिका सिद्धांत के अनुसार कौन-सा कथन सही है?","o":["सभी सजीव एक या एक से अधिक कोशिकाओं से बने होते हैं","केवल पादप कोशिकाओं से बने होते हैं","कोशिकाएँ स्वतः उत्पन्न होती हैं","कोशिका जीवन की इकाई नहीं है"],"a":0,"f":"क्लासिकल कोशिका सिद्धांत के तीन बिंदु हैं - सभी सजीव कोशिकाओं से बने हैं, कोशिका संरचना और कार्य की मूलभूत इकाई है, और सभी कोशिकाएँ पूर्वविद्यमान से उत्पन्न होती हैं।"},{"q":"संपर्क अवरोध (contact inhibition) क्या है?","o":["निकटवर्ती कोशिकाओं के संपर्क में आने पर विभाजन का रुकना","कोशिकाओं का अनियंत्रित विभाजन","कोशिकाओं का सिकुड़ना","कोशिकाओं का परासरण"],"a":0,"f":"अनेक जंतु कोशिकाओं में विभाजन सामान्यतः तब रुक जाता है जब वे निकटवर्ती कोशिकाओं के संपर्क में आती हैं; इसे संपर्क अवरोध कहते हैं।"},{"q":"कैंसर कोशिकाओं की मुख्य विशेषता क्या है?","o":["वे नियंत्रण खोकर अनियंत्रित रूप से विभाजित होती हैं","वे विभाजित नहीं होतीं","वे केवल एक बार विभाजित होती हैं","वे कोशिका भित्ति बना लेती हैं"],"a":0,"f":"कैंसर कोशिकाएँ यह नियंत्रण खो देती हैं और अनियंत्रित रूप से विभाजित होकर अर्बुद बनाती हैं।"},{"q":"पादप कोशिकाएँ संपर्क अवरोध क्यों नहीं दर्शातीं?","o":["उनकी कोशिका भित्ति कठोर होती है","उनमें केंद्रक नहीं होता","उनमें माइटोकॉन्ड्रिया नहीं होता","वे विभाजित नहीं होतीं"],"a":0,"f":"कठोर कोशिका भित्ति के कारण पादप कोशिकाएँ संपर्क अवरोध नहीं दर्शातीं और वृद्धि का भिन्न प्रतिरूप अपनाती हैं।"},{"q":"क्रमादेशित कोशिका मृत्यु (PCD) क्या है?","o":["कोशिका के वरणात्मक रूप से नष्ट होने की अनुवांशिकतः नियंत्रित प्रक्रिया","कोशिका का अनियंत्रित विभाजन","कोशिका में जल का प्रवेश","कोशिका भित्ति का निर्माण"],"a":0,"f":"PCD कोशिका के वरणात्मक रूप से नष्ट होने की अनुवांशिकतः नियंत्रित और व्यवस्थित प्रक्रिया है, जो सामान्य विकास और प्रतिरक्षा कार्य के लिए आवश्यक है।"},{"q":"भ्रूण में उँगलियाँ बनने में कौन प्रक्रिया सहायक है?","o":["क्रमादेशित कोशिका मृत्यु","समसूत्री विभाजन","परासरण","संपर्क अवरोध"],"a":0,"f":"भ्रूण विकास में PCD उँगलियों के बीच की कोशिकाओं को लुप्त करके अलग-अलग उँगलियाँ बनाने में सहायता करता है।"},{"q":"किसी जीव से कोशिकाएँ पृथक कर पोषक समृद्ध माध्यम में वृद्धि कराने की विधि क्या कहलाती है?","o":["कोशिका संवर्धन (tissue culture)","कोशिका विभाजन","कोशिका सिद्धांत","परासरण"],"a":0,"f":"शरीर के बाहर विशेष परिस्थितियों में कोशिकाओं को वृद्धि कराने की विधि कोशिका संवर्धन कहलाती है।"},{"q":"कोशिका संवर्धन में निर्जर्मीकृत परिस्थितियों में क्या बनाए रखा जाता है?","o":["उचित तापमान, अम्लीय या क्षारीय स्थितियाँ और नमी","केवल उच्च दाब","केवल अंधकार","केवल जल"],"a":0,"f":"संवर्ध को सुरक्षित रखने के लिए उचित तापमान, अम्लीय या क्षारीय परिस्थितियाँ और नमी बनाए रखी जाती है।"},{"q":"पूर्ण शक्तता (totipotency) का विचार किसने सुझाया?","o":["गॉटलीब हैबरलैंड्ट","रुडोल्फ विरचो","कैमिलो गॉल्जी","अरुण कुमार शर्मा"],"a":0,"f":"वर्ष 1902 में गॉटलीब हैबरलैंड्ट ने सुझाया कि पादप कोशिकाओं में विभिन्न प्रकार की कोशिकाएँ बनाने की क्षमता होती है, जिसे पूर्ण शक्तता कहते हैं।"},{"q":"कोशिका संवर्धन का उपयोग किस लिए होता है?","o":["जैव-रसायन, भोजन, औषधि और टीकों के उत्पादन के लिए","केवल कागज बनाने के लिए","केवल ईंधन बनाने के लिए","केवल धातु शोधन के लिए"],"a":0,"f":"कोशिका संवर्धन कोशिकाओं के कार्य के अध्ययन तथा जैव-रसायन, भोजन, औषधि और टीकों के उत्पादन के लिए महत्वपूर्ण है।"},{"q":"समसूत्री विभाजन में त्रुटि होने पर क्या हो सकता है?","o":["अनियंत्रित कोशिका विभाजन और अर्बुद","परासरण में वृद्धि","कोशिका भित्ति का लुप्त होना","प्रकाश संश्लेषण में कमी"],"a":0,"f":"समसूत्री विभाजन में त्रुटियाँ अनियंत्रित कोशिका विभाजन का कारण बन सकती हैं, जिससे अर्बुद बन सकता है।"},{"q":"अर्धसूत्री विभाजन में त्रुटि होने पर क्या संभावना होती है?","o":["आनुवंशिक विकार या प्रजनन क्षमता में कमी","कोशिका भित्ति का मोटा होना","प्रकाश संश्लेषण में वृद्धि","परासरण का रुकना"],"a":0,"f":"त्रुटिपूर्ण अर्धसूत्री विभाजन से आनुवंशिक विकार, विकास संबंधी समस्याएँ, गर्भपात या प्रजनन क्षमता में कमी हो सकती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: समसूत्री विभाजन में दो समान संतति कोशिकाएँ बनती हैं। कथन II: अर्धसूत्री विभाजन में चार संतति कोशिकाएँ बनती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"समसूत्री में दो और अर्धसूत्री में चार संतति कोशिकाएँ बनती हैं - दोनों कथन सही हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) श्लीडेन (B) श्वान (C) विरचो; स्तंभ-II: (i) सभी जंतु कोशिकाओं से बने हैं (ii) नई कोशिकाएँ पूर्वविद्यमान से (iii) सभी पादप कोशिकाओं से बने हैं। सही उत्तर चुनिए —","o":["A-(iii), B-(i), C-(ii)","A-(i), B-(ii), C-(iii)","A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)"],"a":0,"f":"श्लीडेन ने पादप, श्वान ने जंतु और विरचो ने नई कोशिकाओं के पूर्वविद्यमान कोशिकाओं से बनने का कथन दिया।"},{"q":"अभिकथन (A): कैंसर कोशिकाएँ अनियंत्रित रूप से विभाजित होती हैं। कारण (R): उनमें संपर्क अवरोध का नियंत्रण खो जाता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"कैंसर कोशिकाएँ संपर्क अवरोध का नियंत्रण खो देती हैं, इसलिए अनियंत्रित रूप से विभाजित होती रहती हैं।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["समसूत्री विभाजन - चार संतति कोशिकाएँ","अर्धसूत्री विभाजन - युग्मक निर्माण","समसूत्री विभाजन - वृद्धि और मरम्मत","अर्धसूत्री विभाजन - आनुवंशिक विविधता"],"a":0,"f":"समसूत्री विभाजन में दो संतति कोशिकाएँ बनती हैं, चार नहीं; यह युग्म गलत है।"},{"q":"कोशिका सिद्धांत के संबंध में निम्नलिखित कथनों पर विचार कीजिए — कथन I: कोशिका सजीवों में संरचना और कार्य की मूलभूत इकाई है। कथन II: सभी कोशिकाएँ पूर्वविद्यमान कोशिकाओं से उत्पन्न होती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"दोनों कथन क्लासिकल कोशिका सिद्धांत का हिस्सा हैं।"},{"q":"निम्नलिखित में से किसमें केंद्रक नहीं होता?","o":["परिपक्व लाल रक्त कोशिका","यकृत कोशिका","प्याज की झिल्ली की कोशिका","तंत्रिका कोशिका"],"a":0,"f":"परिपक्व लाल रक्त कोशिका केंद्रक-रहित होती है, जिससे हीमोग्लोबिन के लिए अधिक स्थान मिलता है।"},{"q":"किस वैज्ञानिक ने 2010 में संश्लेषित डीएनए को कोशिका में प्रविष्ट करके दिखाया कि डीएनए कोशिका को नियंत्रित करता है?","o":["जे. क्रेग वेंटर","रॉबर्ट हुक","कैमिलो गॉल्जी","थियोडोर श्वान"],"a":0,"f":"वर्ष 2010 में जे. क्रेग वेंटर और उनके दल ने माइकोप्लाज्मा माइकोइड्स के डीएनए की प्रति संश्लेषित करके कोशिका में प्रविष्ट की; कोशिका उसी के अनुदेशों से बढ़ने और विभाजित होने लगी।"},{"q":"कोशिका विभाजन से कौन-से कार्य संभव होते हैं?","o":["वृद्धि, क्षतिग्रस्त ऊतकों की मरम्मत और जनन","केवल श्वसन","केवल प्रकाश संश्लेषण","केवल परासरण"],"a":0,"f":"कोशिका विभाजन से सजीवों में वृद्धि, क्षतिग्रस्त ऊतकों की मरम्मत और जनन संभव होता है।"},{"q":"किस कोशिकांग को ‘आत्मघाती थैला’ के रूप में भी जाना जाता है?","o":["लाइसोसोम","राइबोसोम","गॉल्जी उपकरण","रसधानी"],"a":0,"f":"लाइसोसोम में विघटनकारी एंजाइम होते हैं; क्षति होने पर ये अपनी ही कोशिका को पचा सकते हैं, इसलिए इन्हें आत्मघाती थैला भी कहा जाता है।"},{"q":"कोशिका का सबसे बड़ा कोशिकांग सामान्यतः कौन-सा माना जाता है?","o":["केंद्रक","राइबोसोम","लाइसोसोम","माइटोकॉन्ड्रिया"],"a":0,"f":"केंद्रक कोशिका का सबसे बड़ा और सुस्पष्ट कोशिकांग है, जो कोशिका की सभी गतिविधियों को नियंत्रित करता है।"},{"q":"कोशिका झिल्ली के बाहर अतिरिक्त दृढ़ परत किनमें नहीं होती?","o":["जंतु कोशिका","पादप कोशिका","कवक कोशिका","जीवाणु कोशिका"],"a":0,"f":"जंतु कोशिकाओं में कोशिका भित्ति नहीं होती, इसलिए वे आकार बदल सकती हैं।"},{"q":"निम्नलिखित में से कौन-सा कोशिका का अकोशिकीय संक्रामक कारक है?","o":["विषाणु","जीवाणु","यीस्ट","अमीबा"],"a":0,"f":"विषाणु, विषाणभु और प्रोसंक अकोशिकीय संक्रामक कारक हैं; जीवाणु, यीस्ट और अमीबा कोशिका से बने होते हैं।"},{"q":"कोशिका के आमाप के संबंध में कौन-सा कथन सही है?","o":["सुकेंद्रकी कोशिका सामान्यतः प्रोकैरियोटिक से बड़ी होती है","प्रोकैरियोटिक कोशिका सदैव बड़ी होती है","सभी कोशिकाएँ समान आमाप की होती हैं","कोशिका का आमाप मापा नहीं जा सकता"],"a":0,"f":"तालिका 2.2 के अनुसार प्रोकैरियोटिक कोशिका 1-10 µm और सुकेंद्रकी कोशिका 10-100 µm की होती है।"},{"q":"निम्नलिखित में से किसमें सुस्पष्ट केंद्रक और झिल्ली-आबद्ध कोशिकांग होते हैं?","o":["पादप कोशिका","जीवाणु कोशिका","केवल विषाणु","केवल प्रोकैरियोटिक कोशिका"],"a":0,"f":"पादप और जंतु कोशिकाएँ सुकेंद्रकी हैं, जिनमें सुस्पष्ट केंद्रक और झिल्ली-आबद्ध कोशिकांग होते हैं।"},{"q":"अभिकथन (A): पादप कोशिका में बड़ी केंद्रीय रसधानी होती है। कारण (R): रसधानी कोशिका के भीतर दबाव बनाए रखकर उसे दृढ़ रखती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"रसधानी जल संग्रहित करके कोशिका के भीतर दबाव बनाए रखती है, जिससे पादप कोशिका दृढ़ रहती है।"},{"q":"निम्नलिखित में से कौन-सा कथन गलत है?","o":["माइटोकॉन्ड्रिया में राइबोसोम नहीं होते","माइटोकॉन्ड्रिया में अपना डीएनए होता है","हरितलवक में पर्णहरित होता है","रसधानी में कोशिका-रस होता है"],"a":0,"f":"माइटोकॉन्ड्रिया और लवक दोनों में अपना डीएनए और राइबोसोम होते हैं; अतः पहला कथन गलत है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) हरितलवक (B) वर्णीलवक (C) अवर्णीलवक; स्तंभ-II: (i) रंगहीन, भंडारण (ii) पर्णहरित युक्त (iii) रंगीन, फूल-फल। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"हरितलवक में पर्णहरित होता है, वर्णीलवक रंगीन फूल-फल में और अवर्णीलवक रंगहीन होकर भंडारण करते हैं।"},{"q":"कोशिका में जल, खनिज और अपशिष्ट पदार्थ मुख्यतः कहाँ संग्रहित होते हैं?","o":["रसधानी","केंद्रक","गॉल्जी उपकरण","राइबोसोम"],"a":0,"f":"रसधानी जल, खनिज, शर्करा और अपशिष्ट पदार्थ संग्रहित करती है।"},{"q":"कोशिका विभाजन के संबंध में कौन-सा कथन सही है?","o":["त्वचा की कोशिकाएँ नियमित रूप से विभाजित होकर क्षय कोशिकाओं को प्रतिस्थापित करती हैं","सभी कोशिकाएँ सदैव विभाजित होती रहती हैं","कोशिका विभाजन केवल पादपों में होता है","कोशिका विभाजन से कोई नई कोशिका नहीं बनती"],"a":0,"f":"त्वचा की कोशिकाएँ नियमित रूप से क्षय होने वाली कोशिकाओं को प्रतिस्थापित करने के लिए निरंतर विभाजन करती हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
