@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · कोशिका · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — कोशिका का आंतरिक भाग और कोशिकांग</div>
+  <h2 class="title">अध्याय 2 · कोशिका — जीवन की निर्माण इकाई</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — कोशिका का आंतरिक भाग और कोशिकांग</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — कोशिका का आंतरिक भाग और कोशिकांग</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"अधिकांश कोशिकाओं के तीन मूलभूत भाग कौन-से हैं?","o":["प्लाज्मा झिल्ली, कोशिकाद्रव्य और केंद्रक","कोशिका भित्ति, रसधानी और लवक","केंद्रक, माइटोकॉन्ड्रिया और गॉल्जी","झिल्ली, भित्ति और राइबोसोम"],"a":0,"f":"अधिकांश कोशिकाओं में तीन मूलभूत भाग होते हैं - वरणात्मक रूप से पारगम्य प्लाज्मा झिल्ली, अर्धतरल कोशिकाद्रव्य और सुस्पष्ट केंद्रक।"},{"q":"कोशिकाद्रव्य में स्थित उप-कोशिकीय घटकों को क्या कहते हैं?","o":["कोशिकांग","ऊतक","अंग","केंद्रकाभ"],"a":0,"f":"कोशिकाद्रव्य में स्थित उप-कोशिकीय घटकों को कोशिकांग (organelles) कहते हैं।"},{"q":"जिस कोशिका में सुस्पष्ट केंद्रक और झिल्ली-आबद्ध कोशिकांग न हों, उसे क्या कहते हैं?","o":["प्रोकैरियोटिक (पूर्वकेंद्रकी) कोशिका","यूकैरियोटिक (सुकेंद्रकी) कोशिका","पादप कोशिका","जंतु कोशिका"],"a":0,"f":"जीवाणु कोशिका में सुस्पष्ट केंद्रक और झिल्ली-आबद्ध कोशिकांग नहीं होते; ऐसी कोशिकाएँ प्रोकैरियोटिक कहलाती हैं।"},{"q":"‘प्रोकैरियोटिक’ शब्द में ‘pro’ और ‘karyon’ का क्या अर्थ है?","o":["पूर्व और केंद्रक","वास्तविक और केंद्रक","बड़ा और कोशिका","झिल्ली और केंद्रक"],"a":0,"f":"‘pro’ का अर्थ है पूर्व और ‘karyon’ का अर्थ है केंद्रक; ‘eu’ का अर्थ वास्तविक होता है।"},{"q":"प्रोकैरियोटिक कोशिकाओं में अनुवांशिक पदार्थ किस क्षेत्र में होता है?","o":["केंद्रकाभ (nucleoid)","केंद्रिका","माइटोकॉन्ड्रिया","रसधानी"],"a":0,"f":"पूर्वकेंद्रकी कोशिकाओं में डीएनए केंद्रकाभ नामक क्षेत्र में उपस्थित रहता है, जो झिल्ली से घिरा नहीं होता।"},{"q":"प्रोकैरियोटिक कोशिकाओं में अधिकांश कोशिकीय गतिविधियाँ कहाँ होती हैं?","o":["कोशिकाद्रव्य में","केंद्रक में","माइटोकॉन्ड्रिया में","गॉल्जी उपकरण में"],"a":0,"f":"पूर्वकेंद्रकी कोशिकाओं में झिल्ली-आबद्ध कोशिकांग न होने से अधिकांश गतिविधियाँ सीधे कोशिकाद्रव्य में होती हैं।"},{"q":"सुकेंद्रकी कोशिकाओं में कोशिका को आकार और संरचनात्मक स्थिरता कौन देता है?","o":["कोशिका पंजर (cytoskeleton)","केंद्रिका","कोशिका भित्ति","रसधानी"],"a":0,"f":"सुकेंद्रकी कोशिकाओं में अत्यंत पतले तंतुओं का जाल कोशिका पंजर बनाता है, जो स्थिरता और आकार बनाए रखता है तथा गति और आंतरिक परिवहन में सहायक है।"},{"q":"पादप कोशिकाओं में संग्रहित मंड (स्टार्च) को क्या कहा जाता है?","o":["कोशिका अंतरंगक","कोशिकांग","ऊतक","केंद्रकाभ"],"a":0,"f":"कोशिकाद्रव्य में मंड अथवा कैल्सियम ऑक्सलेट या सिलिका के क्रिस्टल संग्रहीत हो सकते हैं; इन्हें कोशिका अंतरंगक (cell inclusions) कहते हैं।"},{"q":"केंद्रक का आवरण किस प्रकार का होता है?","o":["द्विपरती, जिसमें छिद्र होते हैं","एकल परत, बिना छिद्र","कोई आवरण नहीं","केवल प्रोटीन की परत"],"a":0,"f":"केंद्रक का द्विपरती आवरण केंद्रक झिल्ली कहलाता है; इसमें छिद्र होते हैं जो केंद्रक और कोशिकाद्रव्य के बीच पदार्थों का आवागमन संभव बनाते हैं।"},{"q":"राइबोसोम की उपइकाइयों का संश्लेषण कहाँ होता है?","o":["केंद्रिका","कोशिका झिल्ली","गॉल्जी उपकरण","लाइसोसोम"],"a":0,"f":"केंद्रक में स्थित सघन गोल पिंड केंद्रिका में राइबोसोम की उपइकाइयों का संश्लेषण होता है।"},{"q":"गुणसूत्र सामान्यतः कब छड़ाकार संरचना के रूप में दिखाई देते हैं?","o":["कोशिका विभाजन के समय","सदैव","केवल मृत कोशिका में","केवल विभाजन के बाद"],"a":0,"f":"गुणसूत्र केवल कोशिका विभाजन के समय छड़ाकार संरचनाओं के रूप में दिखाई देते हैं।"},{"q":"गुणसूत्र किन दो चीजों से बने होते हैं?","o":["डीएनए और विशेष प्रोटीन","लिपिड और कार्बोहाइड्रेट","सेल्युलोस और प्रोटीन","आरएनए और लिपिड"],"a":0,"f":"गुणसूत्र डीएनए और विशेष प्रोटीन से बने होते हैं; डीएनए में अनुवांशिक जानकारी होती है।"},{"q":"डीएनए के कार्यात्मक खंडों को क्या कहते हैं?","o":["जीन","क्रोमेटिन","केंद्रिका","कोशिकांग"],"a":0,"f":"डीएनए के कार्यात्मक खंडों को जीन कहते हैं।"},{"q":"विभाजन न करने वाली कोशिका में डीएनए किस रूप में उपस्थित रहता है?","o":["क्रोमेटिन पदार्थ","गुणसूत्र","केंद्रकाभ","राइबोसोम"],"a":0,"f":"विभाजन न करने वाली कोशिका में डीएनए क्रोमेटिन पदार्थ के रूप में उपस्थित रहता है, जो धागे जैसी संरचनाओं का उलझा जाल दिखता है।"},{"q":"परिपक्व लाल रक्त कोशिका में केंद्रक न होने का क्या लाभ है?","o":["हीमोग्लोबिन के लिए अधिक स्थान मिलता है","कोशिका अधिक समय तक जीवित रहती है","कोशिका विभाजित हो सकती है","कोशिका भित्ति बन जाती है"],"a":0,"f":"केंद्रक की अनुपस्थिति हीमोग्लोबिन के लिए अधिक स्थान देती है, जिससे अधिक ऑक्सीजन का परिवहन हो सकता है।"},{"q":"परिपक्व लाल रक्त कोशिका का जीवनकाल लगभग कितना होता है?","o":["120 दिन","12 दिन","1200 दिन","1 दिन"],"a":0,"f":"केंद्रक न होने के कारण लाल रक्त कोशिका स्वयं की मरम्मत या विभाजन नहीं कर सकती; उसका जीवनकाल लगभग 120 दिन है।"},{"q":"प्रोटीन संश्लेषण कहाँ होता है?","o":["राइबोसोम","लाइसोसोम","रसधानी","गॉल्जी उपकरण"],"a":0,"f":"राइबोसोम को प्रोटीन की फैक्टरी कहा जाता है; इनमें प्रोटीन संश्लेषण होता है।"},{"q":"राइबोसोम कोशिकाद्रव्य में किस रूप में पाए जाते हैं?","o":["मुक्त अवस्था में अथवा अंतर्द्रव्यी जालिका से जुड़े हुए","केवल केंद्रक के भीतर","केवल कोशिका झिल्ली पर","केवल रसधानी में"],"a":0,"f":"राइबोसोम कोशिकाद्रव्य में मुक्त रूप से अथवा अंतर्द्रव्यी जालिका से जुड़े हुए हो सकते हैं।"},{"q":"अंतर्द्रव्यी जालिका किस झिल्ली के साथ जुड़ी होती है?","o":["केंद्रक आवरण की बाहरी झिल्ली","कोशिका झिल्ली","गॉल्जी उपकरण","लाइसोसोम"],"a":0,"f":"अंतर्द्रव्यी जालिका केंद्रक आवरण की बाहरी झिल्ली के साथ जुड़ी होती है और कोशिकाद्रव्य में जाल के रूप में फैली रहती है।"},{"q":"रुक्ष (खुरदुरी) अंतर्द्रव्यी जालिका की सतह पर क्या जुड़ा होता है?","o":["राइबोसोम","लिपिड","कार्बोहाइड्रेट","एंजाइम"],"a":0,"f":"रुक्ष अंतर्द्रव्यी जालिका की सतह पर राइबोसोम जुड़े होते हैं, इसलिए वह खुरदुरी दिखती है और प्रोटीन संश्लेषण में सहायक है।"},{"q":"चिकनी अंतर्द्रव्यी जालिका का मुख्य कार्य क्या है?","o":["वसा और हार्मोन का संश्लेषण तथा भंडारण","प्रोटीन संश्लेषण","अपशिष्ट पाचन","ऊर्जा उत्पादन"],"a":0,"f":"चिकनी अंतर्द्रव्यी जालिका की सतह पर राइबोसोम नहीं होते; यह वसा और हार्मोन के संश्लेषण तथा भंडारण का कार्य करती है।"},{"q":"अग्न्याशयी ग्रंथि कोशिकाओं में कौन-सी जालिका प्रोटीन के स्रवण में मुख्य भूमिका निभाती है?","o":["रुक्ष अंतर्द्रव्यी जालिका","चिकनी अंतर्द्रव्यी जालिका","गॉल्जी उपकरण","लाइसोसोम"],"a":0,"f":"रुक्ष अंतर्द्रव्यी जालिका मुख्यतः प्रोटीन संश्लेषण और स्रवण में सम्मिलित होती है, जैसे अग्न्याशयी ग्रंथि कोशिकाओं में।"},{"q":"गॉल्जी उपकरण की संरचना कैसी होती है?","o":["चपटी, थैली जैसी संरचनाओं की ढेरियाँ","दोहरी झिल्ली वाला गोल पिंड","जाल के रूप में फैली नलिकाएँ","एकल झिल्ली वाला तरल थैला"],"a":0,"f":"गॉल्जी उपकरण चपटी, थैली जैसी संरचनाओं की ढेरियों से बनता है।"},{"q":"गॉल्जी उपकरण को कोशिका का क्या कहा जाता है?","o":["डाकघर","ऊर्जा केंद्र","प्रोटीन फैक्टरी","नियंत्रण केंद्र"],"a":0,"f":"गॉल्जी उपकरण प्रोटीन और लिपिड को रूपांतरित, वर्गीकृत और पैक करके भेजता है, इसलिए इसे कोशिका का डाकघर कहते हैं।"},{"q":"गॉल्जी उपकरण की खोज किस वैज्ञानिक ने की थी?","o":["कैमिलो गॉल्जी","रॉबर्ट हुक","थियोडोर श्वान","रुडोल्फ विरचो"],"a":0,"f":"इतालवी वैज्ञानिक कैमिलो गॉल्जी ने वर्ष 1898 में श्वेत उल्लू की तंत्रिका कोशिकाओं में इसकी संरचना देखी।"},{"q":"लाइसोसोम में क्या भरा होता है?","o":["एंजाइम","क्लोरोफिल","डीएनए","स्टार्च"],"a":0,"f":"लाइसोसोम एंजाइम से भरे एकल झिल्ली-आबद्ध थैले होते हैं जो अवांछित पदार्थों और क्षतिग्रस्त कोशिकांगों को विघटित करते हैं।"},{"q":"लाइसोसोम कोशिका में किस प्रकार की भूमिका निभाता है?","o":["निर्मलन प्रणाली","ऊर्जा उत्पादन","प्रोटीन संश्लेषण","भोजन संश्लेषण"],"a":0,"f":"लाइसोसोम अपशिष्ट और क्षतिग्रस्त अंगों को विघटित करके कोशिका को स्वच्छ और स्वस्थ रखता है, इसलिए इसे निर्मलन प्रणाली कहा जाता है।"},{"q":"मानव शुक्राणु कोशिकाओं में लाइसोसोमीय एंजाइम किस काम आते हैं?","o":["अंडाणु की बाहरी परत के विघटन में सहायता","शुक्राणु को गति देना","ऊर्जा प्रदान करना","डीएनए की रक्षा करना"],"a":0,"f":"निषेचन के समय ये एंजाइम अंडाणु की बाहरी परत के विघटन में सहायता करते हैं।"},{"q":"माइटोकॉन्ड्रिया को कोशिका का क्या कहा जाता है?","o":["ऊर्जा केंद्र","नियंत्रण केंद्र","डाकघर","निर्मलन प्रणाली"],"a":0,"f":"माइटोकॉन्ड्रिया अधिकांश कोशिकीय गतिविधियों के लिए आवश्यक ऊर्जा देता है, इसलिए इसे कोशिका का ऊर्जा केंद्र कहते हैं।"},{"q":"माइटोकॉन्ड्रिया की भीतरी झिल्ली के अंगुली जैसे उभारों को क्या कहते हैं?","o":["अंतःकटक (cristae)","पीठिका","चक्रिका","केंद्रिका"],"a":0,"f":"भीतरी झिल्ली के अंगुली जैसे उभार अंतःकटक कहलाते हैं; ये रासायनिक अभिक्रियाओं के लिए सतह का क्षेत्र बढ़ाते हैं।"},{"q":"माइटोकॉन्ड्रिया में ऊर्जा किस अणु के रूप में संग्रहित होती है?","o":["एटीपी (ATP)","डीएनए","ग्लूकोस","क्लोरोफिल"],"a":0,"f":"कोशिकीय श्वसन में निर्मुक्त ऊर्जा एटीपी के रूप में संग्रहित होती है, जो ऊर्जा की मुद्रा मानी जाती है।"},{"q":"कोशिकीय श्वसन में ग्लूकोस का विघटन कहाँ होता है?","o":["माइटोकॉन्ड्रिया","गॉल्जी उपकरण","लाइसोसोम","केंद्रिका"],"a":0,"f":"माइटोकॉन्ड्रिया में ग्लूकोस और अन्य अणु विघटित होकर कोशिकीय श्वसन के दौरान ऊर्जा निर्मुक्त करते हैं।"},{"q":"पादप कोशिकाओं में भोजन संश्लेषण और भंडारण के लिए कौन-से कोशिकांग उत्तरदायी हैं?","o":["लवक","लाइसोसोम","राइबोसोम","केंद्रक"],"a":0,"f":"पौधे भोजन संश्लेषण और भंडारण के लिए लवक नामक विशेष कोशिकांगों का उपयोग करते हैं।"},{"q":"हरितलवक में कौन-सा वर्णक पाया जाता है?","o":["पर्णहरित (क्लोरोफिल)","हीमोग्लोबिन","कैरोटीन","मेलेनिन"],"a":0,"f":"हरितलवक में हरा वर्णक पर्णहरित होता है, जो सूर्य के प्रकाश को अवशोषित करता है।"},{"q":"हरितलवक के भीतर उपस्थित अर्ध-तरल पदार्थ को क्या कहते हैं?","o":["पीठिका (stroma)","अंतःकटक","कोशिकाद्रव्य","कोशिका-रस"],"a":0,"f":"हरितलवक के भीतर अर्ध-तरल पदार्थ पीठिका कहलाता है; इसमें चक्रिका जैसी झिल्लीनुमा संरचनाएँ होती हैं।"},{"q":"फूलों और फलों में पीला, नारंगी या लाल रंग किन लवकों से आता है?","o":["वर्णीलवक","अवर्णीलवक","हरितलवक","माइटोकॉन्ड्रिया"],"a":0,"f":"वर्णीलवक (chromoplast) में पर्णहरित के अतिरिक्त अन्य वर्णक होते हैं, जो फूलों और फलों को चटक रंग देते हैं।"},{"q":"अवर्णीलवक (leucoplast) का मुख्य कार्य क्या है?","o":["खाद्य सामग्री जैसे स्टार्च, तेल या प्रोटीन का भंडारण","प्रकाश संश्लेषण","रंग प्रदान करना","अपशिष्ट पाचन"],"a":0,"f":"अवर्णीलवक रंगहीन होते हैं और स्टार्च, तेल या प्रोटीन का भंडारण करते हैं, जैसे आलू और अरबी की कोशिकाओं में।"},{"q":"परिपक्व पादप कोशिका में सामान्यतः कौन-सी बड़ी रसधानी होती है?","o":["एक बड़ी केंद्रीय रसधानी","अनेक छोटी रसधानियाँ","कोई रसधानी नहीं","दो रसधानियाँ"],"a":0,"f":"परिपक्व पादप कोशिका में सामान्यतः एक बड़ी केंद्रीय रसधानी होती है जो वरणात्मक रूप से पारगम्य झिल्ली से घिरी होती है।"},{"q":"रसधानी किस तरल से भरी होती है?","o":["कोशिका-रस","कोशिकाद्रव्य","पीठिका","रक्त"],"a":0,"f":"रसधानी कोशिका-रस नामक जलीय तरल से भरी होती है और जल, खनिज, शर्करा तथा अपशिष्ट पदार्थ संग्रहित करती है।"},{"q":"पौधे जल की कमी से मुरझाए क्यों दिखाई देते हैं?","o":["रसधानी से जल की हानि से कोशिकाओं की दृढ़ता कम हो जाती है","कोशिका भित्ति टूट जाती है","केंद्रक लुप्त हो जाता है","हरितलवक नष्ट हो जाते हैं"],"a":0,"f":"रसधानी जल संग्रहित करके कोशिका के भीतर दबाव बनाए रखती है; जल की कमी से यह दबाव घटता है और पौधा मुरझा जाता है।"},{"q":"जंतु कोशिकाओं में रसधानियाँ किस प्रकार की होती हैं?","o":["छोटी और अस्थायी भंडारण के लिए","पादप रसधानी से बड़ी","सदैव अनुपस्थित","केवल केंद्रक में"],"a":0,"f":"जंतु कोशिकाओं में रसधानियाँ कभी-कभी होती हैं; ये पादप रसधानियों से छोटी होती हैं और अस्थायी भंडारण में सहायक हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: माइटोकॉन्ड्रिया और लवक दोनों में अपना डीएनए होता है। कथन II: इन दोनों में राइबोसोम होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"माइटोकॉन्ड्रिया और लवक दोनों में अपना डीएनए और राइबोसोम होते हैं, इसलिए वे कुछ प्रोटीन स्वयं बना सकते हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) गॉल्जी उपकरण (B) लाइसोसोम (C) माइटोकॉन्ड्रिया; स्तंभ-II: (i) एंजाइम से भरे थैले (ii) पैकेजिंग और शिपिंग (iii) ऊर्जा उत्पादन। सही उत्तर चुनिए —","o":["A-(ii), B-(i), C-(iii)","A-(i), B-(ii), C-(iii)","A-(iii), B-(ii), C-(i)","A-(ii), B-(iii), C-(i)"],"a":0,"f":"गॉल्जी पैकेजिंग करता है, लाइसोसोम में एंजाइम होते हैं और माइटोकॉन्ड्रिया ऊर्जा उत्पादन करता है।"},{"q":"अभिकथन (A): केंद्रक कोशिका का नियंत्रण केंद्र है। कारण (R): केंद्रक में डीएनए के रूप में अनुवांशिक सूचना होती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"केंद्रक में डीएनए की सूचना होने से वह कोशिका की संरचना और गतिविधियों को नियंत्रित करता है।"},{"q":"निम्नलिखित में से कौन-सा कोशिकांग केवल पादप कोशिका में पाया जाता है?","o":["हरितलवक","माइटोकॉन्ड्रिया","राइबोसोम","गॉल्जी उपकरण"],"a":0,"f":"हरितलवक पादप कोशिका का विशेष कोशिकांग है; माइटोकॉन्ड्रिया, राइबोसोम और गॉल्जी दोनों प्रकार की कोशिकाओं में होते हैं।"},{"q":"कोशिका को ‘सूक्ष्म सजीव कार्यशाला’ किस कारण कहा जाता है?","o":["प्रत्येक कोशिकांग एक विशिष्ट कार्य करता है","कोशिका बहुत बड़ी होती है","कोशिका में केवल केंद्रक होता है","कोशिका केवल भंडारण करती है"],"a":0,"f":"कोशिका के भीतर विभिन्न कोशिकांग मिलकर सभी कार्य करते हैं, जैसे एक कार्यशाला में प्रत्येक भाग का अलग काम होता है।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["राइबोसोम - प्रोटीन संश्लेषण","माइटोकॉन्ड्रिया - ऊर्जा उत्पादन","लाइसोसोम - भोजन संश्लेषण","गॉल्जी उपकरण - पैकेजिंग"],"a":2,"f":"लाइसोसोम का कार्य विघटन और निर्मलन है, भोजन संश्लेषण नहीं; यह युग्म गलत है।"},{"q":"सुकेंद्रकी और प्रोकैरियोटिक कोशिका के संबंध में निम्नलिखित कथनों पर विचार कीजिए — कथन I: प्रोकैरियोटिक कोशिका में झिल्ली-आबद्ध कोशिकांग नहीं होते। कथन II: सुकेंद्रकी कोशिका में सुस्पष्ट केंद्रक होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"दोनों कथन सही हैं और यही इन दोनों प्रकार की कोशिकाओं का मुख्य अंतर है।"},{"q":"माइटोकॉन्ड्रिया की बाहरी झिल्ली कैसी होती है?","o":["चिकनी और छिद्रित","खुरदुरी और राइबोसोम युक्त","अंतःकटकों वाली","पूर्णतः अपारगम्य"],"a":0,"f":"माइटोकॉन्ड्रिया की बाहरी झिल्ली चिकनी और छिद्रित होती है, जबकि भीतरी झिल्ली अंतःकटक बनाती है।"},{"q":"कोशिका में पदार्थों के आंतरिक परिवहन और आकार बनाए रखने में कौन सहायक है?","o":["कोशिका पंजर","केंद्रिका","कोशिका-रस","पीठिका"],"a":0,"f":"कोशिका पंजर संरचनात्मक स्थिरता देता है, आकार बनाए रखता है और आंतरिक परिवहन में सहायता करता है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
