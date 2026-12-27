@@ -280,6 +280,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
     <ul class="irules" id="irules"></ul>
     <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <input class="inamefield" id="candidate" placeholder="अभ्यर्थी का नाम (वैकल्पिक)" autocomplete="name" autocapitalize="words">
     <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
   </div>
 </section>
@@ -346,7 +347,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <button id="tabList" onclick="sheetTab('list')">List View</button>
   </div>
   <div class="sheetbody">
-    <div class="dsidehead"><span class="dav">&#2309;</span><span class="nm">अभ्यर्थी</span></div>
+    <div class="dsidehead"><span class="dav">&#2309;</span><span class="nm" id="dsideName">अभ्यर्थी</span></div>
     <div class="dlegend">
       <div><span class="n att" id="dAtt">0</span>Answered</div>
       <div><span class="n mk" id="dMark">0</span>Marked</div>
@@ -476,6 +477,8 @@ function startTest() {
   started = true; finished = false; paused = false;
   document.getElementById('intro').style.display = 'none';
   document.getElementById('quiz').style.display = 'block';
+  var cnEl = document.getElementById('candidate'), dnEl = document.getElementById('dsideName');
+  if (dnEl) { dnEl.textContent = (cnEl && cnEl.value.trim()) || 'अभ्यर्थी'; }
   render();
   ticker = setInterval(tick, 1000);
   gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
@@ -487,6 +490,7 @@ function tick() {
   T[i] = (T[i] || 0) + 1;
   updateTimer();
   document.getElementById('qtime').textContent = fmtMS(T[i]);
+  var dq2 = document.getElementById('dqtime'); if (dq2) { dq2.textContent = fmtMS(T[i]); }
   if (s <= 0) { finish(); }
 }
 
@@ -765,7 +769,8 @@ function finish() {
     else { w++; }
   });
   var total = c - w / 3;
-  var name = 'अभ्यर्थी';
+  var cEl = document.getElementById('candidate');
+  var name = (cEl && cEl.value.trim()) || 'अभ्यर्थी';
   gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
 
   var attempted = c + w;
@@ -775,6 +780,7 @@ function finish() {
 
   document.getElementById('paneAnalysis').innerHTML =
     '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.user + '</span><span class="lb">अभ्यर्थी</span><span class="vl" style="font-size:14px">' + esc(name) + '</span></div>' +
     '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
     '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
     '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
