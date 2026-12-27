@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="ca-bar" content="सेट 2 · श्वसन">
+<meta name="ca-date" content="सेट 2 · श्वसन">
+<meta name="ca-title" content="अध्याय 5 · जैव प्रक्रम">
+<title>कक्षा 10 विज्ञान · जैव प्रक्रम · सेट 2</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#f4f6f9;color:#1f2937;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.brand{text-align:center;font-size:24px;font-weight:800;color:#172e89}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:6px 0 2px;font-size:14px}
+h2.title{text-align:center;margin:8px 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #dbe4f0;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold}
+.maker{text-align:center;font-size:11.5px;color:#9aa4b2;margin:14px auto 4px}
+input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+.primary-btn{width:100%;margin-top:10px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700}
+
+/* instructions screen */
+#intro{display:block}
+.itop{background:#0d1424;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px}
+.itop .iback{border:0;background:transparent;color:#fff;font-size:20px;padding:0;line-height:1}
+.itop .it{font-size:16px;font-weight:600}
+.ibody{padding:18px 16px 28px;max-width:760px;margin:auto}
+.iname{text-align:center;font-size:17px;font-weight:800;color:#111827;margin:6px 0 14px}
+.irow{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280;margin-bottom:16px}
+.irules{margin:0 0 18px;padding:0 0 0 4px;list-style:none}
+.irules li{position:relative;padding-left:16px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#4b5563}
+.irules li::before{content:'·';position:absolute;left:2px;top:-1px;font-size:18px;color:#4b5563}
+.ilang{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #111827;border-radius:6px;padding:14px 14px;font-size:14.5px;font-weight:600;color:#111827;margin-bottom:12px}
+.ilang span.hi{font-weight:700}
+.inamefield{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:8px;font-size:15px;font-family:inherit;background:#fbfcfe;margin-bottom:12px}
+.agreebtn{width:100%;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700}
+
+/* quiz screen */
+#quiz{display:none;min-height:100vh;padding-bottom:157px}
+.topbar{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pausebtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mid{flex:1 1 auto;min-width:0}
+.tb-timer{font-size:19px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tb-timer.low{color:#ff7a7a}
+.tb-name{font-size:11.5px;color:#aab4c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.qbody{background:#fff;padding:14px 14px 10px;min-height:calc(100vh - 231px);display:flex;flex-direction:column;justify-content:flex-start}
+.qheadrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qcircle{width:34px;height:34px;border-radius:50%;background:#8b95a5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vdiv{width:1px;height:22px;background:#e2e6ee}
+.qclock{display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mchip{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.mchip.plus{background:#e7f7ee;color:#1a9c5b}
+.mchip.minus{background:#fdecef;color:#e0567a}
+.icons{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icons button{border:0;background:transparent;font-size:16px;color:#9aa4b2;padding:2px;line-height:1}
+.icons button.on{color:#2f80ed}
+.icons button.star-on{color:#e0567a}
+.qtext{font-size:17px;line-height:1.65;color:#111827;margin:0 0 20px}
+.opts{flex:0 0 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:4px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #d7dde6;border-radius:8px;padding:18px 16px;font-size:16px;color:#111827;line-height:1.55;flex:0 0 auto}
+.opt .num{flex:0 0 auto;color:#6b7280;font-size:14px;font-style:italic;min-width:16px}
+.opt.sel{border-color:#2f80ed;background:#f2f7ff}
+.opt.sel .num{color:#2f80ed;font-weight:700}
+.bottombar{position:fixed;left:8px;right:8px;bottom:13px;z-index:30;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:31px 10px;display:flex;box-shadow:0 -2px 12px rgba(13,20,36,.10)}
+.bottombar .wrap{display:flex;gap:6px;width:100%;max-width:760px;margin:auto}
+.bbtn{flex:1 1 0;border-radius:10px;padding:17px 4px;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid #0d1424;background:#fff;color:#0d1424}
+.bbtn.fill{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.bbtn:active{opacity:.85}
+
+/* grid view sheet */
+.scrim{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:88%;max-width:420px;background:#fff;z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.sheet.show{transform:translateX(0)}
+.sheettabs{display:flex;border-bottom:1px solid #e5e9f0}
+.sheettabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14.5px;color:#6b7280;font-weight:600;border-bottom:2px solid transparent}
+.sheettabs button.active{color:#111827;border-bottom-color:#111827}
+.sheetbody{flex:1 1 auto;overflow-y:auto;padding:14px 16px 20px}
+.instr{display:flex;align-items:center;gap:8px;font-size:14px;color:#111827;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+.legend2{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;font-size:12.5px;color:#374151;margin-bottom:16px}
+.legend2 div{display:flex;align-items:center;gap:7px}
+.ldot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.ldot.star{color:#e0567a;font-size:15px;line-height:1;width:auto;height:auto}
+.ldot.unatt{background:#8b95a5}
+.ldot.att{background:#2f80ed}
+.ldot.unseen{background:#fff;border:1.5px solid #b9c2cf}
+.secrow{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:#111827;margin:4px 0 8px}
+.pbar{height:6px;border-radius:999px;background:#e5e9f0;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:#2f80ed}
+.secstats{display:flex;gap:14px;font-size:12.5px;color:#374151;margin-bottom:12px;flex-wrap:wrap}
+.secstats span{display:flex;align-items:center;gap:5px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px}
+.pal button{aspect-ratio:1/1;border-radius:50%;border:1.5px solid #b9c2cf;background:#fff;color:#374151;font-size:13.5px;font-weight:600;position:relative;padding:0}
+.pal button.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.marked{border-color:#e0567a;color:#e0567a}
+.pal button.marked.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.cur{box-shadow:0 0 0 2px #2f80ed;border-color:#2f80ed}
+.pal button .st{position:absolute;top:-6px;right:-2px;font-size:11px;color:#e0567a;background:#fff;border-radius:50%;line-height:1}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5}
+.submitbtn{width:100%;background:#7f9db3;color:#fff;border:0;border-radius:8px;padding:15px;font-size:15px;font-weight:800;letter-spacing:.5px}
+
+/* submit dialog */
+.dlg{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.show{display:flex}
+.dlgbox{background:#fff;border-radius:12px;width:100%;max-width:400px;padding:18px}
+.dlgrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f5;font-size:14.5px;color:#6b7280}
+.dlgrow .ic{width:20px;text-align:center;font-size:15px}
+.dlgrow .v{margin-left:auto;font-weight:800;color:#111827}
+.dlgrow .v.blue{color:#2f80ed}
+.dlgq{text-align:center;font-size:15.5px;font-weight:700;color:#111827;margin:16px 0 14px}
+.dlgbtns{display:flex;gap:10px}
+.dlgbtns button{flex:1 1 0;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:700;color:#fff}
+.dlgbtns .yes{background:#2f80ed}
+.dlgbtns .no{background:#8fa6b8}
+
+/* pause overlay */
+.pauseov{position:fixed;inset:0;background:rgba(9,14,26,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.pauseov.show{display:flex}
+.pauseov h3{margin:0;font-size:18px}
+.pauseov p{margin:0;color:#aab4c5;font-size:13.5px}
+.pauseov button{background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700}
+
+/* result */
+#result{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}
+.rtop .back{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;padding:0}
+.rtop .nm{flex:1 1 auto;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs{display:flex;background:#fff;border-bottom:1px solid #e5e9f0;position:sticky;top:56px;z-index:19}
+.rtabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14px;font-weight:600;color:#6b7280;border-bottom:2px solid transparent}
+.rtabs button.active{color:#111827;border-bottom-color:#111827}
+.pane{padding:12px 12px 28px}
+.qs-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7280;margin:6px 4px 10px;text-transform:uppercase}
+.sumcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sumcard .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef4ff}
+.sumcard .lb{font-size:14.5px;font-weight:600;color:#111827}
+.sumcard .vl{margin-left:auto;font-size:16.5px;font-weight:800;color:#111827}
+.sumcard .vl small{font-size:13px;font-weight:600;color:#6b7280}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 4px 14px}
+.schip{border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.schip.ok{background:#e7f7ee;color:#1a9c5b}
+.schip.no{background:#fdecef;color:#e0567a}
+.schip.un{background:#eef1f5;color:#6b7280}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;color:#374151;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.fchip.active{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.solcard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.solhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.snum{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snum.ok{background:#1a9c5b}
+.snum.no{background:#e0567a}
+.snum.un{background:#9aa4b2}
+.stime{display:flex;align-items:center;gap:4px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.solhead .bm{margin-left:auto;border:0;background:transparent;color:#9aa4b2;font-size:15px;padding:0}
+.solq{font-size:14.5px;line-height:1.55;color:#111827;margin:0 0 10px}
+.viewbtn{border:0;background:transparent;color:#2f80ed;font-size:13.5px;font-weight:700;padding:0}
+.solbody{margin-top:12px;border-top:1px solid #eef1f5;padding-top:12px;font-size:13.5px;color:#374151}
+.solbody p{margin:4px 0}
+.solbody .kp{color:#4b5563}
+.reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
+.muted{color:#6b7280}
+.center{text-align:center}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+
+<section id="intro">
+  <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
+  <div class="ibody">
+    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
+    <ul class="irules" id="irules"></ul>
+    <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="topbar">
+    <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
+    <div class="tb-mid">
+      <div class="tb-timer" id="timer">00:00:00</div>
+      <div class="tb-name" id="tbname">सेट 2 · श्वसन</div>
+    </div>
+    <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
+    <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
+  </div>
+  <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
+    <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
+    <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
+  </div>
+  <div class="qbody">
+    <div class="qheadrow">
+      <div class="qcircle" id="qcircle">1</div>
+      <div class="vdiv"></div>
+      <div class="qclock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="qtime">00:00</span></div>
+      <div class="mchip plus">+1.0</div>
+      <div class="mchip minus">−0.33</div>
+      <div class="icons">
+        <button id="bmBtn" onclick="toggleBook()" aria-label="बुकमार्क"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+        <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
+      </div>
+    </div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="bottombar"><div class="wrap">
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="clearResp()">Clear</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+  </div></div>
+</section>
+
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheettabs">
+    <button class="active" id="tabGrid" onclick="sheetTab('grid')">Grid View</button>
+    <button id="tabList" onclick="sheetTab('list')">List View</button>
+  </div>
+  <div class="sheetbody">
+    <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
+    <div id="gridPane">
+      <div class="legend2">
+        <div><span class="ldot star">&#9733;</span>Marked for Review</div>
+        <div><span class="ldot unatt"></span>Unattempted</div>
+        <div><span class="ldot unseen"></span>Unseen</div>
+        <div><span class="ldot att"></span>Attempted</div>
+      </div>
+      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+      <div class="secstats">
+        <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
+        <span><span class="ldot att"></span><b id="cAtt">0</b></span>
+        <span><span class="ldot unatt"></span><b id="cUnatt">0</b></span>
+        <span><span class="ldot unseen"></span><b id="cUnseen">0</b></span>
+      </div>
+      <div class="pal" id="pal"></div>
+    </div>
+    <div id="listPane" style="display:none"></div>
+  </div>
+  <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dlgbox">
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
+    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgbtns">
+      <button class="yes" onclick="confirmSubmit()">Yes</button>
+      <button class="no" onclick="closeDlg()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="pauseov" id="pauseov">
+  <h3>टेस्ट रोका गया है</h3>
+  <p>समय भी रुका हुआ है</p>
+  <button onclick="resumeTest()">जारी रखें</button>
+</div>
+
+<section id="result">
+  <div class="rtop">
+    <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
+    <div class="nm" id="rname">कक्षा 10 विज्ञान · जैव प्रक्रम · सेट 2</div>
+    <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
+  </div>
+  <div class="rtabs">
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+  </div>
+  <div class="pane" id="paneAnalysis"></div>
+  <div class="pane" id="paneSolutions" style="display:none"></div>
+</section>
+
+<script>
+var QS = [{"q":"कोशिका में ग्लूकोज (छह कार्बन अणु) टूटकर किस तीन कार्बन अणु में बदलता है?","o":["लैक्टिक अम्ल","पाइरुवेट","एथेनॉल","एसिटिक अम्ल"],"a":1,"f":"ग्लूकोज का प्रथम विघटन कोशिकाद्रव्य में होता है और छह कार्बन वाला ग्लूकोज तीन कार्बन वाले पाइरुवेट में बदलता है।"},{"q":"ग्लूकोज का पाइरुवेट में विघटन कोशिका के किस भाग में होता है?","o":["माइटोकॉन्ड्रिया","कोशिकाद्रव्य","केंद्रक","हरितलवक"],"a":1,"f":"ग्लूकोज से पाइरुवेट बनने की क्रिया कोशिकाद्रव्य में होती है; आगे की ऑक्सीजन-आधारित क्रिया माइटोकॉन्ड्रिया में होती है।"},{"q":"यीस्ट में किण्वन (fermentation) से पाइरुवेट क्या बनाता है?","o":["लैक्टिक अम्ल और जल","एथेनॉल और कार्बन डाइऑक्साइड","ग्लूकोज और ऑक्सीजन","अमीनो अम्ल"],"a":1,"f":"यीस्ट में वायु की अनुपस्थिति में पाइरुवेट एथेनॉल और कार्बन डाइऑक्साइड में बदलता है, इसे अवायवीय श्वसन कहते हैं।"},{"q":"अत्यधिक व्यायाम के समय मांसपेशियों में पाइरुवेट किसमें बदल जाता है?","o":["लैक्टिक अम्ल","एथेनॉल","ग्लाइकोजन","स्टार्च"],"a":0,"f":"ऑक्सीजन की कमी में पाइरुवेट लैक्टिक अम्ल में बदलता है, जिसके संचय से मांसपेशियों में ऐंठन होती है।"},{"q":"वायवीय श्वसन में पाइरुवेट का विघटन कहाँ होता है?","o":["कोशिकाद्रव्य","माइटोकॉन्ड्रिया","केंद्रक","राइबोसोम"],"a":1,"f":"ऑक्सीजन की उपस्थिति में पाइरुवेट माइटोकॉन्ड्रिया में टूटकर कार्बन डाइऑक्साइड और जल देता है।"},{"q":"वायवीय श्वसन में एक पाइरुवेट अणु से कितने कार्बन डाइऑक्साइड अणु बनते हैं?","o":["1","2","3","6"],"a":2,"f":"तीन कार्बन वाला पाइरुवेट टूटकर तीन कार्बन डाइऑक्साइड अणु देता है; दूसरा उत्पाद जल है।"},{"q":"ऊर्जा की दृष्टि से वायवीय और अवायवीय श्वसन में कौन अधिक ऊर्जा देता है?","o":["अवायवीय श्वसन","वायवीय श्वसन","दोनों बराबर","कुछ नहीं कहा जा सकता"],"a":1,"f":"वायवीय श्वसन में ऊर्जा का मुक्त होना अवायवीय श्वसन की तुलना में बहुत अधिक होता है।"},{"q":"कोशिका की ऊर्जा मुद्रा (energy currency) किसे कहते हैं?","o":["ATP","ADP","ग्लूकोज","पाइरुवेट"],"a":0,"f":"श्वसन से मुक्त ऊर्जा से ATP बनता है, जो कोशिका की अधिकांश क्रियाओं के लिए ऊर्जा देता है।"},{"q":"ATP के अंतिम फॉस्फेट बंधन के जल द्वारा टूटने पर लगभग कितनी ऊर्जा मुक्त होती है?","o":["3.05 kJ/mol","30.5 kJ/mol","305 kJ/mol","30.5 J/mol"],"a":1,"f":"ATP के टर्मिनल फॉस्फेट बंधन के जल-अपघटन से 30.5 kJ/mol के बराबर ऊर्जा मुक्त होती है।"},{"q":"चूने के पानी में श्वास छोड़ने पर वह दूधिया हो जाता है, इससे किसकी उपस्थिति सिद्ध होती है?","o":["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","जलवाष्प"],"a":1,"f":"छोड़ी गई वायु में कार्बन डाइऑक्साइड अधिक होती है, जिससे चूने का पानी दूधिया हो जाता है।"},{"q":"रात में पादपों में गैस विनिमय की प्रमुख क्रिया क्या होती है?","o":["कार्बन डाइऑक्साइड का बाहर निकलना","ऑक्सीजन का बाहर निकलना","दोनों बराबर","कोई गैस विनिमय नहीं"],"a":0,"f":"रात में प्रकाश संश्लेषण नहीं होता, इसलिए श्वसन से बनी कार्बन डाइऑक्साइड बाहर निकलती है।"},{"q":"दिन में पादपों में प्रमुख गैस विनिमय क्या होता है?","o":["कार्बन डाइऑक्साइड का बाहर निकलना","ऑक्सीजन का बाहर निकलना","नाइट्रोजन का अवशोषण","जलवाष्प का अवशोषण"],"a":1,"f":"दिन में श्वसन से बनी कार्बन डाइऑक्साइड प्रकाश संश्लेषण में उपयोग हो जाती है, इसलिए ऑक्सीजन का निष्कासन प्रमुख घटना है।"},{"q":"जल में रहने वाले जीवों की श्वसन दर स्थल जीवों से अधिक होती है, क्योंकि?","o":["जल में घुली ऑक्सीजन की मात्रा कम होती है","जल में ऑक्सीजन अधिक होती है","उनके फेफड़े बड़े होते हैं","वे ऑक्सीजन बनाते हैं"],"a":0,"f":"जल में घुली ऑक्सीजन वायु की तुलना में बहुत कम होती है, इसलिए जलीय जीवों को अधिक तेजी से श्वसन करना पड़ता है।"},{"q":"मछली में घुली ऑक्सीजन किस अंग द्वारा ग्रहण की जाती है?","o":["फुफ्फुस","क्लोम (gills)","त्वचा","वायुकोष"],"a":1,"f":"मछली मुख से जल लेकर क्लोमों पर प्रवाहित करती है, जहाँ घुली ऑक्सीजन रक्त द्वारा ग्रहण की जाती है।"},{"q":"मनुष्य में वायु नासिका छिद्रों से जाते समय किन संरचनाओं द्वारा छनित होती है?","o":["सूक्ष्म रोम और श्लेष्म","क्लोम","कूपिकाएँ","उपास्थि वलय"],"a":0,"f":"नासिका मार्ग में सूक्ष्म रोम और श्लेष्म वायु को छानते हैं।"},{"q":"गले (श्वासनली) में उपास्थि के वलय किस कार्य के लिए होते हैं?","o":["वायु को गर्म करना","वायु-मार्ग को बैठने से रोकना","ऑक्सीजन अवशोषित करना","श्लेष्म बनाना"],"a":1,"f":"उपास्थि के वलय श्वास मार्ग को सिकुड़ने या बैठने से बचाते हैं।"},{"q":"फुफ्फुसों में गैस विनिमय किन थैली जैसी संरचनाओं में होता है?","o":["कूपिकाएँ (alveoli)","निफ्रॉन","रसांकुर","श्वासनली"],"a":0,"f":"वायु-मार्ग की शाखाएँ अंत में कूपिकाओं में खुलती हैं, जिनकी भित्ति में रक्त वाहिकाओं का जाल होता है और यहीं गैस विनिमय होता है।"},{"q":"श्वास लेते समय डायाफ्राम की क्या स्थिति होती है?","o":["वह चपटा हो जाता है","वह ऊपर उठ जाता है","वह सिकुड़ जाता है","कोई परिवर्तन नहीं"],"a":0,"f":"श्वास लेते समय पसलियाँ ऊपर उठती हैं और डायाफ्राम चपटा होता है, जिससे वक्ष गुहा बड़ी होकर वायु फुफ्फुसों में भरती है।"},{"q":"फुफ्फुसों में सदैव कुछ वायु शेष रह जाती है, इसे क्या कहते हैं?","o":["जीवन वायु","अवशिष्ट आयतन","ज्वारीय आयतन","कूपिक वायु"],"a":1,"f":"श्वसन चक्र में फुफ्फुसों में अवशिष्ट वायु बनी रहती है, जिससे ऑक्सीजन के अवशोषण और CO2 के निष्कासन को पर्याप्त समय मिलता है।"},{"q":"मनुष्य में ऑक्सीजन ले जाने वाला श्वसन वर्णक कौन सा है?","o":["क्लोरोफिल","हीमोग्लोबिन","मेलेनिन","कैरोटीन"],"a":1,"f":"हीमोग्लोबिन, जो लाल रक्त कणिकाओं में होता है, ऑक्सीजन के प्रति बहुत अधिक आकर्षण रखता है और उसे ऊतकों तक पहुँचाता है।"},{"q":"मनुष्य के रक्त में कार्बन डाइऑक्साइड मुख्यतः किस रूप में परिवहन होती है?","o":["घुलित रूप में","हीमोग्लोबिन से जुड़कर","कार्बोनेट के रूप में","कणिकाओं में बंधकर"],"a":0,"f":"कार्बन डाइऑक्साइड जल में अधिक घुलनशील है, इसलिए यह मुख्यतः घुलित रूप में परिवहन होती है।"},{"q":"फुफ्फुस की कूपिकाओं की कुल सतह फैलाने पर लगभग कितनी होती है?","o":["8 m²","80 m²","800 m²","0.8 m²"],"a":1,"f":"कूपिकाओं की सतह फैलाने पर लगभग 80 वर्ग मीटर होती है, जो गैस विनिमय के लिए बहुत बड़ा क्षेत्रफल है।"},{"q":"धूम्रपान से श्वसन पथ की कौन सी संरचना नष्ट होती है जिससे संक्रमण का खतरा बढ़ता है?","o":["सीलिया","कूपिकाएँ","उपास्थि वलय","डायाफ्राम"],"a":0,"f":"श्वसन पथ की ऊपरी परत पर सूक्ष्म रोम (सिलिया) धूल और कीटाणु हटाते हैं; धूम्रपान इन्हें नष्ट कर देता है।"},{"q":"कथन I: अवायवीय श्वसन में पाइरुवेट एथेनॉल में बदल सकता है। कथन II: अवायवीय श्वसन में ऑक्सीजन आवश्यक है।","o":["केवल कथन I सही है","केवल कथन II सही है","दोनों सही हैं","दोनों गलत हैं"],"a":0,"f":"अवायवीय श्वसन वायु की अनुपस्थिति में होता है, इसलिए कथन II गलत है।"},{"q":"कथन I: वायवीय श्वसन माइटोकॉन्ड्रिया में पूरा होता है। कथन II: ग्लूकोज का पाइरुवेट में टूटना कोशिकाद्रव्य में होता है।","o":["केवल कथन I सही है","केवल कथन II सही है","दोनों सही हैं","दोनों गलत हैं"],"a":2,"f":"पहला चरण कोशिकाद्रव्य में और ऑक्सीजन वाला चरण माइटोकॉन्ड्रिया में होता है।"},{"q":"कथन I: हीमोग्लोबिन ऑक्सीजन के प्रति उच्च आकर्षण रखता है। कथन II: हीमोग्लोबिन प्लाज्मा में घुला रहता है।","o":["केवल कथन I सही है","केवल कथन II सही है","दोनों सही हैं","दोनों गलत हैं"],"a":0,"f":"हीमोग्लोबिन लाल रक्त कणिकाओं के भीतर रहता है, प्लाज्मा में घुला नहीं रहता।"},{"q":"कथन I: जलीय जीवों की श्वसन दर तेज होती है। कथन II: जल में घुली ऑक्सीजन की मात्रा कम होती है।","o":["केवल कथन I सही है","केवल कथन II सही है","दोनों सही हैं","दोनों गलत हैं"],"a":2,"f":"जल में घुली ऑक्सीजन कम होने के कारण ही जलीय जीवों को अधिक तेजी से श्वसन करना पड़ता है।"},{"q":"I. कूपिकाओं की भित्ति में रक्त वाहिकाओं का जाल होता है। II. कूपिकाएँ गैस विनिमय का स्थल हैं। III. कूपिकाएँ वायु को छानती हैं।","o":["केवल I और II सही","केवल II और III सही","केवल I और III सही","I, II और III सही"],"a":0,"f":"वायु को छानने का कार्य नासिका के रोम और श्लेष्म करते हैं, कूपिकाएँ नहीं।"},{"q":"I. ग्लूकोज छह कार्बन का अणु है। II. पाइरुवेट तीन कार्बन का अणु है। III. लैक्टिक अम्ल छह कार्बन का अणु है।","o":["केवल I और II सही","केवल II और III सही","I, II और III सही","केवल I सही"],"a":0,"f":"लैक्टिक अम्ल भी तीन कार्बन का अणु है, इसलिए कथन III गलत है।"},{"q":"I. यीस्ट में किण्वन से एथेनॉल बनता है। II. किण्वन में CO2 मुक्त होती है। III. किण्वन वायवीय क्रिया है।","o":["केवल I और II सही","केवल I और III सही","I, II और III सही","केवल II सही"],"a":0,"f":"किण्वन ऑक्सीजन की अनुपस्थिति में होने वाली अवायवीय क्रिया है।"},{"q":"I. श्वसन से ATP बनता है। II. ATP टूटने पर ऊर्जा मुक्त होती है। III. ATP केवल मांसपेशियों में उपयोग होता है।","o":["केवल I और II सही","केवल II और III सही","I, II और III सही","केवल III सही"],"a":0,"f":"ATP कोशिका की अनेक क्रियाओं के लिए ऊर्जा देता है, केवल मांसपेशियों के लिए नहीं।"},{"q":"सूची-I को सूची-II से सुमेलित कीजिए। सूची-I: A. यीस्ट B. मांसपेशी C. माइटोकॉन्ड्रिया D. कूपिका | सूची-II: 1. एथेनॉल + CO2 2. लैक्टिक अम्ल 3. वायवीय श्वसन 4. गैस विनिमय","o":["A-1, B-2, C-3, D-4","A-2, B-1, C-4, D-3","A-1, B-3, C-2, D-4","A-4, B-2, C-3, D-1"],"a":0,"f":"यीस्ट में एथेनॉल, मांसपेशी में लैक्टिक अम्ल, माइटोकॉन्ड्रिया में वायवीय श्वसन और कूपिका में गैस विनिमय होता है।"},{"q":"सूची-I को सूची-II से सुमेलित कीजिए। सूची-I: A. नासिका B. श्वासनली C. फुफ्फुस D. डायाफ्राम | सूची-II: 1. वायु का छनना 2. उपास्थि वलय 3. कूपिकाएँ 4. वक्ष गुहा का फैलाव","o":["A-1, B-2, C-3, D-4","A-2, B-1, C-4, D-3","A-1, B-3, C-2, D-4","A-4, B-2, C-1, D-3"],"a":0,"f":"नासिका वायु छानती है, श्वासनली में उपास्थि वलय हैं, फुफ्फुस में कूपिकाएँ और डायाफ्राम वक्ष गुहा को फैलाता है।"},{"q":"सूची-I को सूची-II से सुमेलित कीजिए। सूची-I: A. ग्लूकोज B. पाइरुवेट C. ATP D. हीमोग्लोबिन | सूची-II: 1. ऊर्जा मुद्रा 2. छह कार्बन अणु 3. ऑक्सीजन वाहक 4. तीन कार्बन अणु","o":["A-2, B-4, C-1, D-3","A-4, B-2, C-3, D-1","A-2, B-1, C-4, D-3","A-3, B-4, C-1, D-2"],"a":0,"f":"ग्लूकोज छह कार्बन, पाइरुवेट तीन कार्बन, ATP ऊर्जा मुद्रा और हीमोग्लोबिन ऑक्सीजन वाहक है।"},{"q":"सूची-I को सूची-II से सुमेलित कीजिए। सूची-I: A. वायवीय श्वसन B. अवायवीय श्वसन C. किण्वन D. मांसपेशी में ऐंठन | सूची-II: 1. अधिक ऊर्जा 2. कम ऊर्जा 3. यीस्ट 4. लैक्टिक अम्ल संचय","o":["A-1, B-2, C-3, D-4","A-2, B-1, C-4, D-3","A-1, B-3, C-2, D-4","A-4, B-2, C-3, D-1"],"a":0,"f":"वायवीय श्वसन अधिक ऊर्जा देता है, अवायवीय कम; किण्वन यीस्ट में होता है और लैक्टिक अम्ल के संचय से ऐंठन होती है।"},{"q":"सूची-I को सूची-II से सुमेलित कीजिए। सूची-I: A. रंध्र B. क्लोम C. डायाफ्राम D. कूपिका | सूची-II: 1. मछली 2. पादप 3. श्वास में सहायक मांसपेशी 4. गैस विनिमय की थैली","o":["A-2, B-1, C-3, D-4","A-1, B-2, C-4, D-3","A-2, B-3, C-1, D-4","A-4, B-1, C-3, D-2"],"a":0,"f":"रंध्र पादपों में, क्लोम मछली में, डायाफ्राम श्वास में सहायक और कूपिका गैस विनिमय की थैली है।"},{"q":"निम्न में से कौन अवायवीय श्वसन का उत्पाद नहीं है?","o":["एथेनॉल","कार्बन डाइऑक्साइड","लैक्टिक अम्ल","जल"],"a":3,"f":"जल वायवीय श्वसन का उत्पाद है; अवायवीय श्वसन में एथेनॉल या लैक्टिक अम्ल तथा CO2 बनते हैं।"},{"q":"निम्न में से कौन श्वसन तंत्र का भाग नहीं है?","o":["कूपिका","श्वासनली","डायाफ्राम","निफ्रॉन"],"a":3,"f":"निफ्रॉन वृक्क की छनन इकाई है, श्वसन तंत्र का भाग नहीं।"},{"q":"निम्न में से कौन ऊर्जा का स्रोत नहीं है?","o":["ग्लूकोज","ATP","पाइरुवेट","हीमोग्लोबिन"],"a":3,"f":"हीमोग्लोबिन ऑक्सीजन वाहक है; शेष तीनों श्वसन और ऊर्जा से जुड़े हैं।"},{"q":"निम्न में से कौन स्थल (terrestrial) श्वसन अंग नहीं है?","o":["फुफ्फुस","श्वासनली","क्लोम","त्वचा"],"a":2,"f":"क्लोम जलीय जीवों के श्वसन अंग हैं; शेष स्थल जीवों में पाए जाते हैं।"},{"q":"निम्न में से किसमें ऑक्सीजन का परिवहन रक्त द्वारा नहीं होता?","o":["मनुष्य","मछली","पादप","पक्षी"],"a":2,"f":"पादपों में गैसों का विनिमय विसरण से होता है; उनमें ऑक्सीजन वाहक रक्त नहीं होता।"},{"q":"निम्न में से कौन ऊर्जा मुक्त करने वाली क्रिया नहीं है?","o":["वायवीय श्वसन","अवायवीय श्वसन","किण्वन","प्रकाश संश्लेषण"],"a":3,"f":"प्रकाश संश्लेषण में ऊर्जा संग्रहित होती है; शेष तीनों में ऊर्जा मुक्त होती है।"},{"q":"अभिकथन (A): व्यायाम के समय मांसपेशियों में ऐंठन होती है। कारण (R): ऑक्सीजन की कमी में लैक्टिक अम्ल बनता है।","o":["A और R दोनों सही हैं तथा R, A की सही व्याख्या है","A और R दोनों सही हैं परंतु R, A की व्याख्या नहीं है","A सही है, R गलत है","A गलत है, R सही है"],"a":0,"f":"अत्यधिक व्यायाम में ऑक्सीजन की कमी से पाइरुवेट लैक्टिक अम्ल में बदलता है और उसका संचय ऐंठन करता है।"},{"q":"अभिकथन (A): वायवीय श्वसन से अधिक ऊर्जा मिलती है। कारण (R): वायवीय श्वसन में ग्लूकोज पूर्णतः विघटित होता है।","o":["A और R दोनों सही हैं तथा R, A की सही व्याख्या है","A और R दोनों सही हैं परंतु R, A की व्याख्या नहीं है","A सही है, R गलत है","A गलत है, R सही है"],"a":0,"f":"ऑक्सीजन की उपस्थिति में ग्लूकोज पूर्णतः CO2 और जल में टूटता है, इसलिए अधिक ऊर्जा मिलती है।"},{"q":"अभिकथन (A): फुफ्फुसों में गैस विनिमय कूपिकाओं में होता है। कारण (R): कूपिकाओं की भित्ति में रक्त वाहिकाओं का जाल होता है।","o":["A और R दोनों सही हैं तथा R, A की सही व्याख्या है","A और R दोनों सही हैं परंतु R, A की व्याख्या नहीं है","A सही है, R गलत है","A गलत है, R सही है"],"a":0,"f":"कूपिकाओं की पतली भित्ति और रक्त वाहिकाओं का जाल ही गैस विनिमय को संभव बनाता है।"},{"q":"अभिकथन (A): पादपों में भी श्वसन होता है। कारण (R): पादपों में गैस विनिमय केवल रंध्रों से होता है।","o":["A और R दोनों सही हैं तथा R, A की सही व्याख्या है","A और R दोनों सही हैं परंतु R, A की व्याख्या नहीं है","A सही है, R गलत है","A गलत है, R सही है"],"a":2,"f":"पादपों में श्वसन होता है, परंतु गैस विनिमय तना, मूल और पत्तियों की सतह से भी होता है, केवल रंध्रों से नहीं।"},{"q":"अभिकथन (A): ATP को ऊर्जा मुद्रा कहते हैं। कारण (R): ATP टूटने पर ऊर्जा मुक्त होती है जो कोशिका की क्रियाओं को चलाती है।","o":["A और R दोनों सही हैं तथा R, A की सही व्याख्या है","A और R दोनों सही हैं परंतु R, A की व्याख्या नहीं है","A सही है, R गलत है","A गलत है, R सही है"],"a":0,"f":"ATP ऊर्जा संग्रहित करता है और आवश्यकता पर उसे मुक्त करता है, इसीलिए यह ऊर्जा की मुद्रा है।"},{"q":"अभिकथन (A): श्वास लेते समय वक्ष गुहा बड़ी होती है। कारण (R): डायाफ्राम चपटा होकर पसलियाँ ऊपर उठती हैं।","o":["A और R दोनों सही हैं तथा R, A की सही व्याख्या है","A और R दोनों सही हैं परंतु R, A की व्याख्या नहीं है","A सही है, R गलत है","A गलत है, R सही है"],"a":0,"f":"डायाफ्राम के चपटा होने और पसलियों के ऊपर उठने से वक्ष गुहा फैलती है और वायु फुफ्फुसों में खिंचती है।"},{"q":"एक ग्लूकोज अणु के विघटन से कितने पाइरुवेट अणु बनते हैं?","o":["1","2","3","6"],"a":1,"f":"छह कार्बन वाला ग्लूकोज टूटकर दो तीन-कार्बन पाइरुवेट अणु बनाता है।"},{"q":"यदि 3 अणु पाइरुवेट वायवीय श्वसन से पूर्णतः विघटित हों, तो कुल कितने CO2 अणु बनेंगे?","o":["3","6","9","12"],"a":2,"f":"प्रत्येक पाइरुवेट से 3 CO2 बनती है, इसलिए 3 पाइरुवेट से 9 CO2 अणु बनेंगे।"}];
+var TOTAL_TIME = 2000;
+var PER_Q = 40;
+var i = 0;
+var A = [], M = [], B = [], T = [];
+var s = TOTAL_TIME;
+var ticker = null;
+var started = false, finished = false, paused = false;
+var filter = 'all';
+window.addEventListener('DOMContentLoaded', function () {
+  try { fillIntro(); } catch (e) {}
+});
+
+function fmtHMS(v) {
+  v = Math.max(0, v | 0);
+  var h = Math.floor(v / 3600), m = Math.floor((v % 3600) / 60), x = v % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+}
+function fmtMS(v) {
+  v = Math.max(0, v | 0);
+  return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+}
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function fillIntro() {
+  var n = QS.length;
+  var mins = Math.round(TOTAL_TIME / 60 * 10) / 10;
+  var minsTxt = (mins % 1 === 0) ? String(mins) : String(mins);
+  document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
+  document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
+  document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  document.getElementById('irules').innerHTML =
+    '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
+    '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
+    '<li>टेस्ट ' + minsTxt + ' मिनट में पूरा करना है (हर प्रश्न के लिए ' + PER_Q + ' सेकंड)।</li>' +
+    '<li>अनुमान मत लगाइए, क्योंकि नेगेटिव मार्किंग है।</li>' +
+    '<li>सही उत्तर पर 1 अंक मिलेगा और गलत उत्तर पर 0.33 अंक काटे जाएँगे।</li>' +
+    '<li>जिन प्रश्नों का उत्तर नहीं दिया, उन पर कोई नेगेटिव मार्किंग नहीं है।</li>' +
+    '<li>यह टेस्ट आप केवल एक बार दे सकते हैं। सबमिट करने से पहले टेस्ट पूरा कर लें।</li>' +
+    '<li>मैंने सभी निर्देश पढ़ लिए हैं और समझ लिए हैं। मैं अनुचित साधनों का उपयोग नहीं करूँगा।</li>';
+}
+
+function startTest() {
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  B = new Array(QS.length).fill(false);
+  T = new Array(QS.length).fill(0);
+  i = 0; s = TOTAL_TIME;
+  started = true; finished = false; paused = false;
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  render();
+  ticker = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  if (paused || finished) { return; }
+  s--;
+  T[i] = (T[i] || 0) + 1;
+  updateTimer();
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  if (s <= 0) { finish(); }
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtHMS(s);
+  el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+}
+
+function render() {
+  var q = QS[i];
+  document.getElementById('qcircle').textContent = i + 1;
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  document.getElementById('qtext').textContent = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (A[i] === j ? ' sel' : '');
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = (j + 1) + '.';
+    var t = document.createElement('span');
+    t.textContent = v;
+    b.appendChild(n); b.appendChild(t);
+    b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
+    box.appendChild(b);
+  });
+  var mk = document.getElementById('markBtn');
+  mk.textContent = M[i] ? '\u2605' : '\u2606';
+  mk.className = M[i] ? 'star-on' : '';
+  document.getElementById('bmBtn').className = B[i] ? 'on' : '';
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'Save & Submit' : 'Save & Next';
+  updateTimer();
+  renderSheet();
+}
+
+var IC = {
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  trophy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0567a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M9 21h6"/><path d="M10 21v-2h4v2"/></svg>',
+  target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9c5b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#1a9c5b"/></svg>',
+  pencil: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+
+function counts() {
+  var att = 0, un = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { att++; } else { un++; }
+    if (M[k]) { mk++; }
+  }
+  return { att: att, un: un, mk: mk };
+}
+
+function renderSheet() {
+  var pal = document.getElementById('pal');
+  if (!pal) { return; }
+  pal.innerHTML = '';
+  QS.forEach(function (q, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var cls = [];
+    if (A[j] !== -1) { cls.push('att'); }
+    if (M[j]) { cls.push('marked'); }
+    if (j === i) { cls.push('cur'); }
+    b.className = cls.join(' ');
+    b.textContent = j + 1;
+    if (M[j]) {
+      var st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = '\u2605';
+      b.appendChild(st);
+    }
+    b.onclick = function () { i = j; render(); closeSheet(); window.scrollTo(0, 0); };
+    pal.appendChild(b);
+  });
+  var c = counts();
+  document.getElementById('cMark').textContent = c.mk;
+  document.getElementById('cAtt').textContent = c.att;
+  document.getElementById('cUnatt').textContent = c.un;
+  document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
+  document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
+  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var lp = document.getElementById('listPane');
+  if (lp && lp.style.display !== 'none') { renderList(); }
+}
+
+function renderList() {
+  var lp = document.getElementById('listPane');
+  var html = '';
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : 'ok';
+    html += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f1f4f8">' +
+      '<span class="snum ' + st + '" style="width:24px;height:24px;font-size:12px">' + (j + 1) + '</span>' +
+      '<span style="font-size:13.5px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto">' + esc(q.q) + '</span>' +
+      (M[j] ? '<span style="color:#e0567a">\u2605</span>' : '') +
+      '</div>';
+  });
+  lp.innerHTML = html;
+}
+
+function sheetTab(k) {
+  document.getElementById('tabGrid').className = k === 'grid' ? 'active' : '';
+  document.getElementById('tabList').className = k === 'list' ? 'active' : '';
+  document.getElementById('gridPane').style.display = k === 'grid' ? 'block' : 'none';
+  document.getElementById('listPane').style.display = k === 'list' ? 'block' : 'none';
+  if (k === 'list') { renderList(); }
+}
+
+function openSheet(tab) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  renderSheet();
+  if (tab === 'instr') { showInstr(); }
+}
+function closeSheet() {
+  document.getElementById('scrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+}
+function showInstr() {
+  var c = counts();
+  alert('निर्देश:\n1. कुल समय ' + fmtHMS(TOTAL_TIME) + ' (' + QS.length + ' प्रश्न × ' + PER_Q + ' सेकंड)।\n2. सही उत्तर +1, गलत −1/3, अनुत्तरित 0।\n3. अभी उत्तरित: ' + c.att + ', अनुत्तरित: ' + c.un + ', चिह्नित: ' + c.mk + '।');
+}
+function toggleMenu() {
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+}
+function toggleMark() { M[i] = !M[i]; render(); }
+function toggleBook() { B[i] = !B[i]; render(); }
+function clearResp() { A[i] = -1; render(); }
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
+function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  closeSheet();
+  var c = counts();
+  document.getElementById('dTime').textContent = fmtHMS(s);
+  document.getElementById('dAtt').textContent = c.att;
+  document.getElementById('dUnatt').textContent = c.un;
+  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlg').classList.add('show');
+}
+function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
+function confirmSubmit() { document.getElementById('dlg').classList.remove('show'); finish(); }
+
+function rTab(k) {
+  document.getElementById('rtAnalysis').className = k === 'analysis' ? 'active' : '';
+  document.getElementById('rtSolutions').className = k === 'solutions' ? 'active' : '';
+  document.getElementById('paneAnalysis').style.display = k === 'analysis' ? 'block' : 'none';
+  document.getElementById('paneSolutions').style.display = k === 'solutions' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f) {
+  filter = f;
+  var btns = document.querySelectorAll('#paneSolutions .fchip');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].className = 'fchip' + (btns[k].getAttribute('data-f') === f ? ' active' : '');
+  }
+  renderSolutions();
+}
+
+function renderSolutions() {
+  var list = document.getElementById('solList');
+  if (!list) { return; }
+  var out = '';
+  var shown = 0;
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    var overtime = (T[j] || 0) > PER_Q;
+    if (filter === 'ok' && st !== 'ok') { return; }
+    if (filter === 'no' && st !== 'no') { return; }
+    if (filter === 'un' && st !== 'un') { return; }
+    if (filter === 'over' && !overtime) { return; }
+    shown++;
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    out += '<div class="solcard">' +
+      '<div class="solhead">' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' +
+        '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
+        (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
+        '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
+        '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
+      '</div>' +
+      '<p class="solq">' + esc(q.q) + '</p>' +
+      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
+      '<div class="solbody" id="sol' + j + '" hidden>' +
+        '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
+        '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
+        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (!shown) { out = '<p class="muted center">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>'; }
+  list.innerHTML = out;
+}
+
+function toggleSol(j) {
+  var el = document.getElementById('sol' + j);
+  if (el) { el.hidden = !el.hidden; }
+}
+
+function finish() {
+  if (finished || !started) { return; }
+  finished = true;
+  clearInterval(ticker);
+  closeSheet(); closeDlg();
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+  var total = c - w / 3;
+  var name = 'अभ्यर्थी';
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var over = 0;
+  for (var k = 0; k < QS.length; k++) { if ((T[k] || 0) > PER_Q) { over++; } }
+
+  document.getElementById('paneAnalysis').innerHTML =
+    '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.clock + '</span><span class="lb">समय</span><span class="vl" style="font-size:14px">' + fmtHMS(TOTAL_TIME - s) + '</span></div>' +
+    '<div class="chiprow">' +
+      '<span class="schip ok">सही ' + c + '</span>' +
+      '<span class="schip no">गलत ' + w + '</span>' +
+      '<span class="schip un">अनुत्तरित ' + u + '</span>' +
+    '</div>' +
+    '<button class="reattempt" onclick="location.reload()">फिर से टेस्ट दें</button>';
+
+  document.getElementById('paneSolutions').innerHTML =
+    '<div class="fchips">' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
+      '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
+      '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
+      '<button class="fchip" data-f="over" onclick="setFilter(\'over\')">Overtime (' + over + ')</button>' +
+    '</div><div id="solList"></div>';
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
+  window.scrollTo(0, 0);
+  renderSolutions();
+}
+</script>
+</body>
+</html>
