@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · परमाणु के भीतर · सेट 4</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 4 · भाग 4 — संख्यात्मक तथा मिश्रित कथन-आधारित प्रश्न</div>
+  <h2 class="title">अध्याय 8 · एक यात्रा— परमाणु के भीतर</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 4 · भाग 4 — संख्यात्मक तथा मिश्रित कथन-आधारित प्रश्न</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 4 · भाग 4 — संख्यात्मक तथा मिश्रित कथन-आधारित प्रश्न</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"निम्न में से कौन-सा कथन सही है? (समस्थानिकों का द्रव्यमान)","o":["डाल्टन का यह कथन कि एक ही तत्व के सभी परमाणुओं का द्रव्यमान समान होता है, पूर्णतः सही नहीं निकला","समस्थानिकों के भौतिक गुण समान होते हैं","डाल्टन ने न्यूट्रॉन की खोज की थी","समभारिकों का परमाणु क्रमांक समान होता है"],"a":0,"f":"डाल्टन ने कहा था कि एक तत्व के सभी परमाणु समान होते हैं, परंतु बाद में पता चला कि एक ही तत्व के परमाणुओं में न्यूट्रॉनों की संख्या भिन्न हो सकती है; इन्हें समस्थानिक कहते हैं।"},{"q":"मैग्नीशियम परमाणु (द्रव्यमान संख्या 24, परमाणु क्रमांक 12) में प्रोटॉन, न्यूट्रॉन और इलेक्ट्रॉनों की संख्या क्रमशः कितनी है?","o":["24, 12, 12","12, 12, 24","12, 24, 12","12, 12, 12"],"a":3,"f":"परमाणु क्रमांक 12 से प्रोटॉन 12 और इलेक्ट्रॉन 12; न्यूट्रॉन = 24 − 12 = 12।"},{"q":"किसी तत्व X की द्रव्यमान संख्या 35 है और उसमें 18 न्यूट्रॉन हैं। उसका परमाणु क्रमांक क्या होगा?","o":["53","17","18","35"],"a":1,"f":"परमाणु क्रमांक = द्रव्यमान संख्या − न्यूट्रॉन = 35 − 18 = 17; अतः X क्लोरीन है।"},{"q":"किसी परमाणु का परमाणु क्रमांक 5 और द्रव्यमान संख्या 11 है। उसके न्यूट्रॉनों की संख्या कितनी है?","o":["11","5","6","16"],"a":2,"f":"न्यूट्रॉन = 11 − 5 = 6; तत्व बोरॉन है जिसका प्रतीक B है।"},{"q":"किसी परमाणु का परमाणु क्रमांक 15 और द्रव्यमान संख्या 31 है। उसके न्यूट्रॉनों की संख्या कितनी होगी?","o":["16","15","31","46"],"a":0,"f":"न्यूट्रॉन = 31 − 15 = 16; यह फॉस्फोरस (P) है।"},{"q":"किसी परमाणु में 12 प्रोटॉन और 12 न्यूट्रॉन हैं। यदि उसके सभी इलेक्ट्रॉनों को 500 गुना भारी कणों से बदल दिया जाए तो उसका परमाणु क्रमांक क्या होगा?","o":["24","6000","12 (अपरिवर्तित रहेगा)","0"],"a":2,"f":"परमाणु क्रमांक नाभिक में प्रोटॉनों की संख्या पर निर्भर करता है, जो 12 ही रहेगा; इलेक्ट्रॉनों के द्रव्यमान बदलने से परमाणु क्रमांक नहीं बदलता।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: इलेक्ट्रॉनों को भारी कणों से बदलने पर परमाणु का द्रव्यमान बढ़ जाएगा। कथन II: इससे परमाणु का कुल आवेश नहीं बदलेगा यदि नए कणों का आवेश वही रहे। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल I","I और II दोनों","केवल II"],"a":2,"f":"500 गुना भारी कण इलेक्ट्रॉनों के स्थान पर हों तो परमाणु का द्रव्यमान बढ़ेगा, परंतु आवेश समान रहने से कुल आवेश नहीं बदलेगा।"},{"q":"किसी तत्व का इलेक्ट्रॉनिक विन्यास 2, 8, 7 है। उसके संयोजी कोश में कितने इलेक्ट्रॉन हैं?","o":["7","2","17","8"],"a":0,"f":"सबसे बाहरी कोश (M) में 7 इलेक्ट्रॉन हैं, इसलिए उसकी संयोजकता 1 होगी क्योंकि उसे एक इलेक्ट्रॉन ग्रहण करके अष्टक पूरा करना है।"},{"q":"किसी तत्व का इलेक्ट्रॉनिक विन्यास 2, 8, 2 है। उसकी संयोजकता कितनी होगी?","o":["8","10","2","12"],"a":2,"f":"संयोजी कोश में 2 इलेक्ट्रॉन हैं, जिन्हें त्यागकर परमाणु अष्टक प्राप्त कर सकता है, इसलिए संयोजकता 2 है।"},{"q":"निम्नलिखित में से किसका इलेक्ट्रॉनिक विन्यास 2, 8, 8 है?","o":["नियॉन (10)","आर्गन (परमाणु क्रमांक 18)","पोटैशियम (19)","क्लोरीन (17)"],"a":1,"f":"आर्गन के 18 इलेक्ट्रॉन 2, 8, 8 के रूप में भरते हैं; क्लोरीन का विन्यास 2, 8, 7 और नियॉन का 2, 8 है।"},{"q":"निम्न में से किस तत्व के दोनों कोश पूर्ण हैं और उसका इलेक्ट्रॉनिक विन्यास 2, 8 है?","o":["नियॉन","फ्लोरीन","सोडियम","ऑक्सीजन"],"a":0,"f":"नियॉन (परमाणु क्रमांक 10) का विन्यास 2, 8 है, जिसमें K और L दोनों कोश पूर्ण हैं और अष्टक भी पूरा है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) सोडियम (B) ऑक्सीजन (C) कार्बन; स्तंभ-II: (i) संयोजकता 4 (ii) संयोजकता 1 (iii) संयोजकता 2। सही उत्तर चुनिए —","o":["A-(ii), B-(i), C-(iii)","A-(ii), B-(iii), C-(i)","A-(i), B-(ii), C-(iii)","A-(iii), B-(i), C-(ii)"],"a":1,"f":"सोडियम एक इलेक्ट्रॉन त्यागकर (संयोजकता 1), ऑक्सीजन दो इलेक्ट्रॉन ग्रहण करके (संयोजकता 2) और कार्बन चार इलेक्ट्रॉन साझा करके (संयोजकता 4) अष्टक पूरा करते हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) प्रोटियम (B) ड्यूटीरियम (C) ट्रिटियम; स्तंभ-II: (i) एक प्रोटॉन और दो न्यूट्रॉन (ii) एक प्रोटॉन और शून्य न्यूट्रॉन (iii) एक प्रोटॉन और एक न्यूट्रॉन। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(i), C-(ii)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"प्रोटियम में न्यूट्रॉन नहीं, ड्यूटीरियम में एक और ट्रिटियम में दो न्यूट्रॉन होते हैं; तीनों में एक-एक प्रोटॉन होता है।"},{"q":"निम्न में से कौन-सा युग्म शेष तीन से भिन्न है? (समस्थानिक और समभारिक)","o":["¹₂H और ³₁H","³⁵₁₇Cl और ³⁷₁₇Cl","¹²₆C और ¹⁴₆C","⁴⁰₂₀Ca और ⁴⁰₁₈Ar"],"a":3,"f":"Ca और Ar की द्रव्यमान संख्या समान परंतु परमाणु क्रमांक भिन्न है, इसलिए ये समभारिक हैं; शेष तीनों युग्म समस्थानिक हैं।"},{"q":"निम्न में से कौन-सा कथन सही है? (समस्थानिक)","o":["समभारिकों का परमाणु क्रमांक समान होता है","समस्थानिकों की द्रव्यमान संख्या भिन्न होती है","समभारिकों में न्यूक्लिऑनों की संख्या भिन्न होती है","समस्थानिकों का परमाणु क्रमांक भिन्न होता है"],"a":1,"f":"समस्थानिक एक ही तत्व के परमाणु होते हैं जिनका परमाणु क्रमांक समान परंतु द्रव्यमान संख्या भिन्न होती है; समभारिकों की द्रव्यमान संख्या समान होती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परमाणु का अधिकांश द्रव्यमान नाभिक में होता है। कथन II: नाभिक में प्रोटॉन और न्यूट्रॉन होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल II","I और II दोनों","केवल I","न तो I नहीं II"],"a":1,"f":"नाभिक में प्रोटॉन और न्यूट्रॉन कसे होते हैं, इसीलिए परमाणु का अधिकांश द्रव्यमान नाभिक में केंद्रित रहता है।"},{"q":"यदि किसी परमाणु में इलेक्ट्रॉनों की संख्या प्रोटॉनों से अधिक हो जाए तो परमाणु पर कुल आवेश कैसा होगा?","o":["शून्य","ऋणात्मक","निर्धारित नहीं","धनात्मक"],"a":1,"f":"प्रोटॉन धनात्मक और इलेक्ट्रॉन ऋणात्मक होते हैं; इलेक्ट्रॉन अधिक होने पर कुल आवेश ऋणात्मक हो जाएगा।"},{"q":"निम्नलिखित में से किसकी खोज सबसे बाद में हुई?","o":["न्यूट्रॉन","इलेक्ट्रॉन","नाभिक","प्रोटॉन"],"a":0,"f":"इलेक्ट्रॉन 1897 में, नाभिक 1911 में, प्रोटॉन रदरफोर्ड द्वारा उसके बाद और न्यूट्रॉन 1932 में खोजा गया; अतः न्यूट्रॉन की खोज सबसे बाद में हुई।"},{"q":"परमाणु मॉडलों के विकास का सही क्रम कौन-सा है?","o":["बोर → रदरफोर्ड → थॉमसन → डाल्टन","डाल्टन → थॉमसन → रदरफोर्ड → बोर","रदरफोर्ड → डाल्टन → थॉमसन → बोर","थॉमसन → डाल्टन → बोर → रदरफोर्ड"],"a":1,"f":"परमाणु मॉडलों का क्रम डाल्टन (1808) → थॉमसन (1897 के बाद) → रदरफोर्ड (1911) → बोर (1913) है; इसके बाद क्वांटम यांत्रिक मॉडल आया।"},{"q":"वैज्ञानिकों ने परमाणु मॉडलों को बार-बार क्यों बदला?","o":["क्योंकि वैज्ञानिक एक-दूसरे से सहमत नहीं थे","क्योंकि पुराने मॉडल बहुत सरल थे","क्योंकि परमाणु का आकार बदलता रहता है","नए प्रयोगों और नए प्रमाणों के आधार पर पुराने मॉडल अपर्याप्त सिद्ध हुए"],"a":3,"f":"जैसे-जैसे नए प्रयोग किए गए और नए प्रमाण सामने आए, पुराने मॉडल अपर्याप्त सिद्ध हुए और उन्हें बदला तथा सुधारा गया; यही विज्ञान की आगे बढ़ने की प्रक्रिया है।"},{"q":"अभिकथन (A): न्यूट्रॉन की खोज ने परमाणु के द्रव्यमान की पहेली सुलझाई। कारण (R): न्यूट्रॉन का द्रव्यमान लगभग प्रोटॉन के बराबर है परंतु उस पर कोई आवेश नहीं होता। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A गलत है, परंतु R सही है"],"a":0,"f":"हीलियम का द्रव्यमान हाइड्रोजन का चार गुना होने की पहेली न्यूट्रॉन की खोज से सुलझी, क्योंकि न्यूट्रॉन द्रव्यमान जोड़ते हैं परंतु आवेश नहीं बदलते।"},{"q":"अभिकथन (A): बोर का मॉडल रदरफोर्ड के मॉडल से बेहतर था। कारण (R): बोर ने स्थिर अवस्थाओं की अवधारणा देकर परमाणु के स्थायित्व की व्याख्या की। सही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A गलत है, परंतु R सही है"],"a":2,"f":"रदरफोर्ड का मॉडल स्थायित्व की व्याख्या नहीं कर सका, जबकि बोर ने स्थिर अवस्थाओं की अवधारणा से यह व्याख्या की; इसीलिए बोर का मॉडल बेहतर था।"},{"q":"किसी परमाणु में 17 प्रोटॉन और 18 न्यूट्रॉन हैं। उसका परमाणु क्रमांक, द्रव्यमान संख्या और इलेक्ट्रॉनों की संख्या क्रमशः कितनी होगी?","o":["17, 18, 17","35, 17, 18","17, 35, 17","18, 35, 17"],"a":2,"f":"परमाणु क्रमांक = प्रोटॉन = 17; द्रव्यमान संख्या = 17 + 18 = 35; उदासीन परमाणु में इलेक्ट्रॉन = प्रोटॉन = 17।"},{"q":"किसी तत्व के परमाणु में 19 प्रोटॉन और 20 न्यूट्रॉन हैं। उसका इलेक्ट्रॉनिक विन्यास क्या होगा?","o":["2, 9, 8","2, 8, 8, 1","2, 8, 9","2, 8, 8"],"a":1,"f":"19 इलेक्ट्रॉन K में 2, L में 8, M में 8 और N में 1 के रूप में भरते हैं; अतः विन्यास 2, 8, 8, 1 है (यह पोटैशियम है)।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परमाणु क्रमांक और द्रव्यमान संख्या दोनों समान होने पर वे परमाणु एक ही तत्व के होते हैं। कथन II: केवल परमाणु क्रमांक समान होने पर भी वे एक ही तत्व के परमाणु होते हैं। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल I","I और II दोनों","केवल II"],"a":3,"f":"तत्व की पहचान परमाणु क्रमांक से होती है; इसलिए केवल परमाणु क्रमांक समान होना ही पर्याप्त है, चाहे द्रव्यमान संख्या भिन्न हो (समस्थानिक)।"},{"q":"किसी परमाणु का द्रव्यमान संख्या 24 और इलेक्ट्रॉनों की संख्या 12 है। उसके न्यूट्रॉनों की संख्या कितनी है?","o":["0","12","36","24"],"a":1,"f":"इलेक्ट्रॉन 12 हैं, इसलिए प्रोटॉन भी 12; न्यूट्रॉन = 24 − 12 = 12 (यह मैग्नीशियम है)।"},{"q":"निम्नलिखित में से किस परमाणु में न्यूट्रॉनों की संख्या सबसे अधिक है?","o":["⁴⁰₂₀Ca","²³₁₁Na","¹²₆C","¹⁶₈O"],"a":0,"f":"कैल्सियम में न्यूट्रॉन = 40 − 20 = 20; कार्बन में 6, ऑक्सीजन में 8 और सोडियम में 12 न्यूट्रॉन होते हैं।"},{"q":"किसी तत्व के परमाणु का द्रव्यमान संख्या 39 और न्यूट्रॉनों की संख्या 20 है। उसका इलेक्ट्रॉनिक विन्यास क्या होगा?","o":["2, 8, 8","2, 9, 8","2, 8, 9","2, 8, 8, 1"],"a":3,"f":"प्रोटॉन = 39 − 20 = 19, इसलिए इलेक्ट्रॉन भी 19; विन्यास 2, 8, 8, 1 है और तत्व पोटैशियम है।"},{"q":"किसी तत्व का प्रतीक K है। उसका लैटिन नाम क्या है?","o":["कैलियम (Kalium)","कुपरम (Cuprum)","ऑरम (Aurum)","प्लंबम (Plumbum)"],"a":0,"f":"पोटैशियम का प्रतीक K उसके लैटिन नाम कैलियम से आया है; कुपरम से Cu, प्लंबम से Pb और ऑरम से Au बनता है।"},{"q":"निम्नलिखित में से कौन-सा तत्व अपने लैटिन नाम के कारण भिन्न प्रतीक रखता है?","o":["क्लोरीन (Cl)","कैल्सियम (Ca)","कार्बन (C)","तांबा (Cu)"],"a":3,"f":"तांबे का प्रतीक Cu उसके लैटिन नाम cuprum से बना है, जबकि कैल्सियम, कार्बन और क्लोरीन के प्रतीक उनके अंग्रेजी नामों से बने हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: किसी तत्व के सभी परमाणुओं में प्रोटॉनों की संख्या समान होती है। कथन II: किसी तत्व के सभी परमाणुओं में न्यूट्रॉनों की संख्या भी सदैव समान होती है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","केवल I","I और II दोनों"],"a":2,"f":"प्रोटॉनों की संख्या सभी परमाणुओं में समान होती है, परंतु न्यूट्रॉनों की संख्या भिन्न हो सकती है; ऐसे परमाणु समस्थानिक कहलाते हैं।"},{"q":"निम्नलिखित में से कौन परमाणु के स्थायित्व का कारण बताता है?","o":["बोर का स्थिर अवस्थाओं का विचार","थॉमसन का प्लम पुडिंग मॉडल","रदरफोर्ड का ग्रहीय मॉडल","डाल्टन का अविभाज्य परमाणु"],"a":0,"f":"बोर ने स्थिर अवस्थाओं की अवधारणा दी, जिसमें निश्चित कोश में घूमते इलेक्ट्रॉन की ऊर्जा स्थिर रहती है; इससे परमाणु के स्थायित्व की व्याख्या हुई।"},{"q":"निम्नलिखित में से कौन-सा कथन रदरफोर्ड के मॉडल के पक्ष में नहीं है?","o":["परमाणु का अधिकांश भाग रिक्त होना","त्वरित इलेक्ट्रॉन के ऊर्जा खोने और नाभिक में गिरने की समस्या","इलेक्ट्रॉनों का नाभिक के चारों ओर घूमना","नाभिक का धनात्मक होना"],"a":1,"f":"रदरफोर्ड का मॉडल यह नहीं बता सका कि त्वरित इलेक्ट्रॉन ऊर्जा खोकर नाभिक में क्यों नहीं गिरता; यही उसकी सीमा थी।"},{"q":"किसी परमाणु में 20 प्रोटॉन, 20 न्यूट्रॉन और 20 इलेक्ट्रॉन हैं। उसका परमाणु क्रमांक और द्रव्यमान संख्या क्रमशः कितनी है?","o":["20 और 20","40 और 20","40 और 40","20 और 40"],"a":3,"f":"परमाणु क्रमांक = प्रोटॉन = 20; द्रव्यमान संख्या = 20 + 20 = 40; यह कैल्सियम है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अष्टक पूर्ण होने पर परमाणु स्थिर हो जाता है। कथन II: अपूर्ण संयोजी कोश वाले परमाणु प्रायः अधिक अभिक्रियाशील होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल II","केवल I","I और II दोनों","न तो I नहीं II"],"a":2,"f":"अष्टक पूर्ण होने पर तत्व अधिक स्थिर और प्रायः कम अभिक्रियाशील होते हैं, जबकि अपूर्ण संयोजी कोश वाले परमाणु अधिक अभिक्रियाशील होते हैं।"},{"q":"निम्न में से किस तत्व की संयोजकता 1 है?","o":["सिलिकॉन","एल्युमिनियम","सोडियम","मैग्नीशियम"],"a":2,"f":"सोडियम (2, 8, 1) एक इलेक्ट्रॉन त्यागकर अष्टक प्राप्त करता है, इसलिए उसकी संयोजकता 1 है; मैग्नीशियम की 2, एल्युमिनियम की 3 और सिलिकॉन की 4 है।"},{"q":"किसी तत्व के परमाणु का विन्यास 2, 8, 6 है। उसकी संयोजकता कितनी होगी?","o":["6","4","8","2"],"a":3,"f":"संयोजी कोश में 6 इलेक्ट्रॉन हैं, इसलिए परमाणु दो इलेक्ट्रॉन ग्रहण करके अष्टक पूरा करेगा और उसकी संयोजकता 2 होगी (यह सल्फर है)।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) ¹⁴₆C (B) ²³⁵₉₂U (C) ¹³¹₅₃I; स्तंभ-II: (i) गॉयटर तथा थायरॉइड कैंसर का उपचार (ii) जीवाश्मों की आयु निर्धारण (iii) परमाणु रिएक्टर में ईंधन। सही उत्तर चुनिए —","o":["A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)","A-(iii), B-(i), C-(ii)","A-(ii), B-(iii), C-(i)"],"a":3,"f":"कार्बन-14 जीवाश्मों की आयु निर्धारण में, यूरेनियम-235 रिएक्टर ईंधन के रूप में और आयोडीन-131 गॉयटर तथा थायरॉइड कैंसर के उपचार में प्रयोग होता है।"},{"q":"निम्न में से कौन-सा कथन सही नहीं है? (समस्थानिकों के गुण)","o":["समस्थानिकों के भौतिक गुण भी समान होते हैं","न्यूट्रॉन का कोई आवेश नहीं होता","समस्थानिकों के रासायनिक गुण समान होते हैं","समभारिकों की द्रव्यमान संख्या समान होती है"],"a":0,"f":"समस्थानिकों के रासायनिक गुण समान होते हैं परंतु भौतिक गुण, जैसे क्वथनांक और गलनांक, भिन्न हो सकते हैं।"},{"q":"किसी तत्व के परमाणु का द्रव्यमान संख्या 31 तथा न्यूट्रॉनों की संख्या 16 है। उसका प्रतीक क्या होगा?","o":["Si","P","Cl","S"],"a":1,"f":"प्रोटॉन = 31 − 16 = 15, परमाणु क्रमांक 15 वाला तत्व फॉस्फोरस है जिसका प्रतीक P है।"},{"q":"यदि किसी तत्व के परमाणु में 16 प्रोटॉन और 16 न्यूट्रॉन हैं, तो उसका इलेक्ट्रॉनिक विन्यास क्या होगा?","o":["2, 8, 5","2, 8, 8","2, 6, 8","2, 8, 6"],"a":3,"f":"16 इलेक्ट्रॉन K में 2, L में 8 और M में 6 के रूप में भरते हैं; अतः विन्यास 2, 8, 6 है (यह सल्फर है)।"},{"q":"अभिकथन (A): परमाणु विद्युत रूप से उदासीन होते हैं। कारण (R): परमाणु में प्रोटॉनों और इलेक्ट्रॉनों की संख्या बराबर होती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"प्रोटॉनों का कुल धनात्मक आवेश और इलेक्ट्रॉनों का कुल ऋणात्मक आवेश बराबर होने से परमाणु उदासीन रहता है; अतः R, A की सही व्याख्या है।"},{"q":"निम्न में से किस परमाणु में प्रोटॉन और न्यूट्रॉनों की संख्या समान नहीं है?","o":["¹²₆C","⁴₀₂₀Ca","¹⁶₈O","²³₁₁Na"],"a":3,"f":"सोडियम में 11 प्रोटॉन परंतु 12 न्यूट्रॉन हैं; कार्बन (6-6), ऑक्सीजन (8-8) और कैल्सियम (20-20) में प्रोटॉन तथा न्यूट्रॉन बराबर हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: भारी परमाणुओं के नाभिक में प्रोटॉनों की तुलना में अधिक न्यूट्रॉन होते हैं। कथन II: अधिक न्यूट्रॉन प्रोटॉनों के बीच प्रतिकर्षण कम करने में सहायक होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","I और II दोनों","केवल II","न तो I नहीं II"],"a":1,"f":"जैसे-जैसे परमाणु भारी होते हैं, नाभिक में न्यूट्रॉन प्रोटॉनों से अधिक हो जाते हैं; ये न्यूट्रॉन प्रोटॉनों के बीच प्रतिकर्षण कम करके नाभिक को बाँधे रखते हैं।"},{"q":"निम्नलिखित में से कौन-सा कथन परमाणु के आकार के बारे में सही है?","o":["परमाणु का व्यास लगभग 10⁻¹⁵ m होता है","परमाणु नग्न आँख से दिखाई देता है","परमाणु का व्यास 1 mm होता है","परमाणु का व्यास लगभग 10⁻¹⁰ m होता है"],"a":3,"f":"परमाणु का व्यास लगभग 10⁻¹⁰ m और नाभिक का व्यास लगभग 10⁻¹⁵ m होता है; परमाणु नग्न आँख से नहीं दिखाई देते।"},{"q":"निम्न में से किस तत्व का नाम और प्रतीक सुमेलित नहीं है?","o":["सिल्वर — Si","सोडियम — Na","सिलिकॉन — Si","सल्फर — S"],"a":0,"f":"सिल्वर का प्रतीक Ag (argentum) है, जबकि Si सिलिकॉन का प्रतीक है; सल्फर S और सोडियम Na सही हैं।"},{"q":"किसी तत्व के परमाणु में 6 प्रोटॉन और 8 न्यूट्रॉन हैं। उसका द्रव्यमान संख्या और इलेक्ट्रॉनों की संख्या क्रमशः कितनी होगी?","o":["8 और 6","14 और 8","14 और 6","6 और 14"],"a":2,"f":"द्रव्यमान संख्या = 6 + 8 = 14; उदासीन परमाणु में इलेक्ट्रॉन = प्रोटॉन = 6; यह कार्बन-14 समस्थानिक है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: थॉमसन का मॉडल परमाणु के स्थायित्व की व्याख्या कर सका। कथन II: थॉमसन ने इलेक्ट्रॉन की खोज की थी। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","न तो I नहीं II","केवल I","केवल II"],"a":3,"f":"थॉमसन ने इलेक्ट्रॉन की खोज की, परंतु उनका मॉडल परमाणु के स्थायित्व की व्याख्या नहीं कर सका; अतः केवल कथन II सही है।"},{"q":"निम्न में से किसे परमाणु का सर्वाधिक आधुनिक मॉडल माना जाता है?","o":["रदरफोर्ड मॉडल","बोर मॉडल","क्वांटम यांत्रिक मॉडल","थॉमसन मॉडल"],"a":2,"f":"परमाणु मॉडलों के क्रम में डाल्टन, थॉमसन, रदरफोर्ड और बोर के बाद क्वांटम यांत्रिक मॉडल आया, जिसमें इलेक्ट्रॉनों को नाभिक के चारों ओर इलेक्ट्रॉन बादल के रूप में समझा जाता है।"},{"q":"किसी परमाणु के बाहरी कोश में एक इलेक्ट्रॉन है और उसका परमाणु क्रमांक 19 है। वह तत्व कौन-सा है?","o":["आर्गन","कैल्सियम","पोटैशियम","सोडियम"],"a":2,"f":"19 इलेक्ट्रॉनों का विन्यास 2, 8, 8, 1 है और बाहरी कोश में एक इलेक्ट्रॉन है; परमाणु क्रमांक 19 वाला तत्व पोटैशियम है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

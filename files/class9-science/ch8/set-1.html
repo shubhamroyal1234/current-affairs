@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · परमाणु के भीतर · सेट 1</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — परमाणु की अवधारणा, कैथोड किरणें और थॉमसन-रदरफोर्ड मॉडल</div>
+  <h2 class="title">अध्याय 8 · एक यात्रा— परमाणु के भीतर</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 1 · भाग 1 — परमाणु की अवधारणा, कैथोड किरणें और थॉमसन-रदरफोर्ड मॉडल</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — परमाणु की अवधारणा, कैथोड किरणें और थॉमसन-रदरफोर्ड मॉडल</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: आचार्य कणाद ने द्रव्य को बार-बार विभाजित करने पर प्राप्त अविभाज्य कणों को परमाणु कहा। कथन II: उनके ये विचार वैशेषिक सूत्रों में दर्ज हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","I और II दोनों","केवल II","न तो I नहीं II"],"a":1,"f":"आचार्य कणाद ने कहा कि द्रव्य को बार-बार विभाजित करने पर सबसे छोटे अविभाज्य कण मिलते हैं जिन्हें परमाणु कहते हैं; ये विचार वैशेषिक सूत्रों में संग्रहित हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परमाणु की अवधारणा प्रारंभ में प्रयोगों पर आधारित थी। कथन II: यूनानी दार्शनिक ल्यूसिपस और डेमोक्रिटस ने अविभाज्य कणों को एटोमोस कहा। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","न तो I नहीं II","I और II दोनों"],"a":1,"f":"परमाणु की अवधारणा एक कल्पित विचार के रूप में उत्पन्न हुई थी, प्रयोगों से नहीं; एटोमोस नाम ल्यूसिपस और डेमोक्रिटस ने दिया, जिसका अर्थ अविभाज्य है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जॉन डाल्टन ने 1808 में अपना परमाणु सिद्धांत प्रस्तुत किया। कथन II: उनका सिद्धांत उस समय के वैज्ञानिक प्रयोगों पर आधारित था। कौन-सा/से कथन सही है/हैं?","o":["केवल I","न तो I नहीं II","I और II दोनों","केवल II"],"a":2,"f":"डाल्टन ने 1808 में परमाणु सिद्धांत दिया, जो उस समय के वैज्ञानिक प्रयोगों पर आधारित था और पदार्थ की संरचना का पहला वैज्ञानिक विवरण था।"},{"q":"डाल्टन के परमाणु सिद्धांत के अनुसार निम्नलिखित कथनों पर विचार कीजिए — कथन I: सभी पदार्थ अविभाज्य कणों से बने हैं जिन्हें परमाणु कहते हैं। कथन II: परमाणुओं को और छोटे भागों में तोड़ा जा सकता है। कौन-सा/से कथन सही है/हैं?","o":["केवल II","केवल I","न तो I नहीं II","I और II दोनों"],"a":1,"f":"डाल्टन के अनुसार परमाणु पदार्थ के मूलभूत निर्माण खंड हैं जिन्हें छोटे भागों में नहीं तोड़ा जा सकता; अतः कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: 19वीं सदी के अंत तक परमाणुओं को पदार्थ की सबसे छोटी अविभाज्य इकाई माना जाता था। कथन II: रेडियोऐक्टिवता की खोज से सिद्ध हुआ कि परमाणु अविभाज्य नहीं हैं। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल II","न तो I नहीं II","केवल I"],"a":0,"f":"19वीं सदी के अंत तक परमाणु को अविभाज्य माना जाता था, परंतु कुछ तत्वों द्वारा अदृश्य ऊर्जा और कण (विकिरण) उत्सर्जित करने की खोज ने दिखाया कि परमाणु छोटे कणों से बने हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जे. जे. थॉमसन ने 1897 में निम्न दाब पर गैसों से विद्युत धारा के चालन का अध्ययन किया। कथन II: कैथोड किरणें ऋणात्मक इलेक्ट्रोड से धनात्मक इलेक्ट्रोड की ओर चलती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","न तो I नहीं II","I और II दोनों"],"a":3,"f":"थॉमसन ने अत्यंत कम दाब पर गैसों में विद्युत धारा के चालन का अध्ययन किया और देखा कि किरणें कैथोड (ऋणात्मक इलेक्ट्रोड) से एनोड (धनात्मक इलेक्ट्रोड) की ओर चलती हैं।"},{"q":"कैथोड किरणों के बारे में निम्नलिखित कथनों पर विचार कीजिए — कथन I: ये ऋणात्मक आवेशित कणों की धारा हैं। कथन II: इन कणों का द्रव्यमान परमाणु के द्रव्यमान से बहुत कम है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","केवल I","I और II दोनों"],"a":3,"f":"विद्युत और चुंबकीय क्षेत्रों में अध्ययन से थॉमसन ने निष्कर्ष निकाला कि कैथोड किरणें ऋणात्मक आवेशित कणों की धारा हैं, जिनका द्रव्यमान परमाणु से बहुत कम है; इन्हीं कणों को इलेक्ट्रॉन कहा गया।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कैथोड किरणों की प्रकृति कैथोड के पदार्थ पर निर्भर करती है। कथन II: कैथोड किरणों की प्रकृति गैस के प्रकार पर निर्भर नहीं करती। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल I","केवल II"],"a":3,"f":"पाया गया कि कैथोड किरणों की प्रकृति न तो कैथोड के पदार्थ पर और न ही ट्यूब में भरी गैस पर निर्भर करती है; इससे सिद्ध हुआ कि इलेक्ट्रॉन सभी परमाणुओं का मूलभूत घटक हैं।"},{"q":"इलेक्ट्रॉन के आवेश के बारे में कौन-सा कथन सही है?","o":["इलेक्ट्रॉन का आवेश +1.602 × 10⁻¹⁹ C होता है","इलेक्ट्रॉन निरावेशित होता है","इलेक्ट्रॉन का आवेश −1.602 × 10⁻¹⁹ C होता है और परंपरा से उसे −1 माना जाता है","इलेक्ट्रॉन का आवेश परमाणु के प्रकार पर बदलता है"],"a":2,"f":"इलेक्ट्रॉन का आवेश −1.602 × 10⁻¹⁹ कूलॉम होता है, परंतु सुविधा और परंपरा के कारण उसे −1 मान लिया जाता है।"},{"q":"थॉमसन के परमाणु मॉडल के बारे में निम्नलिखित कथनों पर विचार कीजिए — कथन I: परमाणु धनात्मक आवेश का गोला है जिसमें इलेक्ट्रॉन वितरित रहते हैं। कथन II: इस मॉडल को प्लम पुडिंग मॉडल कहा जाता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल II","केवल I"],"a":1,"f":"थॉमसन ने परमाणु को धनात्मक आवेश का गोला माना जिसमें इलेक्ट्रॉन वितरित हैं; इस मॉडल की तुलना प्लम वाले पुडिंग से की गई, इसलिए इसे प्लम पुडिंग मॉडल कहते हैं।"},{"q":"थॉमसन के मॉडल में तरबूज की उपमा दी गई। इसमें लाल गूदा और बीज क्रमशः क्या दर्शाते हैं?","o":["दोनों निरावेशित कण","लाल गूदा इलेक्ट्रॉन तथा बीज धनात्मक आवेश","लाल गूदा नाभिक तथा बीज प्रोटॉन","लाल गूदा धनात्मक आवेशित पदार्थ तथा बीज इलेक्ट्रॉन"],"a":3,"f":"तरबूज की उपमा में लाल गूदा धनात्मक आवेशित पदार्थ को और बीज परमाणु में वितरित इलेक्ट्रॉनों को दर्शाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परमाणु किसी रंग को नहीं दर्शाते। कथन II: आरेखों में दिखाए गए रंग केवल उदाहरण के लिए हैं। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल I","केवल II","I और II दोनों"],"a":3,"f":"पाठ्यपुस्तक में स्पष्ट किया गया है कि परमाणु कोई रंग नहीं दर्शाते; आरेखों में रंग केवल समझाने के लिए हैं।"},{"q":"स्वर्ण पत्र प्रयोग (gold foil experiment) के बारे में निम्नलिखित कथनों पर विचार कीजिए — कथन I: यह प्रयोग 1911 में गीगर और मार्सडेन ने रदरफोर्ड के मार्गदर्शन में किया। कथन II: इसमें अल्फा कणों की पतली किरणपुंज स्वर्ण की अत्यंत पतली पन्नी पर डाली गई। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल I","केवल II"],"a":1,"f":"यह प्रयोग 1911 में गीगर और मार्सडेन ने अर्नेस्ट रदरफोर्ड के अधीन किया, जिसमें अल्फा कणों की संकरी किरणपुंज स्वर्ण की अत्यंत पतली पन्नी पर डाली गई।"},{"q":"अल्फा कणों के बारे में निम्नलिखित कथनों पर विचार कीजिए — कथन I: अल्फा कण धनात्मक आवेशित कण होते हैं। कथन II: अल्फा कण हीलियम परमाणु के नाभिक होते हैं जिनमें दो प्रोटॉन और दो न्यूट्रॉन होते हैं। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","केवल I","I और II दोनों"],"a":3,"f":"अल्फा कण कुछ रेडियोऐक्टिव तत्वों से उत्सर्जित अत्यंत छोटे धनात्मक आवेशित कण हैं; ये वास्तव में हीलियम परमाणु का नाभिक होते हैं जिसमें दो प्रोटॉन और दो न्यूट्रॉन होते हैं।"},{"q":"स्वर्ण पत्र प्रयोग में थॉमसन के मॉडल के आधार पर क्या अपेक्षा की गई थी?","o":["अल्फा कण बिना विक्षेपण के सीधे निकल जाएँगे या केवल थोड़ा विचलित होंगे","सभी अल्फा कण वापस लौट आएँगे","सभी अल्फा कण बड़े कोण पर विचलित होंगे","अल्फा कण पन्नी में अवशोषित हो जाएँगे"],"a":0,"f":"थॉमसन के मॉडल में धनात्मक आवेश पूरे परमाणु में समान रूप से फैला था, इसलिए अपेक्षा थी कि अल्फा कण सीधे निकल जाएँगे अथवा केवल थोड़ा विचलित होंगे।"},{"q":"स्वर्ण पत्र प्रयोग में वास्तव में क्या देखा गया?","o":["सभी कण वापस लौटे","कोई भी कण पन्नी से आगे नहीं गया","सभी कण बिना विक्षेपण के निकले","अधिकांश कण बिना विक्षेपण के निकले, कुछ तीव्रता से विचलित हुए और कुछ वापस लौटे"],"a":3,"f":"आश्चर्यजनक रूप से अधिकांश अल्फा कण बिना विक्षेपण के निकल गए, कुछ तीव्रता से विचलित हुए और कुछ वापस भी लौट आए; सीधे पथ से इस विचलन को प्रकीर्णन (scattering) कहते हैं।"},{"q":"स्वर्ण पत्र प्रयोग को और किस नाम से जाना जाता है?","o":["नाभिकीय विखंडन प्रयोग","अल्फा किरण प्रकीर्णन प्रयोग","कैथोड किरण प्रयोग","विद्युत चालन प्रयोग"],"a":1,"f":"सीधे पथ से अल्फा कणों के विचलन को प्रकीर्णन कहते हैं, इसीलिए इस प्रयोग को अल्फा किरण प्रकीर्णन प्रयोग भी कहा जाता है।"},{"q":"रदरफोर्ड ने स्वर्ण पत्र प्रयोग से क्या निष्कर्ष निकाला?","o":["परमाणु का धनात्मक आवेश पूरे परमाणु में नहीं बल्कि अत्यंत छोटे क्षेत्र नाभिक में केंद्रित है","इलेक्ट्रॉन नाभिक के भीतर रहते हैं","धनात्मक आवेश पूरे परमाणु में समान रूप से फैला है","परमाणु में कोई धनात्मक आवेश नहीं है"],"a":0,"f":"रदरफोर्ड ने निष्कर्ष निकाला कि परमाणु का धनात्मक आवेश समान रूप से वितरित नहीं है, बल्कि नाभिक नामक अत्यंत छोटे क्षेत्र में केंद्रित है।"},{"q":"रदरफोर्ड के मॉडल के बारे में निम्नलिखित कथनों पर विचार कीजिए — कथन I: परमाणु का अधिकांश भाग रिक्त स्थान है। कथन II: नाभिक सघन है और उसमें समस्त धनात्मक आवेश तथा अधिकांश द्रव्यमान है। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल I","न तो I नहीं II","केवल II"],"a":0,"f":"रदरफोर्ड ने कहा कि अधिकांश अल्फा कण बिना विक्षेपण के निकले, इसलिए परमाणु का अधिकांश भाग रिक्त है; नाभिक सघन है और उसमें सारा धनात्मक आवेश तथा अधिकांश द्रव्यमान है।"},{"q":"रदरफोर्ड के मॉडल को किस नाम से जाना जाता है?","o":["क्वांटम यांत्रिक मॉडल","ग्रहीय मॉडल (planetary model)","तरबूज मॉडल","प्लम पुडिंग मॉडल"],"a":1,"f":"रदरफोर्ड ने कहा कि इलेक्ट्रॉन नाभिक के चारों ओर उसी प्रकार परिक्रमा करते हैं जैसे ग्रह सूर्य के चारों ओर, इसलिए इसे ग्रहीय मॉडल कहते हैं।"},{"q":"रदरफोर्ड के अनुसार परमाणु का व्यास लगभग 10⁻¹⁰ m तथा नाभिक का व्यास लगभग कितना है?","o":["10⁻⁵ m","10⁻¹⁵ m","10⁻²⁰ m","10⁻¹⁰ m"],"a":1,"f":"परमाणु का व्यास लगभग 10⁻¹⁰ m तथा नाभिक का व्यास लगभग 10⁻¹⁵ m होता है, अर्थात नाभिक परमाणु से लगभग 10⁵ गुना छोटा है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: नाभिक परमाणु से लगभग एक लाख गुना छोटा होता है। कथन II: यदि परमाणु क्रिकेट मैदान के आकार का हो तो नाभिक उसके केंद्र में काली मिर्च के दाने जितना होगा। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल I","केवल II","I और II दोनों"],"a":3,"f":"रदरफोर्ड ने पाया कि नाभिक परमाणु से लगभग 10⁵ (एक लाख) गुना छोटा है; पाठ्यपुस्तक में यह उपमा दी गई है कि क्रिकेट मैदान के आकार के परमाणु में नाभिक काली मिर्च के दाने जितना होगा।"},{"q":"रदरफोर्ड के मॉडल की मुख्य कमी क्या थी?","o":["यह इलेक्ट्रॉन के आवेश की व्याख्या नहीं कर सका","यह परमाणु की स्थायित्व (stability) की व्याख्या नहीं कर सका","यह परमाणु के रिक्त स्थान को सिद्ध नहीं कर सका","यह नाभिक के अस्तित्व को सिद्ध नहीं कर सका"],"a":1,"f":"रदरफोर्ड का मॉडल यह नहीं बता सका कि परमाणु स्थायी क्यों रहते हैं; घूमता हुआ ऋणात्मक इलेक्ट्रॉन ऊर्जा खोकर सर्पिल पथ से नाभिक में गिर जाना चाहिए था।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: वृत्तीय पथ पर चलता कण दिशा बदलने के कारण त्वरित होता है। कथन II: त्वरित ऋणात्मक इलेक्ट्रॉन ऊर्जा खोकर नाभिक में गिर सकता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I नहीं II"],"a":2,"f":"वृत्तीय गति में दिशा लगातार बदलती है, इसलिए कण त्वरित होता है; ऐसे इलेक्ट्रॉन के ऊर्जा खोने पर उसके सर्पिल पथ से नाभिक में गिरने की समस्या रदरफोर्ड के मॉडल की कमी थी।"},{"q":"प्रोटॉन के बारे में निम्नलिखित कथनों पर विचार कीजिए — कथन I: प्रोटॉन की खोज और नामकरण रदरफोर्ड ने किया। कथन II: प्रोटॉन का आवेश इलेक्ट्रॉन के आवेश के बराबर तथा विपरीत होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल II","केवल I","I और II दोनों","न तो I नहीं II"],"a":2,"f":"रदरफोर्ड ने प्रोटॉन की खोज की और उसका नाम दिया; प्रोटॉन का आवेश इलेक्ट्रॉन के आवेश के बराबर परंतु विपरीत होता है और वे इलेक्ट्रॉनों से बहुत भारी होते हैं।"},{"q":"किसी उदासीन परमाणु के लिए कौन-सा कथन सही है?","o":["इलेक्ट्रॉनों की संख्या न्यूट्रॉनों के बराबर होती है","प्रोटॉनों की संख्या इलेक्ट्रॉनों की संख्या के बराबर होती है","प्रोटॉनों की संख्या न्यूट्रॉनों के बराबर होती है","प्रोटॉनों की संख्या शून्य होती है"],"a":1,"f":"परमाणु के विद्युत उदासीन होने के लिए प्रोटॉनों की संख्या इलेक्ट्रॉनों की संख्या के बराबर होनी चाहिए; जैसे हीलियम में 2 प्रोटॉन और 2 इलेक्ट्रॉन तथा सोडियम में 11 और 11।"},{"q":"परमाणु शब्द का अर्थ क्या है?","o":["अत्यंत भारी","अदृश्य","अविभाज्य","चुंबकीय"],"a":2,"f":"यूनानी भाषा में atomos का अर्थ अविभाज्य होता है; ल्यूसिपस और डेमोक्रिटस ने अविभाज्य कणों को यही नाम दिया।"},{"q":"कणाद के अनुसार दो परमाणुओं के समूह को क्या कहते हैं?","o":["अणु","त्र्यणुक (triad)","नाभिक","द्वयणुक (dyad)"],"a":3,"f":"कणाद के अनुसार परमाणुओं के संयोजन से द्वयणुक (दो परमाणुओं का समूह) और त्र्यणुक (तीन परमाणुओं का समूह) बनते हैं।"},{"q":"वैशेषिक सूत्रों में किस विचारक के परमाणु संबंधी विचार दर्ज हैं?","o":["जॉन डाल्टन","डेमोक्रिटस","आचार्य कणाद","जे. जे. थॉमसन"],"a":2,"f":"आचार्य कणाद के परमाणु संबंधी विचार संस्कृत ग्रंथ वैशेषिक सूत्रों में दर्ज हैं।"},{"q":"निम्नलिखित में से कौन सुमेलित नहीं है?","o":["थॉमसन — इलेक्ट्रॉन की खोज","रदरफोर्ड — न्यूट्रॉन की खोज","चैडविक — न्यूट्रॉन की खोज","डाल्टन — परमाणु सिद्धांत (1808)"],"a":1,"f":"न्यूट्रॉन की खोज 1932 में जेम्स चैडविक ने की; रदरफोर्ड ने नाभिक की खोज की और प्रोटॉन का नाम दिया।"},{"q":"निम्नलिखित में से कौन-सा कथन सही है?","o":["कैथोड किरणें निरावेशित होती हैं","कैथोड किरणें एनोड से कैथोड की ओर चलती हैं","कैथोड धनात्मक इलेक्ट्रोड होता है","कैथोड ऋणात्मक इलेक्ट्रोड होता है और कैथोड किरणें उससे एनोड की ओर चलती हैं"],"a":3,"f":"कैथोड ऋणात्मक इलेक्ट्रोड है और कैथोड किरणें उससे धनात्मक एनोड की ओर चलती हैं; ये ऋणात्मक आवेशित कणों की धारा हैं।"},{"q":"अभिकथन (A): थॉमसन का मॉडल स्वर्ण पत्र प्रयोग के परिणामों की व्याख्या नहीं कर सका। कारण (R): थॉमसन के मॉडल में धनात्मक आवेश पूरे परमाणु में समान रूप से फैला माना गया था। सही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":3,"f":"समान रूप से फैले धनात्मक आवेश वाले मॉडल से अल्फा कणों का बड़े कोण पर विचलन या वापस लौटना समझाया नहीं जा सकता, इसलिए R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): रदरफोर्ड ने निष्कर्ष निकाला कि परमाणु का लगभग समस्त द्रव्यमान नाभिक में केंद्रित है। कारण (R): थॉमसन के मॉडल में इलेक्ट्रॉन धनात्मक आवेश के गोले में धँसे होते हैं। सही विकल्प चुनिए —","o":["A गलत है, परंतु R सही है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":1,"f":"रदरफोर्ड का निष्कर्ष स्वर्ण पत्र प्रयोग के परिणामों से निकला था; थॉमसन के मॉडल का वर्णन इस निष्कर्ष का कारण नहीं है, इसलिए R व्याख्या नहीं है।"},{"q":"कथन I: परमाणु का अधिकांश भाग रिक्त स्थान होता है। कथन II: नाभिक परमाणु के केंद्र में अत्यंत छोटा और सघन होता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","I और II दोनों","केवल I"],"a":2,"f":"रदरफोर्ड के मॉडल के अनुसार परमाणु का अधिकांश भाग रिक्त है और उसके केंद्र में अत्यंत छोटा, सघन तथा धनात्मक आवेशित नाभिक है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) कणाद (B) डाल्टन (C) थॉमसन; स्तंभ-II: (i) इलेक्ट्रॉन की खोज (ii) परमाणु सिद्धांत (1808) (iii) परमाणु शब्द की अवधारणा। सही उत्तर चुनिए —","o":["A-(i), B-(ii), C-(iii)","A-(iii), B-(ii), C-(i)","A-(ii), B-(iii), C-(i)","A-(iii), B-(i), C-(ii)"],"a":1,"f":"कणाद ने परमाणु की अवधारणा दी, डाल्टन ने 1808 में परमाणु सिद्धांत दिया और थॉमसन ने इलेक्ट्रॉन की खोज की।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) अल्फा कण (B) नाभिक (C) ग्रहीय मॉडल; स्तंभ-II: (i) रदरफोर्ड का परमाणु मॉडल (ii) हीलियम नाभिक जिसमें दो प्रोटॉन और दो न्यूट्रॉन हैं (iii) परमाणु का सघन धनात्मक केंद्र। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)","A-(iii), B-(i), C-(ii)"],"a":0,"f":"अल्फा कण हीलियम नाभिक है, नाभिक परमाणु का सघन धनात्मक केंद्र है और ग्रहीय मॉडल रदरफोर्ड का परमाणु मॉडल है।"},{"q":"निम्न में से कौन-सा युग्म शेष तीन से भिन्न है?","o":["न्यूट्रॉन — शून्य आवेश","इलेक्ट्रॉन — ऋणात्मक आवेश","अल्फा कण — ऋणात्मक आवेश","प्रोटॉन — धनात्मक आवेश"],"a":2,"f":"अल्फा कण धनात्मक आवेशित होते हैं, ऋणात्मक नहीं; शेष तीनों युग्म सही हैं।"},{"q":"स्वर्ण पत्र प्रयोग में यदि अल्फा कणों के स्थान पर ऋणात्मक आवेशित कण प्रयोग किए जाते तो क्या होता?","o":["वे नाभिक की ओर आकर्षित होकर विचलित होते","वे नाभिक से प्रतिकर्षित होकर दूर हटते","वे बिना किसी प्रभाव के सीधे निकल जाते","वे पन्नी में विलीन हो जाते"],"a":0,"f":"नाभिक धनात्मक होता है, इसलिए ऋणात्मक कण नाभिक की ओर आकर्षित होकर विपरीत दिशा में विचलित होते; अल्फा कण धनात्मक होने के कारण प्रतिकर्षित होकर विचलित होते हैं।"},{"q":"निम्नलिखित में से किसने सिद्ध किया कि इलेक्ट्रॉन सभी परमाणुओं का मूलभूत घटक है?","o":["आइसोटोप की खोज","स्वर्ण पत्र प्रयोग","न्यूट्रॉन की खोज","कैथोड किरणों की प्रकृति का कैथोड के पदार्थ और गैस से स्वतंत्र होना"],"a":3,"f":"कैथोड किरणों की प्रकृति कैथोड के पदार्थ तथा गैस पर निर्भर नहीं थी, जिससे सिद्ध हुआ कि इलेक्ट्रॉन प्रत्येक तत्व के प्रत्येक परमाणु में उपस्थित मूलभूत घटक हैं।"},{"q":"रदरफोर्ड का मॉडल किस प्रश्न का उत्तर नहीं दे सका?","o":["नाभिक धनात्मक है या नहीं","नाभिक में द्रव्यमान केंद्रित है या नहीं","परमाणु में रिक्त स्थान है या नहीं","इलेक्ट्रॉन नाभिक में गिरे बिना परमाणु स्थायी कैसे रहता है"],"a":3,"f":"रदरफोर्ड का मॉडल परमाणु के स्थायित्व की व्याख्या नहीं कर सका, क्योंकि उसके अनुसार त्वरित इलेक्ट्रॉन ऊर्जा खोकर नाभिक में गिर जाना चाहिए था।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: थॉमसन को 1906 में भौतिकी का नोबेल पुरस्कार मिला। कथन II: थॉमसन कैवेंडिश प्रयोगशाला के प्रमुख थे और उन्होंने रदरफोर्ड को मार्गदर्शन दिया। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल II","केवल I"],"a":1,"f":"थॉमसन को गैसों की विद्युत चालकता पर शोध के लिए 1906 में भौतिकी का नोबेल पुरस्कार मिला; वे कैम्ब्रिज की कैवेंडिश प्रयोगशाला के प्रमुख थे और उन्होंने रदरफोर्ड सहित अनेक वैज्ञानिकों का मार्गदर्शन किया।"},{"q":"रदरफोर्ड को किस कारण ‘परमाणु भौतिकी का जनक’ कहा जाता है?","o":["उन्होंने परमाणु नाभिक की खोज की और रेडियोऐक्टिवता की व्याख्या की","उन्होंने इलेक्ट्रॉन की खोज की","उन्होंने न्यूट्रॉन की खोज की","उन्होंने परमाणु सिद्धांत दिया"],"a":0,"f":"रदरफोर्ड ने परमाणु नाभिक की खोज की तथा यह समझाया कि कुछ तत्व स्वतः कैसे विघटित होते हैं; इसी कार्य के लिए उन्हें 1908 का रसायन विज्ञान का नोबेल पुरस्कार मिला।"},{"q":"यदि परमाणु का व्यास 10⁻¹⁰ m और नाभिक का व्यास 10⁻¹⁵ m है, तो नाभिक परमाणु से कितने गुना छोटा है?","o":["10⁵ गुना","10⁻⁵ गुना","10² गुना","10¹⁰ गुना"],"a":0,"f":"10⁻¹⁰ ÷ 10⁻¹⁵ = 10⁵, अर्थात नाभिक परमाणु से लगभग एक लाख गुना छोटा है।"},{"q":"0.1 mm मोटी कागज की शीट बनाने के लिए लगभग कितने परमाणु (व्यास 10⁻¹⁰ m) चाहिए?","o":["10³","10⁶","10⁻⁶","10¹²"],"a":1,"f":"0.1 mm = 10⁻⁴ m; अतः 10⁻⁴ ÷ 10⁻¹⁰ = 10⁶, अर्थात लगभग दस लाख परमाणु एक के ऊपर एक रखने पड़ेंगे।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: स्वर्ण पत्र प्रयोग में अधिकांश अल्फा कण बिना विक्षेपण के निकले। कथन II: इससे सिद्ध हुआ कि परमाणु का अधिकांश भाग रिक्त है। कौन-सा/से कथन सही है/हैं?","o":["केवल II","केवल I","न तो I नहीं II","I और II दोनों"],"a":3,"f":"अधिकांश अल्फा कण बिना विक्षेपण के निकलने से ही रदरफोर्ड ने निष्कर्ष निकाला कि परमाणु का अधिकांश भाग रिक्त स्थान है।"},{"q":"यदि स्वर्ण पन्नी को अधिक मोटा बनाया जाए तो अल्फा कणों के विक्षेपण के बारे में क्या अपेक्षा की जा सकती है?","o":["अधिक कण नाभिक के निकट से गुजरेंगे, इसलिए बड़े कोण पर विचलन की संभावना बढ़ेगी","विक्षेपण पूरी तरह बंद हो जाएगा","कोई कण पन्नी पार नहीं करेगा","सभी कण बिना विक्षेपण के निकलेंगे"],"a":0,"f":"पन्नी मोटी होने पर अल्फा कणों के नाभिक के निकट से गुजरने की संभावना बढ़ती है, इसलिए बड़े कोण पर विचलन या वापस लौटने वाले कणों की संख्या बढ़ने की अपेक्षा होगी।"},{"q":"निम्न में से किसे परमाणु का सबसे पहला वैज्ञानिक विवरण माना जाता है?","o":["रदरफोर्ड का ग्रहीय मॉडल","डाल्टन का परमाणु सिद्धांत","थॉमसन का प्लम पुडिंग मॉडल","कणाद के परमाणु विचार"],"a":1,"f":"डाल्टन का परमाणु सिद्धांत पदार्थ की संरचना का पहला वैज्ञानिक विवरण था, जो प्रयोगों पर आधारित था; कणाद के विचार कल्पित अवधारणा थे।"},{"q":"कैथोड किरण नलिका (cathode ray tube) में कम दाब बनाए रखने के लिए किसका प्रयोग किया जाता है?","o":["संघनित्र","निर्वात पंप","उच्च वोल्टेज स्रोत","दाब पंप"],"a":1,"f":"कैथोड किरण नलिका में निर्वात पंप द्वारा अत्यंत कम दाब बनाया जाता है और उच्च वोल्टेज स्रोत द्वारा विद्युत क्षेत्र लगाया जाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अल्फा कणों का पूरा विक्षेपण नाभिक के धनात्मक आवेश के कारण होता है। कथन II: अल्फा कण और नाभिक दोनों धनात्मक होने के कारण वे एक-दूसरे को प्रतिकर्षित करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","I और II दोनों","न तो I नहीं II","केवल II"],"a":1,"f":"अल्फा कण और नाभिक दोनों धनात्मक आवेशित हैं, इसलिए नाभिक के निकट आने पर प्रतिकर्षण के कारण अल्फा कण विचलित होते हैं; यही प्रकीर्णन का कारण है।"},{"q":"निम्नलिखित में से कौन-सा कथन स्वर्ण पत्र प्रयोग के संबंध में सही नहीं है?","o":["इसने प्लम पुडिंग मॉडल को गलत सिद्ध किया","अधिकांश अल्फा कण बिना विक्षेपण के निकले","कुछ अल्फा कणों का बड़े कोण पर विचलन नाभिक की ओर संकेत करता है","इस प्रयोग से न्यूट्रॉन की उपस्थिति सिद्ध हुई"],"a":3,"f":"स्वर्ण पत्र प्रयोग से न्यूट्रॉन की उपस्थिति सिद्ध नहीं हुई; न्यूट्रॉन की खोज 1932 में चैडविक ने की। शेष तीनों कथन सही हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
