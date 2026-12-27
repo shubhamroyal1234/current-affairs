@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · कार्य और ऊर्जा · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — स्थितिज ऊर्जा, ऊर्जा संरक्षण और शक्ति</div>
+  <h2 class="title">अध्याय 7 · कार्य, ऊर्जा एवं सरल मशीनें</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — स्थितिज ऊर्जा, ऊर्जा संरक्षण और शक्ति</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — स्थितिज ऊर्जा, ऊर्जा संरक्षण और शक्ति</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: स्थितिज ऊर्जा किसी वस्तु की विकृति या निकाय में वस्तुओं की सापेक्ष स्थिति के कारण संचित होती है।\nकथन II: स्थितिज ऊर्जा का मात्रक न्यूटन है।","o":["I और II दोनों सही हैं","न तो I और न ही II सही है","केवल I सही है","केवल II सही है"],"a":2,"f":"स्थितिज ऊर्जा की परिभाषा सही है, पर उसका मात्रक जूल है, न्यूटन नहीं; इसलिए केवल कथन I सही है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: पृथ्वी की सतह के निकट h ऊँचाई पर m द्रव्यमान की वस्तु की स्थितिज ऊर्जा mgh होती है।\nकथन II: U = mgh सूत्र पृथ्वी से बहुत दूर की वस्तुओं के लिए भी ठीक उसी रूप में मान्य है।","o":["न तो I और न ही II सही है","I और II दोनों सही हैं","केवल II सही है","केवल I सही है"],"a":3,"f":"U = mgh केवल पृथ्वी की सतह के निकट मान्य है; दूर जाने पर g घटता है, इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: तानित रबर बैंड या मुड़े धनुष में उनकी विकृति के कारण ऊर्जा संचित रहती है।\nकथन II: छोड़ने पर यह संचित ऊर्जा वस्तु की गतिज ऊर्जा में बदल जाती है।","o":["केवल I सही है","न तो I और न ही II सही है","I और II दोनों सही हैं","केवल II सही है"],"a":2,"f":"विकृति से संचित स्थितिज ऊर्जा छोड़ने पर गोटी, गेंद या तीर की गतिज ऊर्जा बन जाती है; दोनों कथन सही हैं।"},{"q":"स्थितिज ऊर्जा का सूत्र कौन-सा है?","o":["U = Pt","U = ½mv²","U = mgh","U = Fs"],"a":2,"f":"पृथ्वी की सतह के निकट h ऊँचाई पर स्थितिज ऊर्जा U = mgh होती है।"},{"q":"किसी वस्तु की स्थितिज ऊर्जा किस पर निर्भर करती है?","o":["केवल समय पर","केवल वेग पर","केवल आयतन पर","द्रव्यमान, गुरुत्वीय त्वरण और ऊँचाई पर"],"a":3,"f":"U = mgh के अनुसार स्थितिज ऊर्जा द्रव्यमान, g और ऊँचाई पर निर्भर करती है।"},{"q":"0.2 kg द्रव्यमान की गेंद 10 m ऊँचाई पर है। उसकी स्थितिज ऊर्जा कितनी है? (g = 10 m s⁻²)","o":["200 J","10 J","20 J","2 J"],"a":2,"f":"U = mgh = 0.2 × 10 × 10 = 20 J।"},{"q":"5 kg द्रव्यमान की वस्तु को 4 m ऊँचाई पर उठाया गया। उसकी स्थितिज ऊर्जा कितनी है? (g = 9.8 m s⁻²)","o":["98 J","196 J","20 J","49 J"],"a":1,"f":"U = mgh = 5 × 9.8 × 4 = 196 J।"},{"q":"2 kg द्रव्यमान की वस्तु को 5 m ऊपर उठाने पर उसकी स्थितिज ऊर्जा में कितनी वृद्धि होगी? (g = 10 m s⁻²)","o":["100 J","20 J","50 J","10 J"],"a":0,"f":"U = mgh = 2 × 10 × 5 = 100 J; यही वृद्धि होगी।"},{"q":"किसी वस्तु को अधिक ऊँचाई से गिराने पर रेत में गहरा गड्ढा क्यों बनता है?","o":["रेत का घर्षण बढ़ जाता है","वस्तु का वेग शून्य हो जाता है","अधिक ऊँचाई पर उसकी स्थितिज ऊर्जा अधिक होती है","वस्तु का द्रव्यमान बढ़ जाता है"],"a":2,"f":"अधिक ऊँचाई तक उठाने में अधिक कार्य करना पड़ता है, इसलिए वस्तु में अधिक स्थितिज ऊर्जा होती है और गिरने पर गहरा गड्ढा बनता है।"},{"q":"खींची हुई गुलेल में कौन-सी ऊर्जा संचित रहती है?","o":["केवल ऊष्मा ऊर्जा","केवल गतिज ऊर्जा","विकृति के कारण स्थितिज ऊर्जा","केवल विद्युत ऊर्जा"],"a":2,"f":"तानित रबर बैंड की विकृति में स्थितिज ऊर्जा संचित रहती है, जो छोड़ने पर गोली की गतिज ऊर्जा बन जाती है।"},{"q":"दो चुंबकों को अलग करके रखने पर उनमें किस कारण ऊर्जा संचित रहती है?","o":["उनकी सापेक्ष स्थिति के कारण","उनके द्रव्यमान के कारण","उनके रंग के कारण","उनके तापमान के कारण"],"a":0,"f":"चुंबकीय बल से जुड़े निकाय में वस्तुओं की सापेक्ष स्थिति के कारण स्थितिज ऊर्जा संचित रहती है; छोड़ने पर वे एक-दूसरे की ओर गति करके गतिज ऊर्जा पा लेते हैं।"},{"q":"किसी स्प्रिंग को दबाकर छोड़ देने पर उसकी संचित ऊर्जा किसमें बदल जाती है?","o":["ऊष्मा ऊर्जा में","संपर्क में रखी वस्तु की गतिज ऊर्जा में","विद्युत ऊर्जा में","नाभिकीय ऊर्जा में"],"a":1,"f":"दबी हुई स्प्रिंग में स्थितिज ऊर्जा संचित होती है, जो छोड़ने पर संपर्क की वस्तु की गतिज ऊर्जा में बदल जाती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: किसी वस्तु की गतिज और स्थितिज ऊर्जा का योग उसकी यांत्रिक ऊर्जा होती है।\nकथन II: केवल गुरुत्व बल कार्य करने पर वस्तु की यांत्रिक ऊर्जा संरक्षित रहती है।","o":["I और II दोनों सही हैं","न तो I और न ही II सही है","केवल II सही है","केवल I सही है"],"a":0,"f":"यांत्रिक ऊर्जा गतिज और स्थितिज का योग है, और कोई अन्य बाहरी बल न हो तो यह संरक्षित रहती है; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: स्वतंत्र रूप से गिरती वस्तु की स्थितिज ऊर्जा घटती है और गतिज ऊर्जा बढ़ती है।\nकथन II: गिरती वस्तु की कुल यांत्रिक ऊर्जा बढ़ती जाती है।","o":["केवल I सही है","केवल II सही है","न तो I और न ही II सही है","I और II दोनों सही हैं"],"a":0,"f":"गिरने पर स्थितिज ऊर्जा गतिज ऊर्जा में बदलती है, इसलिए कुल यांत्रिक ऊर्जा अपरिवर्तित रहती है, बढ़ती नहीं; कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: स्वतंत्र रूप से गिरती वस्तु की स्थितिज ऊर्जा में जितनी कमी होती है, उतनी ही वृद्धि गतिज ऊर्जा में होती है।\nकथन II: वस्तु की यांत्रिक ऊर्जा सदैव mgh के बराबर रहती है।","o":["I और II दोनों सही हैं","न तो I और न ही II सही है","केवल II सही है","केवल I सही है"],"a":0,"f":"गिरने के दौरान स्थितिज ऊर्जा की कमी गतिज ऊर्जा में बदल जाती है और कुल यांत्रिक ऊर्जा mgh बनी रहती है; दोनों कथन सही हैं।"},{"q":"किसी वस्तु की यांत्रिक ऊर्जा क्या है?","o":["केवल गतिज ऊर्जा","गतिज ऊर्जा और स्थितिज ऊर्जा का योग","केवल स्थितिज ऊर्जा","गतिज ऊर्जा और ऊष्मा ऊर्जा का योग"],"a":1,"f":"वस्तु की गतिज और स्थितिज ऊर्जा का योग उसकी यांत्रिक ऊर्जा कहलाता है।"},{"q":"पेंडुलम के निम्नतम बिंदु (Q) पर कौन-सी ऊर्जा अधिकतम होती है?","o":["गतिज ऊर्जा","दोनों शून्य","स्थितिज ऊर्जा","दोनों बराबर"],"a":0,"f":"निम्नतम बिंदु पर ऊँचाई शून्य होने से स्थितिज ऊर्जा शून्य और गतिज ऊर्जा अधिकतम होती है।"},{"q":"पेंडुलम के अंतिम बिंदु (P या R) पर कौन-सी ऊर्जा अधिकतम होती है?","o":["दोनों शून्य","गतिज ऊर्जा","स्थितिज ऊर्जा","केवल ऊष्मा ऊर्जा"],"a":2,"f":"अंतिम बिंदु पर वेग शून्य होता है, इसलिए गतिज ऊर्जा शून्य और स्थितिज ऊर्जा अधिकतम होती है।"},{"q":"वास्तव में पेंडुलम धीरे-धीरे रुक जाता है, क्योंकि —","o":["उसका द्रव्यमान घट जाता है","उसकी स्थितिज ऊर्जा बढ़ जाती है","गुरुत्व बल शून्य हो जाता है","आधार के घर्षण और वायु प्रतिरोध से ऊर्जा की हानि होती है"],"a":3,"f":"यांत्रिक ऊर्जा संरक्षण आदर्श स्थिति में लागू होता है; वास्तव में घर्षण और वायु प्रतिरोध से ऊर्जा की हानि होकर पेंडुलम रुक जाता है।"},{"q":"h ऊँचाई की घर्षणरहित स्लाइड से नीचे आने वाले बच्चे का वेग किस पर निर्भर करता है?","o":["स्लाइड के आकार पर","स्लाइड की लंबाई पर","बच्चे के द्रव्यमान पर","केवल ऊँचाई h पर"],"a":3,"f":"ऊर्जा संरक्षण से ½mv² = mgh, अर्थात् v = √(2gh); इसलिए वेग केवल ऊँचाई पर निर्भर करता है, द्रव्यमान या स्लाइड के आकार पर नहीं।"},{"q":"5 m ऊँचाई की स्लाइड से नीचे आने पर बच्चे का वेग कितना होगा? (g = 10 m s⁻²)","o":["25 m s⁻¹","10 m s⁻¹","50 m s⁻¹","5 m s⁻¹"],"a":1,"f":"v = √(2gh) = √(2 × 10 × 5) = √100 = 10 m s⁻¹।"},{"q":"20 m ऊँचाई से गिरती वस्तु का भूमि पर पहुँचते समय वेग कितना होगा? (g = 10 m s⁻²)","o":["40 m s⁻¹","20 m s⁻¹","200 m s⁻¹","10 m s⁻¹"],"a":1,"f":"v = √(2gh) = √(2 × 10 × 20) = √400 = 20 m s⁻¹।"},{"q":"1.8 m ऊँचाई से गिरती वस्तु का वेग भूमि पर लगभग कितना होगा? (g = 10 m s⁻²)","o":["3.6 m s⁻¹","18 m s⁻¹","6 m s⁻¹","36 m s⁻¹"],"a":2,"f":"v = √(2 × 10 × 1.8) = √36 = 6 m s⁻¹।"},{"q":"2 kg द्रव्यमान की वस्तु 10 m ऊँचाई से गिरती है। भूमि पर पहुँचने पर उसकी गतिज ऊर्जा कितनी होगी? (g = 10 m s⁻²)","o":["50 J","100 J","200 J","20 J"],"a":2,"f":"स्थितिज ऊर्जा mgh = 2 × 10 × 10 = 200 J पूरी तरह गतिज ऊर्जा में बदल जाती है, इसलिए K = 200 J।"},{"q":"10000 kg का ट्रक 20 m s⁻¹ की चाल से 30° ढाल वाले एस्केप रैम्प पर चढ़ता है, जहाँ रेत 50000 N का विरोधी बल लगाती है। रैम्प की न्यूनतम लंबाई कितनी होनी चाहिए? (g = 10 m s⁻²)","o":["10 m","40 m","50 m","20 m"],"a":3,"f":"प्रारंभिक गतिज ऊर्जा = ½ × 10000 × 20² = 2000000 J; रैम्प पर d दूरी में ऊँचाई d/2 बढ़ती है, इसलिए 50000d + 50000d = 2000000, अर्थात् d = 20 m।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: शक्ति = किया गया कार्य ÷ लिया गया समय।\nकथन II: शक्ति का SI मात्रक वाट है।","o":["न तो I और न ही II सही है","केवल I सही है","I और II दोनों सही हैं","केवल II सही है"],"a":2,"f":"शक्ति कार्य करने की दर है और उसका SI मात्रक वाट (W) है; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: 1 वाट = 1 जूल प्रति सेकंड।\nकथन II: एक अश्वशक्ति (hp) 746 W के बराबर होती है।","o":["I और II दोनों सही हैं","केवल II सही है","न तो I और न ही II सही है","केवल I सही है"],"a":0,"f":"1 W = 1 J s⁻¹ और 1 hp = 746 W; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: समान कार्य कम समय में करने पर अधिक शक्ति की आवश्यकता होती है।\nकथन II: समान समय में अधिक कार्य करने पर कम शक्ति की आवश्यकता होती है।","o":["न तो I और न ही II सही है","केवल I सही है","केवल II सही है","I और II दोनों सही हैं"],"a":1,"f":"शक्ति = कार्य/समय; अधिक कार्य करने पर अधिक शक्ति चाहिए, कम नहीं। इसलिए कथन II गलत है।"},{"q":"शक्ति को किस प्रकार परिभाषित किया जाता है?","o":["कार्य करने की दर","ऊर्जा की मात्रा","विस्थापन की दर","बल लगाने की दर"],"a":0,"f":"शक्ति वह दर है जिस पर कार्य किया जाता है, अर्थात् P = W/t।"},{"q":"शक्ति का SI मात्रक कौन-सा है?","o":["जूल","वाट","न्यूटन-मीटर","न्यूटन"],"a":1,"f":"शक्ति का SI मात्रक वाट (W) है, जहाँ 1 W = 1 J s⁻¹।"},{"q":"1500 J कार्य 5 s में करने पर शक्ति कितनी होगी?","o":["300 W","7500 W","30 W","1500 W"],"a":0,"f":"P = W/t = 1500 ÷ 5 = 300 W।"},{"q":"75 kg द्रव्यमान को 2 m ऊपर उठाने में 5 s लगते हैं। आवश्यक शक्ति कितनी है? (g = 10 m s⁻²)","o":["1500 W","750 W","30 W","300 W"],"a":3,"f":"कार्य = mgh = 75 × 10 × 2 = 1500 J; शक्ति = 1500 ÷ 5 = 300 W।"},{"q":"1000 kg की कार 10 s में विराम से 20 m s⁻¹ की चाल पकड़ती है। इंजन की शक्ति कितनी है?","o":["20000 W","10000 W","2000 W","200000 W"],"a":0,"f":"कार्य = गतिज ऊर्जा में वृद्धि = ½ × 1000 × 400 = 200000 J; शक्ति = 200000 ÷ 10 = 20000 W।"},{"q":"600 J कार्य 4 s में करने पर शक्ति कितनी होगी?","o":["600 W","2400 W","24 W","150 W"],"a":3,"f":"P = 600 ÷ 4 = 150 W।"},{"q":"2400 J कार्य 1 मिनट में करने पर शक्ति कितनी होगी?","o":["2400 W","4 W","144 W","40 W"],"a":3,"f":"1 मिनट = 60 s, इसलिए P = 2400 ÷ 60 = 40 W।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए —\nस्तंभ-I: (A) कार्य का मात्रक (B) शक्ति का मात्रक (C) एक अश्वशक्ति\nस्तंभ-II: (i) 746 W (ii) जूल (iii) वाट\nसही उत्तर चुनिए —","o":["A-(ii), B-(i), C-(iii)","A-(ii), B-(iii), C-(i)","A-(i), B-(iii), C-(ii)","A-(iii), B-(ii), C-(i)"],"a":1,"f":"कार्य का मात्रक जूल, शक्ति का वाट और एक अश्वशक्ति 746 W के बराबर होती है।"},{"q":"निम्नलिखित में से कौन तीनों से भिन्न है — जूल, वाट, किलोवाट, अश्वशक्ति?","o":["वाट","किलोवाट","जूल","अश्वशक्ति"],"a":2,"f":"वाट, किलोवाट और अश्वशक्ति शक्ति के मात्रक हैं; जूल कार्य और ऊर्जा का मात्रक है।"},{"q":"अभिकथन (A): एक ही काम सीढ़ियाँ चढ़कर धीरे करने पर कम शक्ति लगती है।\nकारण (R): शक्ति कार्य करने की दर है, और धीरे चलने पर वही कार्य अधिक समय में होता है।\nसही विकल्प चुनिए —","o":["A गलत है, परंतु R सही है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":3,"f":"कार्य वही रहता है, पर समय बढ़ने से दर अर्थात् शक्ति घट जाती है; इसलिए R, A की सही व्याख्या है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: पनचक्की (घरात) में ऊपर से आते जल की स्थितिज ऊर्जा पहले गतिज ऊर्जा में बदलती है।\nकथन II: यह गतिज ऊर्जा पहिये को घुमाकर पिसाई का पत्थर चलाती है।","o":["केवल I सही है","I और II दोनों सही हैं","केवल II सही है","न तो I और न ही II सही है"],"a":1,"f":"जल नीचे आते हुए स्थितिज ऊर्जा को गतिज ऊर्जा में बदलता है और वह पहिये तथा पत्थर को घुमाती है; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: बाँध में संचित जल की स्थितिज ऊर्जा को गतिज ऊर्जा में बदलकर बिजली बनाई जाती है।\nकथन II: यही सिद्धांत पुरानी पनचक्की में भी काम करता है।","o":["केवल II सही है","I और II दोनों सही हैं","केवल I सही है","न तो I और न ही II सही है"],"a":1,"f":"दोनों में जल की स्थितिज ऊर्जा गतिज ऊर्जा में बदलकर उपयोगी कार्य करती है; दोनों कथन सही हैं।"},{"q":"बाँध में संचित जल की स्थितिज ऊर्जा से आधुनिक समय में मुख्य रूप से क्या प्राप्त किया जाता है?","o":["विद्युत ऊर्जा","रासायनिक ऊर्जा","ध्वनि ऊर्जा","नाभिकीय ऊर्जा"],"a":0,"f":"बाँध के जल की स्थितिज ऊर्जा को गतिज ऊर्जा में बदलकर टर्बाइन घुमाई जाती है और विद्युत ऊर्जा पैदा की जाती है।"},{"q":"500 N के बल से वस्तु को 10 m तक 5 s में धकेला गया। शक्ति कितनी होगी?","o":["2500 W","100 W","1000 W","500 W"],"a":2,"f":"कार्य = 500 × 10 = 5000 J; शक्ति = 5000 ÷ 5 = 1000 W।"},{"q":"60 kg का व्यक्ति 5 m ऊँचाई 10 s में चढ़ता है। उसकी शक्ति कितनी है? (g = 10 m s⁻²)","o":["3000 W","30 W","600 W","300 W"],"a":3,"f":"कार्य = mgh = 60 × 10 × 5 = 3000 J; शक्ति = 3000 ÷ 10 = 300 W।"},{"q":"2 अश्वशक्ति (hp) कितने वाट के बराबर होती है?","o":["746 W","372 W","2000 W","1492 W"],"a":3,"f":"1 hp = 746 W, इसलिए 2 hp = 1492 W।"},{"q":"100 W का बल्ब 10 s में कितनी ऊर्जा खर्च करता है?","o":["10000 J","10 J","1000 J","100 J"],"a":2,"f":"ऊर्जा = शक्ति × समय = 100 × 10 = 1000 J।"},{"q":"500 W की मोटर 20 s में कितना कार्य करेगी?","o":["1000 J","5000 J","10000 J","250 J"],"a":2,"f":"कार्य = शक्ति × समय = 500 × 20 = 10000 J।"},{"q":"किसी वस्तु को क्षैतिज दिशा में स्थिर वेग से चलाने पर उसकी स्थितिज ऊर्जा पर क्या प्रभाव पड़ता है?","o":["वह घटती जाती है","वह शून्य हो जाती है","वह बढ़ती जाती है","कोई परिवर्तन नहीं होता"],"a":3,"f":"स्थितिज ऊर्जा ऊँचाई पर निर्भर करती है; क्षैतिज गति में ऊँचाई नहीं बदलती, इसलिए स्थितिज ऊर्जा अपरिवर्तित रहती है।"},{"q":"यांत्रिक ऊर्जा संरक्षण का सबसे अच्छा उदाहरण कौन-सा है?","o":["चुंबक का लोहे को खींचना","विद्युत बल्ब का जलना","भोजन का पाचन","झूलते पेंडुलम में स्थितिज और गतिज ऊर्जा का परस्पर परिवर्तन"],"a":3,"f":"पेंडुलम के ऊपर जाने पर गतिज ऊर्जा स्थितिज में और नीचे आने पर स्थितिज गतिज में बदलती है, जबकि कुल यांत्रिक ऊर्जा लगभग अपरिवर्तित रहती है।"},{"q":"वास्तविक पेंडुलम समय के साथ धीमा होकर रुक जाता है। इसका कारण क्या है?","o":["आधार के घर्षण और वायु प्रतिरोध से ऊर्जा की हानि","गुरुत्व बल का बढ़ जाना","द्रव्यमान का घट जाना","स्थितिज ऊर्जा का शून्य हो जाना"],"a":0,"f":"पाठ्यपुस्तक के अनुसार आधार के घर्षण और वायु प्रतिरोध के कारण ऊर्जा की हानि होती है, इसलिए पेंडुलम धीरे-धीरे रुक जाता है।"},{"q":"सामान्यतः किस स्थिति में वस्तु की स्थितिज ऊर्जा शून्य मानी जाती है?","o":["जब वस्तु का वेग अधिकतम हो","जब वस्तु गिर रही हो","जब वस्तु भूमि पर हो","जब वस्तु अधिकतम ऊँचाई पर हो"],"a":2,"f":"सुविधा के लिए भूमि पर रखी वस्तु की स्थितिज ऊर्जा शून्य मानी जाती है; तब h ऊँचाई पर U = mgh होती है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
