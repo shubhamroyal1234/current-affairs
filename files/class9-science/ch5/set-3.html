@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · मिश्रण · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — वर्णलेखन, अमिश्रणीय द्रव, ऊर्ध्वपातन और निलंबन</div>
+  <h2 class="title">अध्याय 5 · मिश्रण एवं उनके पृथक्करण का अन्वेषण</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — वर्णलेखन, अमिश्रणीय द्रव, ऊर्ध्वपातन और निलंबन</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — वर्णलेखन, अमिश्रणीय द्रव, ऊर्ध्वपातन और निलंबन</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"'क्रोमैटोग्राफी' शब्द किन दो ग्रीक शब्दों से बना है?","o":["क्रोमा (रंग) और फोटो (प्रकाश)","क्रोमा (रंग) और ग्रेफीन (लिखना)","क्रोमा (रंग) और मीटर (माप)","क्रोम (धातु) और ग्राफ"],"a":1,"f":"क्रोमैटोग्राफी क्रोमा (रंग) और ग्रेफीन (लिखना) से बना है, अर्थात् 'रंग से लिखना', क्योंकि इसका प्रयोग पहले रंगीन पदार्थों को अलग करने के लिए हुआ था।"},{"q":"कागज वर्णलेखन में पेंसिल से क्षैतिज रेखा कागज के तल से कितनी ऊँचाई पर खींची जाती है?","o":["2 cm","10 cm","1 mm","5 cm"],"a":0,"f":"कागज के निचले सिरे से लगभग 2 cm ऊपर पेंसिल से सीधी क्षैतिज रेखा खींची जाती है और उसी के केंद्र पर स्याही का धब्बा लगाया जाता है।"},{"q":"कागज वर्णलेखन में विलायक का स्तर कहाँ होना चाहिए?","o":["स्याही के धब्बे से नीचे","कागज के बिल्कुल ऊपर तक","कागज के बाहर","स्याही के धब्बे से ऊपर"],"a":0,"f":"विलायक का स्तर धब्बे से नीचे रहना चाहिए, अन्यथा स्याही सीधे विलायक में घुल जाएगी और पृथक्करण नहीं होगा।"},{"q":"कागज वर्णलेखन किस सिद्धांत पर आधारित है?","o":["घटकों के घनत्व के अंतर पर","घटकों के क्वथनांक के अंतर पर","घटकों के ऊर्ध्वपातन पर","घटकों की विलायक और कागज के साथ अंतःक्रिया तथा गति की भिन्न दरों पर"],"a":3,"f":"विलायक कागज पर ऊपर चढ़ता है और घटक अपनी भिन्न अंतःक्रिया तथा भिन्न गति के कारण अलग-अलग ऊँचाई तक पहुँचते हैं।"},{"q":"कागज वर्णलेखन की विधि से निम्नलिखित में से क्या अलग किया जा सकता है?","o":["पालक की पत्तियों के रंगद्रव्य","पोटैशियम नाइट्रेट और जल","नमक और जल","सरसों तेल और जल"],"a":0,"f":"पाठ्यपुस्तक में पालक के हरे अर्क के रंगद्रव्य तथा फूलों की पंखुड़ियों के रंगद्रव्यों को कागज वर्णलेखन से अलग करने का उल्लेख है।"},{"q":"हरे खाद्य रंग को कागज वर्णलेखन से अलग करने के लिए पाठ्यपुस्तक में किस विलायक का सुझाव दिया गया है?","o":["2% m/v नमक का विलयन","गर्म जल","तनु सल्फ्यूरिक अम्ल","शुद्ध एल्कोहॉल"],"a":0,"f":"काले स्याही के स्थान पर हरा खाद्य रंग लेकर 2% m/v नमक के विलयन को विलायक के रूप में प्रयोग करने का सुझाव दिया गया है।"},{"q":"कागज वर्णलेखन में जल सदैव विलायक के रूप में काम नहीं करता; कुछ मामलों में किसका उपयोग किया जा सकता है?","o":["केवल तेल","केवल सल्फ्यूरिक अम्ल","केवल पारा","एल्कोहॉल या विलायकों का मिश्रण"],"a":3,"f":"पाठ्यपुस्तक के अनुसार कुछ पदार्थों के लिए एल्कोहॉल या विलायकों के मिश्रण की आवश्यकता हो सकती है।"},{"q":"अमिश्रणीय द्रव (immiscible liquids) क्या हैं?","o":["जो आपस में नहीं मिलते और अलग-अलग परतें बनाते हैं","जो ठोस बन जाते हैं","जो किसी भी अनुपात में आपस में मिल जाते हैं","जो गैस बन जाते हैं"],"a":0,"f":"जैसे तेल और जल आपस में नहीं मिलते और दो अलग परतें बना लेते हैं; ऐसे द्रव अमिश्रणीय कहलाते हैं।"},{"q":"सरसों तेल और जल के मिश्रण को पृथक्करण कीप में रखने पर कौन-सी परत ऊपर बनती है?","o":["सरसों तेल","कोई परत नहीं बनती","दोनों मिलकर एक परत","जल"],"a":0,"f":"सरसों तेल का घनत्व जल से कम होता है, इसलिए तेल ऊपर की पीली परत और जल नीचे की परत बनाता है।"},{"q":"दो अमिश्रणीय द्रवों को अलग करने के लिए किस उपकरण का उपयोग किया जाता है?","o":["पृथक्करण कीप","आसवन फ्लास्क","चाइना डिश","कागज की पट्टी"],"a":0,"f":"पृथक्करण कीप में दोनों परतें बनने पर नीचे वाली परत को स्टॉपकॉक खोलकर अलग बर्तन में एकत्र किया जाता है।"},{"q":"पृथक्करण कीप में नीचे की परत निकालने के बाद बीच का थोड़ा भाग क्यों हटा दिया जाता है?","o":["वह भाग वाष्प बन जाता है","उस भाग में दोनों द्रवों का मिश्रण हो सकता है","वह भाग जहरीला होता है","उसका रंग बदल जाता है"],"a":1,"f":"दो परतों के मिलने के स्थान का भाग दोनों द्रवों का मिश्रण हो सकता है, इसलिए उसे अलग हटा दिया जाता है और फिर शुद्ध परत एकत्र की जाती है।"},{"q":"अधिकांश गैस मिश्रणों के संबंध में कौन-सा कथन सही है?","o":["सभी गैस मिश्रण विषमांगी होते हैं","गैस मिश्रणों को केवल छानकर अलग किया जाता है","गैस के कण सभी दिशाओं में स्वतंत्र रूप से गति करते हैं, इसलिए अधिकांश गैस मिश्रण समांगी होते हैं","गैसें कभी मिश्रण नहीं बनातीं"],"a":2,"f":"गैस के कण आसानी से एक समान मिल जाते हैं, इसलिए हाइड्रोजन और ऑक्सीजन का मिश्रण (रॉकेट ईंधन) जैसे अधिकांश गैस मिश्रण समांगी होते हैं।"},{"q":"धुआँ और कोहरा किस प्रकार के मिश्रण हैं?","o":["विषमांगी मिश्रण","मिश्रधातु","समांगी मिश्रण","शुद्ध पदार्थ"],"a":0,"f":"धुएँ में ठोस कण और कोहरे में जल की सूक्ष्म बूँदें हवा में निलंबित रहती हैं, इसलिए दोनों विषमांगी मिश्रण हैं।"},{"q":"ऊर्ध्वपातन (sublimation) से क्या तात्पर्य है?","o":["ठोस का द्रव में बदलना","वाष्प का द्रव में बदलना","गलनांक से नीचे गर्म करने पर ठोस का सीधे वाष्प में बदलना, द्रव अवस्था में गुजरे बिना","द्रव का वाष्प में बदलना"],"a":2,"f":"कपूर गलनांक से नीचे गर्म होने पर सीधे वाष्प बन जाता है; द्रव अवस्था से गुजरे बिना ठोस का वाष्प बनना ऊर्ध्वपातन है।"},{"q":"वाष्प के ठंडा होकर सीधे ठोस में बदलने की प्रक्रिया क्या कहलाती है?","o":["वाष्पीकरण","क्रिस्टलीकरण","निक्षेपण (deposition)","संघनन"],"a":2,"f":"ऊर्ध्वपातन के विपरीत, वाष्प के द्रव बने बिना सीधे ठोस में बदलने को निक्षेपण कहते हैं, जैसे फनल की भीतरी सतह पर कपूर जमना।"},{"q":"कपूर और रेत के मिश्रण को गर्म करने पर कपूर कैसे अलग होता है?","o":["कागज वर्णलेखन द्वारा","ऊर्ध्वपातन द्वारा","आसवन द्वारा","अपकेंद्रण द्वारा"],"a":1,"f":"कपूर गर्म होने पर सीधे वाष्प बन जाता है और ठंडी सतह पर जमा हो जाता है, जबकि रेत ऊर्ध्वपातित नहीं होती और चाइना डिश में रह जाती है।"},{"q":"कपूर और रेत के मिश्रण के ऊर्ध्वपातन में फनल के मुँह पर रुई लगाने का उद्देश्य क्या है?","o":["वाष्प को बाहर निकलने से रोकना, ताकि कपूर भीतर जमा हो सके","फनल को गर्म रखना","वाष्प को तेजी से बाहर भेजना","रेत को बाहर गिराना"],"a":0,"f":"रुई का प्लग वाष्प को बाहर जाने से रोकता है, जिससे कपूर फनल की भीतरी सतह पर जम जाता है।"},{"q":"निम्नलिखित में से कौन ऊर्ध्वपातन नहीं दर्शाता?","o":["नैफ्थलीन","रेत","सूखी बर्फ","कपूर"],"a":1,"f":"कपूर, नैफ्थलीन और सूखी बर्फ (ठोस कार्बन डाइऑक्साइड) ऊर्ध्वपातित होते हैं; रेत नहीं।"},{"q":"सूखी बर्फ (dry ice) क्या है?","o":["ठोस अमोनिया","ठोस नमक","ठोस कार्बन डाइऑक्साइड","ठोस जल"],"a":2,"f":"सूखी बर्फ ठोस कार्बन डाइऑक्साइड है, जो ऊर्ध्वपातन के गुण के कारण आइसक्रीम के भंडारण में उपयोग होती है।"},{"q":"मिश्रधातु (alloy) को किस प्रकार परिभाषित किया जाता है?","o":["दो या अधिक धातुओं, या धातु और अधातु का समांगी मिश्रण","केवल अधातुओं का मिश्रण","धातु और जल का मिश्रण","दो ठोसों का विषमांगी मिश्रण"],"a":0,"f":"गर्म अवस्था में मिलाकर ठंडा करने पर बनने वाला समांगी मिश्रण मिश्रधातु कहलाता है, जैसे पीतल और कांसा।"},{"q":"पीतल (brass) का संघटन लगभग क्या है?","o":["80% ताँबा और 20% ज़िंक","80% लोहा और 20% ताँबा","80% ज़िंक और 20% टिन","80% ताँबा और 20% टिन"],"a":0,"f":"पाठ्यपुस्तक के अनुसार पीतल लगभग 80% ताँबे और 20% ज़िंक का समांगी मिश्रण है।"},{"q":"कांसा (bronze) किन धातुओं का मिश्रण है?","o":["लोहा और कार्बन","ताँबा और टिन","ताँबा और ज़िंक","निकल और क्रोमियम"],"a":1,"f":"कांसा लगभग 80% ताँबे और 20% टिन का मिश्रण है।"},{"q":"स्टेनलेस स्टील में निम्नलिखित में से कौन सामान्यतः नहीं होता?","o":["निकल","ज़िंक","क्रोमियम","मॉलिब्डेनम"],"a":1,"f":"स्टेनलेस स्टील में लोहे के साथ कार्बन (0.03–0.8%), क्रोमियम (16–18%), निकल (10–14%) और मॉलिब्डेनम (2–3%) होते हैं; ज़िंक पीतल में होता है।"},{"q":"मिश्रधातु के घटकों के संबंध में कौन-सा कथन सही है?","o":["मिश्रधातु के घटकों को भौतिक विधियों से अलग नहीं किया जा सकता","मिश्रधातु के घटकों को छानकर अलग किया जा सकता है","मिश्रधातु एक विषमांगी मिश्रण है","मिश्रधातु में घटक दिखाई देते हैं"],"a":0,"f":"मिश्रधातु एक समांगी मिश्रण है और इसके घटकों को भौतिक विधियों से अलग नहीं किया जा सकता।"},{"q":"निलंबन (suspension) की मुख्य पहचान क्या है?","o":["कण 1 nm से छोटे होते हैं","कण दिखाई नहीं देते और कभी नहीं बैठते","ठोस कण नग्न आँख से दिखाई देते हैं और रखने पर बैठ जाते हैं","कण प्रकाश नहीं बिखेरते"],"a":2,"f":"निलंबन में अघुलित ठोस कण विलयन के कणों से बड़े होते हैं, दिखाई देते हैं और समय के साथ तल में बैठ जाते हैं।"},{"q":"निम्नलिखित में से कौन निलंबन का उदाहरण है?","o":["नमक का विलयन","सिरका","जल में चायपत्ती","चीनी का विलयन"],"a":2,"f":"जल में चायपत्ती और जल में बुरादा जैसे मिश्रण निलंबन हैं, क्योंकि कण दिखते हैं और बैठ जाते हैं।"},{"q":"अपकेंद्रण (centrifugation) के समय भारी कण किस दिशा में गति करते हैं?","o":["केंद्र की ओर","कोई गति नहीं करते","ऊपर की ओर","बाहर की ओर, और फिर नली के तल में बैठ जाते हैं"],"a":3,"f":"तेज घुमाने पर अपकेंद्री बल बाहर की ओर लगता है, जिससे भारी कण बाहर और नली के तल में बैठ जाते हैं और हल्का द्रव ऊपर रहता है।"},{"q":"अपकेंद्री बल (centrifugal force) किसे कहते हैं?","o":["वस्तु को रोकने वाला घर्षण बल","वृत्तीय गति करती वस्तु पर बाहर की ओर लगने वाला बल","वस्तु पर नीचे की ओर लगने वाला गुरुत्व बल","वस्तु को गर्म करने वाली ऊर्जा"],"a":1,"f":"अपकेंद्रण में नली तेजी से घूमती है और वृत्तीय गति के कारण बाहर की ओर जो बल कार्य करता है, उसे अपकेंद्री बल कहते हैं।"},{"q":"रक्त से लाल रक्त कणिकाओं और प्लाज़्मा को अलग करने के लिए किस विधि का उपयोग होता है?","o":["अपकेंद्रण","वाष्पीकरण","कागज वर्णलेखन","ऊर्ध्वपातन"],"a":0,"f":"अपकेंद्रण प्रयोगशालाओं में रक्त के घटकों को अलग करने तथा रासायनिक उद्योगों में व्यापक रूप से प्रयोग होता है।"},{"q":"पेपरफ्यूज (paperfuge) क्या है?","o":["एक प्रकार का सूक्ष्मदर्शी","एक रासायनिक स्कंदक","कागज से बना छानने का उपकरण","हाथ से चलने वाला सरल अपकेंद्रण उपकरण, जिसे बिजली की आवश्यकता नहीं होती"],"a":3,"f":"पेपरफ्यूज कार्डबोर्ड डिस्क और धागे से बना हाथ से घुमाया जाने वाला उपकरण है, जो बिना बिजली अपकेंद्रण कर सकता है।"},{"q":"पेपरफ्यूज जैसे कम लागत वाले उपकरण दूरस्थ क्षेत्रों में किन रोगों की पहचान में सहायक हैं?","o":["टाइफॉइड और पीलिया","मधुमेह और अस्थमा","मलेरिया और एनीमिया","केवल त्वचा रोग"],"a":2,"f":"पाठ्यपुस्तक के अनुसार पेपरफ्यूज रक्त के भारी और हल्के घटकों को अलग करके मलेरिया और एनीमिया जैसे रोगों की पहचान में मदद करता है।"},{"q":"मराठी में 'फुगड़ी' और पंजाबी में 'किकली' किससे संबंधित हैं?","o":["नमक उत्पादन की विधि","एक प्रकार का क्रिस्टल","एक प्रकार का इत्र","घूमने वाला लोक खेल या नृत्य, जिसमें बाहर की ओर खिंचाव महसूस होता है"],"a":3,"f":"पाठ्यपुस्तक में अपकेंद्रण समझाने के लिए इस घूमने वाले लोक खेल का उदाहरण दिया गया है, जिसमें बाहर की ओर खिंचाव अनुभव होता है।"},{"q":"फिटकरी (alum) के संबंध में कौन-सा कथन सही है?","o":["यह एक श्वेत क्रिस्टलीय रासायनिक पदार्थ है, जो जल शुद्धिकरण में उपयोग होता है","यह एक प्रकार की मिश्रधातु है","यह एक अमिश्रणीय द्रव है","यह एक गैस है"],"a":0,"f":"फिटकरी श्वेत क्रिस्टलीय पदार्थ है, जिसे मटमैले जल में डालने पर सूक्ष्म कण गुच्छों में बदलकर बैठ जाते हैं।"},{"q":"स्कंदन (coagulation) क्या है?","o":["सूक्ष्म निलंबित कणों का गुच्छों के रूप में जुड़कर अलग होना","कणों का घुल जाना","कणों का वाष्प बन जाना","द्रव का क्रिस्टल बन जाना"],"a":0,"f":"स्कंदन में सूक्ष्म कण गुच्छ बनाकर जुड़ जाते हैं, जिससे वे भारी होकर बैठ जाते हैं और आसानी से अलग किए जा सकते हैं।"},{"q":"मटमैले जल में फिटकरी किस रूप में कार्य करती है?","o":["विलेय","आसवित","स्कंदक (coagulant)","विलायक"],"a":2,"f":"फिटकरी सूक्ष्म निलंबित कणों को गुच्छों में बदलती है, इसलिए इसे स्कंदक कहते हैं।"},{"q":"स्कंदन के बाद बने भारी गुच्छों का गुरुत्व के कारण तल में बैठना क्या कहलाता है?","o":["वर्णलेखन","ऊर्ध्वपातन","अवसादन (sedimentation)","वाष्पीकरण"],"a":2,"f":"गुच्छ भारी होने से गुरुत्व के प्रभाव में तल में बैठ जाते हैं, इसे अवसादन कहते हैं; फिर निस्तारण या छानकर जल अलग किया जाता है।"},{"q":"पनीर (cheese) बनाने में दूध के प्रोटीन के स्कंदन के लिए किसका उपयोग स्कंदक के रूप में होता है?","o":["चीनी","नींबू का रस या सिरका","फिटकरी","नमक का विलयन"],"a":1,"f":"नींबू का रस या सिरका जैसे अम्ल दूध के प्रोटीन का स्कंदन करके पनीर बनाते हैं।"},{"q":"मटमैले जल को कुछ समय रखने पर भी साफ न होने की स्थिति में किन विधियों का प्रयोग किया जाता है?","o":["अपकेंद्रण और/या स्कंदन","ऊर्ध्वपातन और क्रिस्टलीकरण","केवल छानना","आसवन और वर्णलेखन"],"a":0,"f":"बड़े कण तो छानने से हट जाते हैं, पर सूक्ष्म कण बचे रहते हैं; उन्हें हटाने के लिए अपकेंद्रण और/या स्कंदन किया जाता है।"},{"q":"छानने (filtration) की विधि से मिश्रण से क्या हटाया जा सकता है?","o":["गैसें","अघुलनशील ठोस कण","विलेय की पूरी मात्रा","घुले हुए सूक्ष्म कण"],"a":1,"f":"छानने से अघुलनशील ठोस कण छन्नी पर रुक जाते हैं, पर घुले हुए पदार्थ और बहुत सूक्ष्म कण छनकर निकल जाते हैं।"},{"q":"मटमैले जल को कपड़े या छन्नी से छानने पर भी जल धुँधला क्यों रह जाता है?","o":["कण छन्नी पर जम जाते हैं","जल का रंग ही धुँधला होता है","बहुत सूक्ष्म कण छन्नी के छिद्रों से निकल जाते हैं","छन्नी जल को घोल देती है"],"a":2,"f":"सूक्ष्म कण छन्नी से पार निकल जाते हैं, इसलिए जल पूरी तरह साफ नहीं होता; ऐसे में अपकेंद्रण या स्कंदन आवश्यक होता है।"},{"q":"निलंबन के कणों का आकार विलयन के कणों की तुलना में कैसा होता है?","o":["कोई कण नहीं होते","बड़ा","बिल्कुल समान","छोटा"],"a":1,"f":"निलंबन में अघुलित ठोस कण विलयन के विलेय कणों से बड़े होते हैं, इसीलिए वे दिखाई देते हैं और बैठ जाते हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए —\nस्तंभ-I: (A) ऊर्ध्वपातन (B) अपकेंद्रण (C) स्कंदन\nस्तंभ-II: (i) फिटकरी (ii) कपूर (iii) रक्त के घटक\nसही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)","A-(iii), B-(i), C-(ii)"],"a":0,"f":"कपूर ऊर्ध्वपातन से, रक्त के घटक अपकेंद्रण से और फिटकरी द्वारा स्कंदन से संबंधित हैं।"},{"q":"अभिकथन (A): कपूर और रेत के मिश्रण को गर्म करके अलग किया जा सकता है।\nकारण (R): कपूर ऊर्ध्वपातित होता है, जबकि रेत नहीं।\nसही विकल्प चुनिए —","o":["A गलत है, परंतु R सही है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":3,"f":"गर्म करने पर केवल कपूर वाष्प बनकर अलग हो जाता है और रेत बर्तन में रह जाती है; इसलिए R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): अपकेंद्रण द्वारा रक्त के घटकों को अलग किया जाता है।\nकारण (R): तेज घुमाने पर भारी कण बाहर की ओर जाकर नली के तल में बैठ जाते हैं।\nसही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A गलत है, परंतु R सही है"],"a":2,"f":"अपकेंद्री बल के कारण भारी कण तल में बैठ जाते हैं और हल्का द्रव ऊपर रहता है, इसलिए रक्त के घटक अलग हो जाते हैं।"},{"q":"ऊर्ध्वपातन और वाष्पीकरण में मुख्य अंतर क्या है?","o":["ऊर्ध्वपातन में ठोस सीधे वाष्प बनता है, वाष्पीकरण में द्रव वाष्प बनता है","वाष्पीकरण में ठोस सीधे वाष्प बनता है","दोनों एक ही प्रक्रिया हैं","ऊर्ध्वपातन में द्रव वाष्प बनता है"],"a":0,"f":"ऊर्ध्वपातन में ठोस बिना द्रव बने वाष्प बनता है, जबकि वाष्पीकरण द्रव के वाष्प बनने की प्रक्रिया है।"},{"q":"निम्नलिखित में से कौन विषमांगी मिश्रण के पृथक्करण की विधि नहीं है?","o":["कागज वर्णलेखन","ऊर्ध्वपातन","पृथक्करण कीप","अपकेंद्रण"],"a":0,"f":"कागज वर्णलेखन समांगी मिश्रण के घटकों को अलग करने की विधि है; शेष तीनों विषमांगी मिश्रणों के लिए प्रयोग होती हैं।"},{"q":"मटमैले जल में तैरते अघुलनशील मिट्टी के कणों को अलग करने की सबसे सरल विधि कौन-सी है?","o":["आसवन","क्रिस्टलीकरण","कागज वर्णलेखन","कुछ समय रखकर अवसादन, फिर निस्तारण"],"a":3,"f":"भारी मिट्टी के कण रखने पर तल में बैठ जाते हैं और ऊपर का साफ जल निस्तारण द्वारा अलग किया जा सकता है।"},{"q":"तेल और जल के मिश्रण को अलग करने की सबसे उपयुक्त विधि कौन-सी है?","o":["पृथक्करण कीप","ऊर्ध्वपातन","आसवन","क्रिस्टलीकरण"],"a":0,"f":"तेल और जल अमिश्रणीय हैं और अलग परतें बनाते हैं, इसलिए पृथक्करण कीप सबसे उपयुक्त है।"},{"q":"नैफ्थलीन और रेत के मिश्रण को अलग करने के लिए कौन-सी विधि उपयुक्त है?","o":["ऊर्ध्वपातन","अपकेंद्रण","आसवन","कागज वर्णलेखन"],"a":0,"f":"नैफ्थलीन गर्म करने पर सीधे वाष्प बन जाता है और रेत नहीं; इसलिए ऊर्ध्वपातन से दोनों अलग हो जाते हैं।"},{"q":"रक्त के नमूने से प्लाज़्मा को अन्य घटकों से अलग करने की विधि कौन-सी है?","o":["क्रिस्टलीकरण","अपकेंद्रण","ऊर्ध्वपातन","वर्णलेखन"],"a":1,"f":"रक्त के नमूने को तेज गति से घुमाने पर भारी कणिकाएँ तल में बैठ जाती हैं और प्लाज़्मा ऊपर रहता है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

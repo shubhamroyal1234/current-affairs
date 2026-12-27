@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · मिश्रण · सेट 4</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 4 · भाग 4 — कोलॉइड, टिंडल प्रभाव और मिश्रित अभ्यास</div>
+  <h2 class="title">अध्याय 5 · मिश्रण एवं उनके पृथक्करण का अन्वेषण</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 4 · भाग 4 — कोलॉइड, टिंडल प्रभाव और मिश्रित अभ्यास</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 4 · भाग 4 — कोलॉइड, टिंडल प्रभाव और मिश्रित अभ्यास</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"कोलॉइड के कणों का व्यास कितना होता है?","o":["1000 nm से अधिक","1 nm से कम","1 mm से अधिक","1 से 1000 nm"],"a":3,"f":"कोलॉइड के कणों का व्यास 1 से 1000 nm होता है, जो विलयन के कणों से बड़ा और निलंबन के कणों से छोटा है।"},{"q":"विलयन में विलेय के कणों का व्यास कितना होता है?","o":["1000 nm से अधिक","1 से 1000 nm","1 µm से अधिक","1 nm से कम"],"a":3,"f":"विलयन में विलेय कणों का व्यास 1 nm से कम होता है, इसलिए वे न दिखाई देते हैं और न प्रकाश बिखेरते हैं।"},{"q":"निलंबन के कणों का व्यास कितना होता है?","o":["1000 nm से अधिक","1 nm से कम","0.1 nm से कम","1 से 1000 nm"],"a":0,"f":"निलंबन के कण 1000 nm से बड़े होते हैं, इसीलिए वे नग्न आँख से दिखते हैं और रखने पर बैठ जाते हैं।"},{"q":"कोलॉइड के कणों के बारे में कौन-सा कथन सही है?","o":["वे समय के साथ नहीं बैठते और मिश्रण में समान रूप से फैले रहते हैं","वे नग्न आँख से स्पष्ट दिखाई देते हैं","वे तुरंत तल में बैठ जाते हैं","वे छानकर आसानी से अलग हो जाते हैं"],"a":0,"f":"निलंबन के विपरीत कोलॉइड के कण समय के साथ नहीं बैठते और विलयन की तरह समान रूप से परिक्षेपित रहते हैं।"},{"q":"रक्त किस प्रकार का मिश्रण है?","o":["कोलॉइड","सच्चा विलयन","मिश्रधातु","निलंबन"],"a":0,"f":"रक्त के कण नग्न आँख से नहीं दिखते और न ही बैठते, इसलिए रक्त विलयन भी नहीं और निलंबन भी नहीं; यह कोलॉइड है।"},{"q":"निम्नलिखित में से कौन कोलॉइड नहीं है?","o":["टमाटर सॉस","नमक का विलयन","दूध","आइसक्रीम"],"a":1,"f":"नमक का विलयन सच्चा विलयन है; दूध, टमाटर सॉस और आइसक्रीम पाठ्यपुस्तक में कोलॉइड के उदाहरण हैं।"},{"q":"कोलॉइड में परिक्षेपित प्रावस्था (dispersed phase) किसे कहते हैं?","o":["कोलॉइड के बर्तन को","जिस माध्यम में कण फैले होते हैं उसे","कोलॉइड में फैले हुए विलेय जैसे कणों को","कणों के बीच की गैस को"],"a":2,"f":"कोलॉइड में फैले हुए सूक्ष्म कण परिक्षेपित प्रावस्था बनाते हैं और जिस माध्यम में वे फैले रहते हैं, वह परिक्षेपण माध्यम कहलाता है।"},{"q":"टिंडल प्रभाव (Tyndall effect) क्या है?","o":["प्रकाश का परावर्तन","कणों द्वारा प्रकाश के प्रकीर्णन से प्रकाश का पथ दिखाई देना","प्रकाश का विवर्तन","प्रकाश का अवशोषण"],"a":1,"f":"जब प्रकाश कणों से टकराकर चारों ओर फैल जाता है तो उसका पथ दिखाई देता है; कणों द्वारा प्रकाश के इस प्रकीर्णन को टिंडल प्रभाव कहते हैं।"},{"q":"टिंडल प्रभाव की व्याख्या सबसे पहले किस वैज्ञानिक ने की थी?","o":["माइकल फैराडे","दिलीप महालनाबिस","रॉबर्ट हुक","जॉन टिंडल"],"a":3,"f":"कणों द्वारा प्रकाश के प्रकीर्णन का अध्ययन करने वाले वैज्ञानिक जॉन टिंडल के नाम पर ही इसे टिंडल प्रभाव कहा जाता है।"},{"q":"टिंडल प्रभाव किन मिश्रणों में दिखाई देता है?","o":["केवल सच्चे विलयन में","केवल गैस मिश्रणों में","कोलॉइड और निलंबन में","केवल मिश्रधातुओं में"],"a":2,"f":"कोलॉइड और निलंबन के कण प्रकाश बिखेरते हैं, जबकि पारदर्शी सच्चे विलयन में प्रकाश का पथ दिखाई नहीं देता।"},{"q":"सच्चे विलयन में प्रकाश का पथ दिखाई क्यों नहीं देता?","o":["प्रकाश विलयन में रुक जाता है","विलयन का रंग सफेद होता है","विलयन में कोई कण नहीं होते","विलेय के कण प्रकाश की तरंगदैर्घ्य की तुलना में बहुत छोटे होते हैं"],"a":3,"f":"विलयन के कण 1 nm से भी छोटे होते हैं, इसलिए वे प्रकाश को पर्याप्त रूप से बिखेर नहीं पाते।"},{"q":"रात के समय स्टेडियम की फ्लडलाइट में प्रकाश की किरणें क्यों दिखाई देती हैं?","o":["हवा में मौजूद धूल और धुएँ के कणों से प्रकाश का प्रकीर्णन होता है","फ्लडलाइट का रंग सफेद होता है","हवा में जलवाष्प नहीं होता","प्रकाश बहुत तेज होता है"],"a":0,"f":"हवा में निलंबित धूल और धुएँ के कण प्रकाश बिखेरते हैं, जिससे किरणों का पथ दिखाई देता है।"},{"q":"अंधेरे कमरे में छोटे छिद्र से प्रवेश करने वाली प्रकाश की किरण दिखाई देती है, क्योंकि —","o":["छिद्र प्रकाश को तोड़ता है","प्रकाश सीधी रेखा में चलता है","हवा में उपस्थित धूल और धुएँ के कण प्रकाश बिखेरते हैं","कमरे की दीवारें चमकीली होती हैं"],"a":2,"f":"किरण का पथ धूल और धुएँ के कणों द्वारा प्रकाश के प्रकीर्णन के कारण दिखाई देता है।"},{"q":"पायस (emulsion) क्या है?","o":["वह निलंबन जिसमें कण बैठ जाएँ","वह कोलॉइड जिसमें दोनों ठोस हों","वह विलयन जिसमें गैस घुली हो","वह कोलॉइड जिसमें परिक्षेपित प्रावस्था और परिक्षेपण माध्यम दोनों द्रव हों"],"a":3,"f":"जब कोलॉइड में परिक्षेपित प्रावस्था और परिक्षेपण माध्यम दोनों द्रव होते हैं, तो उसे पायस कहते हैं।"},{"q":"दूध किस प्रकार का पायस है?","o":["जल-में-तेल (water-in-oil)","गैस-में-जल","ठोस-में-जल","तेल-में-जल (oil-in-water)"],"a":3,"f":"दूध में वसा की बूँदें जल में परिक्षेपित रहती हैं, इसलिए यह तेल-में-जल पायस है; वैनिशिंग क्रीम भी इसी प्रकार का पायस है।"},{"q":"मक्खन और बॉडी लोशन किस प्रकार के पायस के उदाहरण हैं?","o":["तेल-में-जल","जल-में-तेल","ठोस-में-गैस","गैस-में-ठोस"],"a":1,"f":"मक्खन, बॉडी लोशन और कोल्ड क्रीम में जल की बूँदें तेल में परिक्षेपित रहती हैं, इसलिए ये जल-में-तेल पायस हैं।"},{"q":"पायस को स्थिर बनाए रखने वाले पदार्थ को क्या कहते हैं?","o":["पायसीकरण कारक (emulsifying agent)","स्कंदक","विलायक","आसवित"],"a":0,"f":"पायसीकरण कारक पायस को स्थिर रखते हैं; उदाहरण के लिए दूध और मक्खन में प्रोटीन यह कार्य करते हैं।"},{"q":"निम्नलिखित में से किन मिश्रणों में टिंडल प्रभाव दिखाई देगा?\n(a) हवा और धूल के कण (b) कॉपर सल्फेट और जल (c) स्टार्च और जल (d) एसीटोन और जल","o":["(a) और (b)","(c) और (d)","(b) और (d)","(a) और (c)"],"a":3,"f":"हवा में धूल का मिश्रण निलंबन है और स्टार्च का जल में मिश्रण कोलॉइड; दोनों में प्रकाश का पथ दिखता है, जबकि कॉपर सल्फेट और एसीटोन के विलयन सच्चे विलयन हैं।"},{"q":"जल में साबुन के घोल में कुछ बूँदें खाने का तेल मिलाकर जोर से हिलाने पर क्या बनता है?","o":["सच्चा विलयन","मिश्रधातु","क्रिस्टल","पायस"],"a":3,"f":"पाठ्यपुस्तक की गतिविधि के अनुसार साबुन के घोल में तेल मिलाकर हिलाने पर पायस बनता है, जिसमें साबुन पायसीकरण कारक का काम करता है।"},{"q":"बादल किस प्रकार का मिश्रण है?","o":["मिश्रधातु","शुद्ध पदार्थ","कोलॉइड","सच्चा विलयन"],"a":2,"f":"बादल में जल की सूक्ष्म बूँदें या बर्फ के क्रिस्टल हवा में परिक्षेपित रहते हैं और बैठते नहीं, इसलिए बादल कोलॉइड है।"},{"q":"जिन शहरों की हवा में बहुत धुआँ और धूल होती है, वे धुँधले (hazy) क्यों दिखाई देते हैं?","o":["कण प्रकाश बिखेरते हैं, जिससे दृश्यता घट जाती है","धूल प्रकाश को अवशोषित कर लेती है","वहाँ सूर्य का प्रकाश कम होता है","हवा का रंग बदल जाता है"],"a":0,"f":"हवा में निलंबित कण टिंडल प्रभाव के कारण प्रकाश बिखेरते हैं, जिससे वातावरण धुँधला दिखता है।"},{"q":"मल-जल (sewage) उपचार में सामान्यतः कौन-से चरण होते हैं?","o":["केवल उबालना","क्रिस्टलीकरण और वर्णलेखन","ऊर्ध्वपातन और आसवन","अवसादन, स्कंदन और छानना"],"a":3,"f":"पाठ्यपुस्तक के अनुसार मल-जल उपचार में अवसादन, स्कंदन और छानने जैसे चरण होते हैं; इससे प्राप्त साफ जल पुनः उपयोग किया जा सकता है।"},{"q":"मल-जल उपचार से प्राप्त साफ जल का पुनः उपयोग किस कार्य में किया जा सकता है?","o":["प्रयोगशाला में आसवन के लिए","दवा बनाने में","पीने में","शौचालय फ्लश करने और पौधों को सींचने में"],"a":3,"f":"पाठ्यपुस्तक में बताया गया है कि इस जल का उपयोग शौचालय फ्लश करने या पौधों को सींचने में किया जा सकता है।"},{"q":"पुरानी मोबाइल और लैपटॉप बैटरियों से कौन-सी मूल्यवान धातु पुनः प्राप्त करने पर शोध हो रहा है?","o":["सोना","ताँबा","लिथियम","एल्युमिनियम"],"a":2,"f":"शोधकर्ता पुरानी बैटरियों से लिथियम जैसी मूल्यवान सामग्री निकालने के तरीके खोज रहे हैं।"},{"q":"घरेलू कचरे के पृथक्करण के संबंध में कौन-सा कथन सही है?","o":["केवल गीला कचरा पुनर्चक्रित होता है","भोजन के छिलके सूखा कचरा हैं","काँच को खाद बनाया जाता है","प्लास्टिक, कागज, काँच और धातु सूखा कचरा हैं, जिनका पुनर्चक्रण हो सकता है"],"a":3,"f":"प्लास्टिक, कागज, काँच और धातु सूखा कचरा हैं और पुनर्चक्रित हो सकते हैं, जबकि भोजन के छिलके जैसे गीले कचरे से खाद बनाई जाती है।"},{"q":"अभिकथन (A): सच्चे विलयन टिंडल प्रभाव नहीं दर्शाते।\nकारण (R): सच्चे विलयन के कण 100 nm से बड़े होते हैं, इसलिए प्रकाश बिखेरते हैं।\nसही विकल्प चुनिए —","o":["A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A गलत है, परंतु R सही है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":2,"f":"सच्चे विलयन टिंडल प्रभाव नहीं दिखाते, पर कारण यह है कि उनके कण 1 nm से भी छोटे होते हैं, 100 nm से बड़े नहीं; इसलिए R गलत है।"},{"q":"विलयन, निलंबन और कोलॉइड में कणों का आकार घटते क्रम में कौन-सा है?","o":["निलंबन > विलयन > कोलॉइड","कोलॉइड > निलंबन > विलयन","विलयन > कोलॉइड > निलंबन","निलंबन > कोलॉइड > विलयन"],"a":3,"f":"निलंबन के कण 1000 nm से बड़े, कोलॉइड के 1–1000 nm और विलयन के 1 nm से छोटे होते हैं।"},{"q":"निम्नलिखित में से किस मिश्रण के कण छानने (filtration) से अलग किए जा सकते हैं?","o":["निलंबन","कोलॉइड","मिश्रधातु","विलयन"],"a":0,"f":"निलंबन के बड़े कण छन्नी पर रुक जाते हैं, जबकि कोलॉइड और विलयन के कण छन्नी से पार निकल जाते हैं।"},{"q":"कोलॉइड को प्रकृति (nature) के आधार पर किस श्रेणी में रखा जाता है?","o":["यौगिक","समांगी मिश्रण","विषमांगी मिश्रण","शुद्ध पदार्थ"],"a":2,"f":"कोलॉइड के कण दिखाई नहीं देते, पर वह सच्चा विलयन नहीं है; इसलिए उसे विषमांगी मिश्रण की श्रेणी में रखा जाता है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए —\nस्तंभ-I: (A) विलयन (B) निलंबन (C) कोलॉइड\nस्तंभ-II: (i) 1–1000 nm (ii) 1 nm से कम (iii) 1000 nm से अधिक\nसही उत्तर चुनिए —","o":["A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)","A-(ii), B-(iii), C-(i)","A-(iii), B-(i), C-(ii)"],"a":2,"f":"विलयन के कण 1 nm से छोटे, निलंबन के 1000 nm से बड़े और कोलॉइड के 1–1000 nm होते हैं।"},{"q":"निम्नलिखित में से कौन तीनों से भिन्न है — दूध, रक्त, आइसक्रीम, नमक का विलयन?","o":["दूध","नमक का विलयन","रक्त","आइसक्रीम"],"a":1,"f":"दूध, रक्त और आइसक्रीम कोलॉइड हैं, जबकि नमक का विलयन सच्चा विलयन है।"},{"q":"निम्नलिखित में से कौन विषमांगी मिश्रण के पृथक्करण की विधि नहीं है — पृथक्करण कीप, ऊर्ध्वपातन, अपकेंद्रण, आसवन?","o":["ऊर्ध्वपातन","आसवन","अपकेंद्रण","पृथक्करण कीप"],"a":1,"f":"आसवन मिश्रणीय द्रवों, अर्थात् समांगी मिश्रण, के लिए है; शेष तीनों विषमांगी मिश्रणों के लिए उपयोग होते हैं।"},{"q":"दूध में परिक्षेपित प्रावस्था और परिक्षेपण माध्यम क्रमशः कौन-से हैं?","o":["प्रोटीन और वसा","वसा की बूँदें और जल","जल और चीनी","जल और वसा की बूँदें"],"a":1,"f":"दूध में वसा की सूक्ष्म बूँदें परिक्षेपित प्रावस्था हैं और जल परिक्षेपण माध्यम है; प्रोटीन यहाँ पायसीकरण कारक का कार्य करते हैं।"},{"q":"गतिविधि 5.1 में नमक और जल के मिश्रण से लेज़र प्रकाश गुजारने पर क्या देखा गया?","o":["प्रकाश का पथ दिखाई नहीं दिया","प्रकाश रुक गया","प्रकाश का पथ चमकीला दिखाई दिया","प्रकाश का रंग बदल गया"],"a":0,"f":"नमक का विलयन सच्चा विलयन है, इसलिए उसमें प्रकाश का पथ दिखाई नहीं देता; यह टिंडल प्रभाव का अभाव है।"},{"q":"उसी गतिविधि में चॉक पाउडर और जल के मिश्रण से प्रकाश गुजारने पर क्या हुआ?","o":["प्रकाश का पथ दिखाई दिया, क्योंकि कणों ने प्रकाश बिखेरा","प्रकाश पूरी तरह अवशोषित हो गया","प्रकाश का पथ दिखाई नहीं दिया","कुछ भी नहीं बदला"],"a":0,"f":"चॉक पाउडर का मिश्रण निलंबन है; उसके कण प्रकाश बिखेरते हैं, इसलिए पथ दिखाई देता है।"},{"q":"दूध और जल के मिश्रण से प्रकाश गुजारने पर पथ दिखाई देता है, क्योंकि —","o":["दूध विलयन बन जाता है","दूध का क्वथनांक अधिक होता है","दूध का रंग सफेद होता है","दूध के कारण मिश्रण कोलॉइड है और उसके कण प्रकाश बिखेरते हैं"],"a":3,"f":"दूध के जल में मिलने से कोलॉइड बनता है; उसके कण प्रकाश बिखेरते हैं, इसलिए पथ दिखाई देता है।"},{"q":"हमारी किडनी रक्त से अपशिष्ट पदार्थ अलग करती है। यह किसका उदाहरण है?","o":["वर्णलेखन का","क्रिस्टलीकरण का","ऊर्ध्वपातन का","प्रकृति में होने वाले पृथक्करण का"],"a":3,"f":"पाठ्यपुस्तक में बताया गया है कि पृथक्करण प्रकृति और हमारे शरीर में भी होता है; किडनी द्वारा रक्त से अपशिष्ट हटाना इसका उदाहरण है।"},{"q":"मिश्रणों को अलग करने के लिए सामान्यतः किन गुणों का उपयोग किया जाता है?","o":["रंग, स्वाद और गंध","आकार, घनत्व और विलेयता","केवल द्रव्यमान","केवल तापमान"],"a":1,"f":"पाठ्यपुस्तक के अनुसार मिश्रणों के पृथक्करण में आकार, घनत्व और विलेयता जैसे गुणों का उपयोग किया जाता है।"},{"q":"पृथक्करण कीप में दो अमिश्रणीय द्रवों को अलग करने में मुख्य रूप से किस गुण का उपयोग होता है?","o":["घनत्व","रंग","विलेयता","क्वथनांक"],"a":0,"f":"कम घनत्व वाला द्रव ऊपर और अधिक घनत्व वाला नीचे रहता है; इसी घनत्व के अंतर से पृथक्करण होता है।"},{"q":"क्रिस्टलीकरण में मुख्य रूप से किस गुण का उपयोग किया जाता है?","o":["घनत्व का अंतर","विभिन्न तापों पर विलेयता का अंतर","क्वथनांक का अंतर","प्रकाश के प्रकीर्णन का गुण"],"a":1,"f":"ताप बदलने पर विलेयता बदलती है; इसी अंतर के कारण ठंडा करने पर शुद्ध ठोस क्रिस्टल के रूप में अलग हो जाता है।"},{"q":"किसी मिश्रण को ऊर्ध्वपातन से अलग करने के लिए उसके एक घटक में कौन-सा गुण होना चाहिए?","o":["द्रव अवस्था से गुजरे बिना वाष्प बनने का गुण","कम घनत्व","जल में अघुलनशीलता","चुंबकीय गुण"],"a":0,"f":"ऊर्ध्वपातन उसी मिश्रण में उपयोगी है जिसमें एक घटक गर्म करने पर सीधे वाष्प बन जाए, जैसे कपूर या नैफ्थलीन।"},{"q":"पाठ्यपुस्तक में नींबू-पानी का उदाहरण किस बात को समझाने के लिए दिया गया है?","o":["नींबू-पानी का पृथक्करण आसवन से होता है","मिल चुके सभी घटकों को अलग करना सदैव सरल नहीं होता","सभी मिश्रण समांगी होते हैं","नींबू-पानी एक कोलॉइड है"],"a":1,"f":"पाठ्यपुस्तक कहती है कि मिश्रण के घटकों को अलग करना सदैव आसान नहीं होता; नींबू-पानी में सभी सामग्री मिल जाने पर उन्हें अलग करना कठिन है।"},{"q":"टिंडल प्रभाव का उपयोग मुख्यतः किस कार्य में किया जा सकता है?","o":["क्रिस्टल का आकार मापने में","कोलॉइड और सच्चे विलयन में अंतर पहचानने में","विलेयता निकालने में","क्वथनांक मापने में"],"a":1,"f":"सच्चे विलयन में प्रकाश का पथ नहीं दिखता, जबकि कोलॉइड में दिखता है; इसी से दोनों में अंतर पहचाना जा सकता है।"},{"q":"कथन I: कोलॉइड के कण साधारण छन्नी से नहीं रुकते।\nकथन II: कोलॉइड के कण समय के साथ बैठ जाते हैं।\nकौन-सा/से कथन सही है/हैं?","o":["केवल II","केवल I","I और II दोनों","न तो I नो II"],"a":1,"f":"कोलॉइड के कण छन्नी से पार निकल जाते हैं, पर वे निलंबन की तरह बैठते नहीं; इसलिए केवल कथन I सही है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: निलंबन के कण नग्न आँख से दिखाई देते हैं।\nकथन II: कोलॉइड के कण नग्न आँख से दिखाई नहीं देते।\nकौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"निलंबन के बड़े कण दिखाई देते हैं और कोलॉइड के सूक्ष्म कण नहीं; दोनों कथन सही हैं।"},{"q":"तालिका 5.1 के अनुसार टिंडल प्रभाव किसमें नहीं दिखाई देता?","o":["कोलॉइड और निलंबन दोनों","विलयन","निलंबन","कोलॉइड"],"a":1,"f":"विलयन के कण प्रकाश की तरंगदैर्घ्य से बहुत छोटे होते हैं, इसलिए वहाँ प्रकाश का प्रकीर्णन नहीं होता।"},{"q":"अभिकथन (A): कोलॉइड के कण समय के साथ नहीं बैठते।\nकारण (R): कोलॉइड के कणों का व्यास 1000 nm से अधिक होता है।\nसही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों गलत हैं"],"a":0,"f":"कोलॉइड के कण बैठते नहीं, यह सही है; पर उनका व्यास 1–1000 nm होता है, 1000 nm से अधिक नहीं, इसलिए R गलत है।"},{"q":"पृथक्करण के बाद प्राप्त होने वाले पदार्थ के संबंध में इस अध्याय का मुख्य उद्देश्य क्या है?","o":["शुद्ध पदार्थ प्राप्त करना","केवल मिश्रण का ताप बढ़ाना","केवल मिश्रण का रंग बदलना","मिश्रण बनाना"],"a":0,"f":"पाठ्यपुस्तक के 'एक नज़र में' खंड के अनुसार मिश्रणों का पृथक्करण शुद्ध पदार्थ प्राप्त करने के लिए आवश्यक प्रक्रिया है।"},{"q":"निम्नलिखित में से किस मिश्रण में कण सबसे छोटे होते हैं?","o":["मिश्रधातु","निलंबन","कोलॉइड","सच्चा विलयन"],"a":3,"f":"सच्चे विलयन के कण 1 nm से भी छोटे होते हैं, जो कोलॉइड और निलंबन के कणों से छोटे हैं।"},{"q":"निम्नलिखित में से कौन-सा कथन गलत है?","o":["सच्चा विलयन टिंडल प्रभाव नहीं दिखाता","कोलॉइड के कण छानने से अलग हो जाते हैं","कोलॉइड के कण प्रकाश बिखेरते हैं","निलंबन के कण बैठ जाते हैं"],"a":1,"f":"कोलॉइड के कण इतने छोटे होते हैं कि साधारण छन्नी से नहीं रुकते; इसलिए यह कथन गलत है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

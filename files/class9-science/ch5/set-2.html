@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · मिश्रण · सेट 2</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — विलेयता, क्रिस्टलीकरण और आसवन</div>
+  <h2 class="title">अध्याय 5 · मिश्रण एवं उनके पृथक्करण का अन्वेषण</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 2 · भाग 2 — विलेयता, क्रिस्टलीकरण और आसवन</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — विलेयता, क्रिस्टलीकरण और आसवन</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"किसी दिए गए ताप पर विलेयता (solubility) को किस प्रकार परिभाषित किया जाता है?","o":["विलेय की वह अधिकतम मात्रा जो निश्चित मात्रा (100 g या 100 mL) विलायक में घुल सके","विलयन का कुल द्रव्यमान","विलायक की अधिकतम मात्रा","विलेय की वह मात्रा जो विलायक में सबसे पहले घुलती है"],"a":0,"f":"विलेयता वह अधिकतम मात्रा है जो किसी निश्चित ताप पर 100 g या 100 mL विलायक में घुल सकती है।"},{"q":"संतृप्त विलयन (saturated solution) किसे कहते हैं?","o":["जिसमें उस ताप पर और विलेय न घुल सके","जिसका ताप बहुत कम हो","जिसमें विलेय बहुत कम हो","जिसमें केवल गैस घुली हो"],"a":0,"f":"जो विलयन किसी ताप पर और विलेय नहीं घोल सकता, उसे उस ताप पर संतृप्त विलयन कहते हैं।"},{"q":"ठोस विलेय की द्रव में विलेयता ताप बढ़ाने पर सामान्यतः क्या होती है?","o":["पहले घटती, फिर बढ़ती है","अपरिवर्तित रहती है","बढ़ती है","घटती है"],"a":2,"f":"अधिकांश ठोसों की विलेयता ताप बढ़ने के साथ बढ़ती है; इसीलिए ताप का उल्लेख आवश्यक होता है।"},{"q":"द्रवों में घुली गैसों की विलेयता ताप बढ़ाने पर सामान्यतः क्या होती है?","o":["अपरिवर्तित रहती है","बढ़ती है","पहले बढ़ती, फिर घटती है","घटती है"],"a":3,"f":"गैसों की विलेयता ताप बढ़ने पर सामान्यतः घटती है, जबकि अधिकांश ठोसों की बढ़ती है।"},{"q":"विलेयता वक्र (solubility curve) क्या दर्शाता है?","o":["विलायक की मात्रा","विलयन का रंग","ताप के साथ विलेयता का ग्राफ","विलयन का घनत्व"],"a":2,"f":"विलेयता और ताप के बीच खींचे गए ग्राफ को विलेयता वक्र कहते हैं; इससे विभिन्न तापों पर विलेयता का अनुमान लगता है।"},{"q":"यौगिक 'B' की विलेयता 60 °C पर 287 g प्रति 100 g जल और 40 °C पर 241 g प्रति 100 g जल है। 60 °C के संतृप्त विलयन को 40 °C तक ठंडा करने पर कितना ठोस अलग होगा?","o":["241 g","21 g","46 g","287 g"],"a":2,"f":"287 − 241 = 46 g; शेष 241 g ही 40 °C पर विलयन में रह सकता है, इसलिए 46 g शुद्ध ठोस क्रिस्टल के रूप में अलग होगा।"},{"q":"क्रिस्टल (crystal) क्या है?","o":["वह ठोस जिसके कण नियमित ज्यामितीय पैटर्न में व्यवस्थित होते हैं","वह गैस जो ठोस बन जाती है","वह द्रव जो जम जाता है","किसी भी आकार का ठोस टुकड़ा"],"a":0,"f":"क्रिस्टल वह ठोस है जिसमें कण नियमित ज्यामितीय व्यवस्था में होते हैं; उदाहरण सेंधा नमक और मिश्री के क्रिस्टल।"},{"q":"क्रिस्टलीकरण की विधि दो ठोसों को अलग करने के लिए तब उपयुक्त है, जब —","o":["दोनों ठोसों के क्वथनांक समान हों","दोनों ठोस एक ही विलायक में घुलनशील हों और उनमें से एक थोड़ी मात्रा में हो","दोनों ठोस जल में अघुलनशील हों","एक ठोस गैस बन जाए"],"a":1,"f":"पाठ्यपुस्तक के अनुसार क्रिस्टलीकरण तब उपयोगी है जब एक यौगिक थोड़ी मात्रा में हो और दोनों ठोस एक ही विलायक में घुलनशील हों।"},{"q":"क्रिस्टलीकरण द्वारा शुद्धीकरण का सिद्धांत किस पर आधारित है?","o":["पदार्थ के घनत्व में अंतर","पदार्थ के क्वथनांक में अंतर","विभिन्न तापों पर पदार्थ की विलेयता में अंतर","पदार्थ के रंग में अंतर"],"a":2,"f":"क्रिस्टलीकरण विभिन्न तापों पर विलेयता के अंतर पर आधारित है; ठंडा करने पर अतिरिक्त विलेय क्रिस्टल बनकर अलग हो जाता है।"},{"q":"संतृप्त विलयन को धीरे-धीरे ठंडा करने पर कैसे क्रिस्टल बनते हैं?","o":["बड़े और सुगठित","क्रिस्टल नहीं बनते","छोटे और बेढब","केवल चूर्ण बनता है"],"a":0,"f":"धीमे ठंडा करने पर कणों को व्यवस्थित होने का समय मिलता है, इसलिए बड़े, चमकीले और सुगठित क्रिस्टल बनते हैं।"},{"q":"गर्म संतृप्त विलयन को बर्फ के ठंडे जल में तेजी से ठंडा करने पर क्या प्राप्त होता है?","o":["बड़े और सुगठित क्रिस्टल","कोई क्रिस्टल नहीं","छोटे और कम सुगठित क्रिस्टल","केवल गैस"],"a":2,"f":"तेजी से ठंडा करने पर कणों को व्यवस्थित होने का समय कम मिलता है, इसलिए क्रिस्टल छोटे और कम सुगठित होते हैं।"},{"q":"कॉपर सल्फेट के विलयन में तनु सल्फ्यूरिक अम्ल की एक बूँद मिलाने का उद्देश्य क्या है?","o":["विलयन को ठंडा करना","अवांछित अभिक्रियाएँ रोककर शुद्ध क्रिस्टल बनाने में सहायता करना","विलेयता घटाना","विलयन का रंग बदलना"],"a":1,"f":"सल्फ्यूरिक अम्ल अवांछित अभिक्रियाओं को रोककर शुद्ध क्रिस्टल बनाने में सहायता करता है; इसे शिक्षक की देखरेख में ही डालना चाहिए।"},{"q":"क्रिस्टलीकरण के समय गर्म संतृप्त विलयन को छानने का उद्देश्य क्या है?","o":["विलयन को ठंडा करना","विलेय बढ़ाना","क्रिस्टल को घोलना","अघुलनशील अशुद्धियाँ हटाना"],"a":3,"f":"गर्म विलयन को छानकर अघुलनशील अशुद्धियाँ हटाई जाती हैं, ताकि ठंडा होने पर शुद्ध क्रिस्टल प्राप्त हों।"},{"q":"मिश्री (candy sugar) किसके क्रिस्टल हैं?","o":["सेंधा नमक के","क्वार्ट्ज़ के","चीनी के","कॉपर सल्फेट के"],"a":2,"f":"मिश्री चीनी के क्रिस्टल हैं, जो चीनी के संतृप्त विलयन को धीरे-धीरे ठंडा करने पर बनते हैं।"},{"q":"निम्नलिखित में से कौन प्राकृतिक रूप से बनने वाले क्रिस्टल का उदाहरण नहीं है?","o":["खिड़की पर जमा पाला","काँच का टुकड़ा","हिमशकल (snowflakes)","सेंधा नमक"],"a":1,"f":"हिमशकल, पाला और सेंधा नमक प्राकृतिक क्रिस्टल हैं; काँच के कण नियमित ज्यामितीय क्रम में नहीं होते, इसलिए वह क्रिस्टल नहीं है।"},{"q":"मावसमाई गुफा, जो प्राकृतिक क्रिस्टल संरचनाओं के लिए जानी जाती है, कहाँ स्थित है?","o":["पुगा घाटी, लद्दाख","जैसलमेर, राजस्थान","सोहरा (चेरापूँजी), मेघालय","कन्नौज, उत्तर प्रदेश"],"a":2,"f":"पाठ्यपुस्तक में मावसमाई गुफा का उदाहरण सोहरा (चेरापूँजी) की दिया गया है, जहाँ प्राकृतिक क्रिस्टल संरचनाएँ मिलती हैं।"},{"q":"समुद्री जल से नमक प्राप्त करने की मुख्य विधि क्या है?","o":["अपकेंद्रण","कागज वर्णलेखन","वाष्पीकरण","ऊर्ध्वपातन"],"a":2,"f":"समुद्री जल को वाष्पित करने पर नमक के क्रिस्टल बचते हैं; पाठ्यपुस्तक में यह प्रक्रिया चित्र के साथ समझाई गई है।"},{"q":"आसवन (distillation) विधि से दो मिश्रणीय द्रवों को तब अलग किया जा सकता है, जब उनके क्वथनांक में अंतर लगभग कितना हो?","o":["कम से कम 100 °C","कम से कम 5 °C","कोई भी अंतर, चाहे शून्य हो","कम से कम 25 °C"],"a":3,"f":"आसवन के लिए क्वथनांक में लगभग 25 °C या अधिक का अंतर आवश्यक है; कम अंतर होने पर प्रभाजी आसवन किया जाता है।"},{"q":"एसीटोन का क्वथनांक लगभग कितना है?","o":["100 °C","56 °C","61 °C","78 °C"],"a":1,"f":"एसीटोन लगभग 56 °C पर उबलता है, जबकि जल 100 °C पर; इसी बड़े अंतर के कारण दोनों को आसवन से अलग किया जा सकता है।"},{"q":"आसवन में संघनित्र (condenser) का कार्य क्या है?","o":["मिश्रण को छानना","तापमान मापना","द्रव को गर्म करना","वाष्प को ठंडा करके द्रव में बदलना"],"a":3,"f":"संघनित्र में वाष्प ठंडी होकर द्रव में बदल जाती है; यही द्रव अलग बर्तन में एकत्र किया जाता है।"},{"q":"आसवन द्वारा प्राप्त शुद्ध द्रव को क्या कहा जाता है?","o":["संतृप्त विलयन","अवशेष","आसवित (distillate)","निलंबन"],"a":2,"f":"संघनित होकर अलग पात्र में एकत्र शुद्ध द्रव आसवित (distillate) कहलाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए —\nकथन I: आसवन से विलेय ठोस को द्रव से अलग किया जा सकता है।\nकथन II: आसवन में विलायक को भी वापस प्राप्त किया जा सकता है।\nकौन-सा/से कथन सही है/हैं?","o":["न तो I न तो II","I और II दोनों","केवल II","केवल I"],"a":1,"f":"आसवन से द्रव को विलेय से अलग किया जा सकता है और संघनन द्वारा विलायक को वापस पाना संभव है — दोनों कथन सही हैं।"},{"q":"कन्नौज (उत्तर प्रदेश) किस कारण प्रसिद्ध है?","o":["क्वार्ट्ज़ खनन के लिए","नमक उत्पादन के लिए","विलेयता अनुसंधान के लिए","इत्र नगरी के रूप में, जहाँ मिट्टी का इत्र बनाया जाता है"],"a":3,"f":"कन्नौज को भारत की इत्र नगरी कहा जाता है, जहाँ डेग-भपका विधि से मिट्टी का इत्र बनाया जाता है।"},{"q":"डेग-भपका विधि किससे संबंधित है?","o":["कागज वर्णलेखन से","अपकेंद्रण से","पारंपरिक आसवन द्वारा इत्र बनाने से","क्रिस्टल बनाने से"],"a":2,"f":"डेग-भपका कन्नौज की पारंपरिक आसवन विधि है, जिससे मिट्टी का इत्र बनाया जाता है।"},{"q":"कन्नौज में सुगंध और स्वाद के घटकों को अलग करने की सुविधा किस संस्था के पास है?","o":["राष्ट्रीय भौतिक प्रयोगशाला","सुगंध एवं स्वाद विकास केंद्र","बीरबल साहनी पराविज्ञान संस्थान","भारतीय विज्ञान संस्थान"],"a":1,"f":"कन्नौज स्थित सुगंध एवं स्वाद विकास केंद्र में फूलों, पत्तियों आदि से सुगंध और स्वाद के घटक अलग करने की सुविधा है।"},{"q":"आसवन के समय मिश्रण को गर्म करने पर सबसे पहले किसका वाष्प बनता है?","o":["कम क्वथनांक वाले द्रव का","अधिक क्वथनांक वाले द्रव का","दोनों का एक साथ बराबर","किसी का नहीं"],"a":0,"f":"कम क्वथनांक वाला द्रव पहले वाष्पित होता है और संघनित होकर अलग एकत्र किया जाता है।"},{"q":"प्रभाजी आसवन (fractional distillation) का उपयोग कब किया जाता है?","o":["जब घटकों के क्वथनांक में अंतर 25 °C से कम हो","जब द्रव अमिश्रणीय हों","जब मिश्रण में केवल ठोस हों","जब क्वथनांक में अंतर 25 °C से अधिक हो"],"a":0,"f":"प्रभाजी आसवन उन मिश्रणों के लिए है जिनके घटकों के क्वथनांक में अपेक्षाकृत कम (25 °C से कम) अंतर होता है।"},{"q":"पेट्रोलियम रिफाइनरी में कच्चे तेल को विभिन्न उत्पादों में अलग करने के लिए कौन-सी विधि प्रयोग होती है?","o":["प्रभाजी आसवन","कागज वर्णलेखन","अपकेंद्रण","ऊर्ध्वपातन"],"a":0,"f":"कच्चे तेल को प्रभाजी आसवन से पेट्रोलियम गैस, पेट्रोल, केरोसिन, डीजल, स्नेहक तेल और बिटुमेन जैसे भागों में अलग किया जाता है।"},{"q":"LPG (द्रवित पेट्रोलियम गैस) के संबंध में कौन-सा कथन सही है?","o":["यह कच्चे तेल का गैसीय भाग है, जिसे उच्च दाब पर द्रवित कर घरेलू ईंधन के रूप में प्रयोग किया जाता है","यह वायुमंडल की प्राकृतिक गैस नहीं है","यह जल से प्राप्त गैस है","यह कोयले से बनने वाली गैस है"],"a":0,"f":"प्रभाजी आसवन से मिलने वाला गैसीय भाग उच्च दाब पर द्रवित करके LPG के रूप में घरेलू ईंधन बनता है।"},{"q":"निम्नलिखित में से कौन कच्चे पेट्रोलियम के प्रभाजी आसवन से प्राप्त उत्पाद नहीं है?","o":["कॉपर सल्फेट","बिटुमेन","डीजल","पेट्रोल"],"a":0,"f":"पेट्रोल, डीजल और बिटुमेन कच्चे तेल के भाग हैं; कॉपर सल्फेट एक रासायनिक यौगिक है, पेट्रोलियम उत्पाद नहीं।"},{"q":"40 °C पर पोटैशियम नाइट्रेट की विलेयता 62 g प्रति 100 g जल है। 50 g जल में उसका संतृप्त विलयन बनाने के लिए कितने ग्राम की आवश्यकता होगी?","o":["124 g","31 g","45 g","62 g"],"a":1,"f":"100 g जल में 62 g घुलता है, अतः 50 g जल में 62 ÷ 2 = 31 g की आवश्यकता होगी।"},{"q":"तालिका 5.4 के अनुसार किस लवण की विलेयता ताप बढ़ाने पर लगभग अपरिवर्तित रहती है?","o":["अमोनियम क्लोराइड","पोटैशियम क्लोराइड","सोडियम क्लोराइड","पोटैशियम नाइट्रेट"],"a":2,"f":"सोडियम क्लोराइड की विलेयता 10 °C पर 36 g और 80 °C पर भी लगभग 37 g ही रहती है; शेष लवणों की विलेयता स्पष्ट रूप से बढ़ती है।"},{"q":"तालिका 5.4 के अनुसार 10 °C से 80 °C तक किस लवण की विलेयता में सबसे अधिक वृद्धि होती है?","o":["अमोनियम क्लोराइड","पोटैशियम क्लोराइड","पोटैशियम नाइट्रेट","सोडियम क्लोराइड"],"a":2,"f":"पोटैशियम नाइट्रेट की विलेयता 21 g से बढ़कर 167 g हो जाती है, जो सबसे बड़ी वृद्धि है।"},{"q":"पोटैशियम क्लोराइड के 80 °C पर संतृप्त विलयन को कमरे के ताप (25 °C) तक ठंडा किया जाए तो क्या होगा?","o":["विलेयता घटने से अतिरिक्त लवण क्रिस्टल के रूप में अलग होगा","कुछ नहीं होगा","विलयन का रंग बदल जाएगा","विलेयता बढ़ने से और लवण घुल जाएगा"],"a":0,"f":"ठंडा होने पर विलेयता घटती है, इसलिए अतिरिक्त पोटैशियम क्लोराइड क्रिस्टल बनकर अलग हो जाता है।"},{"q":"जल (100 °C) और एसीटोन (56 °C) के मिश्रण को साधारण आसवन से अलग किया जा सकता है, क्योंकि —","o":["दोनों अमिश्रणीय हैं","दोनों के क्वथनांक में लगभग 44 °C का अंतर है","एसीटोन जल में अघुलनशील है","दोनों का क्वथनांक समान है"],"a":1,"f":"क्वथनांक में 25 °C से अधिक का अंतर होने पर साधारण आसवन पर्याप्त है; यहाँ अंतर लगभग 44 °C है।"},{"q":"निम्नलिखित में से किस युग्म को साधारण आसवन द्वारा सबसे आसानी से अलग किया जा सकता है?","o":["जल (100 °C) और एसीटोन (56 °C)","जल (100 °C) और एल्कोहॉल (78 °C)","एल्कोहॉल (78 °C) और बेंजीन (80 °C)","एसीटोन (56 °C) और एल्कोहॉल (78 °C)"],"a":0,"f":"साधारण आसवन के लिए लगभग 25 °C या अधिक का अंतर चाहिए; केवल जल-एसीटोन में यह अंतर पर्याप्त है।"},{"q":"वाष्पीकरण और आसवन में मुख्य अंतर क्या है?","o":["वाष्पीकरण में ऊष्मा नहीं लगती","आसवन केवल ठोसों के लिए है","आसवन में विलायक को संघनित करके वापस प्राप्त किया जा सकता है, वाष्पीकरण में नहीं","दोनों एक ही प्रक्रिया हैं"],"a":2,"f":"वाष्पीकरण में विलायक वाष्प बनकर चला जाता है; आसवन में वाष्प को संघनित कर शुद्ध द्रव के रूप में वापस एकत्र किया जाता है।"},{"q":"निम्नलिखित में से किस मिश्रण को आसवन से अलग नहीं किया जा सकता?","o":["जल और चीनी का विलयन","जल और एसीटोन","जल और नमक","दो द्रव जिनका क्वथनांक समान है"],"a":3,"f":"जिन द्रवों का क्वथनांक समान हो, वे एक साथ वाष्पित होते हैं, इसलिए साधारण आसवन से उनका पृथक्करण संभव नहीं।"},{"q":"जल में घुले नमक को प्राप्त करने की सबसे सरल विधि कौन-सी है?","o":["अपकेंद्रण","पृथक्करण कीप","वाष्पीकरण","कागज वर्णलेखन"],"a":2,"f":"विलयन को वाष्पित करने पर जल उड़ जाता है और नमक ठोस रूप में बचा रह जाता है; पाठ्यपुस्तक में इसे वाष्पीकरण द्वारा नमक प्राप्त करने के उदाहरण से समझाया गया है।"},{"q":"60 °C पर पोटैशियम नाइट्रेट की विलेयता 106 g और 20 °C पर 32 g प्रति 100 g जल है। 60 °C के संतृप्त विलयन को 20 °C तक ठंडा करने पर प्रति 100 g जल कितना ठोस अलग होगा?","o":["32 g","138 g","74 g","106 g"],"a":2,"f":"106 − 32 = 74 g; 20 °C पर केवल 32 g विलयन में रह सकता है, शेष 74 g क्रिस्टल बनकर अलग होगा।"},{"q":"40 °C पर 100 g जल में 100 g पोटैशियम नाइट्रेट डाला गया। इस ताप पर विलेयता 62 g प्रति 100 g जल है। क्या होगा?","o":["पूरा 100 g घुल जाएगा","केवल 62 g घुलेगा, 38 g बिना घुले बचा रहेगा","कुछ भी नहीं घुलेगा","विलयन में विस्फोट होगा"],"a":1,"f":"40 °C पर 100 g जल अधिकतम 62 g घोल सकता है; इसलिए 38 g पोटैशियम नाइट्रेट अघुलित रह जाएगा।"},{"q":"क्रिस्टलीकरण के बाद प्राप्त क्रिस्टल को ठंडे जल से धोने का उद्देश्य क्या है?","o":["क्रिस्टल की सतह पर लगा विलयन और अशुद्धियाँ हटाना","क्रिस्टल का रंग बदलना","क्रिस्टल को घोलना","क्रिस्टल को और बड़ा करना"],"a":0,"f":"ठंडे जल से धोने पर सतह पर लगा शेष विलयन और अशुद्धियाँ हट जाती हैं और शुद्ध क्रिस्टल बचते हैं।"},{"q":"क्रिस्टलीकरण के समय बीकर को वॉच ग्लास से ढकने का कारण क्या है?","o":["विलयन को जल्दी ठंडा करना","विलेय बढ़ाना","विलयन का रंग बदलना","धूल और अशुद्धियों से बचाना तथा विलयन को धीरे-धीरे ठंडा होने देना"],"a":3,"f":"वॉच ग्लास ढकने से धूल आदि अशुद्धियाँ नहीं मिलतीं और विलयन धीरे-धीरे ठंडा होकर बड़े क्रिस्टल बनाता है।"},{"q":"क्रिस्टलीकरण मुख्यतः किस प्रकार के मिश्रण के घटकों को अलग करने में प्रयोग होता है?","o":["केवल गैसीय मिश्रण","केवल धातुओं के मिश्रण","समांगी मिश्रण","केवल अमिश्रणीय द्रवों के मिश्रण"],"a":2,"f":"क्रिस्टलीकरण संतृप्त विलयन से शुद्ध ठोस प्राप्त करने की विधि है, अर्थात् यह समांगी मिश्रणों के लिए उपयोगी है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए —\nस्तंभ-I: (A) क्रिस्टलीकरण (B) आसवन (C) वाष्पीकरण\nस्तंभ-II: (i) समुद्री जल से नमक (ii) शुद्ध ठोस क्रिस्टल प्राप्त करना (iii) दो मिश्रणीय द्रवों को अलग करना\nसही उत्तर चुनिए —","o":["A-(ii), B-(i), C-(iii)","A-(iii), B-(i), C-(ii)","A-(ii), B-(iii), C-(i)","A-(i), B-(ii), C-(iii)"],"a":2,"f":"क्रिस्टलीकरण से शुद्ध ठोस मिलता है, आसवन से मिश्रणीय द्रव अलग होते हैं और वाष्पीकरण से समुद्री जल से नमक प्राप्त होता है।"},{"q":"अभिकथन (A): क्रिस्टलीकरण से शुद्ध ठोस प्राप्त होता है।\nकारण (R): अशुद्धियाँ विलयन में रह जाती हैं और शुद्ध पदार्थ क्रिस्टल बनकर अलग हो जाता है।\nसही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है"],"a":2,"f":"ठंडा करने पर शुद्ध पदार्थ क्रिस्टल बनकर अलग होता है और अशुद्धियाँ विलयन में रह जाती हैं; अतः R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): आसवन में संघनित्र आवश्यक होता है।\nकारण (R): वाष्प को ठंडा करके द्रव में बदलना पड़ता है ताकि उसे अलग पात्र में एकत्र किया जा सके।\nसही विकल्प चुनिए —","o":["A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":1,"f":"संघनित्र वाष्प को ठंडा करके द्रव बनाता है, इसलिए आसवन में इसका होना आवश्यक है; R, A की सही व्याख्या है।"},{"q":"जल और एसीटोन में किसका क्वथनांक अधिक है?","o":["एसीटोन","दोनों समान","जल","कहा नहीं जा सकता"],"a":2,"f":"जल 100 °C पर और एसीटोन लगभग 56 °C पर उबलता है, इसलिए जल का क्वथनांक अधिक है।"},{"q":"निम्नलिखित में से कौन समांगी मिश्रण के पृथक्करण की विधि नहीं है?","o":["पृथक्करण कीप","कागज वर्णलेखन","आसवन","क्रिस्टलीकरण"],"a":0,"f":"क्रिस्टलीकरण, आसवन और कागज वर्णलेखन समांगी मिश्रणों के लिए हैं; पृथक्करण कीप दो अमिश्रणीय द्रवों, अर्थात् विषमांगी मिश्रण, के लिए उपयोग होता है।"},{"q":"समुद्र के नमक उत्पादन में क्रम कौन-सा है?","o":["समुद्री जल → क्रिस्टल → संतृप्त विलयन","नमक के क्रिस्टल → समुद्री जल → संतृप्त विलयन","संतृप्त विलयन → समुद्री जल → क्रिस्टल","समुद्री जल → संतृप्त विलयन → नमक के क्रिस्टल"],"a":3,"f":"समुद्री जल का वाष्पीकरण होने पर संतृप्त विलयन बनता है और आगे वाष्पीकरण से नमक के क्रिस्टल प्राप्त होते हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
