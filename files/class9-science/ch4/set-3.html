@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · अध्याय 4 · गति का वर्णन · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — गति के समीकरण और संख्यात्मक प्रश्न</div>
+  <h2 class="title">अध्याय 4 · गति का वर्णन</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>\n  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — गति के समीकरण और संख्यात्मक प्रश्न</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — गति के समीकरण और संख्यात्मक प्रश्न</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"नियत त्वरण से गति के लिए शुद्धगतिक समीकरण कौन-सा है?","o":["v = u + at","v = u − at","s = vt","a = v + ut"],"a":0,"f":"नियत त्वरण से सरल रेखीय गति के लिए v = u + at, जहाँ u आरंभिक वेग, v अंतिम वेग, a त्वरण और t समय अंतराल है।"},{"q":"समीकरण s = ut + ½at² में s क्या दर्शाता है?","o":["तय की गई दूरी अथवा विस्थापन","त्वरण","आरंभिक वेग","समय"],"a":0,"f":"s उस समय में तय की गई दूरी (या विस्थापन) है, u आरंभिक वेग, a त्वरण और t समय।"},{"q":"तीसरा शुद्धगतिक समीकरण कौन-सा है?","o":["v² = u² + 2as","v = u + at","s = ut + ½at²","v = u − at"],"a":0,"f":"तीसरा समीकरण v² = u² + 2as है, जो समय ज्ञात न होने पर उपयोगी होता है।"},{"q":"54 km/h को m/s में बदलने पर कितना होता है?","o":["15 m/s","5.4 m/s","54 m/s","150 m/s"],"a":0,"f":"54 × 5/18 = 15 m/s।"},{"q":"108 km/h को m/s में बदलने पर कितना होता है?","o":["30 m/s","10.8 m/s","108 m/s","300 m/s"],"a":0,"f":"108 × 5/18 = 30 m/s।"},{"q":"विरामावस्था से 2 m/s² के त्वरण से चलने वाली वस्तु का 5 s बाद वेग कितना होगा?","o":["10 m/s","2 m/s","5 m/s","7 m/s"],"a":0,"f":"v = u + at = 0 + 2×5 = 10 m/s।"},{"q":"एक कार का वेग 5 s में 0 से 20 m/s हो जाता है। उसके द्वारा तय की गई दूरी कितनी है?","o":["50 m","100 m","20 m","25 m"],"a":0,"f":"s = ut + ½at²; a = 4 m/s², अतः s = 0 + ½×4×25 = 50 m।"},{"q":"शुद्धगतिक समीकरण किस स्थिति में वैध होते हैं?","o":["जब त्वरण नियत हो","जब त्वरण बदलता रहे","जब वस्तु वृत्त में चले","जब वेग शून्य हो"],"a":0,"f":"ये समीकरण केवल नियत त्वरण से सरल रेखीय गति के लिए वैध होते हैं।"},{"q":"ब्रेक लगाने पर कार का त्वरण -4 m/s² है और वह 15 m/s से चल रही है। रुकने तक तय दूरी लगभग कितनी है?","o":["28.1 m","15 m","60 m","112.5 m"],"a":0,"f":"v² = u² + 2as से 0 = 225 − 8s, अतः s = 225/8 = 28.1 m।"},{"q":"यदि वही कार 30 m/s से चल रही हो तो रुकने तक दूरी लगभग कितनी होगी?","o":["112.5 m","28.1 m","60 m","225 m"],"a":0,"f":"s = u²/(2×4) = 900/8 = 112.5 m; वेग दोगुना होने पर दूरी चार गुनी हो जाती है।"},{"q":"किसी वस्तु का वेग 10 m/s से 20 s में 30 m/s हो जाता है। उसका त्वरण कितना है?","o":["1 m/s²","1.5 m/s²","2 m/s²","0.5 m/s²"],"a":0,"f":"a = (v − u)/t = (30 − 10)/20 = 1 m/s²।"},{"q":"उसी वस्तु द्वारा 20 s में तय की गई दूरी कितनी है?","o":["400 m","200 m","600 m","300 m"],"a":0,"f":"s = ut + ½at² = 10×20 + ½×1×400 = 200 + 200 = 400 m।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: v = u + at समीकरण में a नियत त्वरण है। कथन II: v² = u² + 2as समीकरण में समय का उपयोग नहीं होता। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"पहला समीकरण नियत त्वरण के लिए है और दूसरा समय के बिना वेग-विस्थापन संबंध देता है - दोनों सही हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) v = u + at (B) s = ut + ½at² (C) v² = u² + 2as; स्तंभ-II: (i) समय ज्ञात न हो (ii) वेग और समय का संबंध (iii) दूरी और समय का संबंध। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(i), B-(ii), C-(iii)","A-(iii), B-(i), C-(ii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"पहला समीकरण वेग-समय, दूसरा दूरी-समय और तीसरा समय के बिना वेग-विस्थापन संबंध देता है।"},{"q":"अभिकथन (A): ब्रेक लगाने पर त्वरण ऋणात्मक होता है। कारण (R): ब्रेक लगाने पर वेग का परिमाण घटता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"वेग घटने पर त्वरण वेग की दिशा के विपरीत होता है, इसलिए ऋणात्मक - R, A की सही व्याख्या है।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["36 km/h - 20 m/s","54 km/h - 15 m/s","72 km/h - 20 m/s","108 km/h - 30 m/s"],"a":0,"f":"36 km/h = 36 × 5/18 = 10 m/s, 20 m/s नहीं; यह युग्म गलत है।"},{"q":"विरामावस्था से चलकर कोई वस्तु 4 s में 32 m चलती है। उसका त्वरण कितना है?","o":["4 m/s²","8 m/s²","2 m/s²","16 m/s²"],"a":0,"f":"s = ½at² से 32 = ½×a×16, अतः a = 4 m/s²।"},{"q":"किसी वस्तु का वेग 5 m/s है और वह 3 m/s² के त्वरण से 4 s तक चलती है। तय दूरी कितनी है?","o":["44 m","20 m","32 m","60 m"],"a":0,"f":"s = ut + ½at² = 5×4 + ½×3×16 = 20 + 24 = 44 m।"},{"q":"एक कार 20 m/s से चल रही है और 5 s में रुक जाती है। उसका त्वरण कितना है?","o":["-4 m/s²","4 m/s²","-100 m/s²","-0.25 m/s²"],"a":0,"f":"a = (0 − 20)/5 = -4 m/s², अर्थात वेग 4 m/s² की दर से घटा।"},{"q":"उसी कार द्वारा रुकने तक तय की गई दूरी कितनी है?","o":["50 m","100 m","20 m","25 m"],"a":0,"f":"s = ut + ½at² = 20×5 − ½×4×25 = 100 − 50 = 50 m।"},{"q":"शुद्धगतिक समीकरणों में 'u' क्या दर्शाता है?","o":["आरंभिक वेग","अंतिम वेग","औसत वेग","त्वरण"],"a":0,"f":"u क्षण t = 0 पर आरंभिक वेग है, v समय t पर अंतिम वेग, a त्वरण और t समय अंतराल।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: शुद्धगतिक समीकरणों में त्वरण नियत माना जाता है। कथन II: ये समीकरण वृत्तीय गति के लिए सीधे लागू नहीं होते। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"ये समीकरण नियत त्वरण से सरल रेखीय गति के लिए हैं, इसलिए दोनों कथन सही हैं।"},{"q":"कोई वस्तु 2 m/s² के त्वरण से 10 s चलती है और उसका अंतिम वेग 25 m/s है। आरंभिक वेग कितना था?","o":["5 m/s","15 m/s","20 m/s","10 m/s"],"a":0,"f":"v = u + at से 25 = u + 2×10, अतः u = 5 m/s।"},{"q":"किसी वस्तु का वेग 3 m/s से बढ़कर 9 m/s हो जाता है और तय दूरी 24 m है। त्वरण कितना है?","o":["1.5 m/s²","3 m/s²","2 m/s²","0.5 m/s²"],"a":0,"f":"v² = u² + 2as से 81 = 9 + 48a, अतः a = 72/48 = 1.5 m/s²।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) u (B) v (C) a; स्तंभ-II: (i) m/s² (ii) m/s, आरंभिक (iii) m/s, अंतिम। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"u आरंभिक वेग (m/s), v अंतिम वेग (m/s) और a त्वरण (m/s²) है।"},{"q":"अभिकथन (A): ब्रेक लगाने के बाद दूरी वेग के वर्ग के समानुपाती होती है। कारण (R): v² = u² + 2as में v = 0 रखने पर s = u²/2a मिलता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"रुकने की दूरी s = u²/(2a) होती है, इसलिए वह वेग के वर्ग के समानुपाती है - R, A की सही व्याख्या है।"},{"q":"एक गाड़ी 72 km/h की चाल से चल रही है। यह चाल m/s में कितनी है?","o":["20 m/s","7.2 m/s","72 m/s","36 m/s"],"a":0,"f":"72 × 5/18 = 20 m/s।"},{"q":"कोई वस्तु 5 s में 0 से 20 m/s के वेग तक पहुँचती है। उसका त्वरण और दूरी क्रमशः क्या हैं?","o":["4 m/s² और 50 m","2 m/s² और 25 m","4 m/s² और 100 m","20 m/s² और 50 m"],"a":0,"f":"a = 20/5 = 4 m/s² और s = ½×4×25 = 50 m।"},{"q":"निम्नलिखित में से कौन-सा कथन गलत है?","o":["शुद्धगतिक समीकरण बदलते त्वरण के लिए भी सीधे लागू होते हैं","ये समीकरण नियत त्वरण के लिए हैं","v = u + at में t समय अंतराल है","v² = u² + 2as में s विस्थापन है"],"a":0,"f":"ये समीकरण केवल नियत त्वरण के लिए वैध हैं; बदलते त्वरण पर सीधे लागू नहीं होते।"},{"q":"किसी वस्तु का वेग 10 m/s से घटकर 2 m/s हो जाता है और तय दूरी 24 m है। त्वरण कितना है?","o":["-2 m/s²","2 m/s²","-1 m/s²","-4 m/s²"],"a":0,"f":"v² = u² + 2as से 4 = 100 + 48a, अतः a = -96/48 = -2 m/s²।"},{"q":"किसी वस्तु का त्वरण शून्य है और वह 8 m/s से 6 s चलती है। तय दूरी कितनी है?","o":["48 m","24 m","96 m","14 m"],"a":0,"f":"a = 0 होने पर s = ut = 8×6 = 48 m।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: समीकरण s = ut + ½at² में यदि u = 0 हो तो s = ½at²। कथन II: यदि a = 0 हो तो s = ut। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"u = 0 पर s = ½at² और a = 0 पर s = ut - दोनों सही हैं।"},{"q":"कोई वाहन 15 m/s से चलते हुए 4 s में रुक जाता है। उसका त्वरण कितना है?","o":["-3.75 m/s²","-3 m/s²","3.75 m/s²","-15 m/s²"],"a":0,"f":"a = (0 − 15)/4 = -3.75 m/s²।"},{"q":"उसी वाहन द्वारा रुकने तक तय दूरी कितनी है?","o":["30 m","60 m","15 m","45 m"],"a":0,"f":"s = ut + ½at² = 15×4 − ½×3.75×16 = 60 − 30 = 30 m।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) नियत वेग (B) नियत त्वरण (C) मंदन; स्तंभ-II: (i) ऋणात्मक त्वरण (ii) शून्य त्वरण (iii) अचर त्वरण। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(iii), C-(ii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"नियत वेग का त्वरण शून्य, नियत त्वरण अचर त्वरण और मंदन ऋणात्मक त्वरण है।"},{"q":"अभिकथन (A): एक ही ब्रेक क्षमता पर वेग दोगुना होने से रुकने की दूरी चार गुनी हो जाती है। कारण (R): रुकने की दूरी वेग के वर्ग के समानुपाती होती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"s = u²/2a से स्पष्ट है कि वेग दोगुना होने पर दूरी चार गुनी हो जाती है।"},{"q":"विरामावस्था से 3 m/s² के त्वरण से चलने वाली वस्तु 4 s में कितनी दूरी तय करेगी?","o":["24 m","12 m","48 m","36 m"],"a":0,"f":"s = ½at² = ½×3×16 = 24 m।"},{"q":"किसी वस्तु का वेग 6 s में 4 m/s से 16 m/s हो जाता है। उसका त्वरण कितना है?","o":["2 m/s²","3 m/s²","4 m/s²","1 m/s²"],"a":0,"f":"a = (16 − 4)/6 = 2 m/s²।"},{"q":"निम्नलिखित में से कौन-सा कथन सही है?","o":["ऋणात्मक त्वरण का अर्थ है वेग का परिमाण घटना","ऋणात्मक त्वरण का अर्थ है वस्तु पीछे चल रही है","ऋणात्मक त्वरण असंभव है","ऋणात्मक त्वरण का अर्थ है वस्तु रुक गई"],"a":0,"f":"ऋणात्मक त्वरण का अर्थ है त्वरण वेग की दिशा के विपरीत है, इसलिए वेग का परिमाण घटता है (मंदन)।"},{"q":"किसी वस्तु का आरंभिक वेग 12 m/s, त्वरण -2 m/s² है। वह कितने समय में रुकेगी?","o":["6 s","12 s","24 s","2 s"],"a":0,"f":"v = u + at से 0 = 12 − 2t, अतः t = 6 s।"},{"q":"उसी वस्तु द्वारा रुकने तक तय दूरी कितनी है?","o":["36 m","24 m","72 m","12 m"],"a":0,"f":"s = ut + ½at² = 12×6 − ½×2×36 = 72 − 36 = 36 m।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: किसी वस्तु का त्वरण उसके वेग के परिमाण में परिवर्तन से हो सकता है। कथन II: त्वरण गति की दिशा में परिवर्तन से भी हो सकता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"त्वरण वेग के परिमाण या दिशा, दोनों में परिवर्तन से उत्पन्न हो सकता है।"},{"q":"किसी वस्तु का वेग-समय ग्राफ सरल रेखा है जिसका ढलान 3 m/s² है और 4 s तक चलता है, आरंभिक वेग 2 m/s। अंतिम वेग कितना है?","o":["14 m/s","12 m/s","6 m/s","5 m/s"],"a":0,"f":"v = u + at = 2 + 3×4 = 14 m/s।"},{"q":"उसी अवधि में तय दूरी कितनी है?","o":["32 m","28 m","56 m","16 m"],"a":0,"f":"s = ut + ½at² = 2×4 + ½×3×16 = 8 + 24 = 32 m।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) 36 km/h (B) 90 km/h (C) 18 km/h; स्तंभ-II: (i) 5 m/s (ii) 25 m/s (iii) 10 m/s। सही उत्तर चुनिए —","o":["A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(iii), C-(i)","A-(iii), B-(i), C-(ii)"],"a":0,"f":"36 km/h = 10 m/s, 90 km/h = 25 m/s और 18 km/h = 5 m/s।"},{"q":"अभिकथन (A): सुरक्षित दूरी बनाए रखना आवश्यक है। कारण (R): रुकने की दूरी वाहन के वेग, सड़क की सतह और ब्रेक क्षमता पर निर्भर करती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"रुकने की दूरी कई कारकों पर निर्भर है, इसलिए सुरक्षित दूरी रखना आवश्यक है - R, A की सही व्याख्या है।"},{"q":"किसी वस्तु का वेग 5 m/s से 25 m/s हो जाता है और तय दूरी 60 m है। त्वरण कितना है?","o":["5 m/s²","2 m/s²","10 m/s²","4 m/s²"],"a":0,"f":"v² = u² + 2as से 625 = 25 + 120a, अतः a = 600/120 = 5 m/s²।"},{"q":"किसी वस्तु का आरंभिक वेग 20 m/s और त्वरण -5 m/s² है। वह कितनी दूरी तय करके रुकेगी?","o":["40 m","80 m","20 m","100 m"],"a":0,"f":"s = u²/(2a) = 400/10 = 40 m।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["v = u + at - दूरी और समय का संबंध","s = ut + ½at² - दूरी और समय का संबंध","v² = u² + 2as - वेग और दूरी का संबंध","a = (v − u)/t - त्वरण की परिभाषा"],"a":0,"f":"v = u + at वेग और समय का संबंध देता है, दूरी का नहीं; यह युग्म गलत है।"},{"q":"किसी वस्तु का वेग 2 m/s है और वह 4 m/s² के त्वरण से 5 s चलती है। उसका अंतिम वेग कितना है?","o":["22 m/s","20 m/s","18 m/s","24 m/s"],"a":0,"f":"v = u + at = 2 + 4×5 = 22 m/s।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
