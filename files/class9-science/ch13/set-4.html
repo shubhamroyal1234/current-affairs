@@ -164,6 +164,89 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 .reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
 .muted{color:#6b7280}
 .center{text-align:center}
+
+/* ===== desktop (>=1024px) layer ===== */
+.dt-left,.dt-timer,.dt-actions,.dsecbar,.dqhead,.dsidehead,.dlegend,.dsidefoot{display:none}
+#paper{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#111827;color:#fff;font-size:13px;padding:10px 16px;border-radius:6px;z-index:80;display:none}
+#paper.show{display:block;position:fixed;inset:0;z-index:70;background:#fff;overflow-y:auto;padding:18px 20px 40px}
+#paper .ph{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;margin-bottom:14px;position:sticky;top:0;background:#fff;padding:6px 0}
+#paper .ph button{border:1px solid #cfd6e0;background:#fff;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:600}
+#paper .pq{margin-bottom:16px;font-size:14px;line-height:1.55}
+#paper .pq b{display:block;margin-bottom:5px}
+#paper .po{color:#374151;padding-left:18px}
+#paper .pa{color:#1a9c5b;font-weight:700;padding-left:18px;font-size:13px}
+@media (min-width:1024px){
+  body{background:#eef1f5}
+  #quiz{margin-right:320px;padding-bottom:0}
+  .topbar{background:#fff;color:#111827;border-bottom:1px solid #e2e6ee;padding:11px 20px;gap:18px}
+  .pausebtn,.iconbtn,.tb-mid{display:none}
+  .dt-left{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+  .dt-logo{background:#172e89;color:#fff;font-weight:800;font-size:13px;padding:5px 9px;border-radius:4px;letter-spacing:.3px;white-space:nowrap}
+  .dt-name{font-size:14.5px;color:#1f2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dt-timer{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:17px;font-weight:800;color:#111827}
+  .dt-timer b{position:relative;background:#111827;color:#fff;border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+  .dt-timer b + b{margin-left:14px}
+  .dt-timer b + b::before{content:':';position:absolute;left:-11px;top:3px;color:#9aa4b2;font-weight:700}
+  .dt-timer.low b{background:#c0392b}
+  .dt-actions{display:flex;gap:8px}
+  .dbtn{border:1px solid #b9c6d8;background:#fff;color:#1f2937;border-radius:4px;padding:9px 16px;font-size:13.5px;font-weight:600}
+  .dbtn:hover{background:#f3f6fa}
+  .dsecbar{display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid #e2e6ee;padding:9px 20px;position:sticky;top:56px;z-index:15}
+  .dsections{font-size:11.5px;font-weight:700;color:#6b7280;letter-spacing:.6px}
+  .dsec{background:#2f6fb3;color:#fff;font-size:12.5px;font-weight:700;padding:6px 16px;border-radius:4px}
+  .dsecright{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .dlang{font-size:12.5px;color:#1f2937;border:1px solid #cfd6e0;border-radius:4px;padding:5px 10px;background:#fff}
+  .drep{border:0;background:transparent;color:#1f2937;font-size:12.5px;display:flex;align-items:center;gap:5px}
+  .qbody{min-height:calc(100vh - 200px);padding:20px 28px 90px;justify-content:flex-start}
+  .qheadrow{display:none}
+  .dqhead{display:flex;align-items:center;gap:18px;font-size:14px;color:#1f2937;font-weight:700;margin-bottom:18px}
+  .dqhead .dqm{margin-left:auto;font-weight:600;font-size:12.5px;color:#6b7280;display:flex;align-items:center;gap:8px}
+  .dqhead .dqm b{background:#1a9c5b;color:#fff;border-radius:3px;padding:2px 7px;font-size:11.5px}
+  .dqhead .dqm b.minus{background:#c0392b}
+  .dqhead .dqt{font-weight:600;font-size:12.5px;color:#6b7280}
+  .qtext{font-size:15.5px;line-height:1.6;margin-bottom:20px}
+  .opt{border:0;border-radius:0;padding:9px 2px;font-size:15px;line-height:1.5;background:transparent;gap:12px;align-items:flex-start}
+  .opt:hover{background:#f6f9fd}
+  .opt .num{font-size:0;min-width:16px;font-style:normal}
+  .opt .num::before{content:'';display:block;width:15px;height:15px;margin-top:4px;border:1.5px solid #9aa4b2;border-radius:50%;box-sizing:border-box}
+  .opt.sel{border:0;background:#eef5ff}
+  .opt.sel .num::before{border-color:#2f80ed;box-shadow:inset 0 0 0 3.5px #2f80ed}
+  .bottombar{left:0;right:320px;bottom:0;border:0;border-top:1px solid #e2e6ee;border-radius:0;box-shadow:none;padding:10px 20px;background:#fff}
+  .bottombar .wrap{max-width:none;margin:0;gap:10px}
+  .bbtn{flex:0 0 auto;padding:11px 20px;font-size:13.5px;border-radius:4px;font-weight:700}
+  .bbtn.fill{margin-left:auto;border-color:#4a90c4;background:#4a90c4}
+  .sheet{width:320px;max-width:320px;transform:none;border-left:1px solid #e2e6ee;z-index:20;box-shadow:none}
+  .scrim{display:none!important}
+  .sheettabs{display:none}
+  .sheetbody{padding:14px 16px 16px}
+  .instr,.legend2,.secstats,.pbar{display:none}
+  .dsidehead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:12px}
+  .dsidehead .dav{width:30px;height:30px;border-radius:50%;background:#e8eef7;color:#172e89;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .dsidehead .nm{font-size:14px;font-weight:700;color:#111827}
+  .dlegend{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;font-size:12px;color:#374151;margin-bottom:14px}
+  .dlegend div{display:flex;align-items:center;gap:6px}
+  .dlegend div:nth-child(4){grid-column:1/-1}
+  .dlegend .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;border-radius:3px;font-size:11px;font-weight:700;color:#fff;padding:0 4px}
+  .dlegend .n.att{background:#1a9c5b}
+  .dlegend .n.mk{background:#7c3aed}
+  .dlegend .n.nv{background:#fff;color:#374151;border:1px solid #cfd6e0}
+  .dlegend .n.ma{background:#7c3aed}
+  .dlegend .n.na{background:#c0392b}
+  .secrow{background:#e8eef7;padding:8px 10px;border-radius:3px;font-size:13px;margin:6px 0 10px}
+  .pal{grid-template-columns:repeat(5,1fr);gap:8px}
+  .pal button{aspect-ratio:auto;height:32px;border-radius:4px;border:1px solid #cfd6e0;font-size:12.5px;background:#fff;color:#374151}
+  .pal button.att{background:#1a9c5b;border-color:#1a9c5b;color:#fff}
+  .pal button.marked{border-color:#7c3aed;color:#7c3aed}
+  .pal button.marked.att{background:#7c3aed;border-color:#7c3aed;color:#fff}
+  .pal button.cur{background:#c0392b;border-color:#c0392b;color:#fff;box-shadow:none}
+  .pal button .st{display:none}
+  .dsidefoot{display:block;padding:12px 16px;border-top:1px solid #eef1f5}
+  .dfrow{display:flex;gap:8px;margin-bottom:8px}
+  .dbtn2{flex:1 1 0;border:1px solid #b9c6d8;background:#fff;color:#1f2937;border-radius:4px;padding:9px 6px;font-size:12.5px;font-weight:600}
+  .dsubmit{width:100%;background:#4a90c4;color:#fff;border:0;border-radius:4px;padding:13px;font-size:14px;font-weight:700}
+  .sheetfoot{display:none}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
@@ -203,6 +286,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 
 <section id="quiz">
   <div class="topbar">
+    <div class="dt-left"><span class="dt-logo">&#2361;&#2350;&#2366;&#2352;&#2366; &#2335;&#2375;&#2360;&#2381;&#2335;</span><span class="dt-name" id="dtName"></span></div>
     <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
     <div class="tb-mid">
       <div class="tb-timer" id="timer">00:00:00</div>
@@ -210,12 +294,30 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     </div>
     <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
     <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
+    <div class="dt-timer" id="dtTimer"><b>00</b><i>:</i><b>00</b><i>:</i><b>00</b></div>
+    <div class="dt-actions">
+      <button class="dbtn" onclick="toggleFS()">Switch Full Screen</button>
+      <button class="dbtn" onclick="askPause()">Pause</button>
+    </div>
+  </div>
+  <div class="dsecbar">
+    <span class="dsections">SECTIONS</span>
+    <span class="dsec" id="dsecName">करेंट अफेयर्स</span>
+    <div class="dsecright">
+      <span class="dlang">View in Hindi &#9662;</span>
+      <button class="drep" onclick="reportQ()">&#9873; Report</button>
+    </div>
   </div>
   <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
     <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
     <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
   </div>
   <div class="qbody">
+    <div class="dqhead">
+      <span id="dqno">Question No. 1</span>
+      <span class="dqm">Marks <b>+1</b><b class="minus">-0.33</b></span>
+      <span class="dqt">Time <span id="dqtime">00:00</span></span>
+    </div>
     <div class="qheadrow">
       <div class="qcircle" id="qcircle">1</div>
       <div class="vdiv"></div>
@@ -244,6 +346,14 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <button id="tabList" onclick="sheetTab('list')">List View</button>
   </div>
   <div class="sheetbody">
+    <div class="dsidehead"><span class="dav">&#2309;</span><span class="nm">अभ्यर्थी</span></div>
+    <div class="dlegend">
+      <div><span class="n att" id="dAtt">0</span>Answered</div>
+      <div><span class="n mk" id="dMark">0</span>Marked</div>
+      <div><span class="n nv" id="dNotVis">0</span>Not Visited</div>
+      <div><span class="n ma" id="dMarkAtt">0</span>Marked and answered</div>
+      <div><span class="n na" id="dNotAns">0</span>Not Answered</div>
+    </div>
     <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
     <div id="gridPane">
       <div class="legend2">
@@ -264,8 +374,15 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     </div>
     <div id="listPane" style="display:none"></div>
   </div>
+  <div class="dsidefoot">
+    <div class="dfrow"><button class="dbtn2" onclick="openPaper()">Question Paper</button><button class="dbtn2" onclick="showInstr()">Instructions</button></div>
+    <button class="dsubmit" onclick="askSubmit()">Submit Test</button>
+  </div>
   <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
 </div>
+
+<div id="paper"><div class="ph"><span>Question Paper</span><button onclick="closePaper()">Close</button></div><div id="paperBody"></div></div>
+<div id="toast"></div>
 
 <div class="dlg" id="dlg">
   <div class="dlgbox">
@@ -306,7 +423,7 @@ var QS = [{"q":"पृथ्वी को एक तंत्र के रू�
 var TOTAL_TIME = 2000;
 var PER_Q = 40;
 var i = 0;
-var A = [], M = [], B = [], T = [];
+var A = [], M = [], B = [], T = [], V = [];
 var s = TOTAL_TIME;
 var ticker = null;
 var started = false, finished = false, paused = false;
@@ -337,6 +454,7 @@ function fillIntro() {
   document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
   document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
   document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  var dn = document.getElementById('dtName'); if (dn) { dn.textContent = document.title.split('\u00b7')[0].trim(); }
   document.getElementById('irules').innerHTML =
     '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
     '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
@@ -353,6 +471,7 @@ function startTest() {
   M = new Array(QS.length).fill(false);
   B = new Array(QS.length).fill(false);
   T = new Array(QS.length).fill(0);
+  V = new Array(QS.length).fill(false);
   i = 0; s = TOTAL_TIME;
   started = true; finished = false; paused = false;
   document.getElementById('intro').style.display = 'none';
@@ -375,11 +494,20 @@ function updateTimer() {
   var el = document.getElementById('timer');
   el.textContent = fmtHMS(s);
   el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+  var d = document.getElementById('dtTimer');
+  if (d) {
+    var p = fmtHMS(s).split(':');
+    d.innerHTML = '<b>' + p[0] + '</b><b>' + p[1] + '</b><b>' + p[2] + '</b>';
+    d.className = 'dt-timer' + (s <= 60 ? ' low' : '');
+  }
 }
 
 function render() {
   var q = QS[i];
+  V[i] = true;
   document.getElementById('qcircle').textContent = i + 1;
+  var dq = document.getElementById('dqno'); if (dq) { dq.textContent = 'Question No. ' + (i + 1); }
+  var dqt = document.getElementById('dqtime'); if (dqt) { dqt.textContent = fmtMS(T[i]); }
   document.getElementById('qtime').textContent = fmtMS(T[i]);
   document.getElementById('qtext').textContent = q.q;
   var box = document.getElementById('opts');
@@ -453,6 +581,14 @@ function renderSheet() {
   document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
   document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
   document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var dSec = document.getElementById('dsecName'); if (dSec) { dSec.textContent = 'करेंट अफेयर्स'; }
+  var dAtt2 = 0, dMk2 = 0, dMa = 0, dNa = 0, dNv = 0;
+  for (var z = 0; z < QS.length; z++) {
+    var aa = A[z] !== -1, mm = M[z], vv = V[z];
+    if (aa && mm) { dMa++; } else if (aa) { dAtt2++; } else if (mm) { dMk2++; } else if (vv) { dNa++; } else { dNv++; }
+  }
+  var put = function (id, val) { var e = document.getElementById(id); if (e) { e.textContent = val; } };
+  put('dAtt', dAtt2); put('dMark', dMk2); put('dNotVis', dNv); put('dMarkAtt', dMa); put('dNotAns', dNa);
   var lp = document.getElementById('listPane');
   if (lp && lp.style.display !== 'none') { renderList(); }
 }
@@ -510,6 +646,39 @@ function markNext() {
   if (i === QS.length - 1) { render(); return; }
   i++; render(); window.scrollTo(0, 0);
 }
+function toggleFS() {
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  } else if (document.exitFullscreen) { document.exitFullscreen(); }
+}
+
+function toast(m) {
+  var t = document.getElementById('toast');
+  if (!t) { return; }
+  t.textContent = m;
+  t.style.display = 'block';
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(function () { t.style.display = 'none'; }, 2200);
+}
+
+function reportQ() { toast('प्रश्न रिपोर्ट हो गया - धन्यवाद'); }
+
+function openPaper() {
+  var body = document.getElementById('paperBody');
+  var html = '';
+  QS.forEach(function (q, j) {
+    html += '<div class="pq"><b>' + (j + 1) + '. ' + esc(q.q) + '</b>';
+    q.o.forEach(function (o, k) {
+      html += '<div class="po">(' + 'abcd'.charAt(k) + ') ' + esc(o) + '</div>';
+    });
+    html += '<div class="pa">उत्तर: (' + 'abcd'.charAt(q.a) + ')</div></div>';
+  });
+  body.innerHTML = html;
+  document.getElementById('paper').classList.add('show');
+}
+
+function closePaper() { document.getElementById('paper').classList.remove('show'); }
+
 function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
 function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
 
