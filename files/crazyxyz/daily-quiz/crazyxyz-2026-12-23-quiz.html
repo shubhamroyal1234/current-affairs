@@ -490,6 +490,7 @@ function tick() {
   T[i] = (T[i] || 0) + 1;
   updateTimer();
   document.getElementById('qtime').textContent = fmtMS(T[i]);
+  var dq2 = document.getElementById('dqtime'); if (dq2) { dq2.textContent = fmtMS(T[i]); }
   if (s <= 0) { finish(); }
 }
 
