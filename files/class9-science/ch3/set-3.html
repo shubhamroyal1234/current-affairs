@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · अध्याय 3 · क्रियाशील ऊतक · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — पेशियाँ, तंत्रिका ऊतक और कंकाल तंत्र</div>
+  <h2 class="title">अध्याय 3 · क्रियाशील ऊतक</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>\n  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — पेशियाँ, तंत्रिका ऊतक और कंकाल तंत्र</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — पेशियाँ, तंत्रिका ऊतक और कंकाल तंत्र</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"कंकाल तंत्र में कौन-कौन सी संरचनाएँ सम्मिलित हैं?","o":["खोपड़ी, कशेरुक दंड और पसली पिंजर","केवल पसलियाँ","केवल खोपड़ी","केवल हाथ-पैर की अस्थियाँ"],"a":0,"f":"कंकाल तंत्र अस्थियों का ढाँचा है जिसमें खोपड़ी, कशेरुक दंड और पसली पिंजर सम्मिलित हैं; यह दृढ़ता देता है और कोमल अंगों की रक्षा करता है।"},{"q":"कशेरुक दंड किन छोटी अस्थियों की श्रृंखला से बना होता है?","o":["कशेरुका","पसली","जत्रुकास्थि","जानुफलक"],"a":0,"f":"कशेरुक दंड (रीढ़) कशेरुका नामक छोटी अस्थियों की श्रृंखला से बना होता है, जो शरीर को सहारा देता है।"},{"q":"कशेरुकाओं के बीच क्या होता है जो गद्दी की तरह कार्य करता है?","o":["उपास्थि चक्रिका","अस्थि मज्जा","कंडरा","स्नायु"],"a":0,"f":"कशेरुकाओं के बीच उपास्थि चक्रिका होती है, जो गद्दी की तरह कार्य करती है और मेरुरज्जु को चोट से बचाते हुए झुकने में सहायता देती है।"},{"q":"मानव शरीर में पसलियों के कितने जोड़े होते हैं?","o":["12","10","14","24"],"a":0,"f":"मानव शरीर में पसलियों के 12 जोड़े होते हैं, जो मिलकर पसली पिंजर बनाते हैं।"},{"q":"पसलियाँ किससे जुड़ी होती हैं?","o":["पीछे मेरुदंड से और सामने उरोस्थि से","केवल खोपड़ी से","केवल कंधे से","केवल कशेरुक से"],"a":0,"f":"पसलियाँ पीछे की ओर मेरुदंड से और सामने की ओर उरोस्थि से जुड़ी होती हैं।"},{"q":"श्वसन के दौरान पसली पिंजर फैलने और सिकुड़ने से क्या होता है?","o":["वक्ष गुहा बढ़ती-घटती है और फेफड़ों में वायु का आवागमन होता है","हृदय की गति रुक जाती है","अस्थियाँ मुलायम हो जाती हैं","रक्त बनना बंद हो जाता है"],"a":0,"f":"पसली पिंजर के लचीलेपन से वक्ष गुहा बढ़ती और घटती है, जिससे फेफड़ों में वायु का आवागमन होता है।"},{"q":"अंतर्राष्ट्रीय योग दिवस कब मनाया जाता है?","o":["21 जून","21 जुलाई","5 जून","1 जून"],"a":0,"f":"प्रत्येक वर्ष 21 जून को अंतर्राष्ट्रीय योग दिवस मनाया जाता है; योग लचीलेपन, मुद्रा और श्वसन में सुधार करता है।"},{"q":"वर्ष 1958 में एफ.सी. स्टीवर्ड ने किस कोशिकाओं से पूर्ण पादप उत्पन्न करके दिखाया?","o":["गाजर की फ्लोएम कोशिकाओं से","गाजर की जाइलम कोशिकाओं से","प्याज की झिल्ली की कोशिकाओं से","आलू की मृदूतक कोशिकाओं से"],"a":0,"f":"एफ.सी. स्टीवर्ड ने गाजर की फ्लोएम कोशिकाओं का संवर्धन करके पूर्ण पादप उत्पन्न किया, जिससे पूर्णशक्तता प्रदर्शित हुई।"},{"q":"पूर्णशक्तता (totipotency) का क्या अर्थ है?","o":["परिपक्व पादप कोशिका की नया पूर्ण पादप बनाने की क्षमता","कोशिका के केवल विभाजित होने की क्षमता","कोशिका के मरने की क्षमता","कोशिका के आकार बढ़ने की क्षमता"],"a":0,"f":"कुछ परिपक्व पादप कोशिकाओं में अविभेदित होने, विभाजित होने और पुनः विभेदित होकर नया पादप बनाने की क्षमता होती है, जिसे पूर्णशक्तता कहते हैं।"},{"q":"स्टीवर्ड के प्रयोग में संवर्धित कोशिकाओं की वृद्धि किस परिस्थिति में सर्वाधिक हुई?","o":["तरल माध्यम, प्रकाश और वायु की उपस्थिति में","ठोस माध्यम और अंधकार में","केवल ठोस माध्यम में","बिना पोषक तत्वों के"],"a":0,"f":"तालिका 3.6 के अनुसार तरल माध्यम, प्रकाश और वायु की उपस्थिति में संवर्धित कोशिकाओं के भार में लगभग 20 प्रतिशत वृद्धि हुई।"},{"q":"चिकनी पेशियों की कोशिकाओं की आकृति कैसी होती है?","o":["तर्कुरूप","बेलनाकार और शाखित","लंबी और अशाखित","गोल"],"a":0,"f":"चिकनी पेशियों की कोशिकाएँ तर्कुरूप, एकल केंद्रक वाली और बिना धारियों की होती हैं।"},{"q":"हृदय पेशियों की कोशिकाओं में कितने केंद्रक होते हैं?","o":["एकल","दो","अनेक","कोई नहीं"],"a":0,"f":"हृदय पेशियों के तंतु बेलनाकार और शाखित होते हैं, जिनमें एकल केंद्रक और हल्की धारियाँ होती हैं।"},{"q":"कंकाल पेशियों के पलूरों में कितने केंद्रक होते हैं?","o":["अनेक","एक","दो","कोई नहीं"],"a":0,"f":"कंकाल पेशियों के पलूर बहुकेंद्रकी होते हैं, अर्थात् उनमें अनेक केंद्रक होते हैं।"},{"q":"तंत्रिका ऊतक किन दोनों प्रकार की पेशियों को निर्देश देता है?","o":["ऐच्छिक और अनैच्छिक दोनों","केवल ऐच्छिक","केवल अनैच्छिक","केवल हृदय पेशियों"],"a":0,"f":"ऐच्छिक और अनैच्छिक दोनों मांसपेशियाँ स्वतंत्र रूप से कार्य कर सकती हैं और तंत्रिका ऊतक से अनुदेश प्राप्त करती हैं।"},{"q":"न्यूरॉन का कौन-सा भाग संदेश को दूर तक ले जाता है?","o":["एक्सॉन","द्रुमिका","कोशिका काय","केंद्रक"],"a":0,"f":"एक्सॉन संदेश ले जाता है और एक्सॉन टर्मिनल पर समाप्त होता है, जहाँ से संदेश अन्य कोशिकाओं तक पहुँचते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: हृदय पेशियाँ केवल हृदय में पाई जाती हैं। कथन II: चिकनी पेशियाँ आमाशय और आँत में पाई जाती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"हृदय पेशियाँ केवल हृदय में और चिकनी पेशियाँ आमाशय तथा आँत जैसे अंगों में पाई जाती हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) कंकाल पेशी (B) चिकनी पेशी (C) हृदय पेशी; स्तंभ-II: (i) लयबद्ध और अथक (ii) ऐच्छिक गति (iii) अनैच्छिक, बिना धारियों की। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(i), B-(ii), C-(iii)","A-(iii), B-(i), C-(ii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"कंकाल पेशी ऐच्छिक, चिकनी पेशी अनैच्छिक और बिना धारियों की, तथा हृदय पेशी लयबद्ध और अथक होती है।"},{"q":"अभिकथन (A): पसली पिंजर श्वसन में सहायक है। कारण (R): पसलियाँ लचीली होती हैं और वक्ष गुहा को फैलने-सिकुड़ने देती हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"पसलियों के लचीलेपन से वक्ष गुहा बढ़ती-घटती है और फेफड़ों में वायु का आवागमन होता है।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["कशेरुक दंड - पसलियाँ","खोपड़ी - मस्तिष्क की रक्षा","पसली पिंजर - हृदय और फेफड़ों की रक्षा","जानुफलक - घुटने की संधि की रक्षा"],"a":0,"f":"कशेरुक दंड कशेरुकाओं की श्रृंखला से बनता है, पसलियों से नहीं; यह युग्म गलत है।"},{"q":"कंकाल तंत्र के संबंध में कौन-सा कथन सही है?","o":["यह शरीर को दृढ़ता देता है और कोमल अंगों की रक्षा करता है","यह भोजन पचाता है","यह रक्त का परिवहन करता है","यह संदेशों का संचरण करता है"],"a":0,"f":"कंकाल तंत्र अस्थियों का ढाँचा है, जो शरीर को दृढ़ता प्रदान करता है और कोमल आंतरिक अंगों की रक्षा करता है।"},{"q":"ऐच्छिक गतियों के उदाहरण कौन-से हैं?","o":["दौड़ना, लिखना और वस्तु उठाना","आँत में भोजन की गति","हृदय स्पंदन","श्वसन की अनैच्छिक गति"],"a":0,"f":"दौड़ना, लिखना या वस्तु उठाना सचेत नियंत्रण वाली ऐच्छिक गतियाँ हैं, जो कंकाल पेशियों द्वारा होती हैं।"},{"q":"अनैच्छिक गतियों के उदाहरण कौन-से हैं?","o":["आँत में भोजन की गति और हृदय स्पंदन","दौड़ना और लिखना","कूदना और उठाना","बोलना और पढ़ना"],"a":0,"f":"आँत में भोजन की गति और हृदय स्पंदन जैसी गतियाँ अनैच्छिक हैं, जिनके लिए चिकनी और हृदय पेशियाँ उत्तरदायी हैं।"},{"q":"जब कोई मांसपेशी संकुचित होती है, तो बल अस्थि तक कैसे पहुँचता है?","o":["कंडरा के माध्यम से","स्नायु के माध्यम से","उपास्थि के माध्यम से","बिंबाणु के माध्यम से"],"a":0,"f":"मांसपेशी संकुचित होने पर कंडरा बल को अस्थि तक पहुँचाता है, जिससे संधि पर गति होती है।"},{"q":"कंधे की मेखला किस अस्थि के साथ मिलकर बनती है?","o":["जत्रुकास्थि (कॉलरबोन)","जानुफलक","उरोस्थि","कशेरुका"],"a":0,"f":"कंधा जत्रुकास्थि के साथ मिलकर कंधे की मेखला बनाता है, जो भुजा को कंकाल से जोड़ती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कंडरा और स्नायु दोनों संयोजी ऊतक हैं। कथन II: उपास्थि अस्थियों के सिरों को गद्दीदार बनाती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"कंडरा और स्नायु संयोजी ऊतक हैं तथा उपास्थि अस्थियों के सिरों को गद्दीदार बनाकर आघात अवशोषित करती है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) रक्त (B) अस्थि (C) उपास्थि; स्तंभ-II: (i) मृदु जेली जैसी आधात्री (ii) तरल आधात्री (iii) कठोर आधात्री। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"रक्त की आधात्री तरल, अस्थि की कठोर और उपास्थि की मृदु जेली जैसी होती है।"},{"q":"अभिकथन (A): व्यायाम करने पर चेहरा लाल हो सकता है। कारण (R): व्यायाम में रक्त प्रवाह बढ़ जाता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"व्यायाम में माँसपेशियों को अधिक ऑक्सीजन चाहिए, इसलिए श्वास तेज और रक्त प्रवाह बढ़ जाता है, जिससे चेहरा लाल हो सकता है।"},{"q":"निम्नलिखित में से कौन-सा कथन गलत है?","o":["संधियाँ पेशियों के बिना भी अस्थियों को गति दे सकती हैं","पेशियाँ अस्थियों को खींचकर गति उत्पन्न करती हैं","स्नायु अस्थि को अस्थि से जोड़ता है","उपास्थि लचीलापन देती है"],"a":0,"f":"संधियाँ स्वयं अस्थियों को गति नहीं दे सकतीं; गति पेशियाँ उत्पन्न करती हैं।"},{"q":"पेशी-कंकाल तंत्र के कार्यों में कौन सम्मिलित नहीं है?","o":["भोजन का पाचन","सीधे खड़े होना","मुद्रा बनाए रखना","कोमल अंगों की रक्षा"],"a":0,"f":"भोजन का पाचन पाचन तंत्र का कार्य है; पेशी-कंकाल तंत्र सहारा, गति, मुद्रा और रक्षा करता है।"},{"q":"अस्थि मज्जा में उपस्थित मूल कोशिकाओं से क्या बन सकता है?","o":["नई रक्त कोशिकाएँ","केवल अस्थि कोशिकाएँ","केवल पेशी कोशिकाएँ","केवल तंत्रिका कोशिकाएँ"],"a":0,"f":"अस्थि मज्जा की मूल (स्टेम) कोशिकाएँ विभाजित होकर नई कोशिकाएँ, जैसे रक्त कोशिकाएँ, बना सकती हैं।"},{"q":"न्यूरॉन के कोशिका काय में क्या होता है?","o":["केंद्रक","केवल राइबोसोम","केवल लाइसोसोम","केवल रसधानी"],"a":0,"f":"न्यूरॉन के कोशिका काय में केंद्रक होता है और कोशिकीय गतिविधियाँ वहीं नियंत्रित होती हैं।"},{"q":"न्यूरॉन के संदेश कहाँ समाप्त होते हैं?","o":["एक्सॉन टर्मिनल पर","द्रुमिका पर","कोशिका काय पर","केंद्रक पर"],"a":0,"f":"एक्सॉन संदेश ले जाता है और एक्सॉन टर्मिनल पर समाप्त होता है, जहाँ से संदेश अन्य कोशिकाओं तक पहुँचते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कंकाल पेशियाँ रेखित होती हैं। कथन II: हृदय पेशियाँ शाखित और अथक होती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":2,"f":"कंकाल पेशियाँ रेखित और हृदय पेशियाँ शाखित तथा अथक होती हैं - दोनों कथन सही हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) कंडरा (B) स्नायु (C) उपास्थि चक्रिका; स्तंभ-II: (i) कशेरुकाओं के बीच गद्दी (ii) पेशी को अस्थि से जोड़ना (iii) अस्थि को अस्थि से जोड़ना। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"कंडरा पेशी को अस्थि से, स्नायु अस्थि को अस्थि से और उपास्थि चक्रिका कशेरुकाओं के बीच गद्दी का कार्य करती है।"},{"q":"अभिकथन (A): चिकनी पेशियाँ धीमी और सतत गतियों में सहायक हैं। कारण (R): उनकी कोशिकाएँ तर्कुरूप और बिना धारियों की होती हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"चिकनी पेशियाँ पाचन जैसी धीमी, सतत गतियों में सहायक होती हैं, और उनकी संरचना इसी कार्य के अनुकूल है।"},{"q":"कौन-सा ऊतक शरीर के भीतर अंगों का आस्तर बनाता है और रोगाणुओं का प्रवेश रोकता है?","o":["उपकला ऊतक","पेशीय ऊतक","तंत्रिका ऊतक","दृढ़ोतक"],"a":0,"f":"उपकला ऊतक संहत कोशिकाओं से बना होता है, जो रोगाणुओं का प्रवेश रोकता है और जल-हानि कम करता है।"},{"q":"निम्नलिखित में से कौन-सा कथन सही है?","o":["हृदय पेशियाँ बिना थके जीवनपर्यंत स्पंदन करती रहती हैं","हृदय पेशियाँ केवल पैरों में होती हैं","हृदय पेशियाँ अनैच्छिक नहीं होतीं","हृदय पेशियों में अनेक केंद्रक होते हैं"],"a":0,"f":"हृदय पेशियाँ अथक और लयबद्ध रूप से कार्य करती हैं, इसलिए हृदय जीवनपर्यंत स्पंदन करता रहता है।"},{"q":"रक्त के निर्मित तत्वों में क्या सम्मिलित है?","o":["लाल रक्त कोशिकाएँ, श्वेत रक्त कोशिकाएँ और बिंबाणु","केवल प्लाज्मा","केवल लाल रक्त कोशिकाएँ","केवल बिंबाणु"],"a":0,"f":"रक्त के कुल आयतन का लगभग 45 प्रतिशत निर्मित तत्व हैं - लाल रक्त कोशिकाएँ, श्वेत रक्त कोशिकाएँ और बिंबाणु।"},{"q":"निम्नलिखित में से कौन संयोजी ऊतक का उदाहरण नहीं है?","o":["तंत्रिका ऊतक","अस्थि","रक्त","उपास्थि"],"a":0,"f":"तंत्रिका ऊतक नियंत्रण और समन्वय करता है; अस्थि, रक्त और उपास्थि संयोजी ऊतक हैं।"},{"q":"शरीर में गति किस प्रकार उत्पन्न होती है?","o":["पेशियाँ अस्थियों को खींचती हैं और संधि पर गति होती है","संधियाँ स्वयं अस्थियों को धकेलती हैं","अस्थियाँ सिकुड़ती हैं","उपास्थि गति उत्पन्न करती है"],"a":0,"f":"पेशियाँ गति उत्पन्न करने के लिए अस्थियों को खींचती हैं; संधियाँ गति की दिशा तय करती हैं।"},{"q":"अस्थि में कौन-से तत्व अस्थि को दृढ़ता देते हैं?","o":["कैल्सियम और फॉस्फोरस के यौगिक","सोडियम और पोटैशियम","लोहा और तांबा","क्लोरीन और सल्फर"],"a":0,"f":"अस्थि की कठोर आधात्री में कैल्सियम और फॉस्फोरस यौगिकों से युक्त पदार्थ होता है, जो उसे दृढ़ता देता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: त्वचा कटने पर रक्त का थक्का बनता है। कथन II: थक्का बनाने में लाल रक्त कोशिकाएँ मुख्य भूमिका निभाती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I न तो II"],"a":0,"f":"त्वचा कटने पर थक्का बनता है, परंतु इसमें बिंबाणु सहायता करते हैं, लाल रक्त कोशिकाएँ नहीं; अतः केवल I सही है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) खोपड़ी (B) पसली पिंजर (C) कशेरुक दंड; स्तंभ-II: (i) शरीर को सहारा और सीध खड़ा रखना (ii) मस्तिष्क की रक्षा (iii) हृदय और फेफड़ों की रक्षा। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"खोपड़ी मस्तिष्क की रक्षा करती है, पसली पिंजर हृदय और फेफड़ों की, तथा कशेरुक दंड शरीर को सहारा देता है।"},{"q":"अभिकथन (A): उपास्थि अस्थियों के सिरों पर आघात अवशोषित करती है। कारण (R): उपास्थि में मृदु जेली जैसी आधात्री होती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"मृदु जेली जैसी आधात्री होने के कारण उपास्थि लचीलापन और गद्दीदार प्रभाव देती है।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["कंकाल पेशी - एकल केंद्रक और तर्कुरूप","चिकनी पेशी - एकल केंद्रक","हृदय पेशी - शाखित तंतु","कंकाल पेशी - रेखित"],"a":0,"f":"कंकाल पेशियाँ बहुकेंद्रकी, लंबी और बेलनाकार होती हैं; तर्कुरूप और एकल केंद्रक वाली चिकनी पेशियाँ होती हैं।"},{"q":"शरीर के कुल भार में मांसपेशियों का प्रतिशत किस पर निर्भर करता है?","o":["आयु, लिंग और शारीरिक संरचना पर","केवल ऊँचाई पर","केवल भोजन पर","केवल जल की मात्रा पर"],"a":0,"f":"अस्थि और मांसपेशी द्रव्यमान का प्रतिशत आयु, लिंग और शारीरिक संरचना के अनुसार भिन्न होता है; वयस्कों में अस्थि लगभग 12-15 प्रतिशत होती है।"},{"q":"कंधे की संधि किन गतियों को संभव बनाती है?","o":["अग्र, पश्च, पार्श्व और गोलाकार","केवल एक दिशा","केवल ऊपर-नीचे","कोई गति नहीं"],"a":0,"f":"कंदुक-खल्लिका संधि होने के कारण कंधे में अग्र, पश्च, पार्श्व और गोलाकार गतियाँ संभव हैं।"},{"q":"निम्नलिखित में से कौन-सा कथन सही नहीं है?","o":["कंकाल पेशियाँ अनैच्छिक होती हैं","चिकनी पेशियाँ अनैच्छिक होती हैं","हृदय पेशियाँ लयबद्ध होती हैं","तंत्रिका ऊतक नियंत्रण करता है"],"a":0,"f":"कंकाल पेशियाँ ऐच्छिक होती हैं; यह कथन गलत है।"},{"q":"योग के लाभों के संबंध में कौन-सा कथन सही है?","o":["यह लचीलेपन, मुद्रा और श्वसन में सुधार करता है","यह केवल मांसपेशियाँ बढ़ाता है","यह अस्थियों को कमजोर करता है","इसका संधियों से कोई संबंध नहीं"],"a":0,"f":"योग लचीलेपन, मुद्रा और श्वसन में सुधार करता है, तनाव कम करता है और जीवनशैली संबंधी रोगों को रोकने में सहायक है।"},{"q":"स्वस्थ रहने के लिए अस्थियों और संधियों के लिए क्या आवश्यक है?","o":["सही मुद्रा, उचित पोषण, नियमित व्यायाम और योग","केवल दवाइयाँ","केवल विश्राम","केवल अधिक भोजन"],"a":0,"f":"सही मुद्रा, उचित पोषण, नियमित व्यायाम और योग अस्थियों की सुदृढ़ता, पेशियों की कार्यक्षमता और संधियों का लचीलापन बनाए रखते हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
