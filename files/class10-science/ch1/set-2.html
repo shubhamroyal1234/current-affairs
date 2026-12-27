@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="ca-bar" content="सेट 2 · भाग 2 — रासायनिक अभिक्रियाएँ एवं समीकरण">
+<meta name="ca-date" content="सेट 2 · भाग 2 — रासायनिक अभिक्रियाएँ एवं समीकरण">
+<meta name="ca-title" content="अध्याय 1 · रासायनिक अभिक्रियाएँ एवं समीकरण">
+<title>कक्षा 10 विज्ञान · रासायनिक अभिक्रियाएँ · सेट 2</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#f4f6f9;color:#1f2937;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.brand{text-align:center;font-size:24px;font-weight:800;color:#172e89}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:6px 0 2px;font-size:14px}
+h2.title{text-align:center;margin:8px 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #dbe4f0;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold}
+.maker{text-align:center;font-size:11.5px;color:#9aa4b2;margin:14px auto 4px}
+input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+.primary-btn{width:100%;margin-top:10px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700}
+
+/* instructions screen */
+#intro{display:block}
+.itop{background:#0d1424;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px}
+.itop .iback{border:0;background:transparent;color:#fff;font-size:20px;padding:0;line-height:1}
+.itop .it{font-size:16px;font-weight:600}
+.ibody{padding:18px 16px 28px;max-width:760px;margin:auto}
+.iname{text-align:center;font-size:17px;font-weight:800;color:#111827;margin:6px 0 14px}
+.irow{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280;margin-bottom:16px}
+.irules{margin:0 0 18px;padding:0 0 0 4px;list-style:none}
+.irules li{position:relative;padding-left:16px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#4b5563}
+.irules li::before{content:'·';position:absolute;left:2px;top:-1px;font-size:18px;color:#4b5563}
+.ilang{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #111827;border-radius:6px;padding:14px 14px;font-size:14.5px;font-weight:600;color:#111827;margin-bottom:12px}
+.ilang span.hi{font-weight:700}
+.inamefield{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:8px;font-size:15px;font-family:inherit;background:#fbfcfe;margin-bottom:12px}
+.agreebtn{width:100%;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700}
+
+/* quiz screen */
+#quiz{display:none;min-height:100vh;padding-bottom:80px}
+.topbar{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pausebtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mid{flex:1 1 auto;min-width:0}
+.tb-timer{font-size:19px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tb-timer.low{color:#ff7a7a}
+.tb-name{font-size:11.5px;color:#aab4c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.qbody{background:#fff;padding:14px 14px 10px;min-height:calc(100vh - 146px);display:flex;flex-direction:column;justify-content:flex-start}
+.qheadrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qcircle{width:34px;height:34px;border-radius:50%;background:#8b95a5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vdiv{width:1px;height:22px;background:#e2e6ee}
+.qclock{display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mchip{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.mchip.plus{background:#e7f7ee;color:#1a9c5b}
+.mchip.minus{background:#fdecef;color:#e0567a}
+.icons{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icons button{border:0;background:transparent;font-size:16px;color:#9aa4b2;padding:2px;line-height:1}
+.icons button.on{color:#2f80ed}
+.icons button.star-on{color:#e0567a}
+.qtext{font-size:17px;line-height:1.65;color:#111827;margin:0 0 20px}
+.opts{flex:0 0 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:4px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #d7dde6;border-radius:8px;padding:18px 16px;font-size:16px;color:#111827;line-height:1.55;flex:0 0 auto}
+.opt .num{flex:0 0 auto;color:#6b7280;font-size:14px;font-style:italic;min-width:16px}
+.opt.sel{border-color:#2f80ed;background:#f2f7ff}
+.opt.sel .num{color:#2f80ed;font-weight:700}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e5e9f0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex}
+.bottombar .wrap{display:flex;gap:8px;width:100%;max-width:760px;margin:auto}
+.bbtn{flex:1 1 0;border-radius:8px;padding:12px 6px;font-size:13px;font-weight:700;border:1px solid #0d1424;background:#fff;color:#0d1424}
+.bbtn.fill{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.bbtn:active{opacity:.85}
+
+/* grid view sheet */
+.scrim{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:88%;max-width:420px;background:#fff;z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.sheet.show{transform:translateX(0)}
+.sheettabs{display:flex;border-bottom:1px solid #e5e9f0}
+.sheettabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14.5px;color:#6b7280;font-weight:600;border-bottom:2px solid transparent}
+.sheettabs button.active{color:#111827;border-bottom-color:#111827}
+.sheetbody{flex:1 1 auto;overflow-y:auto;padding:14px 16px 20px}
+.instr{display:flex;align-items:center;gap:8px;font-size:14px;color:#111827;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+.legend2{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;font-size:12.5px;color:#374151;margin-bottom:16px}
+.legend2 div{display:flex;align-items:center;gap:7px}
+.ldot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.ldot.star{color:#e0567a;font-size:15px;line-height:1;width:auto;height:auto}
+.ldot.unatt{background:#8b95a5}
+.ldot.att{background:#2f80ed}
+.ldot.unseen{background:#fff;border:1.5px solid #b9c2cf}
+.secrow{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:#111827;margin:4px 0 8px}
+.pbar{height:6px;border-radius:999px;background:#e5e9f0;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:#2f80ed}
+.secstats{display:flex;gap:14px;font-size:12.5px;color:#374151;margin-bottom:12px;flex-wrap:wrap}
+.secstats span{display:flex;align-items:center;gap:5px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px}
+.pal button{aspect-ratio:1/1;border-radius:50%;border:1.5px solid #b9c2cf;background:#fff;color:#374151;font-size:13.5px;font-weight:600;position:relative;padding:0}
+.pal button.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.marked{border-color:#e0567a;color:#e0567a}
+.pal button.marked.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.cur{box-shadow:0 0 0 2px #2f80ed;border-color:#2f80ed}
+.pal button .st{position:absolute;top:-6px;right:-2px;font-size:11px;color:#e0567a;background:#fff;border-radius:50%;line-height:1}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5}
+.submitbtn{width:100%;background:#7f9db3;color:#fff;border:0;border-radius:8px;padding:15px;font-size:15px;font-weight:800;letter-spacing:.5px}
+
+/* submit dialog */
+.dlg{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.show{display:flex}
+.dlgbox{background:#fff;border-radius:12px;width:100%;max-width:400px;padding:18px}
+.dlgrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f5;font-size:14.5px;color:#6b7280}
+.dlgrow .ic{width:20px;text-align:center;font-size:15px}
+.dlgrow .v{margin-left:auto;font-weight:800;color:#111827}
+.dlgrow .v.blue{color:#2f80ed}
+.dlgq{text-align:center;font-size:15.5px;font-weight:700;color:#111827;margin:16px 0 14px}
+.dlgbtns{display:flex;gap:10px}
+.dlgbtns button{flex:1 1 0;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:700;color:#fff}
+.dlgbtns .yes{background:#2f80ed}
+.dlgbtns .no{background:#8fa6b8}
+
+/* pause overlay */
+.pauseov{position:fixed;inset:0;background:rgba(9,14,26,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.pauseov.show{display:flex}
+.pauseov h3{margin:0;font-size:18px}
+.pauseov p{margin:0;color:#aab4c5;font-size:13.5px}
+.pauseov button{background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700}
+
+/* result */
+#result{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}
+.rtop .back{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;padding:0}
+.rtop .nm{flex:1 1 auto;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs{display:flex;background:#fff;border-bottom:1px solid #e5e9f0;position:sticky;top:56px;z-index:19}
+.rtabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14px;font-weight:600;color:#6b7280;border-bottom:2px solid transparent}
+.rtabs button.active{color:#111827;border-bottom-color:#111827}
+.pane{padding:12px 12px 28px}
+.qs-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7280;margin:6px 4px 10px;text-transform:uppercase}
+.sumcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sumcard .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef4ff}
+.sumcard .lb{font-size:14.5px;font-weight:600;color:#111827}
+.sumcard .vl{margin-left:auto;font-size:16.5px;font-weight:800;color:#111827}
+.sumcard .vl small{font-size:13px;font-weight:600;color:#6b7280}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 4px 14px}
+.schip{border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.schip.ok{background:#e7f7ee;color:#1a9c5b}
+.schip.no{background:#fdecef;color:#e0567a}
+.schip.un{background:#eef1f5;color:#6b7280}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;color:#374151;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.fchip.active{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.solcard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.solhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.snum{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snum.ok{background:#1a9c5b}
+.snum.no{background:#e0567a}
+.snum.un{background:#9aa4b2}
+.stime{display:flex;align-items:center;gap:4px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.solhead .bm{margin-left:auto;border:0;background:transparent;color:#9aa4b2;font-size:15px;padding:0}
+.solq{font-size:14.5px;line-height:1.55;color:#111827;margin:0 0 10px}
+.viewbtn{border:0;background:transparent;color:#2f80ed;font-size:13.5px;font-weight:700;padding:0}
+.solbody{margin-top:12px;border-top:1px solid #eef1f5;padding-top:12px;font-size:13.5px;color:#374151}
+.solbody p{margin:4px 0}
+.solbody .kp{color:#4b5563}
+.reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
+.muted{color:#6b7280}
+.center{text-align:center}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+
+<section id="intro">
+  <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
+  <div class="ibody">
+    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
+    <ul class="irules" id="irules"></ul>
+    <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="topbar">
+    <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
+    <div class="tb-mid">
+      <div class="tb-timer" id="timer">00:00:00</div>
+      <div class="tb-name" id="tbname">सेट 1 · भाग 1 — कोशिका और सूक्ष्मदर्शी</div>
+    </div>
+    <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
+    <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
+  </div>
+  <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
+    <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
+    <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
+  </div>
+  <div class="qbody">
+    <div class="qheadrow">
+      <div class="qcircle" id="qcircle">1</div>
+      <div class="vdiv"></div>
+      <div class="qclock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="qtime">00:00</span></div>
+      <div class="mchip plus">+1.0</div>
+      <div class="mchip minus">−0.33</div>
+      <div class="icons">
+        <button id="bmBtn" onclick="toggleBook()" aria-label="बुकमार्क"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+        <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
+      </div>
+    </div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="bottombar"><div class="wrap">
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="clearResp()">Clear</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+  </div></div>
+</section>
+
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheettabs">
+    <button class="active" id="tabGrid" onclick="sheetTab('grid')">Grid View</button>
+    <button id="tabList" onclick="sheetTab('list')">List View</button>
+  </div>
+  <div class="sheetbody">
+    <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
+    <div id="gridPane">
+      <div class="legend2">
+        <div><span class="ldot star">&#9733;</span>Marked for Review</div>
+        <div><span class="ldot unatt"></span>Unattempted</div>
+        <div><span class="ldot unseen"></span>Unseen</div>
+        <div><span class="ldot att"></span>Attempted</div>
+      </div>
+      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+      <div class="secstats">
+        <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
+        <span><span class="ldot att"></span><b id="cAtt">0</b></span>
+        <span><span class="ldot unatt"></span><b id="cUnatt">0</b></span>
+        <span><span class="ldot unseen"></span><b id="cUnseen">0</b></span>
+      </div>
+      <div class="pal" id="pal"></div>
+    </div>
+    <div id="listPane" style="display:none"></div>
+  </div>
+  <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dlgbox">
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
+    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgbtns">
+      <button class="yes" onclick="confirmSubmit()">Yes</button>
+      <button class="no" onclick="closeDlg()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="pauseov" id="pauseov">
+  <h3>टेस्ट रोका गया है</h3>
+  <p>समय भी रुका हुआ है</p>
+  <button onclick="resumeTest()">जारी रखें</button>
+</div>
+
+<section id="result">
+  <div class="rtop">
+    <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
+    <div class="nm" id="rname">फरवरी 2026 · हिंदी टेस्ट</div>
+    <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
+  </div>
+  <div class="rtabs">
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+  </div>
+  <div class="pane" id="paneAnalysis"></div>
+  <div class="pane" id="paneSolutions" style="display:none"></div>
+</section>
+
+<script>
+var QS = [{"q":"Fe + H2O → Fe3O4 + H2 समीकरण को संतुलित करने पर गुणांकों का सही क्रम क्या होगा?","o":["3, 4, 1, 4","1, 2, 1, 2","2, 3, 1, 3","3, 2, 1, 2"],"a":0,"f":"3Fe + 4H2O → Fe3O4 + 4H2; दोनों पक्षों पर Fe के 3, H के 8 और O के 4 परमाणु हो जाते हैं।"},{"q":"Al + CuCl2 → AlCl3 + Cu समीकरण के संतुलित रूप में गुणांकों का क्रम क्या है?","o":["2, 3, 2, 3","1, 1, 1, 1","2, 2, 2, 2","3, 2, 3, 2"],"a":0,"f":"2Al + 3CuCl2 → 2AlCl3 + 3Cu; एल्युमिनियम कॉपर से अधिक अभिक्रियाशील है, इसलिए वह उसे विस्थापित करता है।"},{"q":"BaCl2 + H2SO4 → BaSO4 + HCl को संतुलित करने पर HCl के आगे गुणांक क्या होगा?","o":["1","2","3","4"],"a":1,"f":"BaCl2 + H2SO4 → BaSO4 + 2HCl; क्लोरीन और हाइड्रोजन के परमाणु संतुलित करने के लिए HCl का गुणांक 2 होता है।"},{"q":"10 g कैल्सियम कार्बोनेट गर्म करने पर 5.6 g कैल्सियम ऑक्साइड बनता है। निकली कार्बन डाइऑक्साइड की मात्रा कितनी होगी?","o":["4.4 g","5.6 g","10 g","15.6 g"],"a":0,"f":"द्रव्यमान संरक्षण के नियम से 10 g = 5.6 g + x, अतः CO2 की मात्रा 4.4 g होगी।"},{"q":"2FeSO4 → Fe2O3 + SO2 + SO3 किस प्रकार की अभिक्रिया है?","o":["ऊष्मीय वियोजन","प्रकाश-रासायनिक वियोजन","विद्युत अपघटन","द्विविस्थापन"],"a":0,"f":"यह अभिक्रिया गर्म करने पर होती है और एक अभिकारक तीन उत्पादों में टूटता है, अतः यह ऊष्मीय वियोजन है।"},{"q":"जल के विद्युत अपघटन से प्राप्त हाइड्रोजन और ऑक्सीजन के आयतन का अनुपात क्या होता है?","o":["1 : 1","1 : 2","2 : 1","3 : 1"],"a":2,"f":"2H2O → 2H2 + O2; इसलिए हाइड्रोजन का आयतन ऑक्सीजन से दोगुना होता है।"},{"q":"सिल्वर ब्रोमाइड का उपयोग मुख्यतः किसमें होता है?","o":["श्याम-श्वेत फोटोग्राफी","खाद्य संरक्षण","जल शुद्धिकरण","उर्वरक निर्माण"],"a":0,"f":"2AgBr → 2Ag + Br2; प्रकाश के प्रति इसकी संवेदनशीलता के कारण सिल्वर ब्रोमाइड श्याम-श्वेत फोटोग्राफी में उपयोग होता है।"},{"q":"Zn + CuSO4 → ZnSO4 + Cu अभिक्रिया होने का कारण क्या है?","o":["जिंक कॉपर से अधिक अभिक्रियाशील है","कॉपर जिंक से अधिक अभिक्रियाशील है","दोनों समान रूप से अभिक्रियाशील हैं","जिंक अविलेय है"],"a":0,"f":"अधिक अभिक्रियाशील जिंक कॉपर को उसके लवण से विस्थापित कर देता है, इसलिए यह विस्थापन अभिक्रिया है।"},{"q":"Pb + CuCl2 → PbCl2 + Cu अभिक्रिया में कौन किसे विस्थापित करता है?","o":["कॉपर, लेड को","लेड, कॉपर को","क्लोरीन, कॉपर को","कॉपर, क्लोरीन को"],"a":1,"f":"लेड कॉपर से अधिक अभिक्रियाशील है, अतः लेड कॉपर को उसके क्लोराइड से विस्थापित करता है।"},{"q":"निम्न में से किस युग्म की अभिक्रिया से सफेद अवक्षेप बनता है?","o":["Na2SO4 + BaCl2","Zn + HCl","CaO + H2O","2H2O का विद्युत अपघटन"],"a":0,"f":"BaSO4 अविलेय सफेद अवक्षेप बनता है; शेष तीनों में अवक्षेप नहीं बनता।"},{"q":"AgNO3 + NaCl → AgCl + NaNO3 में बनने वाला अवक्षेप किस रंग का होता है?","o":["सफेद","नीला","हरा","पीला"],"a":0,"f":"सिल्वर क्लोराइड (AgCl) सफेद अविलेय अवक्षेप है; यह अभिक्रिया द्विविस्थापन तथा अवक्षेपण दोनों का उदाहरण है।"},{"q":"MnO2 + 4HCl → MnCl2 + 2H2O + Cl2 अभिक्रिया में HCl का क्या होता है?","o":["ऑक्सीकरण","अपचयन","कोई परिवर्तन नहीं","वियोजन"],"a":0,"f":"HCl से Cl2 बनने में क्लोरीन का ऑक्सीकरण होता है, जबकि MnO2 का अपचयन होकर MnCl2 बनता है।"},{"q":"CuO + H2 → Cu + H2O अभिक्रिया में ऑक्सीकारक कौन है?","o":["CuO","H2","Cu","H2O"],"a":0,"f":"CuO स्वयं अपचयित होकर हाइड्रोजन का ऑक्सीकरण कराता है, इसलिए CuO ऑक्सीकारक है।"},{"q":"जंग का रासायनिक सूत्र क्या है?","o":["Fe2O3·xH2O","Fe3O4","Fe(OH)2","FeO"],"a":0,"f":"लोहे पर बनने वाला जंग जलयोजित आयरन ऑक्साइड Fe2O3·xH2O होता है।"},{"q":"चांदी पर कालेपन के लिए उत्तरदायी पदार्थ कौन है?","o":["Ag2S","AgCl","AgBr","Ag2O"],"a":0,"f":"वायुमंडल के सल्फर यौगिकों से अभिक्रिया करके चांदी पर Ag2S की काली परत बन जाती है।"},{"q":"विकृतगंधिता रोकने का उपाय निम्न में से कौन नहीं है?","o":["खाद्य पदार्थ को वायुरोधी बर्तन में रखना","उसमें ऑक्सीकरण-रोधी पदार्थ मिलाना","उसे प्रशीतित (refrigerate) रखना","उसे खुली वायु में अधिक समय रखना"],"a":3,"f":"खुली वायु में रखने से ऑक्सीकरण बढ़ता है और विकृतगंधिता जल्दी होती है; शेष तीनों उपाय इसे रोकते हैं।"},{"q":"निम्न में से कौन-सा समीकरण संतुलित है?","o":["H2 + O2 → H2O","2H2 + O2 → 2H2O","H2 + 2O2 → H2O","2H2 + 2O2 → H2O"],"a":1,"f":"2H2 + O2 → 2H2O में दोनों पक्षों पर हाइड्रोजन के 4 तथा ऑक्सीजन के 2 परमाणु हैं।"},{"q":"कथन I: विस्थापन अभिक्रिया में अधिक अभिक्रियाशील तत्व कम अभिक्रियाशील तत्व को उसके यौगिक से हटा देता है। कथन II: Fe + CuSO4 → FeSO4 + Cu विस्थापन अभिक्रिया का उदाहरण है। सही विकल्प चुनिए —","o":["केवल I सही है","केवल II सही है","I और II दोनों सही हैं","न तो I न तो II सही है"],"a":2,"f":"कथन I विस्थापन अभिक्रिया की सही परिभाषा है और Fe द्वारा Cu का विस्थापन उसका उदाहरण है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) संयोजन (B) वियोजन (C) अवक्षेपण; स्तंभ-II: (i) CaCO3 → CaO + CO2 (ii) 2Mg + O2 → 2MgO (iii) AgNO3 + NaCl → AgCl + NaNO3। सही उत्तर चुनिए —","o":["A-(ii), B-(i), C-(iii)","A-(i), B-(ii), C-(iii)","A-(iii), B-(i), C-(ii)","A-(ii), B-(iii), C-(i)"],"a":0,"f":"मैग्नीशियम का जलना संयोजन, CaCO3 का टूटना वियोजन और AgCl का बनना अवक्षेपण अभिक्रिया है।"},{"q":"अभिकथन (A): लोहे पर जंग लगना संक्षारण का उदाहरण है। कारण (R): संक्षारण में धातु वायुमंडल के पदार्थों से अभिक्रिया करके ऑक्सीकृत हो जाती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, तथा R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"जंग लगना संक्षारण है और संक्षारण में धातु का वायुमंडलीय पदार्थों से ऑक्सीकरण होता है, इसलिए R, A की व्याख्या करता है।"},{"q":"निम्न में से कौन ऑक्सीकरण अभिक्रिया नहीं है?","o":["Cu का CuO में बदलना","H2 का H2O में बदलना","C का CO में बदलना","CuO का Cu में बदलना"],"a":3,"f":"CuO से ऑक्सीजन हटकर Cu बनना अपचयन है; शेष तीनों में ऑक्सीजन का योग हो रहा है।"},{"q":"2H2O → 2H2 + O2 में जल के 4 अणुओं के पूर्ण विद्युत अपघटन से कितने अणु हाइड्रोजन बनेंगे?","o":["2","3","4","8"],"a":2,"f":"प्रत्येक 2 अणु जल से 2 अणु हाइड्रोजन बनते हैं, इसलिए 4 अणुओं से 4 अणु हाइड्रोजन बनेंगे।"},{"q":"किस वियोजन अभिक्रिया के लिए ऊर्जा विद्युत के रूप में दी जाती है?","o":["CaCO3 का गर्म करना","जल का विद्युत अपघटन","AgCl का प्रकाश में टूटना","FeSO4 का गर्म करना"],"a":1,"f":"जल का विद्युत अपघटन विद्युत ऊर्जा से होता है; इसे विद्युत अपघटन (electrolytic decomposition) कहते हैं।"},{"q":"ZnO + C → Zn + CO अभिक्रिया में अपचायक कौन है?","o":["ZnO","C","Zn","CO"],"a":1,"f":"कार्बन ऑक्सीजन ग्रहण करके ऑक्सीकृत होता है और ZnO का अपचयन कराता है, अतः कार्बन अपचायक है।"},{"q":"निम्न में से किस अभिक्रिया में सफेद अवक्षेप नहीं बनता?","o":["Na2SO4 + BaCl2","AgNO3 + NaCl","Fe + CuSO4","BaCl2 + H2SO4"],"a":2,"f":"Fe + CuSO4 में अवक्षेप नहीं बनता; इसमें लोहे पर कॉपर की भूरी परत जमती है और विलयन का नीला रंग फीका होता है।"},{"q":"2Pb(NO3)2 → 2PbO + 4NO2 + O2 में लेड नाइट्रेट के 2 अणुओं से NO2 के कितने अणु बनेंगे?","o":["2","3","4","6"],"a":2,"f":"संतुलित समीकरण के अनुसार 2 अणु Pb(NO3)2 से 4 अणु NO2 बनते हैं।"},{"q":"CaCO3 → CaO + CO2 में कैल्सियम कार्बोनेट के 3 अणुओं से CaO के कितने अणु बनेंगे?","o":["1","2","3","6"],"a":2,"f":"प्रत्येक अणु CaCO3 से एक अणु CaO बनता है, इसलिए 3 अणुओं से 3 अणु CaO बनेंगे।"},{"q":"मैग्नीशियम के वायु में जलने पर बनने वाला सफेद पाउडर कौन है?","o":["मैग्नीशियम हाइड्रॉक्साइड","मैग्नीशियम ऑक्साइड","मैग्नीशियम कार्बोनेट","मैग्नीशियम क्लोराइड"],"a":1,"f":"2Mg + O2 → 2MgO; बनने वाला सफेद पाउडर मैग्नीशियम ऑक्साइड है।"},{"q":"मैग्नीशियम ऑक्साइड को जल में घोलने पर कौन-सा पदार्थ बनता है?","o":["Mg(OH)2","MgCO3","MgCl2","MgSO4"],"a":0,"f":"MgO + H2O → Mg(OH)2; यह विलयन लाल लिटमस को नीला कर देता है, अर्थात् क्षारीय है।"},{"q":"MgO को जल में घोलकर बने विलयन की प्रकृति क्या होती है?","o":["अम्लीय","क्षारीय","उदासीन","दोनों अम्लीय और क्षारीय"],"a":1,"f":"मैग्नीशियम हाइड्रॉक्साइड बनने के कारण विलयन क्षारीय होता है और लाल लिटमस को नीला कर देता है।"},{"q":"CaO का सामान्य नाम क्या है?","o":["बुझा हुआ चूना","बिना बुझा चूना","चूने का पत्थर","जिप्सम"],"a":1,"f":"CaO को बिना बुझा चूना (quick lime) कहते हैं; जल मिलाने पर यह Ca(OH)2 यानी बुझा हुआ चूना बनाता है।"},{"q":"Ca(OH)2 का सामान्य नाम क्या है?","o":["बिना बुझा चूना","बुझा हुआ चूना","बेकिंग सोडा","विरंजक चूर्ण"],"a":1,"f":"Ca(OH)2 बुझा हुआ चूना (slaked lime) है, जो CaO में जल मिलाने से बनता है।"},{"q":"लोहे की कील को कॉपर सल्फेट विलयन में डुबोने पर कील पर कौन-सी धातु की भूरी परत जमती है?","o":["जिंक","कॉपर","सिल्वर","एल्युमिनियम"],"a":1,"f":"विस्थापन अभिक्रिया में लोहा Cu2+ आयनों को कॉपर में बदल देता है, जिससे कील पर भूरे रंग का कॉपर जम जाता है।"},{"q":"प्रकाश संश्लेषण को ऊष्माशोषी अभिक्रिया क्यों कहते हैं?","o":["इसमें ऊष्मा निकलती है","इसमें प्रकाश ऊर्जा के रूप में अवशोषित होती है","इसमें ऑक्सीजन निकलती है","इसमें जल बनता है"],"a":1,"f":"प्रकाश संश्लेषण में पौधे सूर्य का प्रकाश अवशोषित करके ग्लूकोस बनाते हैं, इसलिए यह ऊष्माशोषी अभिक्रिया है।"},{"q":"सिल्वर क्लोराइड सूर्य के प्रकाश में टूटने पर कौन-सी गैस निकलती है?","o":["ऑक्सीजन","क्लोरीन","हाइड्रोजन","नाइट्रोजन"],"a":1,"f":"2AgCl → 2Ag + Cl2; इस अभिक्रिया में क्लोरीन गैस निकलती है और चांदी के महीन कण बनते हैं।"},{"q":"किस प्रकार की अभिक्रिया में एक ही अभिकारक होता है?","o":["संयोजन","वियोजन","विस्थापन","द्विविस्थापन"],"a":1,"f":"वियोजन अभिक्रिया में एक अकेला अभिकारक टूटकर दो या अधिक उत्पाद बनाता है।"},{"q":"2H2 + O2 → 2H2O में ऑक्सीजन के 3 अणुओं के साथ पूर्ण अभिक्रिया के लिए हाइड्रोजन के कितने अणु चाहिए?","o":["3","4","6","9"],"a":2,"f":"1 अणु O2 के लिए 2 अणु H2 चाहिए, इसलिए 3 अणु O2 के लिए 6 अणु H2 चाहिए।"},{"q":"CaCO3 → CaO + CO2 अभिक्रिया में निकली कौन-सी गैस चूने के पानी को दूधिया करती है?","o":["CO2","O2","H2","SO2"],"a":0,"f":"कार्बन डाइऑक्साइड चूने के पानी से अभिक्रिया करके अविलेय CaCO3 बनाती है, जिससे पानी दूधिया दिखता है।"},{"q":"कथन I: जंग लगने में लोहे का ऑक्सीकरण होता है। कथन II: विकृतगंधिता में वसा तथा तेल का ऑक्सीकरण होता है। सही विकल्प चुनिए —","o":["केवल I सही है","केवल II सही है","I और II दोनों सही हैं","न तो I न तो II सही है"],"a":2,"f":"जंग लगना और विकृतगंधिता, दोनों में ऑक्सीकरण होता है; अंतर केवल यह है कि पहला धातु में और दूसरा वसा-तेल में होता है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) ऑक्सीकारक (B) अपचायक (C) उत्प्रेरक; स्तंभ-II: (i) MnO2 (ii) CuO (iii) H2। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(ii), C-(i)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"CuO ऑक्सीकारक है, H2 अपचायक है और MnO2 H2O2 के विघटन में उत्प्रेरक का कार्य करता है।"},{"q":"अभिकथन (A): तेल-वसायुक्त खाद्य पदार्थ कुछ समय बाद बदबूदार हो जाते हैं। कारण (R): वसा तथा तेल वायु की ऑक्सीजन से अभिक्रिया करके ऑक्सीकृत हो जाते हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, तथा R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"विकृतगंधिता का कारण वसा-तेल का ऑक्सीकरण ही है, इसलिए R, A की सही व्याख्या है।"},{"q":"निम्न में से कौन विस्थापन अभिक्रिया नहीं है?","o":["Fe + CuSO4 → FeSO4 + Cu","Zn + CuSO4 → ZnSO4 + Cu","Pb + CuCl2 → PbCl2 + Cu","BaCl2 + H2SO4 → BaSO4 + 2HCl"],"a":3,"f":"BaCl2 और H2SO4 की अभिक्रिया में आयनों का विनिमय होता है, अतः यह द्विविस्थापन अभिक्रिया है।"},{"q":"दूध से दही बनना किस प्रकार का परिवर्तन है?","o":["भौतिक परिवर्तन","रासायनिक परिवर्तन","केवल अवस्था परिवर्तन","उत्क्रमणीय भौतिक परिवर्तन"],"a":1,"f":"दही बनने में नया पदार्थ बनता है और यह परिवर्तन वापस नहीं किया जा सकता, इसलिए यह रासायनिक परिवर्तन है।"},{"q":"कंपोस्ट (खाद) के ढेर का गर्म होना किस बात का प्रमाण है?","o":["अभिक्रिया ऊष्माक्षेपी है","अभिक्रिया ऊष्माशोषी है","अभिक्रिया प्रकाश-रासायनिक है","कोई अभिक्रिया नहीं हो रही"],"a":0,"f":"कार्बनिक पदार्थों के विघटन में ऊष्मा निकलती है, इसलिए ढेर गर्म रहता है; यह ऊष्माक्षेपी प्रक्रम है।"},{"q":"जब किसी पदार्थ से ऑक्सीजन हटाई जाती है तो उस अभिक्रिया को क्या कहते हैं?","o":["ऑक्सीकरण","अपचयन","दहन","संयोजन"],"a":1,"f":"ऑक्सीजन का ह्रास या हाइड्रोजन का योग अपचयन कहलाता है।"},{"q":"लोहे के औजारों को जंग से बचाने के लिए निम्न में से कौन-सा उपाय उपयुक्त है?","o":["उन्हें नम स्थान पर रखना","उन पर तेल या पेंट की परत चढ़ाना","उन्हें खुले में पानी में डुबोकर रखना","उन्हें नमक के घोल में रखना"],"a":1,"f":"तेल या पेंट की परत लोहे को ऑक्सीजन और नमी से अलग कर देती है, जिससे जंग नहीं लगती।"},{"q":"संतुलित रासायनिक समीकरण के बारे में कौन-सा कथन सही है?","o":["इसमें दोनों पक्षों पर प्रत्येक तत्व के परमाणुओं की संख्या बराबर होती है","इसमें अभिकारकों की संख्या सदैव दो होती है","इसमें उत्पाद सदैव गैस होते हैं","इसमें उत्प्रेरक लिखना अनिवार्य है"],"a":0,"f":"संतुलित समीकरण में प्रत्येक तत्व के परमाणुओं की संख्या दोनों पक्षों पर समान रहती है; यही द्रव्यमान संरक्षण दर्शाता है।"},{"q":"किस अभिक्रिया में ऊर्जा प्रकाश के रूप में अवशोषित होती है?","o":["प्रकाश-रासायनिक वियोजन","विद्युत अपघटन","ऊष्मीय वियोजन","द्विविस्थापन"],"a":0,"f":"प्रकाश-रासायनिक वियोजन में अभिक्रिया के लिए प्रकाश ऊर्जा आवश्यक होती है, जैसे AgCl का प्रकाश में टूटना।"},{"q":"2H2 + O2 → 2H2O में ऑक्सीजन के 1 अणु से जल के कितने अणु बनते हैं?","o":["1","2","3","4"],"a":1,"f":"संतुलित समीकरण के अनुसार 1 अणु ऑक्सीजन से 2 अणु जल बनते हैं।"},{"q":"किसी अभिक्रिया में बने अवक्षेप को पहचानने का सही लक्षण क्या है?","o":["वह गैस के रूप में ऊपर उठता है","वह अविलेय होकर विलयन से अलग हो जाता है","वह विलयन में पूरी तरह घुल जाता है","वह विलयन का रंग हरा कर देता है"],"a":1,"f":"अवक्षेप अविलेय ठोस होता है जो विलयन से अलग होकर नीचे बैठ जाता है, जैसे BaSO4 या AgCl।"}];
+var TOTAL_TIME = 2000;
+var PER_Q = 40;
+var i = 0;
+var A = [], M = [], B = [], T = [];
+var s = TOTAL_TIME;
+var ticker = null;
+var started = false, finished = false, paused = false;
+var filter = 'all';
+window.addEventListener('DOMContentLoaded', function () {
+  try { fillIntro(); } catch (e) {}
+});
+
+function fmtHMS(v) {
+  v = Math.max(0, v | 0);
+  var h = Math.floor(v / 3600), m = Math.floor((v % 3600) / 60), x = v % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+}
+function fmtMS(v) {
+  v = Math.max(0, v | 0);
+  return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+}
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function fillIntro() {
+  var n = QS.length;
+  var mins = Math.round(TOTAL_TIME / 60 * 10) / 10;
+  var minsTxt = (mins % 1 === 0) ? String(mins) : String(mins);
+  document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
+  document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
+  document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  document.getElementById('irules').innerHTML =
+    '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
+    '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
+    '<li>टेस्ट ' + minsTxt + ' मिनट में पूरा करना है (हर प्रश्न के लिए ' + PER_Q + ' सेकंड)।</li>' +
+    '<li>अनुमान मत लगाइए, क्योंकि नेगेटिव मार्किंग है।</li>' +
+    '<li>सही उत्तर पर 1 अंक मिलेगा और गलत उत्तर पर 0.33 अंक काटे जाएँगे।</li>' +
+    '<li>जिन प्रश्नों का उत्तर नहीं दिया, उन पर कोई नेगेटिव मार्किंग नहीं है।</li>' +
+    '<li>यह टेस्ट आप केवल एक बार दे सकते हैं। सबमिट करने से पहले टेस्ट पूरा कर लें।</li>' +
+    '<li>मैंने सभी निर्देश पढ़ लिए हैं और समझ लिए हैं। मैं अनुचित साधनों का उपयोग नहीं करूँगा।</li>';
+}
+
+function startTest() {
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  B = new Array(QS.length).fill(false);
+  T = new Array(QS.length).fill(0);
+  i = 0; s = TOTAL_TIME;
+  started = true; finished = false; paused = false;
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  render();
+  ticker = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  if (paused || finished) { return; }
+  s--;
+  T[i] = (T[i] || 0) + 1;
+  updateTimer();
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  if (s <= 0) { finish(); }
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtHMS(s);
+  el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+}
+
+function render() {
+  var q = QS[i];
+  document.getElementById('qcircle').textContent = i + 1;
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  document.getElementById('qtext').textContent = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (A[i] === j ? ' sel' : '');
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = (j + 1) + '.';
+    var t = document.createElement('span');
+    t.textContent = v;
+    b.appendChild(n); b.appendChild(t);
+    b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
+    box.appendChild(b);
+  });
+  var mk = document.getElementById('markBtn');
+  mk.textContent = M[i] ? '\u2605' : '\u2606';
+  mk.className = M[i] ? 'star-on' : '';
+  document.getElementById('bmBtn').className = B[i] ? 'on' : '';
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'Save & Submit' : 'Save & Next';
+  updateTimer();
+  renderSheet();
+}
+
+var IC = {
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  trophy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0567a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M9 21h6"/><path d="M10 21v-2h4v2"/></svg>',
+  target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9c5b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#1a9c5b"/></svg>',
+  pencil: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+
+function counts() {
+  var att = 0, un = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { att++; } else { un++; }
+    if (M[k]) { mk++; }
+  }
+  return { att: att, un: un, mk: mk };
+}
+
+function renderSheet() {
+  var pal = document.getElementById('pal');
+  if (!pal) { return; }
+  pal.innerHTML = '';
+  QS.forEach(function (q, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var cls = [];
+    if (A[j] !== -1) { cls.push('att'); }
+    if (M[j]) { cls.push('marked'); }
+    if (j === i) { cls.push('cur'); }
+    b.className = cls.join(' ');
+    b.textContent = j + 1;
+    if (M[j]) {
+      var st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = '\u2605';
+      b.appendChild(st);
+    }
+    b.onclick = function () { i = j; render(); closeSheet(); window.scrollTo(0, 0); };
+    pal.appendChild(b);
+  });
+  var c = counts();
+  document.getElementById('cMark').textContent = c.mk;
+  document.getElementById('cAtt').textContent = c.att;
+  document.getElementById('cUnatt').textContent = c.un;
+  document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
+  document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
+  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var lp = document.getElementById('listPane');
+  if (lp && lp.style.display !== 'none') { renderList(); }
+}
+
+function renderList() {
+  var lp = document.getElementById('listPane');
+  var html = '';
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : 'ok';
+    html += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f1f4f8">' +
+      '<span class="snum ' + st + '" style="width:24px;height:24px;font-size:12px">' + (j + 1) + '</span>' +
+      '<span style="font-size:13.5px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto">' + esc(q.q) + '</span>' +
+      (M[j] ? '<span style="color:#e0567a">\u2605</span>' : '') +
+      '</div>';
+  });
+  lp.innerHTML = html;
+}
+
+function sheetTab(k) {
+  document.getElementById('tabGrid').className = k === 'grid' ? 'active' : '';
+  document.getElementById('tabList').className = k === 'list' ? 'active' : '';
+  document.getElementById('gridPane').style.display = k === 'grid' ? 'block' : 'none';
+  document.getElementById('listPane').style.display = k === 'list' ? 'block' : 'none';
+  if (k === 'list') { renderList(); }
+}
+
+function openSheet(tab) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  renderSheet();
+  if (tab === 'instr') { showInstr(); }
+}
+function closeSheet() {
+  document.getElementById('scrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+}
+function showInstr() {
+  var c = counts();
+  alert('निर्देश:\n1. कुल समय ' + fmtHMS(TOTAL_TIME) + ' (' + QS.length + ' प्रश्न × ' + PER_Q + ' सेकंड)।\n2. सही उत्तर +1, गलत −1/3, अनुत्तरित 0।\n3. अभी उत्तरित: ' + c.att + ', अनुत्तरित: ' + c.un + ', चिह्नित: ' + c.mk + '।');
+}
+function toggleMenu() {
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+}
+function toggleMark() { M[i] = !M[i]; render(); }
+function toggleBook() { B[i] = !B[i]; render(); }
+function clearResp() { A[i] = -1; render(); }
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
+function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  closeSheet();
+  var c = counts();
+  document.getElementById('dTime').textContent = fmtHMS(s);
+  document.getElementById('dAtt').textContent = c.att;
+  document.getElementById('dUnatt').textContent = c.un;
+  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlg').classList.add('show');
+}
+function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
+function confirmSubmit() { document.getElementById('dlg').classList.remove('show'); finish(); }
+
+function rTab(k) {
+  document.getElementById('rtAnalysis').className = k === 'analysis' ? 'active' : '';
+  document.getElementById('rtSolutions').className = k === 'solutions' ? 'active' : '';
+  document.getElementById('paneAnalysis').style.display = k === 'analysis' ? 'block' : 'none';
+  document.getElementById('paneSolutions').style.display = k === 'solutions' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f) {
+  filter = f;
+  var btns = document.querySelectorAll('#paneSolutions .fchip');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].className = 'fchip' + (btns[k].getAttribute('data-f') === f ? ' active' : '');
+  }
+  renderSolutions();
+}
+
+function renderSolutions() {
+  var list = document.getElementById('solList');
+  if (!list) { return; }
+  var out = '';
+  var shown = 0;
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    var overtime = (T[j] || 0) > PER_Q;
+    if (filter === 'ok' && st !== 'ok') { return; }
+    if (filter === 'no' && st !== 'no') { return; }
+    if (filter === 'un' && st !== 'un') { return; }
+    if (filter === 'over' && !overtime) { return; }
+    shown++;
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    out += '<div class="solcard">' +
+      '<div class="solhead">' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' +
+        '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
+        (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
+        '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
+        '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
+      '</div>' +
+      '<p class="solq">' + esc(q.q) + '</p>' +
+      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
+      '<div class="solbody" id="sol' + j + '" hidden>' +
+        '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
+        '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
+        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (!shown) { out = '<p class="muted center">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>'; }
+  list.innerHTML = out;
+}
+
+function toggleSol(j) {
+  var el = document.getElementById('sol' + j);
+  if (el) { el.hidden = !el.hidden; }
+}
+
+function finish() {
+  if (finished || !started) { return; }
+  finished = true;
+  clearInterval(ticker);
+  closeSheet(); closeDlg();
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+  var total = c - w / 3;
+  var name = 'अभ्यर्थी';
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var over = 0;
+  for (var k = 0; k < QS.length; k++) { if ((T[k] || 0) > PER_Q) { over++; } }
+
+  document.getElementById('paneAnalysis').innerHTML =
+    '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.clock + '</span><span class="lb">समय</span><span class="vl" style="font-size:14px">' + fmtHMS(TOTAL_TIME - s) + '</span></div>' +
+    '<div class="chiprow">' +
+      '<span class="schip ok">सही ' + c + '</span>' +
+      '<span class="schip no">गलत ' + w + '</span>' +
+      '<span class="schip un">अनुत्तरित ' + u + '</span>' +
+    '</div>' +
+    '<button class="reattempt" onclick="location.reload()">फिर से टेस्ट दें</button>';
+
+  document.getElementById('paneSolutions').innerHTML =
+    '<div class="fchips">' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
+      '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
+      '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
+      '<button class="fchip" data-f="over" onclick="setFilter(\'over\')">Overtime (' + over + ')</button>' +
+    '</div><div id="solList"></div>';
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
+  window.scrollTo(0, 0);
+  renderSolutions();
+}
+</script>
+</body>
+</html>
