@@ -9,90 +9,126 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
-main{max-width:760px;margin:auto;padding:12px 12px 28px}
+main{max-width:1040px;margin:auto;padding:10px 10px 28px}
 .card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
 .brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
 .date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
 .maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
 .maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
 h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
-button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
-button:active{opacity:.85}
-button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
-button.danger{background:#b52d3b}
-button:disabled{opacity:.45}
-.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
-.option.sel{outline:2px solid #244db4;background:#dceaff}
-input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
-.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
-#quiz,#result{display:none}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
-#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
-.muted{font-size:14px;color:#586781;margin:8px 0}
+button{font-family:inherit}
+.btn{border:0;border-radius:9px;padding:11px 14px;background:#19388e;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;line-height:1.35}
+.btn:active{opacity:.88}
+.btn.ghost{background:#eef3fb;color:#19388e;border:1px solid #cfdcf0}
+.btn.primary{background:#19388e}
+.btn.mark{background:#7c3aed}
+.btn.danger{background:#c0303f}
+.btn.wide{width:100%;margin-top:10px}
+.btn:disabled{opacity:.45}
+input#candidate{width:100%;padding:12px;border:1px solid #cfd9ea;border-radius:10px;font-size:15px;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #d9e2f1;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:bold}
+.muted{color:#6b7a95}
 .center{text-align:center}
-.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
-.navrow button{margin:0;flex:1 1 auto}
-#prevBtn{order:1}
-.markbtn{order:2}
-#nextBtn{order:3}
-@media (max-width:420px){#nextBtn{flex:1 0 100%}}
-.palette{margin:14px 0 6px}
-.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
-.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
-.palette button.done{background:#28754b;color:#fff}
-.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
-.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
-.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
-.tabs{display:flex;gap:6px}
+
+/* ---------- quiz screen ---------- */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 2px 12px;border-bottom:1px solid #e6edf8;margin-bottom:12px}
+.tbtitle{font-weight:bold;color:#172e89;font-size:14.5px;flex:1 1 auto;min-width:0}
+.timerwrap{display:flex;align-items:center;gap:7px;background:#eef3fb;border:1px solid #d9e2f1;border-radius:999px;padding:5px 12px}
+.timerlabel{font-size:11.5px;color:#6b7a95}
+#timer{font-variant-numeric:tabular-nums;font-size:15px;color:#172e89}
+#timer.low{color:#c0303f}
+.submitbtn{background:#c0303f;color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:bold;font-size:14px;cursor:pointer}
+.layout{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+  .qside{position:sticky;top:10px}
+}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#6b7a95;margin-bottom:6px}
+.marks{background:#eef3fb;border:1px solid #d9e2f1;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:bold;color:#3b4a6b;white-space:nowrap}
+#question{font-size:16.5px;line-height:1.5;margin:6px 0 14px;color:#132a63}
+.options{display:flex;flex-direction:column;gap:9px}
+.option{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#f7faff;border:1px solid #dde6f4;border-radius:11px;padding:12px 13px;font-size:14.5px;color:#22304d;cursor:pointer;line-height:1.45}
+.option .k{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid #b9c8e2;background:#fff;font-size:12px;font-weight:bold;color:#3b4a6b;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.option.sel{background:#e8f0ff;border-color:#19388e}
+.option.sel .k{background:#19388e;border-color:#19388e;color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions .btn{flex:1 1 auto}
+.navrow{display:flex;gap:8px;margin-top:8px}
+.navrow .btn{flex:1 1 auto}
+.qside{border:1px solid #e2e9f5;border-radius:14px;padding:12px;background:#fbfdff}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px;color:#3b4a6b;margin-bottom:10px}
+.legend div{display:flex;align-items:center;gap:6px}
+.legend b{margin-left:auto;color:#172e89}
+.dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.dot.done{background:#2f8a5c}
+.dot.notdone{background:#e6ecf6;border:1px solid #c4d0e4}
+.dot.marked{background:#7c3aed}
+.dot.cur{background:#fff;box-shadow:0 0 0 3px #19388e}
+.palette-wrap{max-height:290px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;background:#fff}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.palette button{height:34px;border-radius:8px;border:1px solid #c4d0e4;background:#e6ecf6;color:#2a3a5c;font-size:12.5px;font-weight:bold;cursor:pointer;padding:0}
+.palette button.done{background:#2f8a5c;border-color:#2f8a5c;color:#fff}
+.palette button.marked{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.palette button.cur{box-shadow:0 0 0 3px #19388e;position:relative;z-index:1}
+@media(max-width:520px){
+  .palette-wrap{max-height:190px;padding:6px}
+  .palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}
+  .palette button{height:30px;font-size:11.5px}
+  .actions .btn{flex:1 0 100%}
+  .legend{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- confirm dialog ---------- */
+.modal{position:fixed;inset:0;background:rgba(12,22,48,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.modalbox{background:#fff;border-radius:16px;padding:18px;max-width:400px;width:100%;box-shadow:0 18px 40px rgba(12,22,48,.25)}
+.modalbox h3{margin:0 0 8px;color:#172e89;font-size:17px}
+.modalbox p{margin:0 0 6px;font-size:13.5px;color:#3b4a6b}
+.modalactions{display:flex;gap:8px;margin-top:14px}
+.modalactions .btn{flex:1 1 auto}
+
+/* ---------- result ---------- */
+.scorebox{background:#f7faff;border:1px solid #dde6f4;border-radius:14px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:24px;color:#172e89}
+.analysis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(min-width:520px){.analysis{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid #e2e9f5;border-radius:12px;padding:10px;text-align:center}
+.stat .n{font-size:20px;font-weight:900;color:#172e89}
+.stat .l{font-size:12px;color:#6b7a95}
+.stat.ok .n{color:#2f8a5c}
+.stat.no .n{color:#c0303f}
+.stat.un .n{color:#8a94a8}
+.bar{height:10px;border-radius:999px;background:#e6ecf6;overflow:hidden;display:flex;margin:4px 0 14px}
+.bar span{display:block;height:100%}
+.bar .ok{background:#2f8a5c}
+.bar .no{background:#c0303f}
+.bar .un{background:#c3ccdb}
+.reviewbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid #d9e2f1;background:#f7faff;color:#3b4a6b;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:bold;cursor:pointer}
+.tab.active{background:#19388e;border-color:#19388e;color:#fff}
+.tab .cnt{opacity:.85;font-weight:normal}
 .tabtools{display:flex;justify-content:flex-end;margin-top:6px}
 .linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
 .qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
-.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border:0;border-radius:0;font-weight:normal;text-align:left;font-size:14px;cursor:pointer}
 .qhead:active{opacity:1;background:#eef4ff}
 .qrow.open .qhead{background:#eef4ff}
-.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap;line-height:1.35}
 .qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
 .qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
 .qmark.ok{background:#2f8a5c}
 .qmark.no{background:#b52d3b}
 .qmark.un{background:#98a4b8}
-.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
-.qrow.open .chev{transform:rotate(180deg)}
-.qbody{padding:0 10px 10px}
-.qbody .fact{margin:8px 0 0}
-.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
-.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
-.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
-.tab.active .cnt{background:#cfdcf6;color:#172e89}
-.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
-.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
-.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
-.tab.active.no .cnt{background:#f7d5db;color:#a02436}
-.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
-.none{margin:6px 2px 0}
-.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
-.fact.ok{border-left-color:#28754b}
-.fact.no{border-left-color:#b52d3b}
-.fact p{margin:6px 0;font-size:15px;line-height:1.55}
-.fact p.kp{margin-top:2px}
-.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
-.scorebox h3{margin:6px 0;font-size:22px}
-.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
-.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-@media (max-width:420px){
-  .brand{font-size:23px}
-  h2.title{font-size:18px}
-  .chip{font-size:13px;padding:7px 10px}
-  .option{font-size:14.5px;padding:11px 12px}
-  #question{font-size:16px}
-}
-
-.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
-#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
-#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
-@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+.chev{flex:0 0 auto;margin-top:1px;color:#7d8aa3;font-size:12px}
+.qbody{padding:2px 12px 12px}
+.fact{border-radius:10px;padding:10px;background:#f7faff;border:1px solid #e2e9f5;font-size:13.5px}
+.fact p{margin:4px 0}
+.fact.ok{border-color:#c7e5d5;background:#f2fbf6}
+.fact.no{border-color:#f1ccd1;background:#fdf5f6}
+.fact .kp{color:#3b4a6b}
+.muted.none{text-align:center;padding:14px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
@@ -104,7 +140,13 @@ input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-s
   window.gaEvent = function (name, params) {
     try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
   };
-  window.caQuizClass = function () { return /utkarsh/i.test(location.pathname) ? 'Utkarsh' : 'Parcham'; };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
   window.caQuizName = function () {
     var t = (document.title || '').split('\u00b7')[0].trim();
     return t || location.pathname;
@@ -118,50 +160,75 @@ input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-s
   <div class="brand">करेंट अफेयर्स टेस्ट</div>
   <div class="date">26 दिसंबर 2026 · रोजगार विद अंकित</div>
   <h2 class="title">आज की क्लास के प्रश्न</h2>
-  <div class="chips">
-    <span class="chip">20 प्रश्न</span>
+  <div class="chips"><span class="chip">20 प्रश्न</span>
     <span class="chip">800 सेकंड</span>
     <span class="chip">सही +1</span>
     <span class="chip">गलत −1/3</span>
-    <span class="chip">अनुत्तरित 0</span>
-  </div>
+    <span class="chip">अनुत्तरित 0</span></div>
   <p><b>अभ्यर्थी का नाम</b></p>
   <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
-  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <button class="btn wide" onclick="startTest()">टेस्ट शुरू करें</button>
   <div class="maker">Quiz created by Shubham</div>
 </section>
 
-<section id="quiz" class="card">
-  <div class="bar"><b>26 दिसंबर 2026 · रोजगार विद अंकित</b><b id="timer">6:20:00</b></div>
-  <p id="progress" class="muted"></p>
-  <h3 id="question"></h3>
-  <div id="options"></div>
-  <div class="navrow">
-    <button id="prevBtn" onclick="move(-1)">पिछला</button>
-    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
-    <button id="nextBtn" onclick="move(1)">अगला</button>
+<section id="quiz" class="card" style="display:none">
+  <div class="topbar">
+    <div class="tbtitle">26 दिसंबर 2026 · रोजगार विद अंकित</div>
+    <div class="timerwrap"><span class="timerlabel">समय शेष</span><b id="timer">6:20:00</b></div>
+    <button class="submitbtn" onclick="askSubmit()">सबमिट</button>
   </div>
-  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
-  <div class="legend">
-    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
-    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
-    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  <div class="layout">
+    <div class="qmain">
+      <div class="qmeta"><span id="progress">प्रश्न 1 / 1</span><span class="marks">+1 · गलत −1/3</span></div>
+      <h3 id="question"></h3>
+      <div id="options" class="options"></div>
+      <div class="actions">
+        <button class="btn ghost" onclick="clearResp()">रिस्पॉन्स साफ़ करें</button>
+        <button class="btn mark" onclick="markNext()">समीक्षा हेतु चिह्नित करें व आगे</button>
+        <button class="btn primary" id="saveBtn" onclick="saveNext()">सेव करें व आगे</button>
+      </div>
+      <div class="navrow">
+        <button class="btn ghost" id="prevBtn" onclick="move(-1)">पिछला</button>
+        <button class="btn ghost" id="nextBtn" onclick="move(1)">अगला</button>
+      </div>
+    </div>
+    <aside class="qside">
+      <div class="legend">
+        <div><span class="dot done"></span>उत्तरित <b id="cntDone">0</b></div>
+        <div><span class="dot notdone"></span>अनुत्तरित <b id="cntNot">0</b></div>
+        <div><span class="dot marked"></span>चिह्नित <b id="cntMark">0</b></div>
+        <div><span class="dot cur"></span>वर्तमान</div>
+      </div>
+      <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+      <button class="btn danger wide" onclick="askSubmit()">टेस्ट सबमिट करें</button>
+    </aside>
   </div>
-  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
-  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
 </section>
 
-<section id="result" class="card">
+<div id="confirm" class="modal" hidden>
+  <div class="modalbox">
+    <h3>टेस्ट सबमिट करें?</h3>
+    <p id="confSummary"></p>
+    <p class="muted">सबमिट करने के बाद आप उत्तर नहीं बदल सकते।</p>
+    <div class="modalactions">
+      <button class="btn ghost" onclick="closeConfirm()">नहीं, वापस जाएँ</button>
+      <button class="btn danger" onclick="confirmSubmit()">हाँ, सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<section id="result" class="card" style="display:none">
   <div class="brand">करेंट अफेयर्स टेस्ट</div>
   <div class="date">26 दिसंबर 2026 · रोजगार विद अंकित</div>
   <h2 class="title">परिणाम</h2>
   <div id="score"></div>
+  <div id="analysis"></div>
   <div id="reviewBar" class="reviewbar">
     <div id="reviewTabs" class="tabs" role="tablist"></div>
     <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
   </div>
   <div id="review"></div>
-  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <button class="btn wide" onclick="location.reload()">फिर से टेस्ट दें</button>
   <div class="maker">Quiz created by Shubham</div>
 </section>
 
@@ -222,39 +289,58 @@ function updateTimer() {
   el.className = s <= 60 ? 'low' : '';
 }
 
+function counts() {
+  var c = 0, u = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { c++; } else { u++; }
+    if (M[k]) { mk++; }
+  }
+  return { done: c, not: u, mark: mk };
+}
+
 function render() {
   var q = QS[i];
 
-  document.getElementById('progress').textContent =
-    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
-    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
-    ' · चिह्नित: ' + M.filter(Boolean).length;
-
+  document.getElementById('progress').textContent = 'प्रश्न ' + (i + 1) + ' / ' + QS.length;
   document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
 
   var opts = document.getElementById('options');
   opts.innerHTML = '';
   q.o.forEach(function (v, j) {
     var b = document.createElement('button');
+    b.type = 'button';
     b.className = 'option' + (A[i] === j ? ' sel' : '');
-    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = String.fromCharCode(97 + j);
+    var txt = document.createElement('span');
+    txt.textContent = v;
+    b.appendChild(k);
+    b.appendChild(txt);
+    b.setAttribute('aria-pressed', A[i] === j ? 'true' : 'false');
     b.onclick = function () {
-      A[i] = j;
+      A[i] = (A[i] === j ? -1 : j);
       render();
     };
     opts.appendChild(b);
   });
 
+  var cn = counts();
+  document.getElementById('cntDone').textContent = cn.done;
+  document.getElementById('cntNot').textContent = cn.not;
+  document.getElementById('cntMark').textContent = cn.mark;
+
   var pal = document.getElementById('palette');
   pal.innerHTML = '';
   QS.forEach(function (qq, j) {
     var b = document.createElement('button');
-    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
-    var pcls = '';
-    if (A[j] !== -1) { pcls += ' done'; }
-    if (j === i) { pcls += ' cur'; }
-    if (M[j]) { pcls += ' marked'; }
-    b.className = pcls.trim();
+    b.type = 'button';
+    b.textContent = j + 1;
+    var pcls = [];
+    if (A[j] !== -1) { pcls.push('done'); }
+    if (M[j]) { pcls.push('marked'); }
+    if (j === i) { pcls.push('cur'); }
+    b.className = pcls.join(' ');
     b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
     b.onclick = function () {
       i = j;
@@ -267,8 +353,7 @@ function render() {
 
   document.getElementById('prevBtn').disabled = i === 0;
   document.getElementById('nextBtn').disabled = i === QS.length - 1;
-
-  window.scrollTo(0, 0);
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'सेव करें व सबमिट' : 'सेव करें व आगे';
 }
 
 function revealInPalette(pal, btn) {
@@ -285,9 +370,39 @@ function move(d) {
   render();
 }
 
-function mark() {
-  M[i] = !M[i];
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i = i + 1;
   render();
+}
+
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i = i + 1;
+  render();
+}
+
+function clearResp() {
+  A[i] = -1;
+  render();
+}
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  var cn = counts();
+  document.getElementById('confSummary').textContent =
+    'उत्तरित: ' + cn.done + ' · अनुत्तरित: ' + cn.not + ' · समीक्षा हेतु चिह्नित: ' + cn.mark;
+  document.getElementById('confirm').hidden = false;
+}
+
+function closeConfirm() {
+  document.getElementById('confirm').hidden = true;
+}
+
+function confirmSubmit() {
+  document.getElementById('confirm').hidden = true;
+  finish();
 }
 
 function esc(x) {
@@ -319,6 +434,22 @@ function finish() {
       '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
       '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
       '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var pw = function (n) { return QS.length ? (n / QS.length * 100) : 0; };
+  document.getElementById('analysis').innerHTML =
+    '<div class="analysis">' +
+      '<div class="stat ok"><div class="n">' + c + '</div><div class="l">सही</div></div>' +
+      '<div class="stat no"><div class="n">' + w + '</div><div class="l">गलत</div></div>' +
+      '<div class="stat un"><div class="n">' + u + '</div><div class="l">अनुत्तरित</div></div>' +
+      '<div class="stat"><div class="n">' + acc + '%</div><div class="l">सटीकता</div></div>' +
+    '</div>' +
+    '<div class="bar">' +
+      '<span class="ok" style="width:' + pw(c) + '%"></span>' +
+      '<span class="no" style="width:' + pw(w) + '%"></span>' +
+      '<span class="un" style="width:' + pw(u) + '%"></span>' +
     '</div>';
 
   function factInner(j) {
