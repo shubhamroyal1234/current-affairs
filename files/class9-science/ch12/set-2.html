@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · जीवन के प्रतिरूप · सेट 2</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — वर्गीकरण प्रणालियाँ, मोनेरा, प्रोटिस्टा और कवक</div>
+  <h2 class="title">अध्याय 12 · जीवन के प्रतिरूप: विविधता एवं वर्गीकरण</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 2 · भाग 2 — वर्गीकरण प्रणालियाँ, मोनेरा, प्रोटिस्टा और कवक</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — वर्गीकरण प्रणालियाँ, मोनेरा, प्रोटिस्टा और कवक</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"अरस्तु ने लगभग चौथी शताब्दी ईसा पूर्व में जंतुओं का वर्गीकरण किस आधार पर किया था?","o":["आवास — स्थल, जल और वायु तथा बाह्य रूप","कोशिका की संरचना","आनुवंशिक समानता","जनन की विधि"],"a":0,"f":"अरस्तु ने जंतुओं को आवास (स्थल, जल, वायु) और बाह्य रूप के आधार पर वर्गीकृत किया, परंतु यह प्रणाली केवल दृश्य बाह्य लक्षणों पर निर्भर थी।"},{"q":"दो जगत प्रणाली में जीवों को किन दो जगतों में बाँटा गया?","o":["प्लांटी और एनिमेलिया","मोनेरा और प्रोटिस्टा","फंजाई और प्लांटी","प्रोटिस्टा और एनिमेलिया"],"a":0,"f":"18वीं शताब्दी की दो जगत प्रणाली में सभी जीवों को प्लांटी (पादप) और एनिमेलिया (जंतु) में बाँटा गया।"},{"q":"तीन जगत प्रणाली में कौन-सा जगत जोड़ा गया?","o":["प्रोटिस्टा","मोनेरा","फंजाई","प्लांटी"],"a":0,"f":"एककोशिकीय सूक्ष्म जीवों को समाहित करने के लिए प्रोटिस्टा जगत जोड़ा गया, जिससे तीन जगत प्रणाली बनी।"},{"q":"चार जगत प्रणाली में बैक्टीरिया को किस जगत में रखा गया?","o":["मोनेरा","प्रोटिस्टा","फंजाई","प्लांटी"],"a":0,"f":"बैक्टीरिया में सच्चा केंद्रक नहीं होता, इसलिए उन्हें अलग जगत मोनेरा में रखा गया और चार जगत प्रणाली बनी।"},{"q":"पाँच जगत प्रणाली किसने प्रस्तावित की?","o":["रॉबर्ट एच. व्हिटेकर","अरस्तु","कैरोलस लिनियस","अर्न्स्ट हैकल"],"a":0,"f":"1969 में रॉबर्ट एच. व्हिटेकर ने पाँच जगत प्रणाली प्रस्तावित की — मोनेरा, प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया।"},{"q":"पाँच जगत प्रणाली में फंजाई को अलग जगत क्यों बनाया गया?","o":["कवक गति नहीं करते, परंतु अवशोषण द्वारा विषमपोषी पोषण करते हैं","कवक प्रकाश संश्लेषण करते हैं","कवक एककोशिकीय प्रोकैरियोट हैं","कवक में केंद्रक नहीं होता"],"a":0,"f":"कवक पादपों की तरह गतिहीन हैं, परंतु पोषण अवशोषण द्वारा विषमपोषी है; इसलिए उन्हें अलग जगत फंजाई में रखा गया।"},{"q":"पाँच जगत वर्गीकरण का आधार कौन-सा नहीं है?","o":["जीव का आवास","कोशिका का प्रकार","संगठन का स्तर","पोषण की विधि"],"a":0,"f":"पाँच जगत वर्गीकरण के आधार कोशिका प्रकार, कोशिका संरचना, संगठन का स्तर और पोषण विधि हैं; आवास मुख्य आधार नहीं है।"},{"q":"मोनेरा जगत के सदस्य किस प्रकार के होते हैं?","o":["एककोशिकीय प्रोकैरियोट","बहुकोशिकीय यूकैरियोट","एककोशिकीय यूकैरियोट","बहुकोशिकीय प्रोकैरियोट"],"a":0,"f":"मोनेरा जगत में बैक्टीरिया और सायनोबैक्टीरिया जैसे एककोशिकीय प्रोकैरियोट रखे जाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: बैक्टीरिया में सच्चा केंद्रक नहीं होता। कथन II: अमीबा में झिल्ली से घिरा सच्चा केंद्रक होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"बैक्टीरिया प्रोकैरियोटिक हैं जिनमें सच्चा केंद्रक नहीं होता, जबकि अमीबा में झिल्ली-बद्ध केंद्रक होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: बैक्टीरिया गोबर से बायोगैस बनाने में सहायक हैं। कथन II: बैक्टीरिया कुछ प्रदूषकों को भी अपघटित करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"रुमिनंत जंतुओं की आंत के बैक्टीरिया बायोगैस बनाते हैं और कुछ बैक्टीरिया तेल, कीटनाशक व सीवेज जैसे प्रदूषकों को भी तोड़ते हैं।"},{"q":"अभिकथन (A): अरस्तु की वर्गीकरण प्रणाली सीमित थी। कारण (R): वह मुख्यतः आसानी से देखे जा सकने वाले बाह्य लक्षणों पर निर्भर थी। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"अरस्तु की प्रणाली केवल बाह्य लक्षणों पर आधारित थी, इसलिए उसमें सीमाएँ थीं; R, A की सही व्याख्या है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कवक बहुकोशिकीय यूकैरियोट हैं। कथन II: सभी कवक बहुकोशिकीय होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"अधिकांश कवक बहुकोशिकीय यूकैरियोट हैं, परंतु यीस्ट एककोशिकीय कवक है, इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कवक अपघटक के रूप में पोषक तत्वों का पुनर्चक्रण करते हैं। कथन II: कवकों के बिना मृत पादपों का अपघटन बहुत कम हो जाता। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"कवक जटिल कार्बनिक पदार्थों को सरल पदार्थों में तोड़कर मिट्टी में पोषक तत्व लौटाते हैं; इनके बिना अपघटन बहुत घट जाता।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: प्रोटिस्ट जल में खाद्य शृंखलाओं की महत्वपूर्ण कड़ी हैं। कथन II: कुछ प्रोटिस्ट ऑक्सीजन उत्पन्न करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"प्रोटिस्ट जलीय खाद्य शृंखलाओं की कड़ी हैं, कुछ ऑक्सीजन देते हैं और कुछ छोटे जंतुओं का भोजन बनते हैं।"},{"q":"अभिकथन (A): कवक को पादपों से अलग जगत में रखा गया। कारण (R): कवक प्रकाश संश्लेषण नहीं करते और अवशोषण द्वारा पोषण लेते हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"कवक स्वपोषी नहीं हैं और अवशोषण से पोषण लेते हैं, इसीलिए उन्हें अलग जगत बनाया गया।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) दो जगत प्रणाली (B) तीन जगत प्रणाली (C) चार जगत प्रणाली (D) पाँच जगत प्रणाली; स्तंभ-II: (i) मोनेरा का जुड़ना (ii) फंजाई का जुड़ना (iii) प्लांटी और एनिमेलिया (iv) प्रोटिस्टा का जुड़ना। सही उत्तर चुनिए —","o":["A-(iii), B-(iv), C-(i), D-(ii)","A-(iv), B-(iii), C-(i), D-(ii)","A-(iii), B-(i), C-(iv), D-(ii)","A-(ii), B-(iv), C-(i), D-(iii)"],"a":0,"f":"दो जगत में प्लांटी-एनिमेलिया, तीन जगत में प्रोटिस्टा, चार जगत में मोनेरा और पाँच जगत में फंजाई जोड़ा गया।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: वर्गीकरण प्रणालियाँ समय के साथ बदलती रही हैं। कथन II: सूक्ष्मदर्शी और आनुवंशिक अध्ययनों से नई जानकारी मिलने पर वर्गीकरण में संशोधन होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"नए उपकरणों और आनुवंशिक अध्ययनों से ज्ञान बढ़ने पर वर्गीकरण प्रणालियाँ बदलती रही हैं; विज्ञान एक चलती प्रक्रिया है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: दो जगत प्रणाली में अमीबा और बैक्टीरिया को रखने में कठिनाई हुई। कथन II: अमीबा जंतुओं की तरह गति करता है परंतु एककोशिकीय है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"अमीबा जंतु जैसा गतिशील परंतु एककोशिकीय है, इसलिए दो जगत प्रणाली में उसे रखना भ्रम पैदा करता था; इसी से तीन जगत प्रणाली आई।"},{"q":"अभिकथन (A): सायनोबैक्टीरिया को पृथ्वी के आरंभिक जीवन का प्रमाण माना जाता है। कारण (R): इनके जीवाश्म स्ट्रोमैटोलाइट में मिले हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"स्ट्रोमैटोलाइट में मिले प्राचीन सायनोबैक्टीरिया के जीवाश्म पृथ्वी पर जीवन के आरंभिक प्रमाण हैं; ये राजस्थान और मध्य प्रदेश में पाए गए।"},{"q":"अभिकथन (A): पाँच जगत प्रणाली भी सभी जैव विविधता की पूरी व्याख्या नहीं कर सकी। कारण (R): आनुवंशिक अध्ययनों से तीन डोमेन प्रणाली प्रस्तावित हुई। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"DNA-आधारित अध्ययनों से पता चला कि सूक्ष्म जीवन अधिक विविध है; कार्ल वोज़ ने 1977 में तीन डोमेन प्रणाली दी।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: यीस्ट एककोशिकीय कवक है। कथन II: मशरूम स्थूल कवक हैं जो बीजाणुओं द्वारा प्रजनन करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"यीस्ट एककोशिकीय कवक है और मशरूम स्थूल कवक हैं जो बीजाणुओं से प्रजनन करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: बैक्टीरिया अत्यंत प्रतिकूल वातावरण में भी पाए जाते हैं। कथन II: कुछ बैक्टीरिया मनुष्य के शरीर में भी रहते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"बैक्टीरिया मिट्टी, जल, वायु, गर्म झरनों तथा मानव शरीर में भी पाए जाते हैं; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अरस्तु ने जंतुओं का वर्गीकरण आवास के आधार पर किया। कथन II: उन्होंने वर्गीकरण में कोशिका संरचना को आधार बनाया। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"अरस्तु ने आवास और बाह्य रूप के आधार पर वर्गीकरण किया; कोशिका संरचना का ज्ञान उस समय उपलब्ध नहीं था, इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: दो जगत प्रणाली में प्लांटी और एनिमेलिया जगत थे। कथन II: पाँच जगत प्रणाली व्हिटेकर ने प्रस्तावित की। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"दो जगत प्रणाली में प्लांटी और एनिमेलिया थे तथा 1969 में व्हिटेकर ने पाँच जगत प्रणाली दी।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: मोनेरा जगत के जीव प्रोकैरियोटिक हैं। कथन II: प्रोटिस्टा जगत के जीव यूकैरियोटिक हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"मोनेरा में प्रोकैरियोटिक और प्रोटिस्टा में एककोशिकीय यूकैरियोटिक जीव रखे जाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कवक की कोशिका भित्ति काइटिन की बनी होती है। कथन II: पादप की कोशिका भित्ति सेल्युलोज़ की बनी होती है। कथन III: प्रोटिस्टा में कोशिका भित्ति नहीं होती या सेल्युलोज़ की होती है। कौन-सा विकल्प सही है?","o":["केवल I और II","केवल II और III","I, II और III","केवल I और III"],"a":2,"f":"तीनों कथन सही हैं — कवक में काइटिन, पादपों में सेल्युलोज़ और प्रोटिस्टा में कोशिका भित्ति अनुपस्थित या सेल्युलोज़ की होती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: बैक्टीरिया मिट्टी, जल, वायु और गर्म झरनों में पाए जाते हैं। कथन II: सभी बैक्टीरिया रोगजनक होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"बैक्टीरिया अत्यंत विविध स्थानों में पाए जाते हैं, परंतु सभी रोगजनक नहीं; लैक्टोबैसिलस और राइज़ोबियम उपयोगी हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: सायनोबैक्टीरिया स्वपोषी होते हैं। कथन II: सायनोबैक्टीरिया अपघटक का कार्य भी करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"सायनोबैक्टीरिया प्रकाश संश्लेषण करने वाले स्वपोषी हैं और अपघटक के रूप में भी कार्य करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: प्रोटिस्ट जलीय खाद्य श्रृंखलाओं की महत्वपूर्ण कड़ी हैं। कथन II: सभी प्रोटिस्ट रोग पैदा करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"प्रोटिस्ट जलीय खाद्य श्रृंखलाओं की कड़ी हैं और कुछ ऑक्सीजन भी देते हैं; सभी रोग नहीं फैलाते, इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अधिकांश कवक सैप्रोफाइट होते हैं। कथन II: कुछ कवक परजीवी होकर रोग भी पैदा करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"अधिकांश कवक मृत कार्बनिक पदार्थ पर जीवित रहने वाले सैप्रोफाइट हैं, परंतु कुछ परजीवी होकर पादपों और जंतुओं में रोग उत्पन्न करते हैं।"},{"q":"अरस्तु ने जंतुओं को किन तीन आवासों में बाँटा?","o":["स्थल, जल और वायु","उष्ण, शीत और समशीतोष्ण","जंगल, घास और मरुस्थल","दिन, रात और संध्या"],"a":0,"f":"अरस्तु ने जंतुओं को उनके आवास — स्थल, जल और वायु — के आधार पर वर्गीकृत किया।"},{"q":"दो जगत प्रणाली किस शताब्दी में प्रचलित हुई?","o":["18वीं शताब्दी","4थी शताब्दी ईसा पूर्व","20वीं शताब्दी","10वीं शताब्दी"],"a":0,"f":"18वीं शताब्दी में वैज्ञानिकों ने दो जगत प्रणाली प्रस्तुत की, जिसमें प्लांटी और एनिमेलिया थे।"},{"q":"दो जगत प्रणाली में प्लांटी जगत में कौन-से जीव रखे गए?","o":["जो एक स्थान से दूसरे स्थान पर नहीं जाते और अपना भोजन बनाते हैं","जो गति करते हैं और दूसरों पर निर्भर हैं","केवल सूक्ष्म जीव","केवल कवक"],"a":0,"f":"प्लांटी में वे जीव रखे गए जो स्थान नहीं बदलते और स्वयं भोजन बनाते हैं; एनिमेलिया में गतिशील और परनिर्भर जीव।"},{"q":"तीन जगत प्रणाली में किस प्रकार के जीवों को स्थान मिला?","o":["एककोशिकीय सूक्ष्म जीवों को","केवल कवकों को","केवल पादपों को","केवल जंतुओं को"],"a":0,"f":"एककोशिकीय सूक्ष्म जीवों को समाहित करने के लिए प्रोटिस्टा जगत जोड़ा गया और तीन जगत प्रणाली बनी।"},{"q":"चार जगत प्रणाली में कौन-से चार जगत थे?","o":["प्लांटी, एनिमेलिया, प्रोटिस्टा और मोनेरा","प्लांटी, एनिमेलिया, फंजाई और मोनेरा","मोनेरा, प्रोटिस्टा, फंजाई और प्लांटी","प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया"],"a":0,"f":"चार जगत प्रणाली में प्लांटी, एनिमेलिया, प्रोटिस्टा और मोनेरा जगत थे।"},{"q":"पाँच जगत प्रणाली में कौन-से जगत शामिल हैं?","o":["मोनेरा, प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया","मोनेरा, प्रोटिस्टा, प्लांटी, एनिमेलिया और आर्किया","बैक्टीरिया, आर्किया, यूकैरिया, प्लांटी और एनिमेलिया","प्रोटिस्टा, फंजाई, प्लांटी, एनिमेलिया और आर्किया"],"a":0,"f":"व्हिटेकर की पाँच जगत प्रणाली में मोनेरा, प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया हैं।"},{"q":"मोनेरा जगत में कौन-से जीव आते हैं?","o":["बैक्टीरिया, आर्किया और सायनोबैक्टीरिया","अमीबा और पैरामीशियम","मशरूम और यीस्ट","स्पाइरोगाइरा और फर्न"],"a":0,"f":"मोनेरा जगत में बैक्टीरिया, आर्किया और सायनोबैक्टीरिया जैसे एककोशिकीय प्रोकैरियोट आते हैं।"},{"q":"प्रोटिस्टा जगत के चार सामान्य उदाहरण कौन-से हैं?","o":["अमीबा, पैरामीशियम, यूग्लीना और क्लैमिडोमोनास","यीस्ट, मशरूम, एस्परजिलस और पेनिसिलियम","स्पाइरोगाइरा, फर्न, पाइन और गुलाब","बैक्टीरिया, आर्किया, सायनोबैक्टीरिया और विषाणु"],"a":0,"f":"अमीबा, पैरामीशियम, यूग्लीना और क्लैमिडोमोनास प्रोटिस्टा जगत के सामान्य उदाहरण हैं।"},{"q":"कवक जगत के जीव किस प्रकार का पोषण करते हैं?","o":["विषमपोषी — अवशोषण द्वारा","स्वपोषी — प्रकाश संश्लेषण द्वारा","परजीवी केवल","रसास्वनन"],"a":0,"f":"कवक विषमपोषी हैं और मृत या सड़ते पदार्थ से सूक्ष्म तंतुओं द्वारा पोषक तत्व अवशोषित करते हैं।"},{"q":"यीस्ट किस प्रकार का कवक है?","o":["एककोशिकीय","बहुकोशिकीय","प्रोकैरियोटिक","स्वपोषी"],"a":0,"f":"यीस्ट एककोशिकीय कवक है, जिसकी कोशिका भित्ति काइटिन की बनी होती है।"},{"q":"मशरूम किस प्रकार के कवक हैं?","o":["स्थूल (macroscopic) कवक","सूक्ष्मदर्शी कवक","प्रोकैरियोटिक कवक","स्वपोषी कवक"],"a":0,"f":"मशरूम स्थूल कवक हैं जो बीजाणुओं द्वारा प्रजनन करते हैं।"},{"q":"निम्नलिखित में से कौन प्रोकैरियोटिक जगत है?","o":["मोनेरा","प्रोटिस्टा","फंजाई","प्लांटी"],"a":0,"f":"मोनेरा एकमात्र प्रोकैरियोटिक जगत है; प्रोटिस्टा, फंजाई, प्लांटी और एनिमेलिया यूकैरियोटिक हैं।"},{"q":"सायनोबैक्टीरिया का जीवाश्म किस संरचना में मिला है?","o":["स्ट्रोमैटोलाइट","थैलस","माइसीलियम","शंकु"],"a":0,"f":"प्राचीन सायनोबैक्टीरिया के जीवाश्म स्ट्रोमैटोलाइट नामक संरचनाओं में मिले हैं, जो राजस्थान और मध्य प्रदेश में पाए गए।"},{"q":"बायोगैस उत्पादन में कौन सहायक है?","o":["बैक्टीरिया","यीस्ट","फर्न","शैवाल"],"a":0,"f":"रुमिनंत जंतुओं की आंत के बैक्टीरिया गोबर से बायोगैस उत्पादन में सहायक हैं।"},{"q":"कवक किस प्रकार प्रजनन करते हैं?","o":["प्रायः बीजाणुओं द्वारा, लैंगिक और अलैंगिक दोनों","केवल विखंडन द्वारा","केवल कायिक प्रसर्पण द्वारा","केवल बीज द्वारा"],"a":0,"f":"कवक लैंगिक और अलैंगिक दोनों प्रकार से प्रजनन करते हैं, प्रायः बीजाणु बनाकर।"},{"q":"पाँच जगत वर्गीकरण के संबंध में निम्नलिखित में से कौन-सा युग्म सही है?","o":["पेनिसिलियम — प्रतिजैविक उत्पादन","यीस्ट — सायनोबैक्टीरिया","अमीबा — कवक","मशरूम — प्रोटिस्टा"],"a":0,"f":"पेनिसिलियम और एस्परजिलस जैसे कवकों से एंजाइम तथा प्रतिजैविक बनाए जाते हैं।"},{"q":"कवक की वृद्धि के लिए कौन-सी परिस्थिति सबसे उपयुक्त है?","o":["गर्म और नम","ठंडी और शुष्क","अत्यधिक ठंडी","अत्यधिक शुष्क"],"a":0,"f":"कवक गर्म और नम परिस्थितियों में सबसे अच्छी वृद्धि करते हैं।"},{"q":"निम्नलिखित में से कौन कवक जगत का सदस्य नहीं है?","o":["अमीबा","यीस्ट","पेनिसिलियम","मशरूम"],"a":0,"f":"अमीबा प्रोटिस्टा जगत का सदस्य है; शेष तीनों कवक हैं।"},{"q":"किस जगत के जीवों में कोशिका भित्ति नहीं होती या सेल्युलोज़ की होती है?","o":["प्रोटिस्टा","मोनेरा","फंजाई","प्लांटी"],"a":0,"f":"प्रोटिस्टा में कोशिका भित्ति नहीं होती या सेल्युलोज़ की बनी होती है; कवक में काइटिन और पादपों में सेल्युलोज़ होती है।"},{"q":"मोनेरा जगत के जीवों की कोशिका में क्या अनुपस्थित होता है?","o":["झिल्ली-बद्ध केंद्रक","कोशिका झिल्ली","कोशिकाद्रव्य","राइबोसोम"],"a":0,"f":"मोनेरा के जीव प्रोकैरियोटिक हैं, अर्थात् उनमें झिल्ली-बद्ध सच्चा केंद्रक नहीं होता।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
