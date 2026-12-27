@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · द्रव्य का परमाण्विक आधार · सेट 2</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — डाल्टन का परमाणु सिद्धांत, अणु और सहसंयोजक बंध</div>
+  <h2 class="title">अध्याय 9 · द्रव्य का परमाण्विक आधार</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 2 · भाग 2 — डाल्टन का परमाणु सिद्धांत, अणु और सहसंयोजक बंध</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — डाल्टन का परमाणु सिद्धांत, अणु और सहसंयोजक बंध</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"डाल्टन ने अपना परमाणु सिद्धांत किस वर्ष प्रस्तुत किया?","o":["1813","1897","1808","1789"],"a":2,"f":"जॉन डाल्टन ने 1808 में अपना परमाणु सिद्धांत प्रस्तुत किया, जो पदार्थ के अध्ययन में एक निर्णायक मोड़ सिद्ध हुआ।"},{"q":"‘अभिगृहीत’ (postulate) किसे कहते हैं?","o":["वह प्रयोग जिससे सिद्धांत सिद्ध होता है","वह मूलभूत मान्यता जिसे औपचारिक प्रमाण के बिना सत्य मान लिया जाता है","वह गणना जिससे परिणाम निकलता है","वह नियम जो केवल गैसों पर लागू होता है"],"a":1,"f":"अभिगृहीत वह मूलभूत मान्यता है जिसे बिना औपचारिक प्रमाण के सत्य मान लिया जाता है और जिससे आगे के विचार विकसित किए जाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: डाल्टन के अनुसार परमाणु अविभाज्य हैं। कथन II: डाल्टन के अनुसार परमाणु रासायनिक अभिक्रिया में न उत्पन्न होते हैं न नष्ट। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल II","केवल I","न तो I नहीं II"],"a":0,"f":"डाल्टन के अनुसार परमाणु अविभाज्य कण हैं जिन्हें रासायनिक अभिक्रिया में न उत्पन्न किया जा सकता है न नष्ट।"},{"q":"डाल्टन के परमाणु सिद्धांत के अनुसार एक ही तत्व के परमाणुओं के बारे में क्या सही है?","o":["वे रासायनिक गुणों में भिन्न होते हैं","वे द्रव्यमान में भिन्न होते हैं","वे द्रव्यमान और रासायनिक गुणों में समान होते हैं","उनमें कोई गुण समान नहीं होता"],"a":2,"f":"डाल्टन ने कहा कि किसी दिए गए तत्व के परमाणु द्रव्यमान तथा रासायनिक गुणों में समान होते हैं, जबकि भिन्न तत्वों के परमाणु भिन्न होते हैं।"},{"q":"डाल्टन के अनुसार परमाणु यौगिक बनाने के लिए किस अनुपात में मिलते हैं?","o":["सदैव 2 : 3 के अनुपात में","सरल पूर्ण संख्याओं के अनुपात में","सदैव 1 : 1 के अनुपात में","किसी भी अनुपात में"],"a":1,"f":"डाल्टन के अभिगृहीत के अनुसार परमाणु यौगिक बनाने के लिए सरल पूर्ण संख्याओं के अनुपात में मिलते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: डाल्टन के सिद्धांत ने स्थिर अनुपात के नियम की व्याख्या की। कथन II: डाल्टन के सिद्धांत ने द्रव्यमान संरक्षण के नियम की भी व्याख्या की। कौन-सा/से कथन सही है/हैं?","o":["केवल II","न तो I नहीं II","I और II दोनों","केवल I"],"a":2,"f":"डाल्टन ने बताया कि अभिक्रिया में परमाणु केवल पुनर्व्यवस्थित होते हैं, इसलिए द्रव्यमान संरक्षित रहता है; परमाणु सरल अनुपात में मिलते हैं, इसलिए यौगिकों का संघटन निश्चित होता है।"},{"q":"अणु (molecule) को किस रूप में परिभाषित किया जाता है?","o":["नाभिक का दूसरा नाम","केवल एक परमाणु वाली इकाई","एक से अधिक परमाणुओं से बनी विद्युत उदासीन इकाई जो स्वतंत्र रूप से रह सकती है तथा पदार्थ के सभी गुण दर्शाती है","आवेशित कणों का समूह"],"a":2,"f":"अणु एक से अधिक परमाणुओं से बनी विद्युत उदासीन इकाई है, जो स्वतंत्र रूप से रह सकती है और उस पदार्थ के सभी गुण दर्शाती है।"},{"q":"निम्न में से कौन-सा तत्व केवल परमाणुओं के रूप में रहता है?","o":["ऑक्सीजन","क्लोरीन","हाइड्रोजन","हीलियम"],"a":3,"f":"हीलियम जैसे तत्व केवल परमाणुओं के रूप में रहते हैं क्योंकि उनके परमाणु स्थिर होते हैं; हाइड्रोजन, ऑक्सीजन और क्लोरीन द्विपरमाणुक अणु बनाते हैं।"},{"q":"परमाणुओं के मिलकर अणु बनाने पर कुल ऊर्जा के बारे में क्या सही है?","o":["ऊर्जा शून्य हो जाती है","कुल ऊर्जा बढ़ जाती है","कुल ऊर्जा अलग-अलग परमाणुओं की ऊर्जाओं के योग से कम हो जाती है","कुल ऊर्जा अपरिवर्तित रहती है"],"a":2,"f":"परमाणुओं के संयोजन से बनी व्यवस्था की कुल ऊर्जा अलग-अलग परमाणुओं की ऊर्जाओं के योग से कम होती है, इसलिए यह व्यवस्था अधिक स्थिर होती है।"},{"q":"परमाणुओं को आपस में बाँधे रखने वाले बल को क्या कहते हैं?","o":["गुरुत्वाकर्षण बल","घर्षण बल","अपकेंद्री बल","रासायनिक बंध"],"a":3,"f":"परमाणुओं को आपस में बाँधे रखने वाले बल को रासायनिक बंध (chemical bond) कहते हैं।"},{"q":"परमाणु दो प्रकार से यौगिक बना सकते हैं — कौन-से दो?","o":["इलेक्ट्रॉनों का साझाकरण तथा इलेक्ट्रॉनों का स्थानांतरण","नाभिक का साझाकरण तथा न्यूट्रॉन का स्थानांतरण","केवल नाभिकीय संलयन","प्रोटॉन का साझाकरण तथा इलेक्ट्रॉन का क्षय"],"a":0,"f":"परमाणु संयोजी इलेक्ट्रॉनों को साझा करके अथवा एक परमाणु से दूसरे परमाणु को स्थानांतरित करके यौगिक बनाते हैं।"},{"q":"हाइड्रोजन अणु (H₂) में कौन-सा बंध होता है?","o":["एकल सहसंयोजक बंध","द्विबंध","आयनिक बंध","त्रिबंध"],"a":0,"f":"हाइड्रोजन के दो परमाणु एक-एक इलेक्ट्रॉन साझा करके H₂ बनाते हैं, इसलिए उनके बीच एकल सहसंयोजक बंध होता है जिसे H—H से दर्शाया जाता है।"},{"q":"ऑक्सीजन अणु (O₂) में परमाणुओं के बीच कौन-सा बंध होता है?","o":["द्विबंध","आयनिक बंध","त्रिबंध","एकल बंध"],"a":0,"f":"ऑक्सीजन के दो परमाणु दो-दो इलेक्ट्रॉन साझा करते हैं, इसलिए उनके बीच द्विबंध होता है जिसे O=O से दर्शाया जाता है।"},{"q":"क्लोरीन अणु (Cl₂) में कितने इलेक्ट्रॉन साझा किए जाते हैं?","o":["एक जोड़ा","कोई नहीं","तीन जोड़े","दो जोड़े"],"a":0,"f":"क्लोरीन के प्रत्येक परमाणु को एक इलेक्ट्रॉन की आवश्यकता होती है, इसलिए दोनों परमाणु एक-एक इलेक्ट्रॉन साझा करके एकल बंध बनाते हैं और अणु Cl—Cl बनता है।"},{"q":"हाइड्रोजन क्लोराइड (HCl) में कौन-सा बंध होता है?","o":["हाइड्रोजन बंध","धात्विक बंध","आयनिक बंध","सहसंयोजक बंध"],"a":3,"f":"हाइड्रोजन और क्लोरीन दोनों को एक-एक इलेक्ट्रॉन की आवश्यकता है, इसलिए वे एक इलेक्ट्रॉन साझा करके सहसंयोजक बंध बनाते हैं और HCl बनता है।"},{"q":"जल अणु (H₂O) में ऑक्सीजन कितने इलेक्ट्रॉन साझा करती है?","o":["दो","चार","एक","तीन"],"a":0,"f":"ऑक्सीजन को अष्टक पूरा करने के लिए दो इलेक्ट्रॉन चाहिए, इसलिए वह दो हाइड्रोजन परमाणुओं में से प्रत्येक के साथ एक-एक इलेक्ट्रॉन साझा करती है और H₂O बनता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: सहसंयोजक बंध इलेक्ट्रॉनों के साझाकरण से बनता है। कथन II: साझा किए गए इलेक्ट्रॉन युग्म दोनों नाभिकों को आकर्षित करके अणु को स्थिर बनाते हैं। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","न तो I नहीं II","केवल II","केवल I"],"a":0,"f":"सहसंयोजक बंध इलेक्ट्रॉनों के साझाकरण से बनता है और साझा किया गया इलेक्ट्रॉन युग्म दोनों नाभिकों को आकर्षित करके अणु को स्थिर बनाता है।"},{"q":"CO को क्या कहते हैं?","o":["कार्बन ऑक्साइड","कार्बन डाइऑक्साइड","कार्बन मोनोऑक्साइड","मोनोकार्बन ऑक्साइड"],"a":2,"f":"CO का नाम कार्बन मोनोऑक्साइड है; नामकरण में पहले तत्व के लिए मोनो- प्रायः छोड़ दिया जाता है और दूसरे के लिए प्रयोग होता है, इसलिए मोनोऑक्साइड लिखा जाता है।"},{"q":"CO₂ का सही नाम क्या है?","o":["डाइकार्बन ऑक्साइड","कार्बन मोनोऑक्साइड","मोनोकार्बन डाइऑक्साइड","कार्बन डाइऑक्साइड"],"a":3,"f":"CO₂ का नाम कार्बन डाइऑक्साइड है; पहले तत्व के लिए मोनो- नहीं लगाया जाता और दूसरे तत्व के लिए di- लगाकर डाइऑक्साइड लिखा जाता है।"},{"q":"CS₂ का नाम क्या है?","o":["कार्बन मोनोसल्फाइड","डाइकार्बन सल्फाइड","कार्बन डाइसल्फाइड","कार्बन सल्फाइड"],"a":2,"f":"CS₂ में दो गंधक परमाणु हैं, इसलिए इसका नाम कार्बन डाइसल्फाइड है।"},{"q":"PCl₃ का नाम क्या है?","o":["फॉस्फोरस मोनोक्लोराइड","फॉस्फोरस क्लोराइड","ट्राइफॉस्फोरस क्लोराइड","फॉस्फोरस ट्राइक्लोराइड"],"a":3,"f":"PCl₃ में तीन क्लोरीन परमाणु हैं, इसलिए इसका नाम फॉस्फोरस ट्राइक्लोराइड है।"},{"q":"SF₆ का नाम क्या है?","o":["हेक्सासल्फर फ्लोराइड","सल्फर टेट्राफ्लोराइड","सल्फर फ्लोराइड","सल्फर हेक्साफ्लोराइड"],"a":3,"f":"SF₆ में छह फ्लोरीन परमाणु हैं, इसलिए इसका नाम सल्फर हेक्साफ्लोराइड है।"},{"q":"N₂O₄ का सही नाम क्या है?","o":["टेट्रानाइट्रोजन डाइऑक्साइड","डाइनाइट्रोजन टेट्रॉक्साइड","डाइनाइट्रोजन टेट्राऑक्साइड","नाइट्रोजन टेट्रॉक्साइड"],"a":1,"f":"N₂O₄ का नाम डाइनाइट्रोजन टेट्रॉक्साइड है; उपसर्ग के अंत का स्वर हटाकर टेट्रॉक्साइड लिखा जाता है, टेट्राऑक्साइड नहीं।"},{"q":"H₂S का नाम हाइड्रोजन सल्फाइड क्यों है, डाइहाइड्रोजन सल्फाइड नहीं?","o":["क्योंकि यह एक मिश्रण है","क्योंकि H₂S में एक ही हाइड्रोजन है","क्योंकि सल्फाइड का उपसर्ग अनिवार्य नहीं है","जब हाइड्रोजन पहला तत्व हो तो उसकी संख्या के लिए उपसर्ग नहीं लगाया जाता"],"a":3,"f":"जब सूत्र में हाइड्रोजन पहला तत्व होता है, तो उसके परमाणुओं की संख्या चाहे जितनी हो, उपसर्ग नहीं लगाया जाता; इसलिए H₂S का नाम हाइड्रोजन सल्फाइड है।"},{"q":"निम्न में से किस यौगिक का सामान्य नाम प्रयोग होता है, न कि उपसर्ग आधारित नाम?","o":["SF₆ को सल्फर हेक्साफ्लोराइड कहा जाता है","CS₂ को कार्बन डाइसल्फाइड कहा जाता है","CO₂ को कार्बन डाइऑक्साइड कहा जाता है","H₂O को जल कहा जाता है"],"a":3,"f":"कुछ यौगिक केवल सामान्य नामों से जाने जाते हैं; H₂O को उपसर्ग नाम के अनुसार हाइड्रोजन मोनोऑक्साइड कहा जा सकता था, परंतु इसे जल कहा जाता है। इसी प्रकार NH₃ को अमोनिया कहते हैं।"},{"q":"अमोनिया का रासायनिक सूत्र क्या है?","o":["NH₄","N₂O","NO₂","NH₃"],"a":3,"f":"अमोनिया का सूत्र NH₃ है; उपसर्ग नाम के अनुसार यह नाइट्रोजन ट्राइहाइड्राइड होता, परंतु इसे सामान्य नाम अमोनिया से जाना जाता है।"},{"q":"सहसंयोजक यौगिकों के नामकरण में ‘मोनो-’ उपसर्ग के बारे में क्या नियम है?","o":["दोनों तत्वों के लिए छोड़ दिया जाता है","पहले तत्व के लिए प्रायः छोड़ दिया जाता है, दूसरे तत्व के लिए प्रयोग होता है","दोनों तत्वों के लिए अनिवार्य है","केवल पहले तत्व के लिए प्रयोग होता है"],"a":1,"f":"नामकरण में mono- उपसर्ग पहले तत्व के लिए प्रायः छोड़ दिया जाता है, परंतु दूसरे तत्व के लिए प्रयोग किया जाता है, जैसे CO में कार्बन मोनोऑक्साइड।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: सहसंयोजक यौगिक का नाम लिखते समय पहला तत्व अपना सामान्य नाम रखता है। कथन II: दूसरा तत्व -ide पर समाप्त होता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल I","I और II दोनों","केवल II"],"a":2,"f":"सहसंयोजक यौगिकों के नामकरण में पहला तत्व अपना सामान्य नाम रखता है और दूसरे तत्व का नाम -ide पर समाप्त होता है, जैसे कार्बन डाइऑक्साइड।"},{"q":"निम्न में से कौन-सा नाम गलत है?","o":["N₂O₅ — डाइनाइट्रोजन पेंटाऑक्साइड","SF₆ — सल्फर हेक्साफ्लोराइड","N₂O₅ — डाइनाइट्रोजन पेंटॉक्साइड","CO₂ — कार्बन डाइऑक्साइड"],"a":0,"f":"N₂O₅ का सही नाम डाइनाइट्रोजन पेंटॉक्साइड है; उपसर्ग के अंत का स्वर हटा दिया जाता है, इसलिए पेंटाऑक्साइड नहीं लिखा जाता।"},{"q":"हाइड्रोजन अणु का सूत्र H₂ क्यों है?","o":["हाइड्रोजन में दो प्रोटॉन होते हैं","हाइड्रोजन का परमाणु भार 2 है","हाइड्रोजन के दो समस्थानिक होते हैं","दो हाइड्रोजन परमाणु एक-एक इलेक्ट्रॉन साझा करके अणु बनाते हैं"],"a":3,"f":"हाइड्रोजन के प्रत्येक परमाणु के K कोश में एक इलेक्ट्रॉन है और उसे स्थिर होने के लिए एक और चाहिए; इसलिए दो परमाणु एक-एक इलेक्ट्रॉन साझा करके H₂ बनाते हैं।"},{"q":"किसी तत्व के दो परमाणु एक इलेक्ट्रॉन युग्म साझा करें तो उनके बीच कौन-सा बंध कहा जाता है?","o":["त्रिबंध","एकल बंध","द्विबंध","आयनिक बंध"],"a":1,"f":"यदि दो परमाणु एक-एक इलेक्ट्रॉन साझा करके जुड़ते हैं, तो उन्हें एकल बंध से जुड़ा कहा जाता है और इसे दोनों प्रतीकों के बीच एक रेखा से दर्शाया जाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: हाइड्रोजन परमाणु को स्थिर होने के लिए दो इलेक्ट्रॉन चाहिए। कथन II: हाइड्रोजन का द्विक (duplet) पूरा होने पर वह स्थिर हो जाता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल I","केवल II"],"a":1,"f":"हाइड्रोजन के K कोश में अधिकतम दो इलेक्ट्रॉन रह सकते हैं; एक और इलेक्ट्रॉन मिलकर द्विक पूरा होने पर हाइड्रोजन स्थिर हो जाता है।"},{"q":"नाइट्रोजन अणु (N₂) में कौन-सा बंध होता है?","o":["आयनिक बंध","द्विबंध","त्रिबंध","एकल बंध"],"a":2,"f":"नाइट्रोजन के संयोजी कोश में पाँच इलेक्ट्रॉन हैं और उसे तीन की आवश्यकता है; इसलिए दो नाइट्रोजन परमाणु तीन-तीन इलेक्ट्रॉन साझा करके त्रिबंध बनाते हैं।"},{"q":"फ्लोरीन अणु (F₂) किस प्रकार बनता है?","o":["दो फ्लोरीन परमाणु एक-एक इलेक्ट्रॉन साझा करके","दो फ्लोरीन परमाणु तीन-तीन इलेक्ट्रॉन साझा करके","फ्लोरीन इलेक्ट्रॉन ग्रहण करके","फ्लोरीन इलेक्ट्रॉन त्यागकर"],"a":0,"f":"फ्लोरीन (परमाणु क्रमांक 9) के संयोजी कोश में सात इलेक्ट्रॉन हैं; दो फ्लोरीन परमाणु एक-एक इलेक्ट्रॉन साझा करके एकल बंध से F₂ बनाते हैं।"},{"q":"CO₂ में कार्बन और ऑक्सीजन के बीच कौन-से बंध होते हैं?","o":["दो द्विबंध","एक एकल और एक द्विबंध","एक त्रिबंध","दो एकल बंध"],"a":0,"f":"कार्बन को चार इलेक्ट्रॉन चाहिए और प्रत्येक ऑक्सीजन को दो; इसलिए कार्बन दो ऑक्सीजन परमाणुओं में से प्रत्येक के साथ दो-दो इलेक्ट्रॉन साझा करके दो द्विबंध बनाता है।"},{"q":"अमोनिया (NH₃) में नाइट्रोजन कितने हाइड्रोजन परमाणुओं के साथ इलेक्ट्रॉन साझा करता है?","o":["एक","तीन","चार","दो"],"a":1,"f":"नाइट्रोजन को अष्टक पूरा करने के लिए तीन इलेक्ट्रॉन चाहिए, इसलिए वह तीन हाइड्रोजन परमाणुओं के साथ एक-एक इलेक्ट्रॉन साझा करके NH₃ बनाता है।"},{"q":"निम्न में से कौन-सा यौगिक सहसंयोजक है?","o":["HCl","NaCl","MgO","CaCl₂"],"a":0,"f":"HCl में हाइड्रोजन और क्लोरीन इलेक्ट्रॉन साझा करते हैं, इसलिए यह सहसंयोजक यौगिक है; NaCl, CaCl₂ और MgO आयनिक यौगिक हैं।"},{"q":"निम्न में से किस अणु में तीन इलेक्ट्रॉन युग्म साझा किए जाते हैं?","o":["H₂","Cl₂","N₂","O₂"],"a":2,"f":"नाइट्रोजन अणु (N₂) में दोनों परमाणु तीन-तीन इलेक्ट्रॉन साझा करते हैं, अर्थात तीन इलेक्ट्रॉन युग्म साझा होते हैं और त्रिबंध बनता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: क्लोरीन अणु में एकल बंध होता है। कथन II: ऑक्सीजन अणु में द्विबंध होता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","केवल I","I और II दोनों"],"a":3,"f":"क्लोरीन अणु (Cl₂) में एक इलेक्ट्रॉन युग्म साझा होता है, इसलिए एकल बंध है; ऑक्सीजन अणु (O₂) में दो युग्म साझा होते हैं, इसलिए द्विबंध है।"},{"q":"निम्न में से कौन-सा कथन सही नहीं है? (आयनिक यौगिकों के गुण)","o":["सहसंयोजक बंध इलेक्ट्रॉनों के साझाकरण से बनता है","आयनिक बंध इलेक्ट्रॉनों के स्थानांतरण से बनता है","एकल बंध में एक इलेक्ट्रॉन युग्म साझा होता है","सहसंयोजक बंध इलेक्ट्रॉनों के स्थानांतरण से बनता है"],"a":3,"f":"सहसंयोजक बंध साझाकरण से बनता है और आयनिक बंध स्थानांतरण से; अतः पहला कथन गलत है।"},{"q":"निम्न में से कौन सुमेलित नहीं है?","o":["Cl₂ — एकल बंध","H₂ — द्विबंध","O₂ — द्विबंध","N₂ — त्रिबंध"],"a":1,"f":"हाइड्रोजन अणु (H₂) में केवल एक इलेक्ट्रॉन युग्म साझा होता है, इसलिए वहाँ एकल बंध है, द्विबंध नहीं।"},{"q":"सहसंयोजक यौगिकों के नामकरण में ‘टेट्रा-’ उपसर्ग कितने परमाणुओं को दर्शाता है?","o":["पाँच","तीन","दो","चार"],"a":3,"f":"उपसर्ग mono- (1), di- (2), tri- (3), tetra- (4), penta- (5), hexa- (6) आदि परमाणुओं की संख्या दर्शाते हैं।"},{"q":"CCl₄ का नाम क्या है?","o":["टेट्राकार्बन क्लोराइड","कार्बन क्लोराइड","कार्बन ट्राइक्लोराइड","कार्बन टेट्राक्लोराइड"],"a":3,"f":"CCl₄ में एक कार्बन और चार क्लोरीन परमाणु हैं, इसलिए इसका नाम कार्बन टेट्राक्लोराइड है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: सहसंयोजक यौगिक के सूत्र में तत्वों की संख्या उपसर्गों से दर्शाई जाती है। कथन II: दूसरे तत्व का नाम -ide पर समाप्त होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I नहीं II"],"a":2,"f":"नामकरण में उपसर्ग परमाणुओं की संख्या बताते हैं और दूसरे तत्व का नाम -ide पर समाप्त होता है, जैसे कार्बन डाइसल्फाइड।"},{"q":"निम्न में से किसका नाम ‘डाइनाइट्रोजन पेंटॉक्साइड’ है?","o":["N₂O₅","N₂O","N₂O₄","NO₂"],"a":0,"f":"N₂O₅ में दो नाइट्रोजन और पाँच ऑक्सीजन परमाणु हैं, इसलिए इसका नाम डाइनाइट्रोजन पेंटॉक्साइड है।"},{"q":"सहसंयोजक यौगिक में उपसर्ग के अंत का स्वर कब हटाया जाता है?","o":["कभी नहीं","जब उपसर्ग ‘i’ पर समाप्त हो","सदैव","जब उपसर्ग ‘o’ या ‘a’ पर समाप्त हो और तत्व का नाम स्वर से शुरू हो"],"a":3,"f":"यदि उपसर्ग ‘o’ या ‘a’ पर समाप्त होता है और तत्व का नाम स्वर से शुरू होता है, तो अंतिम स्वर हटा दिया जाता है, जैसे monoxide और pentoxide; परंतु ‘i’ पर समाप्त उपसर्ग यथावत रहता है, जैसे dioxide।"},{"q":"निम्न में से कौन-सा अणु स्थिर इलेक्ट्रॉनिक विन्यास के लिए इलेक्ट्रॉन साझा नहीं करता?","o":["हीलियम","हाइड्रोजन","क्लोरीन","ऑक्सीजन"],"a":0,"f":"हीलियम के K कोश में दो इलेक्ट्रॉन हैं, अर्थात उसका कोश पूर्ण है; इसलिए वह स्थिर है और इलेक्ट्रॉन साझा नहीं करता, बल्कि केवल परमाणु के रूप में रहता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अणु विद्युत रूप से उदासीन होता है। कथन II: आयन विद्युत रूप से आवेशित होते हैं। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","न तो I नहीं II","केवल II","केवल I"],"a":0,"f":"अणु की परिभाषा के अनुसार वह विद्युत उदासीन इकाई है, जबकि आयन धनात्मक अथवा ऋणात्मक आवेश लिए होते हैं।"},{"q":"निम्न में से कौन-सा कथन डाल्टन के परमाणु सिद्धांत का भाग नहीं है?","o":["भिन्न तत्वों के परमाणुओं के द्रव्यमान भिन्न होते हैं","पदार्थ सूक्ष्म कणों से बना है जिन्हें परमाणु कहते हैं","परमाणु अविभाज्य हैं","परमाणु इलेक्ट्रॉन, प्रोटॉन और न्यूट्रॉन से बने होते हैं"],"a":3,"f":"डाल्टन ने परमाणुओं को अविभाज्य माना था; उपपरमाण्विक कणों (इलेक्ट्रॉन, प्रोटॉन, न्यूट्रॉन) की खोज बाद में हुई, इसलिए यह उनके सिद्धांत का भाग नहीं था।"},{"q":"मैग्नीशियम के हवा में जलने पर कौन-सा श्वेत पाउडर बनता है?","o":["मैग्नीशियम कार्बोनेट","मैग्नीशियम क्लोराइड","मैग्नीशियम सल्फेट","मैग्नीशियम ऑक्साइड"],"a":3,"f":"मैग्नीशियम के हवा में जलने पर मैग्नीशियम ऑक्साइड का श्वेत पाउडर बनता है, जिसमें मैग्नीशियम के परमाणु ऑक्सीजन के परमाणुओं से मिल जाते हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · द्रव्य का परमाण्विक आधार · सेट 1</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — द्रव्यमान संरक्षण तथा स्थिर अनुपात के नियम</div>
+  <h2 class="title">अध्याय 9 · द्रव्य का परमाण्विक आधार</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 1 · भाग 1 — द्रव्यमान संरक्षण तथा स्थिर अनुपात के नियम</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — द्रव्यमान संरक्षण तथा स्थिर अनुपात के नियम</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"द्रव्यमान संरक्षण के नियम के अनुसार रासायनिक अभिक्रिया में क्या सत्य है?","o":["द्रव्यमान केवल गैस बनने पर बढ़ता है","द्रव्यमान सदैव बढ़ता है","द्रव्यमान न तो उत्पन्न किया जा सकता है न नष्ट","द्रव्यमान सदैव घटता है"],"a":2,"f":"द्रव्यमान संरक्षण का नियम कहता है कि रासायनिक अभिक्रिया में पदार्थ न तो उत्पन्न किया जा सकता है और न ही नष्ट किया जा सकता; अतः अभिकारकों का कुल द्रव्यमान उत्पादों के कुल द्रव्यमान के बराबर रहता है।"},{"q":"द्रव्यमान संरक्षण का नियम किसने प्रस्तुत किया?","o":["एंटोनी लवोज़िए","जॉन डाल्टन","रदरफोर्ड","जोसेफ प्राउस्ट"],"a":0,"f":"एंटोनी लवोज़िए ने 1789 में द्रव्यमान संरक्षण का नियम प्रस्तुत किया; उन्हें आधुनिक रसायन विज्ञान का जनक कहा जाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: भौतिक परिवर्तन में द्रव्यमान में परिवर्तन नहीं होता। कथन II: रासायनिक अभिक्रिया में भी कुल द्रव्यमान संरक्षित रहता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","न तो I नहीं II","I और II दोनों"],"a":3,"f":"नमक घोलने जैसे भौतिक परिवर्तन में द्रव्यमान अपरिवर्तित रहता है और रासायनिक अभिक्रिया में भी अभिकारकों तथा उत्पादों का कुल द्रव्यमान बराबर रहता है।"},{"q":"बेकिंग सोडा और सिरके की अभिक्रिया में खुले बर्तन में द्रव्यमान कम क्यों दिखता है?","o":["बेकिंग सोडा नष्ट हो जाता है","सिरका वाष्पित हो जाता है","बर्तन का द्रव्यमान बदल जाता है","उत्पन्न कार्बन डाइऑक्साइड गैस बर्तन से बाहर निकल जाती है"],"a":3,"f":"अभिक्रिया में कार्बन डाइऑक्साइड गैस बनती है; खुले बर्तन में यह गैस बाहर निकल जाती है, इसलिए अंतिम द्रव्यमान कम दिखता है, जबकि बंद व्यवस्था में द्रव्यमान समान रहता है।"},{"q":"बंद फ्लास्क में बेकिंग सोडा और सिरके की अभिक्रिया कराने पर क्या देखा जाता है?","o":["प्रारंभिक और अंतिम द्रव्यमान समान रहते हैं","अंतिम द्रव्यमान कम हो जाता है","कोई अभिक्रिया नहीं होती","अंतिम द्रव्यमान अधिक हो जाता है"],"a":0,"f":"जब गैस बाहर नहीं निकल पाती, तो अभिक्रिया के बाद का कुल द्रव्यमान प्रारंभिक द्रव्यमान के बराबर रहता है, जिससे द्रव्यमान संरक्षण का नियम सिद्ध होता है।"},{"q":"सोडियम सल्फेट और बेरियम क्लोराइड के विलयन मिलाने पर कौन-सा श्वेत अवक्षेप बनता है?","o":["बेरियम क्लोराइड","बेरियम सल्फेट","सोडियम क्लोराइड","सोडियम सल्फेट"],"a":1,"f":"सोडियम सल्फेट और बेरियम क्लोराइड के विलयन मिलाने पर बेरियम सल्फेट का श्वेत अवक्षेप तथा सोडियम क्लोराइड बनता है; इस अभिक्रिया में कुल द्रव्यमान अपरिवर्तित रहता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: द्रव्यमान संरक्षण का नियम प्रत्येक रासायनिक अभिक्रिया पर लागू होता है। कथन II: इस नियम के अनुसार अभिक्रिया में परमाणु केवल पुनर्व्यवस्थित होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल II","I और II दोनों","न तो I नहीं II","केवल I"],"a":1,"f":"द्रव्यमान संरक्षण का नियम हर रासायनिक अभिक्रिया पर लागू होता है; डाल्टन ने इसे इस प्रकार समझाया कि अभिक्रिया में परमाणु केवल पुनर्व्यवस्थित होते हैं, उत्पन्न या नष्ट नहीं होते।"},{"q":"4.0 g कैल्सियम कार्बोनेट और 2.92 g हाइड्रोक्लोरिक अम्ल की अभिक्रिया से 1.76 g CO₂, 0.72 g जल तथा 4.44 g कैल्सियम क्लोराइड बनते हैं। क्या द्रव्यमान संरक्षण का नियम लागू है?","o":["हाँ, अभिकारकों और उत्पादों का कुल द्रव्यमान 6.92 g है","नहीं, द्रव्यमान 6.92 g से कम है","नहीं, द्रव्यमान 6.92 g से अधिक है","निर्धारित नहीं किया जा सकता"],"a":0,"f":"अभिकारकों का कुल द्रव्यमान 4.0 + 2.92 = 6.92 g तथा उत्पादों का कुल द्रव्यमान 1.76 + 0.72 + 4.44 = 6.92 g है; अतः नियम का पालन होता है।"},{"q":"12 g कार्बन 32 g ऑक्सीजन से मिलकर 44 g कार्बन डाइऑक्साइड बनाता है। 2.4 g कार्बन से कितनी CO₂ बनेगी?","o":["17.6 g","2.4 g","4.4 g","8.8 g"],"a":3,"f":"1 g कार्बन से 44/12 g CO₂ बनती है; अतः 2.4 g कार्बन से (44/12) × 2.4 = 8.8 g कार्बन डाइऑक्साइड बनेगी।"},{"q":"20 g हाइड्रोजन 160 g ऑक्सीजन से पूर्णतः क्रिया करके कितना जल बनाएगी (द्रव्यमान संरक्षण के अनुसार)?","o":["140 g","160 g","200 g","180 g"],"a":3,"f":"द्रव्यमान संरक्षण के नियम से उत्पाद का द्रव्यमान अभिकारकों के कुल द्रव्यमान के बराबर होता है: 20 + 160 = 180 g जल।"},{"q":"स्थिर अनुपात का नियम किसने प्रस्तुत किया?","o":["जोसेफ प्राउस्ट","एंटोनी लवोज़िए","जे. जे. थॉमसन","जॉन डाल्टन"],"a":0,"f":"लवोज़िए के बाद जोसेफ प्राउस्ट ने प्रस्तावित किया कि किसी भी यौगिक में तत्व एक निश्चित द्रव्यमान अनुपात में मिलते हैं; इसे स्थिर अनुपात का नियम या प्राउस्ट का नियम कहते हैं।"},{"q":"स्थिर अनुपात के नियम के अनुसार शुद्ध जल में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात कितना होता है?","o":["1 : 8","2 : 1","1 : 16","8 : 1"],"a":0,"f":"किसी भी स्रोत से प्राप्त शुद्ध जल में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात 1 : 8 होता है; अतः 9 g जल से 1 g हाइड्रोजन और 8 g ऑक्सीजन प्राप्त होती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: यौगिक में तत्वों का अनुपात उसके स्रोत पर निर्भर करता है। कथन II: स्थिर अनुपात का नियम मिश्रणों पर भी लागू होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","I और II दोनों","न तो I नहीं II","केवल II"],"a":2,"f":"यौगिक में तत्वों का अनुपात स्रोत पर निर्भर नहीं करता और यह नियम केवल यौगिकों पर लागू होता है, मिश्रणों पर नहीं; अतः दोनों कथन गलत हैं।"},{"q":"सोडियम क्लोराइड में सोडियम और क्लोरीन का द्रव्यमान अनुपात 23 : 35.5 है। 46 g सोडियम से पूर्ण अभिक्रिया के लिए कितना क्लोरीन चाहिए?","o":["35.5 g","23 g","71 g","46 g"],"a":2,"f":"क्लोरीन की आवश्यक मात्रा = (35.5 ÷ 23) × 46 = 71 g।"},{"q":"किसी यौगिक में द्रव्यमान के अनुसार 40% सल्फर और 60% ऑक्सीजन है। 20 g सल्फर के साथ कितनी ऑक्सीजन मिलेगी?","o":["60 g","30 g","40 g","20 g"],"a":1,"f":"स्थिर अनुपात के अनुसार सल्फर : ऑक्सीजन = 40 : 60 = 2 : 3; अतः 20 g सल्फर के लिए ऑक्सीजन = 20 × 3/2 = 30 g।"},{"q":"कार्बन मोनोऑक्साइड में कार्बन और ऑक्सीजन का द्रव्यमान अनुपात 3 : 4 है। 9 g कार्बन के साथ कितनी ऑक्सीजन मिलेगी?","o":["3 g","4 g","12 g","9 g"],"a":2,"f":"अनुपात 3 : 4 के अनुसार 9 g कार्बन के लिए ऑक्सीजन = 9 × 4/3 = 12 g।"},{"q":"सिनाबार (हिंगुल) को गर्म करने पर कौन-से दो तत्व प्राप्त होते हैं?","o":["तांबा और गंधक","सीसा और ऑक्सीजन","पारा और गंधक","पारा और ऑक्सीजन"],"a":2,"f":"सिनाबार (हिंगुल) को गर्म करने पर पारा और गंधक प्राप्त होते हैं, जिनका द्रव्यमान प्रतिशत लगभग 86.22% और 13.78% होता है।"},{"q":"निम्न में से कौन-सा कथन सही है? (स्थिर अनुपात का नियम)","o":["स्थिर अनुपात का नियम यौगिकों पर लागू होता है, मिश्रणों पर नहीं","स्थिर अनुपात का नियम मिश्रणों पर लागू होता है","मिश्रण में तत्व सदैव निश्चित अनुपात में होते हैं","यौगिक में तत्व किसी भी अनुपात में मिल सकते हैं"],"a":0,"f":"यौगिक में तत्व सदैव निश्चित द्रव्यमान अनुपात में मिलते हैं, जबकि मिश्रण में घटक किसी भी अनुपात में मिलाए जा सकते हैं; इसलिए यह नियम केवल यौगिकों पर लागू होता है।"},{"q":"अभिकथन (A): खुले बर्तन में मोमबत्ती जलाने पर द्रव्यमान कम होता दिखता है। कारण (R): अभिक्रिया में बनी गैसें वायुमंडल में चली जाती हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है"],"a":0,"f":"जलने पर बनी गैसें खुले बर्तन से बाहर निकल जाती हैं, इसलिए बचा हुआ द्रव्यमान कम दिखता है; द्रव्यमान संरक्षण का नियम फिर भी लागू रहता है, अतः R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): 2 g हाइड्रोजन 16 g ऑक्सीजन से मिलकर 18 g जल बनाती है। कारण (R): डाल्टन के अनुसार परमाणु सरल पूर्ण संख्या अनुपात में मिलकर यौगिक बनाते हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A गलत है, परंतु R सही है","A सही है, परंतु R गलत है"],"a":1,"f":"हाइड्रोजन और ऑक्सीजन 2 : 16 अर्थात 1 : 8 के सरल अनुपात में मिलकर जल बनाते हैं और कुल द्रव्यमान 18 g ही रहता है, इसलिए R, A की सही व्याख्या है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) द्रव्यमान संरक्षण का नियम (B) स्थिर अनुपात का नियम (C) परमाणु सिद्धांत; स्तंभ-II: (i) जोसेफ प्राउस्ट (ii) जॉन डाल्टन (iii) एंटोनी लवोज़िए। सही उत्तर चुनिए —","o":["A-(iii), B-(ii), C-(i)","A-(i), B-(iii), C-(ii)","A-(iii), B-(i), C-(ii)","A-(ii), B-(i), C-(iii)"],"a":2,"f":"द्रव्यमान संरक्षण का नियम लवोज़िए ने, स्थिर अनुपात का नियम प्राउस्ट ने और परमाणु सिद्धांत डाल्टन ने प्रस्तुत किया।"},{"q":"निम्न में से कौन-सा युग्म शेष तीन से भिन्न है?","o":["जॉन डाल्टन — परमाणु सिद्धांत","जोसेफ प्राउस्ट — स्थिर अनुपात का नियम","जेम्स चैडविक — द्रव्यमान संरक्षण का नियम","एंटोनी लवोज़िए — द्रव्यमान संरक्षण का नियम"],"a":2,"f":"चैडविक ने न्यूट्रॉन की खोज की थी, द्रव्यमान संरक्षण का नियम नहीं दिया; शेष तीनों युग्म सही हैं।"},{"q":"किसी भौतिक परिवर्तन में द्रव्यमान के बारे में क्या सही है?","o":["द्रव्यमान सदैव घटता है","द्रव्यमान दुगुना हो जाता है","द्रव्यमान सदैव बढ़ता है","द्रव्यमान में व्यावहारिक रूप से कोई परिवर्तन नहीं होता"],"a":3,"f":"कागज को फाड़ने अथवा नमक घोलने जैसे भौतिक परिवर्तनों में द्रव्यमान में व्यावहारिक रूप से कोई परिवर्तन नहीं होता; यह सभी भौतिक परिवर्तनों के लिए सत्य है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: डिजिटल तुला के पाठ्यांक में अंतिम अंक में ±1 की अनिश्चितता हो सकती है। कथन II: इसलिए छोटे अंतर प्रायः प्रयोगात्मक त्रुटि के भीतर होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","न तो I नहीं II","केवल II","I और II दोनों"],"a":3,"f":"किसी भी मापन में अंतिम अंक में ±1 की अनिश्चितता हो सकती है, इसलिए तुला के पाठ्यांक में छोटा अंतर प्रायोगिक त्रुटि के भीतर माना जाता है और भार को स्थिर माना जा सकता है।"},{"q":"किसी अभिक्रिया में 5.3 g सोडियम कार्बोनेट और 6.0 g एसीटिक अम्ल से 2.2 g CO₂, 0.9 g जल तथा 8.2 g सोडियम एसीटेट बनते हैं। क्या द्रव्यमान संरक्षित है?","o":["हाँ, दोनों ओर 11.3 g है","नहीं, उत्पाद कम हैं","निर्धारित नहीं","नहीं, उत्पाद अधिक हैं"],"a":0,"f":"अभिकारकों का कुल द्रव्यमान 5.3 + 6.0 = 11.3 g तथा उत्पादों का कुल द्रव्यमान 2.2 + 0.9 + 8.2 = 11.3 g है; अतः द्रव्यमान संरक्षित है।"},{"q":"10 g एथेनॉल को खुले बर्तन में जलाने पर कोई अवशेष नहीं बचता। क्या इससे द्रव्यमान संरक्षण का नियम टूटता है?","o":["निर्धारित नहीं किया जा सकता","नहीं, बनी गैसें वाष्प बनकर वायुमंडल में चली जाती हैं","हाँ, नियम टूट जाता है","हाँ, क्योंकि एथेनॉल नष्ट हो जाता है"],"a":1,"f":"जलने पर एथेनॉल कार्बन डाइऑक्साइड और जलवाष्प में बदल जाता है, जो वायुमंडल में चले जाते हैं; बंद व्यवस्था में मापने पर कुल द्रव्यमान अपरिवर्तित रहेगा, अतः नियम नहीं टूटता।"},{"q":"द्रव्यमान संरक्षण के नियम को किस प्रयोग द्वारा सबसे स्पष्ट रूप से दर्शाया जा सकता है?","o":["खुले बीकर में गैस उत्पन्न करने वाली अभिक्रिया","केवल वाष्पीकरण","बंद फ्लास्क में गैस उत्पन्न करने वाली अभिक्रिया","केवल भौतिक परिवर्तन"],"a":2,"f":"गैस उत्पन्न करने वाली अभिक्रिया बंद फ्लास्क में कराने पर गैस बाहर नहीं निकलती और प्रारंभिक तथा अंतिम द्रव्यमान समान रहते हैं, जिससे नियम स्पष्ट रूप से सिद्ध होता है।"},{"q":"स्थिर अनुपात के नियम को और किस नाम से जाना जाता है?","o":["द्रव्यमान संरक्षण का नियम","डाल्टन का नियम","निश्चित अनुपात का नियम अथवा प्राउस्ट का नियम","लवोज़िए का नियम"],"a":2,"f":"स्थिर अनुपात के नियम को निश्चित अनुपात का नियम (Law of Definite Proportions) अथवा प्राउस्ट का नियम भी कहा जाता है।"},{"q":"निम्न में से किसे आधुनिक रसायन विज्ञान का जनक कहा जाता है?","o":["एंटोनी लवोज़िए","जॉन डाल्टन","जोसेफ प्राउस्ट","नील्स बोर"],"a":0,"f":"द्रव्यमान संरक्षण का नियम प्रस्तुत करने वाले एंटोनी लवोज़िए को आधुनिक रसायन विज्ञान का जनक कहा जाता है।"},{"q":"कथन I: स्थिर अनुपात का नियम बताता है कि यौगिक में तत्व निश्चित द्रव्यमान अनुपात में मिलते हैं। कथन II: यह अनुपात यौगिक बनाने की विधि पर निर्भर करता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","न तो I नहीं II","I और II दोनों","केवल II"],"a":0,"f":"यौगिक में तत्वों का अनुपात निश्चित होता है, चाहे वह यौगिक किसी भी विधि से या कहीं से भी प्राप्त हो; अतः कथन II गलत है।"},{"q":"प्राउस्ट ने किस यौगिक के अध्ययन से दिखाया कि उसमें तत्व सदैव समान अनुपात में होते हैं?","o":["कैल्सियम कार्बोनेट","बेरियम सल्फेट","सोडियम क्लोराइड","कॉपर कार्बोनेट"],"a":3,"f":"प्राउस्ट ने कॉपर कार्बोनेट का अध्ययन करके दिखाया कि उसमें तांबा, कार्बन और ऑक्सीजन सदैव एक ही द्रव्यमान अनुपात में रहते हैं, चाहे वह कैसे भी बना हो।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: द्रव्यमान संरक्षण का नियम केवल रासायनिक अभिक्रियाओं पर लागू होता है। कथन II: स्थिर अनुपात का नियम यौगिकों की संरचना बताता है। कौन-सा/से कथन सही है/हैं?","o":["केवल II","न तो I नहीं II","केवल I","I और II दोनों"],"a":0,"f":"द्रव्यमान संरक्षण का नियम भौतिक तथा रासायनिक दोनों प्रकार के परिवर्तनों पर लागू होता है; इसलिए कथन I गलत है, जबकि स्थिर अनुपात का नियम यौगिकों की निश्चित संरचना बताता है।"},{"q":"यदि 18 g जल को विघटित किया जाए तो कितना हाइड्रोजन और ऑक्सीजन प्राप्त होगा?","o":["2 g हाइड्रोजन और 16 g ऑक्सीजन","4 g हाइड्रोजन और 14 g ऑक्सीजन","1 g हाइड्रोजन और 8 g ऑक्सीजन","9 g हाइड्रोजन और 9 g ऑक्सीजन"],"a":0,"f":"जल में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात 1 : 8 है; अतः 18 g जल से 2 g हाइड्रोजन और 16 g ऑक्सीजन प्राप्त होती है।"},{"q":"निम्न में से कौन-सा कथन द्रव्यमान संरक्षण के नियम के विरुद्ध है?","o":["अभिक्रिया में परमाणु पुनर्व्यवस्थित होते हैं","अभिक्रिया में नए परमाणु उत्पन्न हो जाते हैं","बंद पात्र में द्रव्यमान अपरिवर्तित रहता है","अभिकारकों का द्रव्यमान उत्पादों के बराबर होता है"],"a":1,"f":"द्रव्यमान संरक्षण के अनुसार अभिक्रिया में परमाणु न उत्पन्न होते हैं न नष्ट, केवल पुनर्व्यवस्थित होते हैं; इसलिए नए परमाणु उत्पन्न होने का कथन गलत है।"},{"q":"किसी अभिक्रिया में 4 g हाइड्रोजन 32 g ऑक्सीजन से क्रिया करती है। बने जल का द्रव्यमान कितना होगा?","o":["40 g","32 g","28 g","36 g"],"a":3,"f":"द्रव्यमान संरक्षण के अनुसार जल का द्रव्यमान = 4 + 32 = 36 g।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: किसी यौगिक का संघटन उसके बनने की विधि पर निर्भर नहीं करता। कथन II: नदी, कुआँ और समुद्र के जल में हाइड्रोजन तथा ऑक्सीजन का अनुपात भिन्न-भिन्न होता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","I और II दोनों","केवल I"],"a":3,"f":"स्थिर अनुपात के नियम के अनुसार शुद्ध जल किसी भी स्रोत से लिया जाए, उसमें हाइड्रोजन और ऑक्सीजन का अनुपात 1 : 8 ही रहता है; अतः कथन II गलत है।"},{"q":"कथन I: अभिक्रिया के दौरान द्रव्यमान संरक्षित रहता है। कथन II: गैस बनने वाली अभिक्रिया खुले पात्र में करने पर भी मापा गया द्रव्यमान सदैव समान रहता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल I","केवल II"],"a":2,"f":"द्रव्यमान संरक्षित रहता है, परंतु खुले पात्र में बनी गैस बाहर निकल जाती है, इसलिए मापा गया द्रव्यमान कम दिख सकता है; अतः कथन II गलत है।"},{"q":"निम्न में से कौन-सा भौतिक परिवर्तन है?","o":["मैग्नीशियम का जलना","बेकिंग सोडा और सिरके की अभिक्रिया","नमक का जल में घुलना","जिंक और तनु HCl की अभिक्रिया"],"a":2,"f":"नमक का जल में घुलना भौतिक परिवर्तन है, जिसमें द्रव्यमान में व्यावहारिक रूप से कोई परिवर्तन नहीं होता; शेष तीनों रासायनिक परिवर्तन हैं।"},{"q":"किसी अभिक्रिया में 12 g कार्बन और 32 g ऑक्सीजन से 44 g कार्बन डाइऑक्साइड बनती है। यदि 6 g कार्बन लिया जाए तो कितनी ऑक्सीजन चाहिए?","o":["44 g","16 g","32 g","22 g"],"a":1,"f":"कार्बन और ऑक्सीजन 12 : 32 अर्थात 3 : 8 के अनुपात में मिलते हैं; अतः 6 g कार्बन के लिए ऑक्सीजन = 6 × 8/3 = 16 g।"},{"q":"द्रव्यमान संरक्षण का नियम किस वर्ष प्रस्तुत किया गया?","o":["1932","1808","1813","1789"],"a":3,"f":"एंटोनी लवोज़िए ने 1789 में द्रव्यमान संरक्षण का नियम प्रस्तावित किया।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अभिक्रिया में परमाणुओं की संख्या और प्रकार अपरिवर्तित रहते हैं। कथन II: अभिक्रिया में अणु बदल सकते हैं। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल II","न तो I नहीं II","केवल I"],"a":0,"f":"रासायनिक अभिक्रिया में परमाणुओं की संख्या और प्रकार वही रहते हैं, केवल उनका संयोजन बदलता है, जिससे अणु बदल जाते हैं।"},{"q":"अभिकथन (A): स्थिर अनुपात का नियम यौगिकों के लिए सत्य है। कारण (R): मिश्रण में घटक किसी भी अनुपात में उपस्थित हो सकते हैं। सही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A गलत है, परंतु R सही है"],"a":2,"f":"दोनों कथन सही हैं, परंतु मिश्रण में घटकों का परिवर्तनीय अनुपात यह नहीं बताता कि यौगिकों में अनुपात निश्चित क्यों होता है; अतः R, A की व्याख्या नहीं है।"},{"q":"निम्न में से किस यौगिक में तत्वों का द्रव्यमान अनुपात 23 : 35.5 है?","o":["मैग्नीशियम ऑक्साइड","एल्युमिनियम ऑक्साइड","सोडियम क्लोराइड","कैल्सियम क्लोराइड"],"a":2,"f":"सोडियम क्लोराइड (NaCl) में सोडियम और क्लोरीन का द्रव्यमान अनुपात 23 : 35.5 होता है।"},{"q":"40 g कैल्सियम कार्बोनेट को गर्म करने पर 22.4 g कैल्सियम ऑक्साइड और 17.6 g कार्बन डाइऑक्साइड प्राप्त होती है। यह किस नियम को दर्शाता है?","o":["स्थिर अनुपात का नियम","द्रव्यमान संरक्षण का नियम","आयतन के संरक्षण का नियम","गैसों के दाब का नियम"],"a":1,"f":"उत्पादों का कुल द्रव्यमान 22.4 + 17.6 = 40 g, जो अभिकारक के द्रव्यमान के बराबर है; अतः यह द्रव्यमान संरक्षण का नियम दर्शाता है।"},{"q":"निम्न में से कौन-सा कथन सही नहीं है? (द्रव्यमान संरक्षण)","o":["रासायनिक अभिक्रिया में परमाणु नष्ट नहीं होते","द्रव्यमान संरक्षण का नियम लवोज़िए ने दिया","यौगिकों में तत्व निश्चित अनुपात में होते हैं","स्थिर अनुपात का नियम सभी मिश्रणों पर लागू होता है"],"a":3,"f":"स्थिर अनुपात का नियम केवल यौगिकों पर लागू होता है, मिश्रणों पर नहीं; शेष तीनों कथन सही हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) सोडियम सल्फेट + बेरियम क्लोराइड (B) सिरका + बेकिंग सोडा (C) नमक + जल; स्तंभ-II: (i) भौतिक परिवर्तन (ii) श्वेत अवक्षेप (iii) गैस का निकलना। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(iii), B-(i), C-(ii)","A-(ii), B-(i), C-(iii)","A-(i), B-(ii), C-(iii)"],"a":0,"f":"सोडियम सल्फेट और बेरियम क्लोराइड से श्वेत अवक्षेप बनता है, सिरका और बेकिंग सोडा से गैस निकलती है तथा नमक का जल में घुलना भौतिक परिवर्तन है।"},{"q":"किसी यौगिक में दो तत्व 3 : 4 के द्रव्यमान अनुपात में हैं। 12 g पहले तत्व के साथ दूसरे तत्व की कितनी मात्रा मिलेगी?","o":["24 g","16 g","12 g","9 g"],"a":1,"f":"अनुपात 3 : 4 के अनुसार 12 g पहले तत्व के लिए दूसरा तत्व = 12 × 4/3 = 16 g।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: बंद पात्र में गैस बनने वाली अभिक्रिया का द्रव्यमान अपरिवर्तित रहता है। कथन II: खुले पात्र में गैस बनने पर द्रव्यमान संरक्षण का नियम लागू नहीं होता। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल I","केवल II","न तो I नहीं II"],"a":1,"f":"बंद पात्र में गैस बाहर नहीं निकलती, इसलिए द्रव्यमान अपरिवर्तित रहता है; नियम सदैव लागू होता है, केवल खुले पात्र में गैस निकलने से मापा गया द्रव्यमान कम दिखता है।"},{"q":"किसी यौगिक का नमूना किसी भी स्रोत से लिया जाए, उसमें तत्वों का अनुपात समान रहता है। यह किस नियम का निष्कर्ष है?","o":["द्रव्यमान संरक्षण का नियम","ऊर्जा संरक्षण का नियम","परमाणु सिद्धांत","स्थिर अनुपात का नियम"],"a":3,"f":"यही स्थिर अनुपात के नियम का निष्कर्ष है कि किसी यौगिक में तत्वों का अनुपात उसके स्रोत पर निर्भर नहीं करता।"},{"q":"निम्न में से किसका द्रव्यमान अनुपात 1 : 8 है?","o":["सिनाबार में पारा और गंधक","सोडियम क्लोराइड में सोडियम और क्लोरीन","कार्बन मोनोऑक्साइड में कार्बन और ऑक्सीजन","जल में हाइड्रोजन और ऑक्सीजन"],"a":3,"f":"शुद्ध जल में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात 1 : 8 होता है; सोडियम क्लोराइड में यह 23 : 35.5 और CO में 3 : 4 है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

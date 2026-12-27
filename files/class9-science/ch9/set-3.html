@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · द्रव्य का परमाण्विक आधार · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — आयनिक बंध, आयन तथा रासायनिक सूत्र</div>
+  <h2 class="title">अध्याय 9 · द्रव्य का परमाण्विक आधार</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — आयनिक बंध, आयन तथा रासायनिक सूत्र</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — आयनिक बंध, आयन तथा रासायनिक सूत्र</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"सोडियम परमाणु से एक इलेक्ट्रॉन निकलने पर कौन-सा आयन बनता है?","o":["Na²⁺","Na²⁻","Na⁻","Na⁺"],"a":3,"f":"सोडियम परमाणु अपने संयोजी इलेक्ट्रॉन को त्यागकर धनात्मक आवेशित सोडियम धनायन (Na⁺) बनाता है; इसमें 11 प्रोटॉन और 10 इलेक्ट्रॉन होते हैं।"},{"q":"क्लोरीन परमाणु एक इलेक्ट्रॉन ग्रहण करने पर कौन-सा आयन बनाता है?","o":["Cl⁻","Cl²⁺","Cl⁺","Cl²⁻"],"a":0,"f":"क्लोरीन के संयोजी कोश में सात इलेक्ट्रॉन हैं; एक इलेक्ट्रॉन ग्रहण करने पर वह ऋणात्मक आवेशित क्लोराइड ऋणायन (Cl⁻) बन जाता है।"},{"q":"धनायन तथा ऋणायन को सम्मिलित रूप से क्या कहते हैं?","o":["आयन","न्यूक्लिऑन","अणु","समस्थानिक"],"a":0,"f":"धनायन और ऋणायन को सम्मिलित रूप से आयन (ions) कहते हैं।"},{"q":"आयनिक बंध किसे कहते हैं?","o":["अणुओं के बीच का आकर्षण","दो परमाणुओं के बीच इलेक्ट्रॉन साझाकरण","नाभिक के भीतर का बल","विपरीत आवेशित आयनों के बीच स्थिर वैद्युत आकर्षण बल"],"a":3,"f":"विपरीत आवेशित आयनों के बीच लगने वाला स्थिर वैद्युत आकर्षण बल, जो उन्हें जोड़े रखता है, आयनिक बंध कहलाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: आयनिक यौगिक सामान्यतः एकल इकाई के रूप में नहीं रहते। कथन II: वे त्रिविमीय क्रिस्टल बनाते हैं जिनमें आयन दोहराव वाले पैटर्न में व्यवस्थित होते हैं। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","I और II दोनों","केवल I","केवल II"],"a":1,"f":"आयनिक यौगिक प्रायः एकल इकाई के रूप में नहीं रहते, बल्कि त्रिविमीय क्रिस्टल बनाते हैं जिनमें आयन एक नियमित, दोहराव वाले त्रिविमीय पैटर्न में व्यवस्थित रहते हैं।"},{"q":"NaCl क्रिस्टल में प्रत्येक सोडियम आयन कितने क्लोराइड आयनों से घिरा होता है?","o":["चार","दो","आठ","छह"],"a":3,"f":"सोडियम क्लोराइड में प्रत्येक सोडियम आयन (Na⁺) छह क्लोराइड आयनों (Cl⁻) से घिरा रहता है और प्रत्येक क्लोराइड आयन छह सोडियम आयनों से।"},{"q":"सल्फर परमाणु दो इलेक्ट्रॉन ग्रहण करने पर कौन-सा आयन बनाता है?","o":["S²⁻","S⁻","S²⁺","S⁺"],"a":0,"f":"सल्फर के बाहरी कोश में छह इलेक्ट्रॉन हैं; दो इलेक्ट्रॉन ग्रहण करने पर उस पर दो इकाई ऋणात्मक आवेश आ जाता है और वह S²⁻ बन जाता है।"},{"q":"ऑक्सीजन परमाणु किस प्रकार का आयन बनाएगा?","o":["O²⁺ (धनायन)","O²⁻ (ऋणायन)","O⁻ (ऋणायन)","कोई आयन नहीं"],"a":1,"f":"ऑक्सीजन के संयोजी कोश में छह इलेक्ट्रॉन हैं; अष्टक पूरा करने के लिए वह दो इलेक्ट्रॉन ग्रहण करके O²⁻ ऋणायन बनाती है।"},{"q":"मैग्नीशियम और क्लोरीन से बने यौगिक में मैग्नीशियम आयन तथा क्लोराइड आयनों की संख्या क्रमशः कितनी होगी?","o":["2 और 1","1 और 2","1 और 1","2 और 2"],"a":1,"f":"मैग्नीशियम दो इलेक्ट्रॉन त्यागकर Mg²⁺ बनता है और प्रत्येक क्लोरीन एक इलेक्ट्रॉन लेकर Cl⁻ बनती है; आवेश संतुलित करने के लिए एक Mg²⁺ के साथ दो Cl⁻ होते हैं, अतः सूत्र MgCl₂ है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: आयनिक यौगिक सामान्यतः धातुओं और अधातुओं के मिलने से बनते हैं। कथन II: आयनिक यौगिकों के नाम में पहले ऋणायन का नाम लिखा जाता है। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल I","न तो I नहीं II","केवल II"],"a":1,"f":"आयनिक यौगिक सामान्यतः धातुओं तथा अधातुओं के संयोजन से बनते हैं, परंतु नामकरण में पहले धनायन का नाम और बाद में ऋणायन का नाम लिखा जाता है; अतः कथन II गलत है।"},{"q":"Na⁺ आयन का नाम क्या है?","o":["सोडियम ऑक्साइड","सोडियम क्लोराइड","सोडियम हाइड्रॉक्साइड","सोडियम आयन"],"a":3,"f":"Na⁺ सोडियम का धनायन है, जो सोडियम परमाणु द्वारा एक इलेक्ट्रॉन त्यागने पर बनता है।"},{"q":"Cl⁻ आयन का नाम क्या है?","o":["क्लोराइड आयन","क्लोरेट आयन","हाइपोक्लोराइट आयन","क्लोरीन आयन"],"a":0,"f":"Cl⁻ क्लोराइड आयन है; सरल ऋणायनों के नाम -ide पर समाप्त होते हैं।"},{"q":"निम्न में से कौन बहुपरमाणुक आयन है?","o":["सोडियम (Na⁺)","क्लोराइड (Cl⁻)","सल्फेट (SO₄²⁻)","ऑक्साइड (O²⁻)"],"a":2,"f":"दो या अधिक परमाणुओं के मिलने से बने आयन बहुपरमाणुक आयन कहलाते हैं, जैसे सल्फेट (SO₄²⁻); क्लोराइड और ऑक्साइड एकपरमाणुक आयन हैं।"},{"q":"हाइड्रॉक्साइड आयन का सूत्र और संयोजकता क्या है?","o":["H₂O⁺, 2","OH²⁻, 2","OH⁻, 1","O₂H⁻, 1"],"a":2,"f":"हाइड्रॉक्साइड आयन का सूत्र OH⁻ है और उसकी संयोजकता 1 है।"},{"q":"अमोनियम आयन का सूत्र क्या है?","o":["N₂H₄⁺","NH₄⁺","NH₄⁻","NH₃⁺"],"a":1,"f":"अमोनियम आयन का सूत्र NH₄⁺ है और उसकी संयोजकता 1 है।"},{"q":"कार्बोनेट आयन का सूत्र और संयोजकता क्या है?","o":["CO₂²⁻, 2","HCO₃²⁻, 2","CO₃²⁻, 2","CO₃⁻, 1"],"a":2,"f":"कार्बोनेट आयन का सूत्र CO₃²⁻ है और उसकी संयोजकता 2 है; हाइड्रोजनकार्बोनेट HCO₃⁻ की संयोजकता 1 है।"},{"q":"फेरिक आयन और फेरस आयन के सूत्र क्रमशः क्या हैं?","o":["Fe⁺ और Fe²⁺","Fe³⁺ और Fe⁺","Fe³⁺ और Fe²⁺","Fe²⁺ और Fe³⁺"],"a":2,"f":"फेरिक आयन Fe³⁺ है जिसकी संयोजकता 3 है और फेरस आयन Fe²⁺ है जिसकी संयोजकता 2 है।"},{"q":"कप्रस आयन तथा कप्रिक आयन क्रमशः किन धातुओं के आयन हैं?","o":["Cu²⁺ और Cu⁺, तांबा","Fe²⁺ और Fe³⁺, लोहा","Zn²⁺ और Zn⁺, जस्ता","Cu⁺ और Cu²⁺, तांबा"],"a":3,"f":"कप्रस आयन Cu⁺ (संयोजकता 1) और कप्रिक आयन Cu²⁺ (संयोजकता 2) तांबे के आयन हैं।"},{"q":"नाइट्रेट आयन का सूत्र क्या है?","o":["NO₃⁻","N₂O₃⁻","NO₂⁻","NO₃²⁻"],"a":0,"f":"नाइट्रेट आयन का सूत्र NO₃⁻ है और उसकी संयोजकता 1 है; नाइट्राइट आयन NO₂⁻ होता है।"},{"q":"किसी सहसंयोजक यौगिक का सूत्र लिखने के लिए संयोजकताओं का क्या किया जाता है?","o":["संयोजकताओं का क्रॉस-क्रॉस किया जाता है और परिणाम को अधोलेख (subscript) के रूप में लिखा जाता है","संयोजकताएँ लिखी ही नहीं जातीं","संयोजकताओं का योग किया जाता है","संयोजकताओं को जोड़कर भाग दिया जाता है"],"a":0,"f":"सूत्र लिखने के लिए तत्वों के प्रतीक और उनकी संयोजकताएँ लिखकर संयोजकताओं का क्रॉस-क्रॉस किया जाता है और प्राप्त संख्याएँ प्रतीकों के बाद अधोलेख के रूप में लिखी जाती हैं।"},{"q":"हाइड्रोजन क्लोराइड का सूत्र क्या है?","o":["H₂Cl","HCl₂","HCl","H₂Cl₂"],"a":2,"f":"हाइड्रोजन और क्लोरीन दोनों की संयोजकता 1 है; क्रॉस-क्रॉस करने पर 1 और 1 मिलते हैं, जिन्हें लिखा नहीं जाता, इसलिए सूत्र HCl है।"},{"q":"हाइड्रोजन सल्फाइड का सूत्र क्या है?","o":["H₂S","HS₂","H₂S₂","HS"],"a":0,"f":"हाइड्रोजन की संयोजकता 1 और गंधक की 2 है; क्रॉस-क्रॉस करने पर सूत्र H₂S प्राप्त होता है।"},{"q":"कार्बन टेट्राक्लोराइड का सूत्र क्या है?","o":["C₂Cl₄","CCl","CCl₄","C₄Cl"],"a":2,"f":"कार्बन की संयोजकता 4 और क्लोरीन की 1 है; क्रॉस-क्रॉस करने पर सूत्र CCl₄ प्राप्त होता है।"},{"q":"आयनिक यौगिक का सूत्र लिखते समय किसे पहले लिखा जाता है?","o":["किसी भी क्रम में","ऋणायन का प्रतीक","धनायन का प्रतीक","अधिक संयोजकता वाले आयन का प्रतीक"],"a":2,"f":"आयनिक यौगिक के सूत्र में पहले धनायन (cation) का प्रतीक और बाद में ऋणायन (anion) का प्रतीक लिखा जाता है।"},{"q":"कैल्सियम क्लोराइड का सूत्र क्या है?","o":["CaCl₂","Ca₂Cl","CaCl","Ca₂Cl₂"],"a":0,"f":"कैल्सियम आयन Ca²⁺ और क्लोराइड आयन Cl⁻ के आवेश क्रॉस-क्रॉस करने पर CaCl₂ प्राप्त होता है, जिसमें प्रत्येक कैल्सियम आयन के लिए दो क्लोराइड आयन होते हैं।"},{"q":"एल्युमिनियम ऑक्साइड का सूत्र क्या है?","o":["AlO","Al₂O","Al₃O₂","Al₂O₃"],"a":3,"f":"एल्युमिनियम आयन Al³⁺ और ऑक्साइड आयन O²⁻ के आवेशों को क्रॉस-क्रॉस करने पर सूत्र Al₂O₃ प्राप्त होता है।"},{"q":"मैग्नीशियम ऑक्साइड का सूत्र MgO क्यों है?","o":["क्योंकि मैग्नीशियम की संयोजकता 1 है","क्योंकि ऑक्सीजन की संयोजकता 1 है","क्रॉस-क्रॉस से Mg₂O₂ मिलता है जिसे सरलतम अनुपात में घटाकर MgO लिखा जाता है","क्योंकि दोनों आयन एकल हैं"],"a":2,"f":"Mg²⁺ और O²⁻ के आवेश क्रॉस-क्रॉस करने पर Mg₂O₂ मिलता है, परंतु सूत्र सरलतम पूर्ण संख्या अनुपात में लिखा जाता है, इसलिए इसे MgO लिखा जाता है।"},{"q":"मैग्नीशियम हाइड्रॉक्साइड का सूत्र क्या है?","o":["MgOH₂","Mg(OH)₂","MgOH","Mg₂OH"],"a":1,"f":"Mg²⁺ और OH⁻ के आवेशों को क्रॉस-क्रॉस करने पर Mg(OH)₂ प्राप्त होता है; बहुपरमाणुक आयन एक से अधिक होने पर कोष्ठक का प्रयोग किया जाता है।"},{"q":"कैल्सियम कार्बोनेट का सूत्र क्या है?","o":["Ca(CO₃)₂","CaCO₃","Ca₂CO₃","CaCO₂"],"a":1,"f":"Ca²⁺ और CO₃²⁻ की संयोजकताएँ समान हैं, इसलिए क्रॉस-क्रॉस के बाद Ca₂(CO₃)₂ को घटाकर CaCO₃ लिखा जाता है।"},{"q":"एल्युमिनियम हाइड्रॉक्साइड का सूत्र क्या है?","o":["AlOH₃","Al(OH)₂","Al₃OH","Al(OH)₃"],"a":3,"f":"Al³⁺ और OH⁻ के आवेशों को क्रॉस-क्रॉस करने पर Al(OH)₃ प्राप्त होता है; इसे AlOH₃ नहीं लिखा जाता।"},{"q":"एल्युमिनियम सल्फेट का सूत्र क्या है?","o":["Al(SO₄)₃","Al₂(SO₄)₃","AlSO₄","Al₃SO₄"],"a":1,"f":"Al³⁺ और SO₄²⁻ के आवेशों को क्रॉस-क्रॉस करने पर Al₂(SO₄)₃ प्राप्त होता है।"},{"q":"किसी सूत्र में बहुपरमाणुक आयन के चारों ओर कोष्ठक का प्रयोग कब किया जाता है?","o":["जब एक ही प्रकार के दो या अधिक बहुपरमाणुक आयन हों","सदैव","जब आयन एकपरमाणुक हो","जब केवल एक बहुपरमाणुक आयन हो"],"a":0,"f":"जब सूत्र में एक ही प्रकार के दो या अधिक बहुपरमाणुक आयन होते हैं तब कोष्ठक का प्रयोग किया जाता है, जैसे Al(OH)₃ में; एक ही आयन होने पर कोष्ठक आवश्यक नहीं होता।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: आयनिक यौगिक के सूत्र में आयनों के आवेश दर्शाए जाते हैं। कथन II: आयनिक यौगिक का सूत्र उसके तत्वों का सरलतम अनुपात बताता है। कौन-सा/से कथन सही है/हैं?","o":["केवल II","I और II दोनों","न तो I नहीं II","केवल I"],"a":0,"f":"यौगिक के सूत्र में आयनों के आवेश नहीं दर्शाए जाते; सूत्र केवल तत्वों का सरलतम पूर्ण संख्या अनुपात बताता है।"},{"q":"सोडियम हाइड्रोजनकार्बोनेट का सूत्र क्या है?","o":["Na₂HCO₃","NaCO₃","NaHCO₃","NaH₂CO₃"],"a":2,"f":"सोडियम आयन Na⁺ और हाइड्रोजनकार्बोनेट आयन HCO₃⁻ की संयोजकता 1-1 है, इसलिए सूत्र NaHCO₃ है।"},{"q":"सल्फर डाइऑक्साइड का सूत्र क्या है?","o":["SO₃","SO₂","S₂O","SO"],"a":1,"f":"सल्फर डाइऑक्साइड का सूत्र SO₂ है; इसमें एक गंधक और दो ऑक्सीजन परमाणु होते हैं।"},{"q":"फेरिक क्लोराइड का सूत्र क्या है?","o":["FeCl₃","Fe₂Cl₃","Fe₃Cl","FeCl₂"],"a":0,"f":"फेरिक आयन Fe³⁺ की संयोजकता 3 और क्लोराइड की 1 है, इसलिए सूत्र FeCl₃ है; फेरस क्लोराइड का सूत्र FeCl₂ होता है।"},{"q":"कप्रस ऑक्साइड का सूत्र क्या है?","o":["Cu₂O","Cu₂O₂","CuO₂","CuO"],"a":0,"f":"कप्रस आयन Cu⁺ की संयोजकता 1 और ऑक्साइड की 2 है, इसलिए सूत्र Cu₂O है; कप्रिक ऑक्साइड का सूत्र CuO होता है।"},{"q":"Fe³⁺ और OH⁻ से बनने वाले यौगिक का सूत्र क्या होगा?","o":["FeOH","Fe₃OH","Fe(OH)₃","Fe(OH)₂"],"a":2,"f":"Fe³⁺ की संयोजकता 3 और OH⁻ की 1 है; क्रॉस-क्रॉस करने पर सूत्र Fe(OH)₃ प्राप्त होता है।"},{"q":"K⁺ और CO₃²⁻ से बनने वाले यौगिक का सूत्र क्या होगा?","o":["KCO₃","K(CO₃)₂","K₂CO₃","K₂(CO₃)₂"],"a":2,"f":"K⁺ की संयोजकता 1 और CO₃²⁻ की 2 है; क्रॉस-क्रॉस करने पर सूत्र K₂CO₃ प्राप्त होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: सहसंयोजक यौगिक के सूत्र में संयोजकता 1 होने पर अधोलेख नहीं लिखा जाता। कथन II: आयनिक यौगिक के सूत्र में सरलतम अनुपात लिखा जाता है। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल II","केवल I","न तो I नहीं II"],"a":0,"f":"क्रॉस-क्रॉस के बाद यदि संयोजकता 1 हो तो उसे नहीं लिखा जाता, और आयनिक यौगिक का सूत्र तत्वों का सरलतम पूर्ण संख्या अनुपात दर्शाता है।"},{"q":"निम्न में से कौन सुमेलित नहीं है? (यौगिकों के सूत्र)","o":["कैल्सियम क्लोराइड — CaCl","एल्युमिनियम ऑक्साइड — Al₂O₃","मैग्नीशियम ऑक्साइड — MgO","सोडियम क्लोराइड — NaCl"],"a":0,"f":"कैल्सियम क्लोराइड का सही सूत्र CaCl₂ है, CaCl नहीं; शेष तीनों सूत्र सही हैं।"},{"q":"आयनिक यौगिक सामान्यतः किन विलायकों में घुलनशील होते हैं?","o":["जल में घुलनशील, परंतु केरोसिन और पेट्रोल में अघुलनशील","किसी में नहीं","केवल केरोसिन में","केवल पेट्रोल में"],"a":0,"f":"सोडियम क्लोराइड और कॉपर सल्फेट जैसे आयनिक यौगिक सामान्यतः जल में घुलनशील होते हैं, परंतु केरोसिन और पेट्रोल जैसे विलायकों में अघुलनशील रहते हैं।"},{"q":"कपूर और नेफ्थलीन जैसे सहसंयोजक यौगिक किन विलायकों में घुलते हैं?","o":["किसी में नहीं","केवल जल में","केवल अम्ल में","केरोसिन और पेट्रोल में, जल में नहीं"],"a":3,"f":"अधिकांश सहसंयोजक यौगिक, जैसे कपूर और नेफ्थलीन, जल में अघुलनशील होते हैं परंतु केरोसिन और पेट्रोल में घुल जाते हैं।"},{"q":"आयनिक यौगिक ठोस अवस्था में विद्युत का चालन क्यों नहीं करते?","o":["उनके आयन स्थिर स्थितियों में बंधे होते हैं और स्वतंत्र रूप से गति नहीं कर सकते","उनमें आयन ही नहीं होते","उनका गलनांक कम होता है","वे जल में अघुलनशील होते हैं"],"a":0,"f":"ठोस अवस्था में आयन प्रबल बलों द्वारा स्थिर स्थितियों में बंधे रहते हैं; चालन के लिए आयनों का स्वतंत्र रूप से गति करना आवश्यक है, जो जल में घुलने पर संभव होता है।"},{"q":"चीनी जल में घुलकर विद्युत का चालन क्यों नहीं करती?","o":["वह आयनिक यौगिक है","उसका गलनांक बहुत अधिक है","वह विलयन में आयन नहीं देती","वह जल में घुलती ही नहीं"],"a":2,"f":"चीनी सहसंयोजक यौगिक है जो जल में घुलती है परंतु आयन नहीं देती; इसलिए उसका विलयन विद्युत का चालन नहीं करता।"},{"q":"आयनिक यौगिकों के गलनांक और क्वथनांक के बारे में क्या सही है?","o":["प्रबल अंतर-आयनिक आकर्षण के कारण ये उच्च होते हैं","ये शून्य होते हैं","ये सदैव कम होते हैं","ये ऋणात्मक होते हैं"],"a":0,"f":"आयनिक यौगिकों में प्रबल अंतर-आयनिक आकर्षण होता है, इसलिए उनके गलनांक और क्वथनांक सामान्यतः उच्च होते हैं, जबकि सहसंयोजक यौगिकों के कम होते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: सहसंयोजक यौगिकों के गलनांक सामान्यतः कम होते हैं। कथन II: आयनिक यौगिक जल में घुलकर विद्युत का चालन करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I नहीं II"],"a":2,"f":"सहसंयोजक यौगिकों के गलनांक और क्वथनांक सामान्यतः कम होते हैं, और आयनिक यौगिक जल में घुलकर आयन देते हैं, इसलिए विद्युत का चालन करते हैं।"},{"q":"निम्न में से कौन-सा पदार्थ जल में घुलकर विद्युत का चालन करेगा?","o":["सोडियम क्लोराइड","नेफ्थलीन","चीनी","कपूर"],"a":0,"f":"सोडियम क्लोराइड आयनिक यौगिक है, जो जल में घुलकर Na⁺ और Cl⁻ आयन देता है और इसलिए विद्युत का चालन करता है; चीनी, कपूर और नेफ्थलीन सहसंयोजक हैं।"},{"q":"जल (H₂O) का आण्विक द्रव्यमान कितना है? (H = 1 u, O = 16 u)","o":["17 u","18 u","20 u","16 u"],"a":1,"f":"आण्विक द्रव्यमान = (1 u × 2) + (16 u × 1) = 18 u।"},{"q":"कार्बन डाइऑक्साइड (CO₂) का आण्विक द्रव्यमान कितना है? (C = 12 u, O = 16 u)","o":["40 u","44 u","32 u","28 u"],"a":1,"f":"आण्विक द्रव्यमान = (12 u × 1) + (16 u × 2) = 44 u।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
