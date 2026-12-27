@@ -671,7 +671,7 @@ function openPaper() {
     q.o.forEach(function (o, k) {
       html += '<div class="po">(' + 'abcd'.charAt(k) + ') ' + esc(o) + '</div>';
     });
-    html += '<div class="pa">उत्तर: (' + 'abcd'.charAt(q.a) + ')</div></div>';
+    html += '</div>';
   });
   body.innerHTML = html;
   document.getElementById('paper').classList.add('show');
