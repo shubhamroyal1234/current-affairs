@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · बल · सेट 1</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — बल, संतुलित-असंतुलित बल और घर्षण</div>
+  <h2 class="title">अध्याय 6 · गति पर बलों का प्रभाव</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 1 · भाग 1 — बल, संतुलित-असंतुलित बल और घर्षण</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — बल, संतुलित-असंतुलित बल और घर्षण</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"बल लगाने से किसी वस्तु में कौन-सा परिवर्तन नहीं होता?","o":["वस्तु विराम से गति में आना","गतिमान वस्तु की चाल या दिशा बदलना","वस्तु का आकार बदलना","वस्तु का द्रव्यमान स्वयं बढ़ जाना"],"a":3,"f":"बल विराम अवस्था, चाल, दिशा और आकार बदल सकता है; बल लगाने से वस्तु का द्रव्यमान अपने आप नहीं बढ़ता।"},{"q":"बल का SI मात्रक क्या है?","o":["जूल","पास्कल","वाट","न्यूटन"],"a":3,"f":"बल का SI मात्रक न्यूटन (N) है; जूल ऊर्जा का और वाट शक्ति का मात्रक है।"},{"q":"बल के मात्रक और प्रतीक के बारे में कौन-सा कथन सही है?","o":["मात्रक का पूरा नाम 'newton' छोटे अक्षर से और प्रतीक 'N' बड़े अक्षर से लिखा जाता है","मात्रक 'Newton' और प्रतीक 'n' लिखा जाता है","दोनों बड़े अक्षरों में लिखे जाते हैं","दोनों छोटे अक्षरों में लिखे जाते हैं"],"a":0,"f":"किसी व्यक्ति के नाम पर मात्रक होने पर पूरा नाम छोटे अक्षर से (newton) और प्रतीक बड़े अक्षर से (N) लिखा जाता है।"},{"q":"बल किस प्रकार की भौतिक राशि है?","o":["सदिश राशि, जिसके लिए परिमाण और दिशा दोनों आवश्यक हैं","ऐसी राशि जिसकी केवल दिशा होती है","अदिश राशि, जिसका केवल परिमाण होता है","ऐसी राशि जिसकी कोई इकाई नहीं होती"],"a":0,"f":"बल केवल परिमाण से नहीं, दिशा से भी पहचाना जाता है; घर्षण, गुरुत्व, चुंबकीय और स्थिर विद्युत बलों की दिशा बताई जाती है।"},{"q":"बल का परिमाण मापने के लिए सामान्यतः किस उपकरण का उपयोग किया जाता है?","o":["थर्मामीटर","बैरोमीटर","अमीटर","स्प्रिंग तुला"],"a":3,"f":"स्प्रिंग तुला से वस्तु का भार तथा सामान्य रूप से बल का परिमाण मापा जा सकता है।"},{"q":"किसी वस्तु का भार (weight) वास्तव में क्या है?","o":["वस्तु का द्रव्यमान","वस्तु पर लगने वाला घर्षण बल","वह गुरुत्व बल जिससे पृथ्वी वस्तु को अपनी ओर खींचती है","वस्तु का आयतन"],"a":2,"f":"भार वह गुरुत्व बल है जिससे पृथ्वी वस्तु को अपनी ओर खींचती है; इसे स्प्रिंग तुला से मापा जाता है।"},{"q":"संतुलित बलों (balanced forces) की पहचान क्या है?","o":["परिमाण बराबर और दिशा एक ही होना","परिमाण बराबर और दिशा विपरीत होने से परिणामी बल शून्य होना","दिशा केवल ऊपर की ओर होना","परिमाण असमान होना"],"a":1,"f":"जब दो बल परिमाण में बराबर और दिशा में विपरीत होते हैं, तो वे संतुलित होते हैं और परिणामी बल शून्य होता है।"},{"q":"यदि किसी वस्तु पर लगे बल संतुलित न हों, तो क्या होता है?","o":["वस्तु का द्रव्यमान बदल जाता है","वस्तु पर कोई बल नहीं लगता","वस्तु सदैव विराम में रहती है","वस्तु पर शून्येतर परिणामी बल कार्य करता है"],"a":3,"f":"असंतुलित बलों की स्थिति में परिणामी बल शून्य नहीं होता, इसलिए वस्तु की गति की अवस्था बदलती है।"},{"q":"विपरीत दिशा में लगे दो असमान बलों का परिणामी बल किस प्रकार निकाला जाता है?","o":["दोनों का गुणनफल","दोनों का योग, दिशा छोटे बल की दिशा में","दोनों के परिमाण का अंतर, दिशा बड़े बल की दिशा में","दोनों का औसत"],"a":2,"f":"विपरीत दिशाओं में असमान बलों का परिणामी बल उनके अंतर के बराबर होता है और उसकी दिशा बड़े परिमाण वाले बल की दिशा में होती है।"},{"q":"एक ही दिशा में लगे दो बलों का परिणामी बल कितना होता है?","o":["दोनों का अंतर","दोनों का गुणनफल","सदैव शून्य","दोनों बलों के परिमाण का योग"],"a":3,"f":"जब दो बल एक ही दिशा में लगते हैं, तो परिणामी बल उनके परिमाण का योग होता है और दिशा वही रहती है, जैसे रुकी कार को दो लोग एक ही दिशा में धकेलें।"},{"q":"किसी ब्लॉक पर 10 N और 6 N के बल विपरीत दिशाओं में लगे हैं। परिणामी बल कितना और किस दिशा में होगा?","o":["4 N, 6 N वाले बल की दिशा में","16 N, 6 N वाले बल की दिशा में","4 N, 10 N वाले बल की दिशा में","16 N, 10 N वाले बल की दिशा में"],"a":2,"f":"10 N − 6 N = 4 N, और दिशा बड़े बल अर्थात् 10 N की दिशा में होगी।"},{"q":"रस्साकशी में दोनों टीमें रस्सी को बराबर बल से खींच रही हैं। रस्सी पर क्या होगा?","o":["रस्सी नहीं हिलेगी, क्योंकि बल संतुलित हैं","रस्सी दूसरी टीम की ओर जाएगी","रस्सी पहली टीम की ओर जाएगी","रस्सी टूट जाएगी"],"a":0,"f":"बराबर बल विपरीत दिशाओं में लगने से परिणामी बल शून्य होता है, इसलिए रस्सी स्थिर रहती है।"},{"q":"सामान्य जीवन में हम सीधे महसूस कर सकने वाले सबसे छोटे बल की कोटि क्या है?","o":["योक्टोन्यूटन (10⁻²⁴ N)","न्यूटन (1 N)","किलोन्यूटन (10³ N)","मिलिन्यूटन (10⁻³ N)"],"a":3,"f":"पाठ्यपुस्तक के अनुसार हल्के स्पर्श जैसे बल मिलिन्यूटन (10⁻³ N) कोटि के होते हैं; योक्टोन्यूटन तक मापन केवल विशेष प्रयोगों में संभव है।"},{"q":"घर्षण बल (force of friction) किस दिशा में कार्य करता है?","o":["वस्तु की गति की दिशा में","सदैव ऊपर की ओर","सदैव नीचे की ओर","वस्तु की गति की दिशा के विपरीत"],"a":3,"f":"फर्श पर रखे बक्से को धकेलने पर घर्षण बल गति की विपरीत दिशा में लगता है और वस्तु को रोकने का प्रयास करता है।"},{"q":"फर्श पर रखा बक्सा किस स्थिति में खिसकना शुरू करता है?","o":["जब लगाया गया बल घर्षण बल के परिमाण से अधिक हो जाए","जब बक्से का द्रव्यमान कम हो जाए","जब लगाया गया बल घर्षण बल के बराबर हो","जब घर्षण बल बढ़ जाए"],"a":0,"f":"जब तक लगाया गया बल घर्षण बल से अधिक नहीं होता, परिणामी बल शून्य रहता है; बल बढ़ने पर बक्सा गति की दिशा में खिसकने लगता है।"},{"q":"अभिलंब बल (normal force) किस दिशा में कार्य करता है?","o":["सदैव नीचे की ओर","सदैव गति की दिशा में","सतह के लंबवत ऊपर की ओर","क्षैतिज दिशा में"],"a":2,"f":"सतह वस्तु पर सतह के लंबवत ऊपर की ओर बल लगाती है, जिसे अभिलंब बल कहते हैं; भार नीचे की ओर लगता है।"},{"q":"फर्श पर रखे बक्से पर लगने वाले भार और अभिलंब बल के बारे में कौन-सा कथन सही है?","o":["अभिलंब बल सदैव अधिक होता है","दोनों एक ही दिशा में लगते हैं","भार सदैव अधिक होता है","दोनों बराबर और विपरीत होने से संतुलित हैं"],"a":3,"f":"भार नीचे और अभिलंब बल ऊपर लगता है; दोनों बराबर होने से संतुलित रहते हैं, इसलिए वस्तु ऊपर-नीचे नहीं जाती।"},{"q":"वस्तु की गति के समय लगने वाले किस बल को प्रायः उपेक्षित किया जाता है?","o":["वायु का घर्षण बल","अभिलंब बल","भार","लगाया गया बल"],"a":0,"f":"वायु भी गतिमान वस्तु पर घर्षण बल लगाती है, पर अनेक स्थितियों में उसका परिमाण इतना कम होता है कि उसे उपेक्षित किया जा सकता है।"},{"q":"साइकिल के पैडल मारना बंद करने पर साइकिल कुछ दूर जाकर रुक जाती है। इसका कारण क्या है?","o":["साइकिल का द्रव्यमान घटना","गति की विपरीत दिशा में लगने वाला घर्षण बल","अभिलंब बल का शून्य होना","गुरुत्व बल का बढ़ जाना"],"a":1,"f":"पैडल मारना बंद करने पर घर्षण बल गति के विपरीत कार्य करता रहता है और धीरे-धीरे वेग घटाकर साइकिल को रोक देता है।"},{"q":"घर्षण बल का परिमाण मुख्य रूप से किस पर निर्भर करता है?","o":["वस्तु के तापमान पर","संपर्क में आने वाली सतहों की प्रकृति पर","वस्तु के आयतन पर","वस्तु के रंग पर"],"a":1,"f":"पाठ्यपुस्तक के अनुसार घर्षण बल संपर्क में आने वाली सतहों की प्रकृति पर निर्भर करता है; चिकनी सतह पर घर्षण कम होता है।"},{"q":"गतिविधि 6.1 में रबर बैंड से छोड़ा गया सिक्कों का ढेर चिकनी संगमरमर की सतह पर क्या करता है?","o":["लकड़ी की सतह से कम दूरी तय करता है","तुरंत रुक जाता है","गति नहीं करता","लकड़ी की सतह की तुलना में अधिक दूरी तय करता है"],"a":3,"f":"संगमरमर की सतह पर घर्षण कम होता है, इसलिए ढेर अधिक दूरी तय करता है और उसका वेग धीरे-धीरे घटता है।"},{"q":"किसी सतह पर घर्षण बल छोटा होने का क्या परिणाम होता है?","o":["वस्तु का वेग धीरे घटता है और वह अधिक दूरी तय करती है","वस्तु का वेग बढ़ता जाता है","वस्तु तुरंत रुक जाती है","वस्तु की दिशा बदल जाती है"],"a":0,"f":"घर्षण कम होने पर वेग धीरे-धीरे घटता है, इसलिए वस्तु रुकने से पहले अधिक दूरी तय करती है।"},{"q":"गतिविधि 6.2 में स्प्रिंग तुला का पाठ्यांक क्या दर्शाता है?","o":["ब्लॉक का आयतन","ब्लॉक का द्रव्यमान","ब्लॉक और सतह के बीच लगने वाले घर्षण बल का अनुमान","सतह का तापमान"],"a":2,"f":"जब ब्लॉक ठीक चलने वाला होता है, तब स्प्रिंग तुला का पाठ्यांक घर्षण बल का अनुमान देता है; बड़ा पाठ्यांक अधिक घर्षण दर्शाता है।"},{"q":"गतिविधि 6.1 और 6.2 के आधार पर कौन-सा निष्कर्ष सही है?","o":["जिस सतह पर पाठ्यांक सबसे कम हो, वहाँ ढेर सबसे कम दूरी तय करता है","पाठ्यांक और दूरी में कोई संबंध नहीं","सभी सतहों पर घर्षण समान होता है","जिस सतह पर स्प्रिंग तुला का पाठ्यांक सबसे कम हो, वहाँ सिक्कों का ढेर सबसे अधिक दूरी तय करता है"],"a":3,"f":"छोटा पाठ्यांक अर्थात् छोटा घर्षण, और छोटे घर्षण पर वेग धीरे घटता है, इसलिए ढेर अधिक दूरी तय करता है।"},{"q":"विचार प्रयोग: यदि किसी वस्तु और क्षैतिज फर्श के बीच घर्षण बल शून्य हो, तो एक बार गति में आई वस्तु का क्या होगा?","o":["वह उलटी दिशा में चलने लगेगी","उसका वेग नहीं घटेगा और वह अनिश्चित काल तक चलती रहेगी","उसका वेग बढ़ता जाएगा","वह तुरंत रुक जाएगी"],"a":1,"f":"घर्षण शून्य होने पर गति का विरोध करने वाला कोई बल नहीं बचेगा, इसलिए वस्तु स्थिर वेग से चलती रहेगी; गैलीलियो ने इसी विचार से यह निष्कर्ष निकाला था।"},{"q":"चलती हुई वस्तु को एक समान वेग से चलाते रहने के लिए बल लगाना पड़ता है, क्योंकि —","o":["गुरुत्व बल बढ़ता रहता है","लगाया गया बल घर्षण बल को संतुलित करने के लिए आवश्यक होता है","वस्तु पर कोई बल नहीं लगता","वस्तु का द्रव्यमान बढ़ता रहता है"],"a":1,"f":"गतिमान वस्तु पर घर्षण विपरीत दिशा में लगता रहता है; उसे संतुलित करने के लिए बल लगाना पड़ता है, तभी परिणामी बल शून्य रहता है।"},{"q":"बल्ले से फुटबॉल/क्रिकेट बॉल को मारने पर गतिमान बॉल में मुख्य रूप से क्या परिवर्तन होता है?","o":["गति की दिशा बदल जाती है","तापमान शून्य हो जाता है","आयतन बढ़ जाता है","द्रव्यमान बदल जाता है"],"a":0,"f":"बल लगाने से गतिमान वस्तु की दिशा बदल सकती है, जैसे बल्ले का बल क्रिकेट बॉल की दिशा बदल देता है।"},{"q":"नींबू को उँगलियों से दबाने पर कौन-सा परिवर्तन होता है?","o":["वस्तु का द्रव्यमान बढ़ जाता है","वस्तु का रंग बदल जाता है","वस्तु का आकार बदल जाता है","वस्तु की गति बढ़ जाती है"],"a":2,"f":"नींबू पर लगाया गया बल उसका आकार बदल देता है; बल वस्तु का आकार भी बदल सकता है।"},{"q":"समान ध्रुवों वाले दो चुंबक एक-दूसरे को प्रतिकर्षित करते हैं। यह किस बल का उदाहरण है?","o":["घर्षण बल","चुंबकीय बल","स्थिर विद्युत बल","उत्प्लावन बल"],"a":1,"f":"चुंबक के ध्रुवों के बीच लगने वाला बल चुंबकीय बल है; समान ध्रुव प्रतिकर्षित और भिन्न ध्रुव आकर्षित होते हैं।"},{"q":"समान आवेश वाले दो पदार्थ एक-दूसरे को प्रतिकर्षित करते हैं। यह किस बल के कारण होता है?","o":["स्थिर विद्युत बल","अभिलंब बल","घर्षण बल","गुरुत्व बल"],"a":0,"f":"समान आवेशों में प्रतिकर्षण और विपरीत आवेशों में आकर्षण स्थिर विद्युत बल के कारण होता है।"},{"q":"जल पर तैरती गेंद पर कौन-से दो बल कार्य करते हैं?","o":["केवल गुरुत्व बल","गुरुत्व बल नीचे की ओर और उत्प्लावन बल ऊपर की ओर","केवल अभिलंब बल","केवल घर्षण बल"],"a":1,"f":"तैरती गेंद पर पृथ्वी का गुरुत्व बल नीचे और द्रव का उत्प्लावन बल ऊपर लगता है; दोनों संतुलित होने पर गेंद तैरती रहती है।"},{"q":"भार उठाने वाला व्यक्ति बारबेल को स्थिर पकड़े हुए है। इस स्थिति में बारबेल पर लगने वाले बल कौन-से हैं?","o":["केवल ऊपर की ओर बल","केवल घर्षण बल","केवल नीचे की ओर भार","नीचे की ओर भार और ऊपर की ओर व्यक्ति का लगाया बल"],"a":3,"f":"बारबेल पर नीचे भार तथा ऊपर व्यक्ति का बल लगता है; स्थिर रखने के लिए दोनों बराबर और विपरीत होते हैं, अर्थात् संतुलित।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए —\nस्तंभ-I: (A) संतुलित बल (B) असंतुलित बल (C) अभिलंब बल\nस्तंभ-II: (i) सतह के लंबवत ऊपर की ओर (ii) परिणामी बल शून्य (iii) परिणामी बल शून्येतर\nसही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(i)","A-(i), B-(iii), C-(ii)","A-(iii), B-(ii), C-(i)","A-(ii), B-(i), C-(iii)"],"a":0,"f":"संतुलित बलों का परिणामी बल शून्य होता है, असंतुलित बलों का शून्येतर, और अभिलंब बल सतह के लंबवत ऊपर लगता है।"},{"q":"अभिकथन (A): रुकी हुई कार को दो व्यक्ति एक ही दिशा में धकेलें तो परिणामी बल दोनों बलों का योग होता है।\nकारण (R): एक ही दिशा में लगे बलों को जोड़ा जाता है।\nसही विकल्प चुनिए —","o":["A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A गलत है, परंतु R सही है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":3,"f":"एक ही दिशा के बलों का परिणामी बल उनके योग के बराबर होता है; इसलिए R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): चलते समय पृथ्वी हमारे पैरों पर आगे की दिशा में घर्षण बल लगाती है।\nकारण (R): हमारा पैर पीछे की ओर सरकने का प्रयास करता है।\nसही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है"],"a":0,"f":"चलते समय पैर पीछे की ओर धकेलता है, इसलिए घर्षण पैर पर आगे की दिशा में लगता है; यही घर्षण हमें आगे बढ़ाता है।"},{"q":"बर्फ या गीले पॉलिश वाले फर्श पर चलना कठिन क्यों होता है?","o":["इन सतहों का घनत्व अधिक होता है","इन सतहों पर अभिलंब बल शून्य होता है","इन सतहों पर घर्षण बल बहुत कम होता है","इन सतहों पर गुरुत्व बल शून्य होता है"],"a":2,"f":"कम घर्षण के कारण पैर पीछे सरक जाता है और आगे बढ़ने के लिए आवश्यक बल नहीं मिलता।"},{"q":"जूतों के तलवों पर खाँचे (grooves) क्यों बनाए जाते हैं?","o":["पानी रोकने के लिए","जूते को हल्का बनाने के लिए","जूते का रंग सुंदर बनाने के लिए","फर्श और तलवों के बीच घर्षण बल बढ़ाने के लिए"],"a":3,"f":"खाँचों से सतहों के बीच घर्षण बढ़ता है, जिससे फिसलने का खतरा कम होता है।"},{"q":"वाहनों के टायरों पर ट्रेड (treads) का उद्देश्य क्या है?","o":["टायर को हल्का बनाना","वाहन की चाल बढ़ाना","ईंधन की खपत बढ़ाना","टायर और सड़क के बीच घर्षण बढ़ाना"],"a":3,"f":"ट्रेड टायर और सड़क के बीच घर्षण बढ़ाते हैं, जिससे वाहन का नियंत्रण बेहतर रहता है।"},{"q":"किसी वस्तु पर 5 N और 4 N के बल विपरीत दिशाओं में लग रहे हैं। परिणामी बल कितना होगा?","o":["5 N","9 N","1 N","4 N"],"a":2,"f":"विपरीत दिशाओं के बलों का परिणामी बल अंतर के बराबर होता है: 5 − 4 = 1 N, दिशा 5 N वाले बल की ओर।"},{"q":"किसी वस्तु पर 5 N और 4 N के बल एक ही दिशा में लग रहे हैं। परिणामी बल कितना होगा?","o":["20 N","4.5 N","9 N","1 N"],"a":2,"f":"एक ही दिशा के बलों का योग लिया जाता है: 5 + 4 = 9 N, दिशा वही जिसमें बल लग रहे हैं।"},{"q":"किसी वस्तु पर 3 N के दो बल विपरीत दिशाओं में लग रहे हैं। परिणामी बल कितना होगा?","o":["6 N","1.5 N","3 N","शून्य"],"a":3,"f":"बराबर और विपरीत बल संतुलित होते हैं, इसलिए परिणामी बल शून्य होता है और वस्तु की गति की अवस्था नहीं बदलती।"},{"q":"निम्नलिखित में से किस स्थिति में वस्तु संतुलित बलों के अधीन है?","o":["धकेला जा रहा बक्सा","त्वरण से चलती कार","ऊँचाई से गिरता पत्थर","जल पर तैरती गेंद"],"a":3,"f":"तैरती गेंद पर गुरुत्व बल और उत्प्लावन बल बराबर तथा विपरीत होते हैं, इसलिए वे संतुलित हैं; शेष तीनों में शून्येतर परिणामी बल है।"},{"q":"किसी वस्तु पर लगाए गए बल का प्रभाव कब बदल जाता है?","o":["जब केवल समय बदले","जब उसका परिमाण या दिशा, या दोनों बदल जाएँ","जब वस्तु का आयतन समान रहे","जब केवल वस्तु का रंग बदले"],"a":1,"f":"बल सदिश राशि है; उसका परिमाण या दिशा बदलने पर उसका प्रभाव भी बदल जाता है।"},{"q":"फर्श पर रखे बक्से को धकेलने पर वह नहीं हिलता, क्योंकि —","o":["घर्षण बल शून्य है","बक्से का द्रव्यमान शून्य है","लगाया गया बल घर्षण बल से अधिक नहीं है","बक्से पर कोई बल नहीं लगता"],"a":2,"f":"जब तक लगाया गया बल घर्षण बल से अधिक नहीं होता, परिणामी बल शून्य रहता है और बक्सा स्थिर रहता है।"},{"q":"किसी वस्तु का भार किस मात्रक में व्यक्त किया जाता है?","o":["किलोग्राम","जूल","न्यूटन","मीटर"],"a":2,"f":"भार एक बल है, इसलिए उसका मात्रक न्यूटन (N) है; किलोग्राम द्रव्यमान का मात्रक है।"},{"q":"निम्नलिखित में से किस राशि का मात्रक न्यूटन है — द्रव्यमान, चाल, बल, समय?","o":["चाल","बल","द्रव्यमान","समय"],"a":1,"f":"न्यूटन बल का SI मात्रक है; द्रव्यमान का किलोग्राम, चाल का मीटर प्रति सेकंड और समय का सेकंड मात्रक है।"},{"q":"स्प्रिंग तुला से बल मापने से पहले उसे क्षैतिज रखकर पाठ्यांक शून्य होने की जाँच क्यों की जाती है?","o":["ताकि ब्लॉक हल्का हो जाए","ताकि मापन सही हो और बिना बल के तुला शून्य दर्शाए","ताकि स्प्रिंग टूट जाए","ताकि तुला गर्म हो जाए"],"a":1,"f":"सही मापन के लिए तुला का प्रारंभिक पाठ्यांक शून्य होना आवश्यक है, अन्यथा हर माप में त्रुटि जुड़ जाएगी।"},{"q":"किसी वस्तु पर बल लगाने से उसके वेग में परिवर्तन होता है, अर्थात् वस्तु में —","o":["त्वरण उत्पन्न होता है","द्रव्यमान उत्पन्न होता है","भार शून्य हो जाता है","घर्षण शून्य हो जाता है"],"a":0,"f":"वेग में परिवर्तन का अर्थ त्वरण है; बल वस्तु में त्वरण उत्पन्न करता है, जिसे न्यूटन के द्वितीय नियम में स्पष्ट किया गया है।"},{"q":"निम्नलिखित में से कौन-सा कथन गलत है?","o":["बल विरामावस्था में रखी वस्तु को गति दे सकता है","बल वस्तु का आकार बदल सकता है","बल गतिमान वस्तु की दिशा बदल सकता है","बल केवल गतिमान वस्तुओं पर ही कार्य करता है"],"a":3,"f":"बल विरामावस्था और गतिमान दोनों प्रकार की वस्तुओं पर कार्य कर सकता है; अतः पहला कथन गलत है।"},{"q":"पृथ्वी किसी वस्तु को अपनी ओर किस बल से खींचती है?","o":["उत्प्लावन बल","अभिलंब बल","गुरुत्व बल","घर्षण बल"],"a":2,"f":"पृथ्वी द्वारा वस्तु को अपनी ओर खींचने वाला बल गुरुत्व बल है, और इसी को वस्तु का भार कहते हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

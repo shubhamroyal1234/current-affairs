@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · बल · सेट 3</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — न्यूटन का द्वितीय नियम और संख्यात्मक प्रश्न</div>
+  <h2 class="title">अध्याय 6 · गति पर बलों का प्रभाव</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 3 · भाग 3 — न्यूटन का द्वितीय नियम और संख्यात्मक प्रश्न</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 3 · भाग 3 — न्यूटन का द्वितीय नियम और संख्यात्मक प्रश्न</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"न्यूटन का द्वितीय गति नियम क्या कहता है?","o":["परिणामी बल लगने पर वस्तु बल की दिशा में त्वरित होती है; त्वरण बल के समानुपाती और द्रव्यमान के व्युत्क्रमानुपाती होता है","परिणामी बल शून्य होने पर वस्तु विराम में रहती है","प्रत्येक क्रिया की बराबर और विपरीत प्रतिक्रिया होती है","बल सदैव घर्षण के बराबर होता है"],"a":0,"f":"यही न्यूटन का द्वितीय नियम है, जिसे a = F/m या F = ma के रूप में लिखा जाता है।"},{"q":"न्यूटन के द्वितीय नियम का गणितीय रूप कौन-सा है?","o":["a = m/F","F = m/a","F = ma","F = m + a"],"a":2,"f":"बल = द्रव्यमान × त्वरण, अर्थात् F = ma; इसी से a = F/m भी लिखा जाता है।"},{"q":"त्वरण की दिशा किस दिशा में होती है?","o":["परिणामी बल की दिशा में","सदैव गति की विपरीत दिशा में","सदैव ऊपर की ओर","सदैव नीचे की ओर"],"a":0,"f":"न्यूटन के द्वितीय नियम के अनुसार त्वरण की दिशा परिणामी बल की दिशा के समान होती है।"},{"q":"एक न्यूटन (1 N) बल को किस प्रकार परिभाषित किया जाता है?","o":["वह बल जो 1 s में 1 m चले","वह बल जो 1 kg द्रव्यमान की वस्तु में 1 m s⁻² का त्वरण उत्पन्न करे","वह बल जो 1 kg द्रव्यमान को उठा सके","वह बल जो 1 m दूरी तक कार्य करे"],"a":1,"f":"1 N वह बल है जो 1 kg द्रव्यमान पर 1 m s⁻² का त्वरण उत्पन्न करता है, अर्थात् 1 kg m s⁻²।"},{"q":"1 N किसके बराबर होता है?","o":["1 kg m s⁻²","1 kg m s⁻¹","1 kg m s⁻³","1 kg m² s⁻²"],"a":0,"f":"F = ma से, 1 kg × 1 m s⁻² = 1 kg m s⁻² = 1 N।"},{"q":"पृथ्वी के गुरुत्व बल के कारण त्वरण (g) का मान लगभग कितना है?","o":["1 m s⁻²","9.8 m s⁻²","10 m s⁻¹","98 m s⁻²"],"a":1,"f":"पृथ्वी की सतह के निकट g का मान लगभग 9.8 m s⁻² है; त्वरित अनुमान के लिए इसे 10 m s⁻² लिया जा सकता है।"},{"q":"किसी वस्तु का भार (गुरुत्व बल) निकालने का सूत्र क्या है?","o":["F = mg","F = m/g","F = m + g","F = ma/2"],"a":0,"f":"गुरुत्व बल के कारण त्वरण g है, इसलिए द्रव्यमान m की वस्तु पर गुरुत्व बल F = mg होता है।"},{"q":"गुरुत्व बल के कारण त्वरण (g) किस पर निर्भर करता है?","o":["वस्तु के द्रव्यमान पर नहीं","वस्तु के रंग पर","वस्तु के द्रव्यमान पर सीधे","वस्तु के आयतन पर"],"a":0,"f":"g का मान वस्तु के द्रव्यमान पर निर्भर नहीं करता; इसीलिए भारी और हल्की वस्तुएँ एक ही त्वरण से गिरती हैं।"},{"q":"10 kg द्रव्यमान की वस्तु का भार (g = 9.8 m s⁻² लेते हुए) कितना होगा?","o":["98 N","980 N","10 N","9.8 N"],"a":0,"f":"F = mg = 10 × 9.8 = 98 N; भार सदैव न्यूटन में व्यक्त किया जाता है।"},{"q":"किसी वस्तु पर 20 N का परिणामी बल लगने से 4 m s⁻² का त्वरण उत्पन्न होता है। वस्तु का द्रव्यमान कितना है?","o":["80 kg","0.2 kg","5 kg","24 kg"],"a":2,"f":"m = F/a = 20 ÷ 4 = 5 kg।"},{"q":"5 kg द्रव्यमान की वस्तु पर 15 N का परिणामी बल लगता है। उसका त्वरण कितना होगा?","o":["0.33 m s⁻²","3 m s⁻²","75 m s⁻²","20 m s⁻²"],"a":1,"f":"a = F/m = 15 ÷ 5 = 3 m s⁻², दिशा बल की दिशा में।"},{"q":"समान बल लगाने पर किस वस्तु में अधिक त्वरण उत्पन्न होगा?","o":["अधिक द्रव्यमान वाली वस्तु में","कम द्रव्यमान वाली वस्तु में","वस्तु के द्रव्यमान से कोई संबंध नहीं","दोनों में बराबर"],"a":1,"f":"a = F/m के अनुसार त्वरण द्रव्यमान के व्युत्क्रमानुपाती होता है, इसलिए कम द्रव्यमान पर अधिक त्वरण मिलता है।"},{"q":"हथेली पर 100 g द्रव्यमान रखने पर हथेली द्वारा लगाया जाने वाला ऊपर का बल लगभग कितना होता है?","o":["लगभग 1 N","लगभग 10 N","लगभग 100 N","लगभग 0.1 N"],"a":0,"f":"पाठ्यपुस्तक के अनुसार 100 g द्रव्यमान हथेली पर रखने पर हथेली का ऊपर का बल लगभग 1 N होता है; इससे 1 N का अनुभव समझा जा सकता है।"},{"q":"एक भार उठाने वाली बारबेल की छड़ का द्रव्यमान 10 kg है और दोनों ओर 10 kg के भार लगे हैं। उसे स्थिर रखने के लिए कितना बल लगाना होगा? (g = 9.8 m s⁻²)","o":["147 N ऊपर की ओर","98 N नीचे की ओर","30 N ऊपर की ओर","294 N ऊपर की ओर"],"a":3,"f":"कुल द्रव्यमान 30 kg; भार = 30 × 9.8 = 294 N नीचे। स्थिर रखने के लिए इतना ही बल 294 N ऊपर लगाना होगा।"},{"q":"25 kg के स्थिर ब्लॉक को 50 N के बल से धकेला जाता है और अधिकतम घर्षण बल 50 N है। ब्लॉक का क्या होगा?","o":["वह 0.2 m s⁻² से चलेगा","वह उलटी दिशा में चलेगा","वह तुरंत 2 m चलेगा","वह स्थिर ही रहेगा"],"a":3,"f":"लगाया गया बल घर्षण बल के बराबर है, इसलिए परिणामी बल शून्य है और ब्लॉक स्थिर रहता है।"},{"q":"25 kg के ब्लॉक को 55 N के बल से धकेला जाता है और घर्षण बल 50 N है। ब्लॉक का त्वरण कितना होगा?","o":["2.2 m s⁻²","0.2 m s⁻²","5 m s⁻²","0.5 m s⁻²"],"a":1,"f":"परिणामी बल = 55 − 50 = 5 N; a = F/m = 5 ÷ 25 = 0.2 m s⁻²।"},{"q":"उसी ब्लॉक (25 kg, परिणामी बल 5 N) का 2 सेकंड में विस्थापन कितना होगा, यदि वह विराम से चलना शुरू करे?","o":["0.2 m","0.4 m","2 m","0.8 m"],"a":1,"f":"s = ut + ½at² = 0 + ½ × 0.2 × (2)² = 0.4 m।"},{"q":"1500 kg द्रव्यमान की कार 5 s में 0 से 10 m s⁻¹ की चाल पकड़ती है। उस पर लगने वाला बल कितना है?","o":["7500 N, पूर्व की ओर","3000 N, पूर्व की ओर","1500 N, पश्चिम की ओर","300 N, पूर्व की ओर"],"a":1,"f":"a = (10 − 0) ÷ 5 = 2 m s⁻²; F = ma = 1500 × 2 = 3000 N, गति की दिशा अर्थात् पूर्व की ओर।"},{"q":"वेग-समय ग्राफ में 5 s से 10 s तक रेखा समय अक्ष के समांतर है। इस अंतराल में वस्तु पर लगने वाला बल कितना है?","o":["10 N","शून्य","1500 N","3000 N"],"a":1,"f":"समय अक्ष के समांतर रेखा का अर्थ है स्थिर वेग, अर्थात् त्वरण शून्य; इसलिए बल भी शून्य होगा।"},{"q":"1500 kg की कार 10 s से 15 s तक 10 m s⁻¹ से 0 तक धीमी होती है। बल का मान और दिशा क्या होगी?","o":["1500 N, पश्चिम","3000 N, गति की दिशा (पूर्व)","3000 N, गति की विपरीत दिशा (पश्चिम)","6000 N, पूर्व"],"a":2,"f":"a = (0 − 10) ÷ 5 = −2 m s⁻²; F = 1500 × (−2) = −3000 N, अर्थात् 3000 N गति की विपरीत दिशा में।"},{"q":"उसी कार का 0 s से 5 s के बीच त्वरण कितना है?","o":["0.5 m s⁻²","2 m s⁻²","5 m s⁻²","10 m s⁻²"],"a":1,"f":"a = (v − u)/t = (10 − 0) ÷ 5 = 2 m s⁻²।"},{"q":"उसी कार का 10 s से 15 s के बीच त्वरण कितना है?","o":["2 m s⁻²","−5 m s⁻²","0 m s⁻²","−2 m s⁻²"],"a":3,"f":"a = (0 − 10) ÷ 5 = −2 m s⁻²; ऋणात्मक चिह्न मंदन अर्थात् गति के विपरीत त्वरण दर्शाता है।"},{"q":"यदि किसी वस्तु का द्रव्यमान दोगुना कर दिया जाए, तो उतना ही त्वरण उत्पन्न करने के लिए कितना बल चाहिए?","o":["आधा बल","समान बल","चार गुना बल","दोगुना बल"],"a":3,"f":"F = ma से, समान त्वरण के लिए बल द्रव्यमान के समानुपाती होता है; द्रव्यमान दोगुना होने पर बल भी दोगुना चाहिए।"},{"q":"0.5 kg द्रव्यमान की वस्तु पर 4 N का परिणामी बल लगता है। उसका त्वरण कितना होगा?","o":["8 m s⁻²","4.5 m s⁻²","2 m s⁻²","0.125 m s⁻²"],"a":0,"f":"a = F/m = 4 ÷ 0.5 = 8 m s⁻²।"},{"q":"2 kg द्रव्यमान की वस्तु पर 10 N का बल लगता है। उसका त्वरण कितना होगा?","o":["12 m s⁻²","0.2 m s⁻²","20 m s⁻²","5 m s⁻²"],"a":3,"f":"a = F/m = 10 ÷ 2 = 5 m s⁻², दिशा बल की दिशा में।"},{"q":"किसी वस्तु का वेग-समय ग्राफ समय अक्ष के समांतर सीधी रेखा है। वस्तु पर लगने वाले परिणामी बल के बारे में क्या कहा जा सकता है?","o":["परिणामी बल बढ़ रहा है","परिणामी बल शून्य है","परिणामी बल ऋणात्मक है","परिणामी बल स्थिर है"],"a":1,"f":"समांतर रेखा का अर्थ है स्थिर वेग अर्थात् शून्य त्वरण; अतः परिणामी बल शून्य होगा।"},{"q":"क्रिकेट में तेज गेंद को पकड़ते समय फील्डर अपने हाथ गेंद के साथ पीछे क्यों खींचता है?","o":["गेंद पर घर्षण बढ़ाने के लिए","गेंद का द्रव्यमान बढ़ाने के लिए","गेंद की चाल बढ़ाने के लिए","गेंद को रोकने का समय बढ़ाकर त्वरण और आवश्यक बल कम करने के लिए"],"a":3,"f":"हाथ पीछे खींचने से गेंद के वेग को शून्य करने का समय बढ़ जाता है; अधिक समय में वही वेग परिवर्तन कम त्वरण और कम बल माँगता है, जिससे चोट का खतरा घटता है।"},{"q":"वाहनों में एयरबैग किस सिद्धांत पर सुरक्षा देता है?","o":["घर्षण बढ़ा देता है","वाहन की चाल बढ़ा देता है","यात्री का द्रव्यमान कम कर देता है","टकराव का समय बढ़ाकर यात्री पर लगने वाला बल कम करता है"],"a":3,"f":"एयरबैग नरम कुशन बनकर टकराव का समय बढ़ा देता है; कम त्वरण के कारण यात्री पर कम बल लगता है और गंभीर चोट का खतरा घट जाता है।"},{"q":"नारियल को एक ही झटके में कठोर सतह पर पटककर तोड़ा जाता है, क्योंकि —","o":["बहुत कम समय में वेग शून्य होने से सतह को बहुत बड़ा बल लगाना पड़ता है","नारियल का वेग शून्य होता है","नारियल का द्रव्यमान कम होता है","सतह का घर्षण कम होता है"],"a":0,"f":"कम समय में वेग परिवर्तन का अर्थ है बहुत अधिक त्वरण; इसलिए सतह को बहुत बड़ा बल लगाना पड़ता है, जिससे खोल टूट जाता है।"},{"q":"किसी वस्तु के संवेग (momentum) को किस प्रकार परिभाषित किया जाता है?","o":["द्रव्यमान और दूरी का गुणनफल","बल और समय का गुणनफल","द्रव्यमान और त्वरण का गुणनफल","द्रव्यमान और वेग का गुणनफल"],"a":3,"f":"संवेग = द्रव्यमान × वेग; इसकी दिशा वेग की दिशा के समान होती है।"},{"q":"संवेग की दिशा किसकी दिशा में होती है?","o":["वेग की दिशा में","बल की दिशा में","त्वरण की दिशा में","विस्थापन की दिशा में"],"a":0,"f":"संवेग द्रव्यमान और वेग का गुणनफल है; द्रव्यमान अदिश है, इसलिए संवेग की दिशा वेग की दिशा में ही होती है।"},{"q":"न्यूटन के द्वितीय नियम का संवेग के रूप में सही कथन कौन-सा है?","o":["किसी वस्तु के संवेग परिवर्तन की दर परिणामी बल के समानुपाती होती है और परिवर्तन बल की दिशा में होता है","संवेग परिवर्तन बल के व्युत्क्रमानुपाती होता है","संवेग केवल द्रव्यमान पर निर्भर करता है","संवेग सदैव स्थिर रहता है"],"a":0,"f":"यह द्वितीय नियम का अधिक पूर्ण रूप है, जो उन स्थितियों में भी लागू होता है जहाँ द्रव्यमान स्थिर न हो।"},{"q":"गतिविधि 6.3 में कार्ट पर लगाया गया बल दोगुना करने पर त्वरण लगभग क्या होता है?","o":["लगभग आधा","लगभग चार गुना","लगभग दोगुना","अपरिवर्तित"],"a":2,"f":"स्थिर द्रव्यमान पर त्वरण बल के समानुपाती होता है, इसलिए बल दोगुना करने पर त्वरण लगभग दोगुना मिलता है।"},{"q":"गतिविधि 6.4 में कार्ट का द्रव्यमान दोगुना करने पर त्वरण लगभग क्या होता है?","o":["लगभग आधा","लगभग दोगुना","अपरिवर्तित","लगभग चार गुना"],"a":0,"f":"स्थिर बल पर त्वरण द्रव्यमान के व्युत्क्रमानुपाती होता है, इसलिए द्रव्यमान दोगुना करने पर त्वरण लगभग आधा हो जाता है।"},{"q":"इन गतिविधियों में मापे गए त्वरण अपेक्षित मान से थोड़े भिन्न मिलने का मुख्य कारण क्या है?","o":["द्रव्यमान का अपने आप बदलना","तापमान का बढ़ना","गुरुत्व बल का शून्य हो जाना","कार्ट के पहियों और सतह के बीच घर्षण तथा मापन त्रुटियाँ"],"a":3,"f":"पाठ्यपुस्तक के अनुसार मापन त्रुटियों के अतिरिक्त कार्ट के पहियों और सतह के बीच घर्षण ऐसे अंतर का कारण बनता है।"},{"q":"काँच के सामान को बुलबुले वाले रैप या भूसे में पैक करके भेजने का वैज्ञानिक कारण क्या है?","o":["वस्तु का द्रव्यमान घटाया जाता है","वस्तु पर घर्षण शून्य किया जाता है","प्रभाव का समय बढ़ाकर वस्तु पर लगने वाला बल कम किया जाता है","वस्तु का वेग बढ़ाया जाता है"],"a":2,"f":"नरम पैकिंग सामग्री प्रभाव का समय बढ़ाती है; अधिक समय में वही वेग परिवर्तन कम त्वरण और कम बल माँगता है, इसलिए सामान टूटने से बचता है।"},{"q":"स्थिर बल के लिए त्वरण और द्रव्यमान के बीच खींचा गया ग्राफ कैसा होता है?","o":["द्रव्यमान बढ़ने पर त्वरण घटता जाने वाला वक्र","ऊर्ध्वाधर सीधी रेखा","क्षैतिज सीधी रेखा","द्रव्यमान बढ़ने पर बढ़ता जाने वाला सीधा ग्राफ"],"a":0,"f":"a = F/m के अनुसार स्थिर बल पर त्वरण द्रव्यमान के व्युत्क्रमानुपाती होता है, इसलिए ग्राफ घटता हुआ वक्र होता है; इसी स्थिति में बल-द्रव्यमान ग्राफ क्षैतिज रेखा होगा क्योंकि बल स्थिर है।"},{"q":"किसी वस्तु पर परिणामी बल शून्य है, पर वह गतिमान है। उसके बारे में क्या निष्कर्ष निकलेगा?","o":["उसका वेग शून्य हो जाएगा","वह स्थिर वेग से चलती रहेगी","वह दिशा बदलती रहेगी","उसका त्वरण बढ़ता जाएगा"],"a":1,"f":"परिणामी बल शून्य होने पर त्वरण शून्य रहता है, इसलिए गतिमान वस्तु अपने स्थिर वेग से चलती रहती है।"},{"q":"50 g द्रव्यमान की गोली 100 m s⁻¹ की चाल से लकड़ी के गुटके में घुसकर 50 cm के बाद रुक जाती है। गोली पर लगने वाला औसत मंदन बल लगभग कितना होगा?","o":["100 N","5000 N","500 N","50 N"],"a":2,"f":"v² = u² + 2as से 0 = 100² + 2a(0.5), अतः a = −10000 m s⁻²; F = ma = 0.05 × 10000 = 500 N।"},{"q":"0.4 kg द्रव्यमान की फुटबॉल को 108 km h⁻¹ की चाल से किक करने पर 800 N बल लगता है। पैर और गेंद के संपर्क का समय कितना होगा?","o":["0.015 s","1.5 s","0.0015 s","0.15 s"],"a":0,"f":"108 km h⁻¹ = 30 m s⁻¹; a = F/m = 800 ÷ 0.4 = 2000 m s⁻²; t = v/a = 30 ÷ 2000 = 0.015 s।"},{"q":"2 kg द्रव्यमान की वस्तु 10 m s⁻¹ से चलते हुए खुरदरी सतह में प्रवेश करती है, जहाँ घर्षण बल 7 N है और गति के विपरीत 3 N का अतिरिक्त बल भी लगता है। रुकने से पहले वह कितनी दूरी तय करेगी?","o":["20 m","5 m","2 m","10 m"],"a":3,"f":"कुल विरोधी बल 7 + 3 = 10 N; a = 10 ÷ 2 = 5 m s⁻²; s = u²/2a = 100 ÷ 10 = 10 m।"},{"q":"साँप नौका दौड़ में 100 नाविकों में 95 आगे बढ़ाने के लिए और 5 उलटी दिशा में चप्पू चलाते हैं। प्रत्येक 200 N बल लगाता है। नौका पर परिणामी बल कितना होगा?","o":["19000 N","18000 N","1000 N","20000 N"],"a":1,"f":"आगे लगने वाला बल = 95 × 200 = 19000 N, पीछे = 5 × 200 = 1000 N; परिणामी बल = 18000 N आगे की दिशा में।"},{"q":"10 kg द्रव्यमान की वस्तु का वेग 8 s में 0 से 20 m s⁻¹ हो जाता है। उस पर लगने वाला बल कितना है?","o":["25 N","160 N","200 N","2.5 N"],"a":0,"f":"a = 20 ÷ 8 = 2.5 m s⁻²; F = ma = 10 × 2.5 = 25 N।"},{"q":"ब्लॉक P पर 5 N और 4 N के बल विपरीत दिशाओं में लग रहे हैं, जबकि ब्लॉक Q स्थिर वेग से चल रहा है। कौन-सा कथन सही है?","o":["दोनों पर परिणामी बल नहीं है","P पर परिणामी बल नहीं है, Q पर है","दोनों पर परिणामी बल है","P पर परिणामी बल है, Q पर नहीं"],"a":3,"f":"P पर 5 − 4 = 1 N का परिणामी बल है; Q स्थिर वेग से चल रहा है, इसलिए उस पर परिणामी बल शून्य है।"},{"q":"एक ट्रैक्टर बल F से हैरो (द्रव्यमान m₁) को a₁ त्वरण और ट्रॉली (द्रव्यमान m₂) को a₂ त्वरण देता है। दोनों को साथ खींचने पर त्वरण क्या होगा?","o":["a₁+a₂","a₁a₂","a₁a₂/(a₁+a₂)","(a₁+a₂)/2"],"a":2,"f":"F = m₁a₁ और F = m₂a₂ से m₁ = F/a₁, m₂ = F/a₂; संयुक्त त्वरण a = F/(m₁+m₂) = a₁a₂/(a₁+a₂)।"},{"q":"108 km h⁻¹ को m s⁻¹ में बदलने पर कितना होता है?","o":["18 m s⁻¹","108 m s⁻¹","3 m s⁻¹","30 m s⁻¹"],"a":3,"f":"km h⁻¹ को m s⁻¹ में बदलने के लिए 5/18 से गुणा करते हैं: 108 × 5/18 = 30 m s⁻¹।"},{"q":"50 g को किलोग्राम में बदलने पर कितना होता है?","o":["0.05 kg","0.005 kg","0.5 kg","5 kg"],"a":0,"f":"1 kg = 1000 g, इसलिए 50 g = 50 ÷ 1000 = 0.05 kg; बल निकालते समय द्रव्यमान kg में ही लेना चाहिए।"},{"q":"वेग-समय ग्राफ का ढाल (slope) क्या दर्शाता है?","o":["बल","संवेग","द्रव्यमान","त्वरण"],"a":3,"f":"वेग में परिवर्तन की दर त्वरण होती है, इसलिए वेग-समय ग्राफ का ढाल त्वरण देता है; उससे F = ma द्वारा बल निकाला जा सकता है।"},{"q":"संवेग परिवर्तन की दर किसके बराबर होती है?","o":["त्वरण","परिणामी बल","द्रव्यमान","विस्थापन"],"a":1,"f":"न्यूटन के द्वितीय नियम के अनुसार संवेग परिवर्तन की दर परिणामी बल के समानुपाती होती है, और उचित मात्रकों में वह बल के बराबर होती है।"},{"q":"संवेग का SI मात्रक कौन-सा है?","o":["N m","kg m s⁻¹","kg m² s⁻²","kg m s⁻²"],"a":1,"f":"संवेग = द्रव्यमान × वेग, इसलिए उसका मात्रक kg × m s⁻¹ = kg m s⁻¹ होता है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

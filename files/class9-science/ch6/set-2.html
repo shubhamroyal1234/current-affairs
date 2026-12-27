@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · बल · सेट 2</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — न्यूटन का प्रथम नियम और जड़त्व</div>
+  <h2 class="title">अध्याय 6 · गति पर बलों का प्रभाव</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 2 · भाग 2 — न्यूटन का प्रथम नियम और जड़त्व</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — न्यूटन का प्रथम नियम और जड़त्व</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"न्यूटन का प्रथम गति नियम क्या कहता है?","o":["विरामावस्था में वस्तु विराम में और गतिमान वस्तु स्थिर वेग से चलती रहती है, जब तक उस पर परिणामी बल कार्य न करे","बल सदैव घर्षण के बराबर होता है","प्रत्येक क्रिया की बराबर और विपरीत प्रतिक्रिया होती है","बल द्रव्यमान और त्वरण का गुणनफल है"],"a":0,"f":"यही न्यूटन का प्रथम नियम है: परिणामी बल शून्य होने पर वस्तु अपनी गति की अवस्था नहीं बदलती।"},{"q":"जड़त्व (inertia) किसे कहते हैं?","o":["वस्तु की अपनी विराम या एकसमान गति की अवस्था में परिवर्तन का विरोध करने की प्रवृत्ति","वस्तु पर लगने वाला घर्षण","वस्तु का भार","वस्तु की चाल"],"a":0,"f":"न्यूटन ने वस्तुओं की अपनी अवस्था में परिवर्तन का विरोध करने की प्रवृत्ति को जड़त्व कहा और इसी से प्रथम नियम बनाया।"},{"q":"'जड़त्व' शब्द का प्रयोग किसने किया?","o":["गैलीलियो गैलिली","जॉन टिंडल","रॉबर्ट हुक","आइज़ैक न्यूटन"],"a":3,"f":"आइज़ैक न्यूटन ने 'जड़त्व' शब्द का प्रयोग किया और इसी विचार से अपना प्रथम गति नियम बनाया।"},{"q":"न्यूटन ने अपने तीनों गति नियम किस वर्ष प्रस्तुत किए?","o":["1665","1687","1787","1867"],"a":1,"f":"न्यूटन ने 1687 में तीनों गति नियम प्रस्तुत किए, जिसे विज्ञान के इतिहास का निर्णायक क्षण माना जाता है।"},{"q":"न्यूटन के प्रथम नियम के अनुसार यदि परिणामी बल शून्य है, तो वस्तु का त्वरण कितना होगा?","o":["ऋणात्मक","शून्य","अनंत","बढ़ता रहेगा"],"a":1,"f":"परिणामी बल शून्य होने पर वस्तु विराम में रहती है या स्थिर वेग से चलती है; दोनों ही स्थितियों में त्वरण शून्य होता है।"},{"q":"किस वैज्ञानिक ने विचार प्रयोगों द्वारा यह तर्क दिया कि क्षैतिज तल पर चलती वस्तु की सभी बाधाएँ हटा दी जाएँ तो वह अनिश्चित काल तक चलती रहेगी?","o":["आइज़ैक न्यूटन","जॉन टिंडल","दिलीप महालनाबिस","गैलीलियो गैलिली"],"a":3,"f":"गैलीलियो ने 17वीं शताब्दी में विचार प्रयोगों से यह तर्क दिया, जिसने न्यूटन के प्रथम नियम का आधार दिया।"},{"q":"17वीं शताब्दी से पहले कौन-सी गलत धारणा प्रचलित थी?","o":["बल से आकार बदलता है","वस्तु विराम में रहती है","वस्तु को गतिमान रखने के लिए बल आवश्यक है","बल से दिशा बदलती है"],"a":2,"f":"प्राचीन काल में यह माना जाता था कि गति बनाए रखने के लिए बल आवश्यक है; गैलीलियो ने इसे चुनौती दी।"},{"q":"'स्थिर वेग' (constant velocity) का सही अर्थ क्या है?","o":["केवल परिमाण में परिवर्तन न हो","केवल दिशा में परिवर्तन न हो","वेग शून्य हो","वेग के परिमाण और दिशा दोनों में कोई परिवर्तन न हो"],"a":3,"f":"स्थिर वेग का अर्थ है कि न परिमाण बदलता है और न दिशा; ऐसी गति सीधी रेखा में एक ही दिशा में होती है।"},{"q":"विरामावस्था में रखी वस्तु का वेग कितना होता है?","o":["शून्य","कहा नहीं जा सकता","अधिकतम","अचर पर शून्य से भिन्न"],"a":0,"f":"विरामावस्था का अर्थ है कि वस्तु का वेग शून्य है और वह अपनी स्थिति नहीं बदलती।"},{"q":"एक व्यक्ति गतिमान बक्से पर आगे की दिशा में ठीक उतना ही बल लगा रहा है जितना घर्षण बल है। बक्से का क्या होगा?","o":["वह धीरे-धीरे रुक जाएगा","वह उलटी दिशा में चलने लगेगा","वह तेज होता जाएगा","वह स्थिर वेग से चलता रहेगा"],"a":3,"f":"दोनों बल बराबर और विपरीत हैं, इसलिए परिणामी बल शून्य है और प्रथम नियम के अनुसार बक्सा स्थिर वेग से चलता रहेगा।"},{"q":"यदि घर्षण बल शून्य हो तो गतिमान वस्तु को रोकने के लिए क्या करना पड़ेगा?","o":["कुछ नहीं करना पड़ेगा, वस्तु स्वयं रुक जाएगी","गति की विपरीत दिशा में बल लगाना पड़ेगा","वस्तु को गर्म करना पड़ेगा","वस्तु का द्रव्यमान बढ़ाना पड़ेगा"],"a":1,"f":"घर्षण के बिना वेग बदलने के लिए बाहरी बल आवश्यक है; अतः रोकने के लिए विपरीत दिशा में बल लगाना पड़ेगा।"},{"q":"घर्षण शून्य होने की स्थिति में विरामावस्था में रखी वस्तु को गति देने के लिए क्या आवश्यक है?","o":["वस्तु को ठंडा करना","वस्तु का भार घटाना","वस्तु पर परिणामी बल लगाना","कुछ भी नहीं, वस्तु स्वयं चल पड़ेगी"],"a":2,"f":"घर्षण शून्य होने पर भी विरामावस्था की वस्तु को गति देने के लिए परिणामी बल लगाना पड़ता है; पर एक बार गति में आने पर स्थिर वेग से चलाने के लिए बल आवश्यक नहीं।"},{"q":"100 g द्रव्यमान की खिलौना कार 0.5 m s⁻¹ के स्थिर वेग से चल रही है। उस पर लगने वाला परिणामी बल कितना है?","o":["शून्य","50 N","0.05 N","0.5 N"],"a":0,"f":"स्थिर वेग का अर्थ है त्वरण शून्य; इसलिए F = ma के अनुसार परिणामी बल भी शून्य होगा।"},{"q":"विरामावस्था में रखी वस्तु का स्थिति-समय (position-time) ग्राफ कैसा होता है?","o":["ऊपर की ओर ढाल वाली सीधी रेखा","समय अक्ष के समांतर क्षैतिज सीधी रेखा","वक्र रेखा","मूल बिंदु से गुजरती ऊर्ध्वाधर रेखा"],"a":1,"f":"विराम में वस्तु की स्थिति समय के साथ नहीं बदलती, इसलिए ग्राफ समय अक्ष के समांतर क्षैतिज रेखा होता है।"},{"q":"विरामावस्था में रखी वस्तु का वेग-समय (velocity-time) ग्राफ कैसा होता है?","o":["वक्र रेखा","ऊपर जाती ढाल वाली रेखा","समय अक्ष पर ही शून्य पर स्थित सीधी रेखा","नीचे जाती ढाल वाली रेखा"],"a":2,"f":"विराम में वेग सदैव शून्य रहता है, इसलिए वेग-समय ग्राफ समय अक्ष पर ही रहता है।"},{"q":"स्थिर वेग से चलती वस्तु का स्थिति-समय ग्राफ कैसा होता है?","o":["ऊर्ध्वाधर रेखा","वक्र रेखा","ढाल वाली सीधी रेखा","क्षैतिज सीधी रेखा"],"a":2,"f":"स्थिर वेग पर स्थिति समान दर से बदलती है, इसलिए स्थिति-समय ग्राफ ढाल वाली सीधी रेखा होता है।"},{"q":"स्थिर वेग से चलती वस्तु का वेग-समय ग्राफ कैसा होता है?","o":["वक्र रेखा","समय अक्ष के समांतर सीधी रेखा, जो शून्य पर नहीं होती","ढाल वाली बढ़ती रेखा","शून्य पर स्थित रेखा"],"a":1,"f":"स्थिर वेग का अर्थ है वेग न बदले; इसलिए वेग-समय ग्राफ समय अक्ष के समांतर रेखा होता है।"},{"q":"कथन I: न्यूटन का प्रथम नियम बताता है कि परिणामी बल शून्य होने पर वस्तु की गति कैसी होती है।\nकथन II: परिणामी बल कार्य करने पर गति में क्या परिवर्तन होता है, यह न्यूटन का द्वितीय नियम बताता है।\nकौन-सा/से कथन सही है/हैं?","o":["न तो I न तो II","केवल II","I और II दोनों","केवल I"],"a":2,"f":"प्रथम नियम परिणामी बल शून्य की स्थिति बताता है और द्वितीय नियम बताता है कि परिणामी बल से त्वरण कैसे उत्पन्न होता है; दोनों कथन सही हैं।"},{"q":"अलग-अलग द्रव्यमान वाले दो बच्चे एक जैसे झूलों पर बैठे हैं। दोनों को समान प्रारंभिक त्वरण देना हो तो किसके लिए अधिक बल चाहिए?","o":["कम द्रव्यमान वाले बच्चे के लिए","किसी के लिए भी नहीं","अधिक द्रव्यमान वाले बच्चे के लिए","दोनों के लिए बराबर"],"a":2,"f":"F = ma के अनुसार समान त्वरण के लिए अधिक द्रव्यमान पर अधिक बल लगाना पड़ता है।"},{"q":"चलती हुई गेंद धीरे-धीरे रुक जाती है। यह किस बल का परिणाम है?","o":["चुंबकीय बल","घर्षण बल","उत्प्लावन बल","गुरुत्व बल"],"a":1,"f":"गेंद पर घर्षण बल गति की विपरीत दिशा में लगता है, जो उसका वेग घटाकर उसे रोक देता है।"},{"q":"यदि किसी वस्तु पर परिणामी बल शून्य है, तो कौन-सी स्थितियाँ संभव हैं?","o":["वस्तु विराम में रहे या स्थिर वेग से चलती रहे","वस्तु का वेग बढ़ता जाए","वस्तु की दिशा बदलती रहे","वस्तु स्थिर त्वरण से चले"],"a":0,"f":"परिणामी बल शून्य होने पर वस्तु या तो विराम में रहती है या पहले से गतिमान हो तो स्थिर वेग से चलती रहती है।"},{"q":"परिणामी बल शून्य होने पर निम्नलिखित में से कौन-सी स्थिति संभव नहीं है?","o":["वस्तु स्थिर त्वरण से चल रही हो","वस्तु स्थिर वेग से चल रही हो","वस्तु की गति सीधी रेखा में हो","वस्तु विराम में हो"],"a":0,"f":"त्वरण होने का अर्थ है वेग बदलना, जिसके लिए परिणामी बल आवश्यक है; अतः शून्य परिणामी बल के साथ स्थिर त्वरण संभव नहीं।"},{"q":"बल और त्वरण के बीच संबंध किस नियम में व्यक्त किया गया है?","o":["न्यूटन का द्वितीय नियम","न्यूटन का प्रथम नियम","न्यूटन का तृतीय नियम","गुरुत्वाकर्षण का नियम"],"a":0,"f":"न्यूटन का द्वितीय नियम बताता है कि त्वरण परिणामी बल के समानुपाती और द्रव्यमान के व्युत्क्रमानुपाती होता है, अर्थात् F = ma।"},{"q":"न्यूटन के प्रथम नियम को व्यावहारिक रूप से किस प्रकार देखा जा सकता है?","o":["सभी बलों को हटा दिया जाए","घर्षण बढ़ा दिया जाए","वस्तु का द्रव्यमान शून्य कर दिया जाए","अतिरिक्त बल लगाकर ऐसी स्थिति बनाई जाए जिसमें परिणामी बल शून्य हो"],"a":3,"f":"वास्तविक जीवन में सभी बलों का अभाव मिलना कठिन है, पर अतिरिक्त बल लगाकर परिणामी बल शून्य बनाया जा सकता है, जैसे घर्षण के बराबर बल लगाकर बक्से को स्थिर वेग से चलाना।"},{"q":"न्यूटन के प्रथम नियम के अनुसार किसी वस्तु की गति की अवस्था कब बदलती है?","o":["जब उसका द्रव्यमान बढ़े","जब उसका रंग बदले","जब वह अधिक समय तक चले","जब उस पर परिणामी बल कार्य करे"],"a":3,"f":"गति की अवस्था में परिवर्तन केवल परिणामी बल के कारण होता है; बिना परिणामी बल के वस्तु अपनी अवस्था बनाए रखती है।"},{"q":"निम्नलिखित में से कौन-सा कथन न्यूटन के प्रथम नियम के अनुरूप नहीं है?","o":["वस्तु को एकसमान वेग से चलाने के लिए लगातार बढ़ता बल आवश्यक है","विराम में वस्तु विराम में रहती है","गतिमान वस्तु स्थिर वेग से चलती रहती है","परिणामी बल शून्य होने पर त्वरण शून्य होता है"],"a":0,"f":"स्थिर वेग के लिए परिणामी बल शून्य चाहिए, बढ़ता बल नहीं; इसलिए पहला कथन नियम के विपरीत है।"},{"q":"गतिविधि 6.1 में रबर बैंड से खींचकर छोड़े गए सिक्कों का ढेर गति में क्यों आ जाता है?","o":["रबर बैंड का बल घर्षण बल से अधिक होता है, इसलिए परिणामी बल आगे की दिशा में लगता है","घर्षण बल शून्य होता है","ढेर का द्रव्यमान शून्य होता है","ढेर पर कोई बल नहीं लगता"],"a":0,"f":"रबर बैंड का बल घर्षण से अधिक होने पर आगे की दिशा में परिणामी बल लगता है, जो ढेर को त्वरण देता है और वह गति में आ जाता है।"},{"q":"रबर बैंड से संपर्क छूट जाने के बाद सिक्कों के ढेर को धीरे-धीरे रोकने वाला बल कौन-सा है?","o":["रबर बैंड का बल","घर्षण बल","उत्प्लावन बल","चुंबकीय बल"],"a":1,"f":"संपर्क छूटने पर रबर बैंड का बल नहीं रहता; केवल घर्षण बल गति के विपरीत लगकर ढेर का वेग घटाता है और उसे रोक देता है।"},{"q":"गतिविधि 6.2 में स्प्रिंग तुला का पाठ्यांक किस सतह पर सबसे बड़ा मिलेगा?","o":["जहाँ घर्षण शून्य है","सभी सतहों पर बराबर","उस सतह पर जहाँ ब्लॉक/सिक्के सबसे कम दूरी तय करते हैं","उस सतह पर जहाँ सबसे अधिक दूरी तय होती है"],"a":2,"f":"बड़ा पाठ्यांक अधिक घर्षण दर्शाता है, और अधिक घर्षण वाली सतह पर वस्तु कम दूरी तय करके रुक जाती है।"},{"q":"यदि किसी वस्तु पर परिणामी बल शून्य है और वह 5 m s⁻¹ के वेग से चल रही है, तो 10 s बाद उसका वेग कितना होगा?","o":["5 m s⁻¹","50 m s⁻¹","10 m s⁻¹","0 m s⁻¹"],"a":0,"f":"परिणामी बल शून्य होने पर त्वरण शून्य है, इसलिए वेग नहीं बदलेगा और 10 s बाद भी 5 m s⁻¹ ही रहेगा।"},{"q":"एक वस्तु 5 m s⁻¹ के स्थिर वेग से 10 s तक चलती है। तय की गई दूरी कितनी होगी?","o":["5 m","50 m","0.5 m","10 m"],"a":1,"f":"स्थिर वेग पर दूरी = वेग × समय = 5 × 10 = 50 m।"},{"q":"'यदि कोई वस्तु विरामावस्था में है तो उस पर कोई बल नहीं लग रहा होगा।' यह कथन —","o":["केवल गैसों के लिए सही है","पूरी तरह सही है","गलत है, क्योंकि संतुलित बल भी लग सकते हैं","केवल गतिमान वस्तुओं के लिए सही है"],"a":2,"f":"विरामावस्था में भी वस्तु पर बल लग सकते हैं, बशर्ते वे संतुलित हों; जैसे मेज़ पर रखी किताब पर भार और अभिलंब बल लगते हैं।"},{"q":"मेज़ पर रखी किताब पर कौन-से बल कार्य करते हैं?","o":["केवल अभिलंब बल","केवल भार","नीचे भार और ऊपर अभिलंब बल, जो संतुलित हैं","केवल घर्षण बल"],"a":2,"f":"किताब पर पृथ्वी का भार नीचे और मेज़ का अभिलंब बल ऊपर लगता है; दोनों संतुलित होने से किताब स्थिर रहती है।"},{"q":"किसी वस्तु के वेग की दिशा और परिमाण दोनों समान रहें, इसके लिए क्या आवश्यक है?","o":["घर्षण शून्य हो","परिणामी बल स्थिर हो","परिणामी बल शून्य हो","परिणामी बल बढ़ता रहे"],"a":2,"f":"स्थिर वेग के लिए त्वरण शून्य होना चाहिए, और त्वरण शून्य तभी होता है जब परिणामी बल शून्य हो।"},{"q":"न्यूटन के प्रथम नियम से कौन-सा निष्कर्ष निकलता है?","o":["बल गति बनाए रखने के लिए नहीं, बल्कि गति की अवस्था बदलने के लिए आवश्यक है","बल केवल घर्षण को संतुलित करता है","बल सदैव गति की दिशा में लगता है","बिना बल के वस्तु गति में नहीं आ सकती"],"a":0,"f":"प्रथम नियम बताता है कि स्थिर वेग से चलने के लिए बल आवश्यक नहीं; बल गति की अवस्था बदलने के लिए चाहिए।"},{"q":"कथन I: घर्षण बल संपर्क में आने वाली सतहों की प्रकृति पर निर्भर करता है।\nकथन II: घर्षण बल कभी-कभी गति में सहायक भी होता है।\nकौन-सा/से कथन सही है/हैं?","o":["केवल II","I और II दोनों","केवल I","न तो I न तो II"],"a":1,"f":"सतहों की प्रकृति घर्षण बदलती है, और चलने में घर्षण हमें आगे बढ़ने में सहायता करता है; दोनों कथन सही हैं।"},{"q":"यदि पृथ्वी पर घर्षण बल बिल्कुल न हो तो पैदल चलने में क्या कठिनाई होगी?","o":["पैर पीछे सरक जाएँगे और आगे बढ़ने के लिए आवश्यक बल नहीं मिलेगा","चलना और आसान हो जाएगा","पैर स्वयं आगे बढ़ते जाएँगे","कोई अंतर नहीं पड़ेगा"],"a":0,"f":"चलने में पैर पीछे धकेलता है और घर्षण पैर पर आगे बल देता है; घर्षण के बिना पैर फिसल जाएगा।"},{"q":"न्यूटन के प्रथम नियम का पूर्वगामी विचार किसने दिया?","o":["रॉबर्ट हुक ने कोशिका के अवलोकन से","जॉन टिंडल ने प्रकाश के प्रकीर्णन से","दिलीप महालनाबिस ने ORS से","गैलीलियो ने अपने विचार प्रयोगों से"],"a":3,"f":"गैलीलियो ने 17वीं शताब्दी में विचार प्रयोगों से दिखाया कि बाधाएँ हटने पर गति बनी रहती है; यही आगे न्यूटन के प्रथम नियम का आधार बना।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए —\nस्तंभ-I: (A) न्यूटन का प्रथम नियम (B) जड़त्व (C) घर्षण बल\nस्तंभ-II: (i) अवस्था में परिवर्तन का विरोध (ii) परिणामी बल शून्य होने पर गति अपरिवर्तित (iii) गति के विपरीत लगने वाला बल\nसही उत्तर चुनिए —","o":["A-(iii), B-(i), C-(ii)","A-(i), B-(ii), C-(iii)","A-(ii), B-(i), C-(iii)","A-(ii), B-(iii), C-(i)"],"a":2,"f":"प्रथम नियम परिणामी बल शून्य की स्थिति बताता है, जड़त्व अवस्था परिवर्तन का विरोध है और घर्षण गति के विपरीत लगता है।"},{"q":"निम्नलिखित में से कौन तीनों से भिन्न है — संतुलित बल, असंतुलित बल, परिणामी बल, जड़त्व?","o":["संतुलित बल","जड़त्व","परिणामी बल","असंतुलित बल"],"a":1,"f":"संतुलित बल, असंतुलित बल और परिणामी बल बल की श्रेणियाँ हैं; जड़त्व एक गुण है, बल नहीं।"},{"q":"अभिकथन (A): गतिमान वस्तु बिना किसी बल के भी गतिमान रह सकती है।\nकारण (R): घर्षण जैसे बाधक बल के अभाव में वस्तु का वेग नहीं बदलता।\nसही विकल्प चुनिए —","o":["A गलत है, परंतु R सही है","A सही है, परंतु R गलत है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A और R दोनों सही हैं, और R, A की सही व्याख्या है"],"a":3,"f":"बाधक बल न होने पर परिणामी बल शून्य रहता है और वेग नहीं बदलता; इसलिए R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): विरामावस्था में रखी वस्तु पर परिणामी बल शून्य होता है।\nकारण (R): विरामावस्था में वस्तु का त्वरण शून्य होता है।\nसही विकल्प चुनिए —","o":["A सही है, परंतु R गलत है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है"],"a":2,"f":"विराम में त्वरण शून्य होता है, और त्वरण शून्य होने का कारण परिणामी बल का शून्य होना है।"},{"q":"किसी बक्से पर 5 N का बल लगाया जा रहा है और वह स्थिर वेग से चल रहा है। घर्षण बल कितना होगा?","o":["5 N","2.5 N","0 N","10 N"],"a":0,"f":"स्थिर वेग का अर्थ है परिणामी बल शून्य; इसलिए लगाया गया बल और घर्षण बल बराबर होंगे, अर्थात् घर्षण 5 N।"},{"q":"किसी वस्तु पर परिणामी बल शून्य है और वह विराम में है। 5 s बाद उसकी अवस्था क्या होगी?","o":["उसका वेग बढ़ जाएगा","वह उलटी दिशा में चलेगी","वह विराम में ही रहेगी","वह 5 m चल चुकेगी"],"a":2,"f":"परिणामी बल शून्य होने पर विराम में रखी वस्तु विराम में ही रहती है; उसका वेग शून्य ही रहता है।"},{"q":"2 m s⁻¹ के वेग से चलती वस्तु पर परिणामी बल शून्य है। 4 s बाद उसका वेग कितना होगा?","o":["0 m s⁻¹","2 m s⁻¹","4 m s⁻¹","8 m s⁻¹"],"a":1,"f":"परिणामी बल शून्य से त्वरण शून्य होता है, इसलिए वेग अपरिवर्तित रहेगा और 4 s बाद भी 2 m s⁻¹ ही रहेगा।"},{"q":"जड़त्व किन अवस्थाओं में परिवर्तन का विरोध करता है?","o":["केवल एकसमान गति में","केवल त्वरित गति में","विराम तथा एकसमान गति दोनों में","केवल विराम में"],"a":2,"f":"जड़त्व वस्तु की अपनी विराम अवस्था या एकसमान गति की अवस्था में परिवर्तन का विरोध करने की प्रवृत्ति है।"},{"q":"वस्तु की गति की अवस्था बदलने के लिए क्या आवश्यक है?","o":["असंतुलित बल अर्थात् शून्येतर परिणामी बल","संतुलित बल","केवल घर्षण बल","कोई भी दो बल"],"a":0,"f":"केवल शून्येतर परिणामी बल ही वस्तु के वेग में परिवर्तन कर सकता है; संतुलित बलों से अवस्था नहीं बदलती।"},{"q":"न्यूटन के प्रथम नियम को गणितीय रूप में किस प्रकार लिखा जा सकता है?","o":["यदि F_net = 0 तो a = 0","F = mg","F = ma","a = F/m"],"a":0,"f":"प्रथम नियम का सार यह है कि परिणामी बल शून्य होने पर त्वरण शून्य रहता है; F = ma द्वितीय नियम का रूप है।"},{"q":"किसी वस्तु को 8 N के बल से खींचने पर भी वह स्थिर रहती है। इसका कारण क्या है?","o":["गुरुत्व बल शून्य है","लगाया गया बल कम है","वस्तु का द्रव्यमान शून्य है","घर्षण बल भी 8 N है, इसलिए परिणामी बल शून्य है"],"a":3,"f":"यदि घर्षण बल लगाए गए बल के बराबर है, तो दोनों संतुलित हो जाते हैं और वस्तु स्थिर रहती है।"},{"q":"निम्नलिखित में से कौन-सा कथन न्यूटन के प्रथम नियम से सीधे नहीं निकलता?","o":["वस्तु विराम में रहती है जब परिणामी बल शून्य हो","बल द्रव्यमान और त्वरण का गुणनफल होता है","वस्तु स्थिर वेग से चलती रहती है जब परिणामी बल शून्य हो","परिणामी बल से ही गति की अवस्था बदलती है"],"a":1,"f":"F = ma न्यूटन के द्वितीय नियम का कथन है, प्रथम नियम का नहीं; शेष तीनों प्रथम नियम से संबंधित हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
