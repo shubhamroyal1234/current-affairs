@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="ca-bar" content="सेट 1 · भाग 1 — ध्वनि का उत्पादन, कंपन और माध्यम">
+<meta name="ca-date" content="सेट 1 · भाग 1 — ध्वनि का उत्पादन, कंपन और माध्यम">
+<meta name="ca-title" content="अध्याय 10 · ध्वनि तरंगें— अभिलक्षण एवं अनुप्रयोग">
+<title>कक्षा 9 विज्ञान · ध्वनि तरंगें · सेट 1</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#f4f6f9;color:#1f2937;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.brand{text-align:center;font-size:24px;font-weight:800;color:#172e89}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:6px 0 2px;font-size:14px}
+h2.title{text-align:center;margin:8px 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #dbe4f0;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold}
+.maker{text-align:center;font-size:11.5px;color:#9aa4b2;margin:14px auto 4px}
+input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+.primary-btn{width:100%;margin-top:10px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700}
+
+/* instructions screen */
+#intro{display:block}
+.itop{background:#0d1424;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px}
+.itop .iback{border:0;background:transparent;color:#fff;font-size:20px;padding:0;line-height:1}
+.itop .it{font-size:16px;font-weight:600}
+.ibody{padding:18px 16px 28px;max-width:760px;margin:auto}
+.iname{text-align:center;font-size:17px;font-weight:800;color:#111827;margin:6px 0 14px}
+.irow{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280;margin-bottom:16px}
+.irules{margin:0 0 18px;padding:0 0 0 4px;list-style:none}
+.irules li{position:relative;padding-left:16px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#4b5563}
+.irules li::before{content:'·';position:absolute;left:2px;top:-1px;font-size:18px;color:#4b5563}
+.ilang{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #111827;border-radius:6px;padding:14px 14px;font-size:14.5px;font-weight:600;color:#111827;margin-bottom:12px}
+.ilang span.hi{font-weight:700}
+.inamefield{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:8px;font-size:15px;font-family:inherit;background:#fbfcfe;margin-bottom:12px}
+.agreebtn{width:100%;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700}
+
+/* quiz screen */
+#quiz{display:none;min-height:100vh;padding-bottom:80px}
+.topbar{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pausebtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mid{flex:1 1 auto;min-width:0}
+.tb-timer{font-size:19px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tb-timer.low{color:#ff7a7a}
+.tb-name{font-size:11.5px;color:#aab4c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.qbody{background:#fff;padding:14px 14px 10px;min-height:calc(100vh - 146px);display:flex;flex-direction:column}
+.qheadrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qcircle{width:34px;height:34px;border-radius:50%;background:#8b95a5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vdiv{width:1px;height:22px;background:#e2e6ee}
+.qclock{display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mchip{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.mchip.plus{background:#e7f7ee;color:#1a9c5b}
+.mchip.minus{background:#fdecef;color:#e0567a}
+.icons{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icons button{border:0;background:transparent;font-size:16px;color:#9aa4b2;padding:2px;line-height:1}
+.icons button.on{color:#2f80ed}
+.icons button.star-on{color:#e0567a}
+.qtext{font-size:15.5px;line-height:1.6;color:#111827;margin:0 0 16px}
+.opts{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;justify-content:space-between;padding-bottom:4px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #d7dde6;border-radius:8px;padding:14px;font-size:15px;color:#111827;line-height:1.45;flex:1 1 auto;max-height:104px;min-height:56px}
+.opt .num{flex:0 0 auto;color:#6b7280;font-size:14px;font-style:italic;min-width:16px}
+.opt.sel{border-color:#2f80ed;background:#f2f7ff}
+.opt.sel .num{color:#2f80ed;font-weight:700}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e5e9f0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex}
+.bottombar .wrap{display:flex;gap:8px;width:100%;max-width:760px;margin:auto}
+.bbtn{flex:1 1 0;border-radius:8px;padding:12px 6px;font-size:13px;font-weight:700;border:1px solid #0d1424;background:#fff;color:#0d1424}
+.bbtn.fill{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.bbtn:active{opacity:.85}
+
+/* grid view sheet */
+.scrim{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:88%;max-width:420px;background:#fff;z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.sheet.show{transform:translateX(0)}
+.sheettabs{display:flex;border-bottom:1px solid #e5e9f0}
+.sheettabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14.5px;color:#6b7280;font-weight:600;border-bottom:2px solid transparent}
+.sheettabs button.active{color:#111827;border-bottom-color:#111827}
+.sheetbody{flex:1 1 auto;overflow-y:auto;padding:14px 16px 20px}
+.instr{display:flex;align-items:center;gap:8px;font-size:14px;color:#111827;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+.legend2{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;font-size:12.5px;color:#374151;margin-bottom:16px}
+.legend2 div{display:flex;align-items:center;gap:7px}
+.ldot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.ldot.star{color:#e0567a;font-size:15px;line-height:1;width:auto;height:auto}
+.ldot.unatt{background:#8b95a5}
+.ldot.att{background:#2f80ed}
+.ldot.unseen{background:#fff;border:1.5px solid #b9c2cf}
+.secrow{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:#111827;margin:4px 0 8px}
+.pbar{height:6px;border-radius:999px;background:#e5e9f0;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:#2f80ed}
+.secstats{display:flex;gap:14px;font-size:12.5px;color:#374151;margin-bottom:12px;flex-wrap:wrap}
+.secstats span{display:flex;align-items:center;gap:5px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px}
+.pal button{aspect-ratio:1/1;border-radius:50%;border:1.5px solid #b9c2cf;background:#fff;color:#374151;font-size:13.5px;font-weight:600;position:relative;padding:0}
+.pal button.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.marked{border-color:#e0567a;color:#e0567a}
+.pal button.marked.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.cur{box-shadow:0 0 0 2px #2f80ed;border-color:#2f80ed}
+.pal button .st{position:absolute;top:-6px;right:-2px;font-size:11px;color:#e0567a;background:#fff;border-radius:50%;line-height:1}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5}
+.submitbtn{width:100%;background:#7f9db3;color:#fff;border:0;border-radius:8px;padding:15px;font-size:15px;font-weight:800;letter-spacing:.5px}
+
+/* submit dialog */
+.dlg{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.show{display:flex}
+.dlgbox{background:#fff;border-radius:12px;width:100%;max-width:400px;padding:18px}
+.dlgrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f5;font-size:14.5px;color:#6b7280}
+.dlgrow .ic{width:20px;text-align:center;font-size:15px}
+.dlgrow .v{margin-left:auto;font-weight:800;color:#111827}
+.dlgrow .v.blue{color:#2f80ed}
+.dlgq{text-align:center;font-size:15.5px;font-weight:700;color:#111827;margin:16px 0 14px}
+.dlgbtns{display:flex;gap:10px}
+.dlgbtns button{flex:1 1 0;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:700;color:#fff}
+.dlgbtns .yes{background:#2f80ed}
+.dlgbtns .no{background:#8fa6b8}
+
+/* pause overlay */
+.pauseov{position:fixed;inset:0;background:rgba(9,14,26,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.pauseov.show{display:flex}
+.pauseov h3{margin:0;font-size:18px}
+.pauseov p{margin:0;color:#aab4c5;font-size:13.5px}
+.pauseov button{background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700}
+
+/* result */
+#result{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}
+.rtop .back{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;padding:0}
+.rtop .nm{flex:1 1 auto;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs{display:flex;background:#fff;border-bottom:1px solid #e5e9f0;position:sticky;top:56px;z-index:19}
+.rtabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14px;font-weight:600;color:#6b7280;border-bottom:2px solid transparent}
+.rtabs button.active{color:#111827;border-bottom-color:#111827}
+.pane{padding:12px 12px 28px}
+.qs-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7280;margin:6px 4px 10px;text-transform:uppercase}
+.sumcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sumcard .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef4ff}
+.sumcard .lb{font-size:14.5px;font-weight:600;color:#111827}
+.sumcard .vl{margin-left:auto;font-size:16.5px;font-weight:800;color:#111827}
+.sumcard .vl small{font-size:13px;font-weight:600;color:#6b7280}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 4px 14px}
+.schip{border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.schip.ok{background:#e7f7ee;color:#1a9c5b}
+.schip.no{background:#fdecef;color:#e0567a}
+.schip.un{background:#eef1f5;color:#6b7280}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;color:#374151;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.fchip.active{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.solcard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.solhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.snum{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snum.ok{background:#1a9c5b}
+.snum.no{background:#e0567a}
+.snum.un{background:#9aa4b2}
+.stime{display:flex;align-items:center;gap:4px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.solhead .bm{margin-left:auto;border:0;background:transparent;color:#9aa4b2;font-size:15px;padding:0}
+.solq{font-size:14.5px;line-height:1.55;color:#111827;margin:0 0 10px}
+.viewbtn{border:0;background:transparent;color:#2f80ed;font-size:13.5px;font-weight:700;padding:0}
+.solbody{margin-top:12px;border-top:1px solid #eef1f5;padding-top:12px;font-size:13.5px;color:#374151}
+.solbody p{margin:4px 0}
+.solbody .kp{color:#4b5563}
+.reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
+.muted{color:#6b7280}
+.center{text-align:center}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+
+<section id="intro">
+  <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
+  <div class="ibody">
+    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
+    <ul class="irules" id="irules"></ul>
+    <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <input class="inamefield" id="candidate" placeholder="अभ्यर्थी का नाम (वैकल्पिक)" autocomplete="name" autocapitalize="words">
+    <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="topbar">
+    <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
+    <div class="tb-mid">
+      <div class="tb-timer" id="timer">00:00:00</div>
+      <div class="tb-name" id="tbname">सेट 1 · भाग 1 — ध्वनि का उत्पादन, कंपन और माध्यम</div>
+    </div>
+    <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
+    <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
+  </div>
+  <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
+    <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
+    <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
+  </div>
+  <div class="qbody">
+    <div class="qheadrow">
+      <div class="qcircle" id="qcircle">1</div>
+      <div class="vdiv"></div>
+      <div class="qclock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="qtime">00:00</span></div>
+      <div class="mchip plus">+1.0</div>
+      <div class="mchip minus">−0.33</div>
+      <div class="icons">
+        <button id="bmBtn" onclick="toggleBook()" aria-label="बुकमार्क"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+        <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
+      </div>
+    </div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="bottombar"><div class="wrap">
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="clearResp()">Clear</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+  </div></div>
+</section>
+
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheettabs">
+    <button class="active" id="tabGrid" onclick="sheetTab('grid')">Grid View</button>
+    <button id="tabList" onclick="sheetTab('list')">List View</button>
+  </div>
+  <div class="sheetbody">
+    <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
+    <div id="gridPane">
+      <div class="legend2">
+        <div><span class="ldot star">&#9733;</span>Marked for Review</div>
+        <div><span class="ldot unatt"></span>Unattempted</div>
+        <div><span class="ldot unseen"></span>Unseen</div>
+        <div><span class="ldot att"></span>Attempted</div>
+      </div>
+      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+      <div class="secstats">
+        <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
+        <span><span class="ldot att"></span><b id="cAtt">0</b></span>
+        <span><span class="ldot unatt"></span><b id="cUnatt">0</b></span>
+        <span><span class="ldot unseen"></span><b id="cUnseen">0</b></span>
+      </div>
+      <div class="pal" id="pal"></div>
+    </div>
+    <div id="listPane" style="display:none"></div>
+  </div>
+  <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dlgbox">
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
+    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgbtns">
+      <button class="yes" onclick="confirmSubmit()">Yes</button>
+      <button class="no" onclick="closeDlg()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="pauseov" id="pauseov">
+  <h3>टेस्ट रोका गया है</h3>
+  <p>समय भी रुका हुआ है</p>
+  <button onclick="resumeTest()">जारी रखें</button>
+</div>
+
+<section id="result">
+  <div class="rtop">
+    <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
+    <div class="nm" id="rname">फरवरी 2026 · हिंदी टेस्ट</div>
+    <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
+  </div>
+  <div class="rtabs">
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+  </div>
+  <div class="pane" id="paneAnalysis"></div>
+  <div class="pane" id="paneSolutions" style="display:none"></div>
+</section>
+
+<script>
+var QS = [{"q":"ध्वनि किस कारण उत्पन्न होती है?","o":["वस्तुओं के स्थिर रहने के कारण","प्रकाश के कारण","चुंबकीय बल के कारण","वस्तुओं के कंपन के कारण"],"a":3,"f":"जब तक रबर बैंड खिंचा और कंपित रहता है, ध्वनि उत्पन्न होती है; कंपन रुकते ही ध्वनि भी रुक जाती है; अतः ध्वनि कंपन से उत्पन्न होती है।"},{"q":"कंपन (vibration) किसे कहते हैं?","o":["वस्तु का स्थिर रहना","किसी वस्तु की आवधिक आगे-पीछे की गति (दोलन)","वस्तु का टूटना","वस्तु का गर्म होना"],"a":1,"f":"कंपन का अर्थ है किसी वस्तु की आवधिक आगे-पीछे की गति अर्थात दोलन; खिंची हुई डोरी को खींचने अथवा धातु को मारने पर वह कंपित होकर ध्वनि उत्पन्न करती है।"},{"q":"बाँसुरी में ध्वनि किसके कंपन से उत्पन्न होती है?","o":["खोखली नली के भीतर की वायु के कंपन से","बाँसुरी के छिद्रों के कंपन से","खिलाड़ी के फेफड़ों के कंपन से","बाँसुरी के बाहरी आवरण के कंपन से"],"a":0,"f":"बाँसुरी में फूँकने पर खोखली नली के भीतर की वायु कंपित होती है, जिससे ध्वनि उत्पन्न होती है।"},{"q":"ध्वनि उत्पन्न करने वाली वस्तु को क्या कहते हैं?","o":["माध्यम","ध्वनि का स्रोत","अनुनादक","ग्राही"],"a":1,"f":"ध्वनि उत्पन्न करने वाली वस्तु को ध्वनि का स्रोत (source) कहते हैं।"},{"q":"मनुष्यों में ध्वनि किसके कंपन से उत्पन्न होती है?","o":["जीभ के कंपन से","स्वर-तंतुओं (vocal cords) के कंपन से","कान के पर्दे के कंपन से","दाँतों के कंपन से"],"a":1,"f":"मनुष्यों तथा कुछ अन्य जंतुओं में स्वर-तंतु, जो गले में स्वर यंत्र (larynx) के भीतर कसे हुए मांसपेशीय पर्दे हैं, के कंपन से ध्वनि उत्पन्न होती है।"},{"q":"मनुष्यों में ध्वनि को वाणी अथवा संगीत में बदलने में कौन-से भाग सहायता करते हैं?","o":["केवल स्वर-तंतु","जीभ, होंठ, मुँह तथा नासा गुहा","केवल दाँत","केवल जीभ"],"a":1,"f":"स्वर-तंतुओं से उत्पन्न ध्वनि को जीभ, होंठ, मुँह और नासा गुहा मिलकर वाणी अथवा संगीत में बदलने में सहायता करते हैं।"},{"q":"टिड्डे और झींगुर ध्वनि कैसे उत्पन्न करते हैं?","o":["अपने मुँह से गाकर","अपने पंखों अथवा टाँगों को रगड़कर","पेट फुलाकर","जल में तैरकर"],"a":1,"f":"कुछ जंतु शरीर के भागों को मारकर अथवा रगड़कर ध्वनि उत्पन्न करते हैं; जैसे टिड्डे और झींगुर अपने पंखों अथवा टाँगों को रगड़ते हैं।"},{"q":"ट्यूनिंग फोर्क (tuning fork) किस धातु से बनाया जाता है?","o":["तांबा अथवा सोना","सीसा अथवा टिन","पारा","इस्पात अथवा एल्युमिनियम"],"a":3,"f":"ट्यूनिंग फोर्क सामान्यतः इस्पात अथवा एल्युमिनियम का बना U-आकार का धातु दंड होता है, जिसका एक तना (stem) होता है।"},{"q":"ट्यूनिंग फोर्क के ‘U’ की भुजाओं को क्या कहते हैं?","o":["पैड","काँटा","प्रॉन्ग अथवा टाइन","स्टेम"],"a":2,"f":"ट्यूनिंग फोर्क के ‘U’ आकार की भुजाओं को प्रॉन्ग अथवा टाइन कहते हैं, जिन्हें रबर पैड पर मारकर कंपित किया जाता है।"},{"q":"ट्यूनिंग फोर्क को किस पर मारना चाहिए?","o":["मुलायम रबर पैड पर","पत्थर पर","काँच पर","कठोर धातु की सतह पर"],"a":0,"f":"ट्यूनिंग फोर्क को मुलायम रबर पैड पर हल्के से मारना चाहिए; कठोर सतह पर मारने से बचना चाहिए।"},{"q":"कंपित ट्यूनिंग फोर्क का प्रॉन्ग जल की सतह को छूए तो क्या दिखाई देता है?","o":["जल की सतह पर तरंगें बनती हैं","जल का रंग बदल जाता है","कुछ नहीं होता","जल वाष्प बन जाता है"],"a":0,"f":"कंपित ट्यूनिंग फोर्क का प्रॉन्ग जल की सतह को छूने पर जल की सतह पर तरंगें बनती हैं, जिससे सिद्ध होता है कि प्रॉन्ग वास्तव में कंपित हो रहे हैं।"},{"q":"ध्वनि किन माध्यमों से गमन कर सकती है?","o":["ठोस, द्रव तथा गैस — तीनों से","केवल गैस से","केवल ठोस से","केवल द्रव से"],"a":0,"f":"ध्वनि ठोस, द्रव तथा गैस — तीनों प्रकार के माध्यमों से गमन कर सकती है; मेज पर कान रखकर सुनना और जल में चम्मचों की आवाज सुनना इसके उदाहरण हैं।"},{"q":"जिस पदार्थ से ध्वनि गमन करती है, उसे क्या कहते हैं?","o":["स्रोत","माध्यम","निर्वात","आयाम"],"a":1,"f":"जिस पदार्थ से ध्वनि गमन करती है उसे माध्यम (medium) कहते हैं; ध्वनि अपने स्रोत से माध्यम द्वारा हम तक पहुँचती है।"},{"q":"निर्वात (vacuum) किसे कहते हैं?","o":["वह स्थान जहाँ केवल जल हो","वह स्थान जहाँ कोई माध्यम (पदार्थ) न हो","वह स्थान जहाँ दाब अधिक हो","वह स्थान जहाँ केवल वायु हो"],"a":1,"f":"जिस स्थान में कोई माध्यम (पदार्थ) नहीं होता, उसे निर्वात कहते हैं; ध्वनि निर्वात में गमन नहीं कर सकती।"},{"q":"घंटी-जार (bell jar) प्रयोग से क्या सिद्ध होता है?","o":["ध्वनि को गमन के लिए माध्यम आवश्यक है","ध्वनि केवल ठोस में गमन करती है","ध्वनि निर्वात में भी सुनाई देती है","ध्वनि का कोई संबंध माध्यम से नहीं है"],"a":0,"f":"जार से वायु निकालने पर घंटी की आवाज धीमी होती जाती है और लगभग निर्वात में सुनाई नहीं देती; वायु लौटाने पर पुनः सुनाई देती है, अतः ध्वनि को माध्यम आवश्यक है।"},{"q":"अंतरिक्ष में अंतरिक्ष यात्री एक-दूसरे की आवाज क्यों नहीं सुन सकते?","o":["अंतरिक्ष में ध्वनि बहुत तेज चलती है","उनके हेलमेट ध्वनि रोक देते हैं","अंतरिक्ष में लगभग निर्वात है, इसलिए ध्वनि गमन नहीं कर सकती","अंतरिक्ष में ध्वनि की आवृत्ति शून्य हो जाती है"],"a":2,"f":"अंतरिक्ष में लगभग निर्वात होता है और ध्वनि निर्वात में गमन नहीं कर सकती; इसलिए वे विशेष उपकरणों से बात करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: ध्वनि ठोस में भी गमन कर सकती है। कथन II: ध्वनि द्रव में गमन नहीं कर सकती। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल II","केवल I","I और II दोनों"],"a":2,"f":"मेज पर कान रखकर ध्वनि सुनना सिद्ध करता है कि ध्वनि ठोस में गमन करती है; जल में डुबोकर चम्मच बजाने की आवाज सुनना दिखाता है कि ध्वनि द्रव में भी गमन करती है, अतः कथन II गलत है।"},{"q":"मेघालय के ‘सीटी बजाने वाला गाँव’ के रूप में कौन-सा गाँव प्रसिद्ध है?","o":["चेरापूंजी","कोंगथोंग","शिलांग","सोहरा"],"a":1,"f":"शिलांग के निकट कोंगथोंग गाँव को ‘सीटी बजाने वाला गाँव’ कहा जाता है, जहाँ प्रत्येक व्यक्ति का ‘ट्यून नाम’ होता है; इस परंपरा को जिंगरवाई इयावबेई कहते हैं।"},{"q":"निम्न में से कौन-सा वाद्य यंत्र कंपन के कारण ध्वनि उत्पन्न करता है?","o":["बाँसुरी","ताल","उपरोक्त सभी","तबला"],"a":2,"f":"तबला (झिल्ली), ताल (धातु) और बाँसुरी (वायु स्तंभ) सभी कंपन के कारण ध्वनि उत्पन्न करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अधिकांश वाद्य यंत्रों में ध्वनि उत्पन्न करने में एक से अधिक कंपित भाग होते हैं। कथन II: कंपन रुकने पर ध्वनि भी रुक जाती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","न तो I नहीं II","I और II दोनों"],"a":3,"f":"अधिकांश वाद्य यंत्रों में एक से अधिक कंपित भाग ध्वनि उत्पन्न करते हैं और कंपन रुकने पर ध्वनि भी रुक जाती है।"},{"q":"ध्वनि की तीव्रता से संबंधित कौन-सा कथन सही है?","o":["स्रोत से दूर जाने पर तीव्रता बढ़ती है","तीव्रता दूरी से स्वतंत्र होती है","स्रोत से दूर जाने पर ध्वनि की तीव्रता घटती है","तीव्रता आयाम से स्वतंत्र होती है"],"a":2,"f":"ध्वनि तरंग स्रोत से दूर जाने पर बड़े क्षेत्रफल में फैल जाती है; ऊर्जा संरक्षित रहने के कारण प्रति इकाई क्षेत्रफल में ऊर्जा घट जाती है, अतः तीव्रता दूरी के साथ घटती है।"},{"q":"निम्न में से किस पदार्थ में ध्वनि सबसे तेज चलती है?","o":["इस्पात","निर्वात","जल","वायु"],"a":0,"f":"ध्वनि ठोस में सबसे तेज, द्रव में उससे धीमी और गैस में सबसे धीमी चलती है; इस्पात में यह लगभग 5000 m/s, जल में 1500 m/s और वायु में 340 m/s है।"},{"q":"कमरे के तापमान पर वायु में ध्वनि की चाल लगभग कितनी होती है?","o":["5000 m/s","340 m/s","1500 m/s","3 × 10⁸ m/s"],"a":1,"f":"वायु में ध्वनि की चाल लगभग 340 m/s होती है, जल में लगभग 1500 m/s और इस्पात में लगभग 5000 m/s।"},{"q":"ध्वनि की चाल तापमान बढ़ने पर कैसे बदलती है?","o":["अपरिवर्तित रहती है","बढ़ जाती है","घट जाती है","शून्य हो जाती है"],"a":1,"f":"वायु में ध्वनि की चाल तापमान तथा आर्द्रता बढ़ने पर बढ़ती है; शुष्क वायु में 0 °C पर यह लगभग 331 m/s और 22 °C पर लगभग 344 m/s होती है।"},{"q":"यदि किसी ध्वनि स्रोत की आवृत्ति बदल दी जाए तो माध्यम में ध्वनि की चाल पर क्या प्रभाव पड़ता है?","o":["चाल बढ़ जाती है","चाल अपरिवर्तित रहती है, केवल तरंगदैर्ध्य बदलती है","चाल घट जाती है","चाल शून्य हो जाती है"],"a":1,"f":"अधिकांश माध्यमों में ध्वनि की चाल केवल माध्यम पर निर्भर करती है, स्रोत अथवा आवृत्ति पर नहीं; आवृत्ति बदलने पर तरंगदैर्ध्य बदलती है, चाल वही रहती है।"},{"q":"ध्वनि किस प्रकार की तरंग है?","o":["अनुप्रस्थ यांत्रिक तरंग","अनुदैर्ध्य विद्युत चुंबकीय तरंग","विद्युत चुंबकीय तरंग","अनुदैर्ध्य यांत्रिक तरंग"],"a":3,"f":"ध्वनि तरंग में माध्यम के कण तरंग के गमन की दिशा के समांतर कंपन करते हैं, इसलिए यह अनुदैर्ध्य तरंग है; तथा इसे गमन के लिए माध्यम चाहिए, इसलिए यह यांत्रिक तरंग है।"},{"q":"यांत्रिक तरंगें किसे कहते हैं?","o":["केवल विद्युत तरंगें","वे तरंगें जो निर्वात में चल सकें","वे तरंगें जिनके गमन के लिए भौतिक माध्यम आवश्यक हो","केवल प्रकाश तरंगें"],"a":2,"f":"जिन तरंगों के गमन के लिए भौतिक माध्यम आवश्यक होता है, उन्हें यांत्रिक तरंगें कहते हैं; ध्वनि तरंग एक यांत्रिक तरंग है।"},{"q":"प्रकाश तरंग किस प्रकार की तरंग है?","o":["ध्वनि तरंग का ही रूप","अनुदैर्ध्य यांत्रिक तरंग","अनुप्रस्थ तरंग, जो निर्वात में भी गमन कर सकती है","केवल ठोस में गमन करने वाली तरंग"],"a":2,"f":"प्रकाश एक अनुप्रस्थ तरंग है और यह निर्वात में भी गमन कर सकती है; इसी कारण सूर्य तथा अन्य तारों का प्रकाश पृथ्वी तक पहुँचता है।"},{"q":"भूकंप से उत्पन्न भूकंपीय तरंगों के बारे में क्या सही है?","o":["ये केवल अनुप्रस्थ होती हैं","ये ध्वनि तरंगें नहीं हैं","ये अनुदैर्ध्य अथवा अनुप्रस्थ दोनों प्रकार की हो सकती हैं","ये केवल अनुदैर्ध्य होती हैं"],"a":2,"f":"पृथ्वी से गुजरने वाली भूकंपीय तरंगें अनुदैर्ध्य अथवा अनुप्रस्थ दोनों प्रकार की हो सकती हैं; अनुदैर्ध्य भूकंपीय तरंगें भूकंपमापी द्वारा सबसे पहले दर्ज की जाती हैं।"},{"q":"निम्न में से किसमें ध्वनि गमन नहीं कर सकती?","o":["इस्पात","वायु","निर्वात","जल"],"a":2,"f":"ध्वनि को गमन के लिए माध्यम आवश्यक है और निर्वात में कोई माध्यम नहीं होता, इसलिए ध्वनि निर्वात में गमन नहीं कर सकती।"},{"q":"सोनोरिटी (sonority) क्या है?","o":["कुछ धातुओं का गुण जिसमें मारने पर ध्वनि उत्पन्न होती है","धातुओं का चमकीला होना","धातुओं का तन्य होना","धातुओं का ऊष्मा चालन"],"a":0,"f":"सोनोरिटी कुछ धातुओं का वह गुण है जिसमें किसी वस्तु से मारने पर उनमें ध्वनि उत्पन्न होती है, जैसे ताल वाद्य में।"},{"q":"कंपन करती वस्तु से ध्वनि उत्पन्न होने का प्रमाण कौन-सी क्रिया देती है?","o":["रबर बैंड को खींचकर छोड़ने पर ध्वनि सुनाई देना","बल्ब जलाना","लोहे को चुम्बकित करना","जल गर्म करना"],"a":0,"f":"खिंचे रबर बैंड को छोड़ने पर वह कंपित होता है और ध्वनि उत्पन्न होती है; कंपन रुकने पर ध्वनि भी बंद हो जाती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: ध्वनि उत्पन्न करने के लिए वस्तु का कंपन आवश्यक है। कथन II: ध्वनि उत्पन्न करने के लिए वस्तु का स्थिर रहना आवश्यक है। कौन-सा/से कथन सही है/हैं?","o":["न तो I नहीं II","केवल I","केवल II","I और II दोनों"],"a":1,"f":"ध्वनि कंपन से उत्पन्न होती है; स्थिर वस्तु ध्वनि उत्पन्न नहीं करती, अतः कथन II गलत है।"},{"q":"ध्वनि को ऊर्जा का रूप क्यों कहा जाता है?","o":["क्योंकि ध्वनि का रंग होता है","क्योंकि ध्वनि में द्रव्यमान होता है","क्योंकि कंपित स्रोत माध्यम को ऊर्जा स्थानांतरित करता है","क्योंकि ध्वनि से प्रकाश उत्पन्न होता है"],"a":2,"f":"ध्वनि स्रोत के कंपन से आसपास के माध्यम में ऊर्जा स्थानांतरित होती है; माध्यम के कणों के कंपन और टकराव से यह ऊर्जा आगे बढ़ती है, इसलिए ध्वनि ऊर्जा का एक रूप है।"},{"q":"माइक्रोफोन किस ऊर्जा रूपांतरण का उदाहरण है?","o":["ध्वनि ऊर्जा का विद्युत ऊर्जा में","ऊष्मा ऊर्जा का ध्वनि ऊर्जा में","विद्युत ऊर्जा का ध्वनि ऊर्जा में","प्रकाश ऊर्जा का ध्वनि ऊर्जा में"],"a":0,"f":"माइक्रोफोन ध्वनि ऊर्जा को विद्युत संकेत में बदलता है; जबकि स्पीकर विद्युत संकेत से ध्वनि उत्पन्न करता है।"},{"q":"स्पीकर किस प्रकार कार्य करता है?","o":["ध्वनि को विद्युत संकेत में बदलता है","केवल ध्वनि को तेज करता है","प्रकाश को ध्वनि में बदलता है","विद्युत संकेत से शंकु अथवा डायाफ्राम को कंपित करके ध्वनि उत्पन्न करता है"],"a":3,"f":"स्पीकर में विद्युत संकेत से शंकु अथवा डायाफ्राम कंपित होता है, जिससे ध्वनि उत्पन्न होती है; यह माइक्रोफोन की विपरीत क्रिया है।"},{"q":"एक कटोरे पर खींची झिल्ली पर रखे अनाज के दाने तेज ध्वनि से क्यों उछलते हैं?","o":["अनाज का भार घट जाता है","वायु का दाब शून्य हो जाता है","कटोरा गर्म हो जाता है","ध्वनि तरंग झिल्ली को कंपित करती है"],"a":3,"f":"ध्वनि वायु से होकर झिल्ली तक पहुँचती है और उसे कंपित करती है; इस कंपन से अनाज के दाने हिलते अथवा उछलते हैं, जो ध्वनि के ऊर्जा रूप होने को दर्शाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: तेज ध्वनि से झिल्ली अधिक कंपित होती है। कथन II: ध्वनि की तीव्रता कम करने पर दाने कम उछलते हैं। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","केवल I","केवल II","न तो I नहीं II"],"a":0,"f":"ध्वनि की तीव्रता बढ़ाने पर झिल्ली अधिक कंपित होती है और दाने अधिक ऊँचाई तक उछलते हैं; तीव्रता घटाने पर यह प्रभाव कम हो जाता है।"},{"q":"किसी ताल वाद्य (जैसे ताल) में ध्वनि किसके कंपन से उत्पन्न होती है?","o":["तार के कंपन से","धातु की प्लेटों के कंपन से","झिल्ली के कंपन से","वायु स्तंभ के कंपन से"],"a":1,"f":"ताल जैसे धातु वाद्यों में धातु की प्लेटें कंपित होकर ध्वनि उत्पन्न करती हैं; यह धातुओं के सोनोरिटी गुण का उदाहरण है।"},{"q":"किसी वस्तु के कंपन की संख्या प्रति सेकंड बढ़ाने पर क्या होता है?","o":["उत्पन्न ध्वनि की आवृत्ति बढ़ जाती है","ध्वनि की तीव्रता शून्य हो जाती है","ध्वनि बंद हो जाती है","ध्वनि की चाल बढ़ जाती है"],"a":0,"f":"प्रति सेकंड कंपनों की संख्या ही आवृत्ति है; अतः कंपन अधिक तेज होने पर आवृत्ति बढ़ जाती है, जिससे ध्वनि का तारत्व बदल जाता है।"},{"q":"रबर बैंड को अधिक खींचने पर उसकी आवृत्ति पर क्या प्रभाव पड़ता है?","o":["आवृत्ति शून्य हो जाती है","तनाव बढ़ने से आवृत्ति बदल जाती है","आवृत्ति सदैव घटती है","आवृत्ति पर कोई प्रभाव नहीं पड़ता"],"a":1,"f":"रबर बैंड का तनाव बदलने पर उसके कंपन की दर बदल जाती है और उत्पन्न ध्वनि भिन्न सुनाई देती है; इससे सिद्ध होता है कि कंपन की दर ध्वनि की प्रकृति बदल देती है।"},{"q":"ध्वनि के गमन के लिए माध्यम के कणों का क्या होता है?","o":["वे स्रोत से श्रोता तक पूरी तरह चले जाते हैं","वे स्थिर रहते हैं","वे अपनी माध्य स्थिति के आसपास कंपन करते हैं","वे नष्ट हो जाते हैं"],"a":2,"f":"ध्वनि के गमन में माध्यम के कण अपनी माध्य स्थितियों के आसपास कंपन करते हैं; वे तरंग के साथ चलते नहीं, केवल ऊर्जा आगे बढ़ती है।"},{"q":"ध्वनि की चाल द्रव की तुलना में ठोस में कैसी होती है?","o":["समान","शून्य","अधिक","कम"],"a":2,"f":"ध्वनि ठोस में सबसे तेज, द्रव में उससे धीमी और गैस में सबसे धीमी चलती है; ठोस में कण निकट होने से ऊर्जा शीघ्र स्थानांतरित होती है।"},{"q":"हवा में ध्वनि की चाल आर्द्रता बढ़ने पर कैसे बदलती है?","o":["बढ़ जाती है","घट जाती है","पहले घटती फिर बढ़ती है","अपरिवर्तित रहती है"],"a":0,"f":"वायु में ध्वनि की चाल तापमान तथा आर्द्रता दोनों बढ़ने पर बढ़ती है।"},{"q":"बिजली की चमक पहले दिखाई देती है और गरज बाद में सुनाई देती है, क्यों?","o":["प्रकाश निर्वात में नहीं चलता","ध्वनि की चाल प्रकाश से अधिक है","गरज बाद में उत्पन्न होती है","प्रकाश की चाल ध्वनि की चाल से बहुत अधिक है"],"a":3,"f":"प्रकाश की चाल लगभग 3 × 10⁸ m/s है जबकि वायु में ध्वनि की चाल लगभग 340 m/s; इसलिए प्रकाश पहले पहुँचता है और गरज देर से सुनाई देती है।"},{"q":"5 सेकंड के अंतराल से गरज सुनाई दे तथा ध्वनि की चाल 340 m/s हो तो बिजली कितनी दूर गिरी?","o":["3400 m","68 m","340 m","1700 m"],"a":3,"f":"दूरी = चाल × समय = 340 × 5 = 1700 m, अर्थात लगभग 1.7 km।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: ध्वनि की चाल माध्यम बदलने पर बदलती है। कथन II: ध्वनि की चाल स्रोत की आवृत्ति पर निर्भर करती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","न तो I नहीं II","केवल II","I और II दोनों"],"a":0,"f":"ध्वनि की चाल माध्यम पर निर्भर करती है, अतः माध्यम बदलने पर बदलती है; परंतु अधिकांश माध्यमों में यह स्रोत अथवा आवृत्ति पर निर्भर नहीं करती, अतः कथन II गलत है।"},{"q":"किस प्रकार के माध्यम में ध्वनि सबसे धीमी गति से चलती है?","o":["गैस","ठोस","निर्वात","द्रव"],"a":0,"f":"ध्वनि गैसों में सबसे धीमी, द्रवों में उससे तेज और ठोसों में सबसे तेज चलती है; निर्वात में तो ध्वनि गमन ही नहीं करती।"},{"q":"ध्वनि के संबंध में कौन-सा कथन सही नहीं है?","o":["ध्वनि कंपन से उत्पन्न होती है","ध्वनि ऊर्जा का एक रूप है","ध्वनि ठोस, द्रव और गैस में गमन करती है","ध्वनि निर्वात में भी गमन करती है"],"a":3,"f":"ध्वनि निर्वात में गमन नहीं कर सकती, क्योंकि उसे माध्यम आवश्यक है; शेष तीनों कथन सही हैं।"},{"q":"किसी ध्वनि स्रोत के कंपन की आवृत्ति 500 Hz है। इसका अर्थ क्या है?","o":["ध्वनि 500 m/s से चलती है","स्रोत एक सेकंड में 500 बार कंपित होता है","ध्वनि का आयाम 500 है","स्रोत 500 सेकंड में एक बार कंपित होता है"],"a":1,"f":"आवृत्ति प्रति सेकंड कंपनों की संख्या है; 500 Hz का अर्थ है कि स्रोत एक सेकंड में 500 बार कंपित होता है।"}];
+var TOTAL_TIME = 2000;
+var PER_Q = 40;
+var i = 0;
+var A = [], M = [], B = [], T = [];
+var s = TOTAL_TIME;
+var ticker = null;
+var started = false, finished = false, paused = false;
+var filter = 'all';
+window.addEventListener('DOMContentLoaded', function () {
+  try { fillIntro(); } catch (e) {}
+});
+
+function fmtHMS(v) {
+  v = Math.max(0, v | 0);
+  var h = Math.floor(v / 3600), m = Math.floor((v % 3600) / 60), x = v % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+}
+function fmtMS(v) {
+  v = Math.max(0, v | 0);
+  return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+}
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function fillIntro() {
+  var n = QS.length;
+  var mins = Math.round(TOTAL_TIME / 60 * 10) / 10;
+  var minsTxt = (mins % 1 === 0) ? String(mins) : String(mins);
+  document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
+  document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
+  document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  document.getElementById('irules').innerHTML =
+    '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
+    '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
+    '<li>टेस्ट ' + minsTxt + ' मिनट में पूरा करना है (हर प्रश्न के लिए ' + PER_Q + ' सेकंड)।</li>' +
+    '<li>अनुमान मत लगाइए, क्योंकि नेगेटिव मार्किंग है।</li>' +
+    '<li>सही उत्तर पर 1 अंक मिलेगा और गलत उत्तर पर 0.33 अंक काटे जाएँगे।</li>' +
+    '<li>जिन प्रश्नों का उत्तर नहीं दिया, उन पर कोई नेगेटिव मार्किंग नहीं है।</li>' +
+    '<li>यह टेस्ट आप केवल एक बार दे सकते हैं। सबमिट करने से पहले टेस्ट पूरा कर लें।</li>' +
+    '<li>मैंने सभी निर्देश पढ़ लिए हैं और समझ लिए हैं। मैं अनुचित साधनों का उपयोग नहीं करूँगा।</li>';
+}
+
+function startTest() {
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  B = new Array(QS.length).fill(false);
+  T = new Array(QS.length).fill(0);
+  i = 0; s = TOTAL_TIME;
+  started = true; finished = false; paused = false;
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  render();
+  ticker = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  if (paused || finished) { return; }
+  s--;
+  T[i] = (T[i] || 0) + 1;
+  updateTimer();
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  if (s <= 0) { finish(); }
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtHMS(s);
+  el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+}
+
+function render() {
+  var q = QS[i];
+  document.getElementById('qcircle').textContent = i + 1;
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  document.getElementById('qtext').textContent = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (A[i] === j ? ' sel' : '');
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = (j + 1) + '.';
+    var t = document.createElement('span');
+    t.textContent = v;
+    b.appendChild(n); b.appendChild(t);
+    b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
+    box.appendChild(b);
+  });
+  var mk = document.getElementById('markBtn');
+  mk.textContent = M[i] ? '\u2605' : '\u2606';
+  mk.className = M[i] ? 'star-on' : '';
+  document.getElementById('bmBtn').className = B[i] ? 'on' : '';
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'Save & Submit' : 'Save & Next';
+  updateTimer();
+  renderSheet();
+}
+
+var IC = {
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  trophy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0567a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M9 21h6"/><path d="M10 21v-2h4v2"/></svg>',
+  target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9c5b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#1a9c5b"/></svg>',
+  pencil: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+
+function counts() {
+  var att = 0, un = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { att++; } else { un++; }
+    if (M[k]) { mk++; }
+  }
+  return { att: att, un: un, mk: mk };
+}
+
+function renderSheet() {
+  var pal = document.getElementById('pal');
+  if (!pal) { return; }
+  pal.innerHTML = '';
+  QS.forEach(function (q, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var cls = [];
+    if (A[j] !== -1) { cls.push('att'); }
+    if (M[j]) { cls.push('marked'); }
+    if (j === i) { cls.push('cur'); }
+    b.className = cls.join(' ');
+    b.textContent = j + 1;
+    if (M[j]) {
+      var st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = '\u2605';
+      b.appendChild(st);
+    }
+    b.onclick = function () { i = j; render(); closeSheet(); window.scrollTo(0, 0); };
+    pal.appendChild(b);
+  });
+  var c = counts();
+  document.getElementById('cMark').textContent = c.mk;
+  document.getElementById('cAtt').textContent = c.att;
+  document.getElementById('cUnatt').textContent = c.un;
+  document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
+  document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
+  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var lp = document.getElementById('listPane');
+  if (lp && lp.style.display !== 'none') { renderList(); }
+}
+
+function renderList() {
+  var lp = document.getElementById('listPane');
+  var html = '';
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : 'ok';
+    html += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f1f4f8">' +
+      '<span class="snum ' + st + '" style="width:24px;height:24px;font-size:12px">' + (j + 1) + '</span>' +
+      '<span style="font-size:13.5px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto">' + esc(q.q) + '</span>' +
+      (M[j] ? '<span style="color:#e0567a">\u2605</span>' : '') +
+      '</div>';
+  });
+  lp.innerHTML = html;
+}
+
+function sheetTab(k) {
+  document.getElementById('tabGrid').className = k === 'grid' ? 'active' : '';
+  document.getElementById('tabList').className = k === 'list' ? 'active' : '';
+  document.getElementById('gridPane').style.display = k === 'grid' ? 'block' : 'none';
+  document.getElementById('listPane').style.display = k === 'list' ? 'block' : 'none';
+  if (k === 'list') { renderList(); }
+}
+
+function openSheet(tab) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  renderSheet();
+  if (tab === 'instr') { showInstr(); }
+}
+function closeSheet() {
+  document.getElementById('scrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+}
+function showInstr() {
+  var c = counts();
+  alert('निर्देश:\n1. कुल समय ' + fmtHMS(TOTAL_TIME) + ' (' + QS.length + ' प्रश्न × ' + PER_Q + ' सेकंड)।\n2. सही उत्तर +1, गलत −1/3, अनुत्तरित 0।\n3. अभी उत्तरित: ' + c.att + ', अनुत्तरित: ' + c.un + ', चिह्नित: ' + c.mk + '।');
+}
+function toggleMenu() {
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+}
+function toggleMark() { M[i] = !M[i]; render(); }
+function toggleBook() { B[i] = !B[i]; render(); }
+function clearResp() { A[i] = -1; render(); }
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
+function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  closeSheet();
+  var c = counts();
+  document.getElementById('dTime').textContent = fmtHMS(s);
+  document.getElementById('dAtt').textContent = c.att;
+  document.getElementById('dUnatt').textContent = c.un;
+  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlg').classList.add('show');
+}
+function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
+function confirmSubmit() { document.getElementById('dlg').classList.remove('show'); finish(); }
+
+function rTab(k) {
+  document.getElementById('rtAnalysis').className = k === 'analysis' ? 'active' : '';
+  document.getElementById('rtSolutions').className = k === 'solutions' ? 'active' : '';
+  document.getElementById('paneAnalysis').style.display = k === 'analysis' ? 'block' : 'none';
+  document.getElementById('paneSolutions').style.display = k === 'solutions' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f) {
+  filter = f;
+  var btns = document.querySelectorAll('#paneSolutions .fchip');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].className = 'fchip' + (btns[k].getAttribute('data-f') === f ? ' active' : '');
+  }
+  renderSolutions();
+}
+
+function renderSolutions() {
+  var list = document.getElementById('solList');
+  if (!list) { return; }
+  var out = '';
+  var shown = 0;
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    var overtime = (T[j] || 0) > PER_Q;
+    if (filter === 'ok' && st !== 'ok') { return; }
+    if (filter === 'no' && st !== 'no') { return; }
+    if (filter === 'un' && st !== 'un') { return; }
+    if (filter === 'over' && !overtime) { return; }
+    shown++;
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    out += '<div class="solcard">' +
+      '<div class="solhead">' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' +
+        '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
+        (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
+        '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
+        '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
+      '</div>' +
+      '<p class="solq">' + esc(q.q) + '</p>' +
+      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
+      '<div class="solbody" id="sol' + j + '" hidden>' +
+        '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
+        '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
+        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (!shown) { out = '<p class="muted center">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>'; }
+  list.innerHTML = out;
+}
+
+function toggleSol(j) {
+  var el = document.getElementById('sol' + j);
+  if (el) { el.hidden = !el.hidden; }
+}
+
+function finish() {
+  if (finished || !started) { return; }
+  finished = true;
+  clearInterval(ticker);
+  closeSheet(); closeDlg();
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+  var total = c - w / 3;
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var over = 0;
+  for (var k = 0; k < QS.length; k++) { if ((T[k] || 0) > PER_Q) { over++; } }
+
+  document.getElementById('paneAnalysis').innerHTML =
+    '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.user + '</span><span class="lb">अभ्यर्थी</span><span class="vl" style="font-size:14px">' + esc(name) + '</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.clock + '</span><span class="lb">समय</span><span class="vl" style="font-size:14px">' + fmtHMS(TOTAL_TIME - s) + '</span></div>' +
+    '<div class="chiprow">' +
+      '<span class="schip ok">सही ' + c + '</span>' +
+      '<span class="schip no">गलत ' + w + '</span>' +
+      '<span class="schip un">अनुत्तरित ' + u + '</span>' +
+    '</div>' +
+    '<button class="reattempt" onclick="location.reload()">फिर से टेस्ट दें</button>';
+
+  document.getElementById('paneSolutions').innerHTML =
+    '<div class="fchips">' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
+      '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
+      '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
+      '<button class="fchip" data-f="over" onclick="setFilter(\'over\')">Overtime (' + over + ')</button>' +
+    '</div><div id="solList"></div>';
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
+  window.scrollTo(0, 0);
+  renderSolutions();
+}
+</script>
+</body>
+</html>
