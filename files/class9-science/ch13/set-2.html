@@ -2,97 +2,168 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="ca-bar" content="सेट 2 · भाग 2 — जल और कार्बन चक्र">
+<meta name="ca-date" content="सेट 2 · भाग 2 — जल और कार्बन चक्र">
+<meta name="ca-title" content="अध्याय 13 · पृथ्वी एक तंत्र के रूप में: ऊर्जा, पदार्थ और जीवन">
 <title>अध्याय 13 · पृथ्वी एक तंत्र के रूप में: ऊर्जा, पदार्थ और जीवन — सेट 2 · भाग 2</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
-main{max-width:760px;margin:auto;padding:12px 12px 28px}
-.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
-.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
-.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
-.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
-.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
-h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
-button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
-button:active{opacity:.85}
-button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
-button.danger{background:#b52d3b}
-button:disabled{opacity:.45}
-.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
-.option.sel{outline:2px solid #244db4;background:#dceaff}
-input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
-.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
-#quiz,#result{display:none}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
-#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
-.muted{font-size:14px;color:#586781;margin:8px 0}
-.center{text-align:center}
-.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
-.navrow button{margin:0;flex:1 1 auto}
-#prevBtn{order:1}
-.markbtn{order:2}
-#nextBtn{order:3}
-@media (max-width:420px){#nextBtn{flex:1 0 100%}}
-.palette{margin:14px 0 6px}
-.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
-.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
-.palette button.done{background:#28754b;color:#fff}
-.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
-.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
-.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
-.tabs{display:flex;gap:6px}
-.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
-.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
-.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
-.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
-.qhead:active{opacity:1;background:#eef4ff}
-.qrow.open .qhead{background:#eef4ff}
-.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
-.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
-.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
-.qmark.ok{background:#2f8a5c}
-.qmark.no{background:#b52d3b}
-.qmark.un{background:#98a4b8}
-.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
-.qrow.open .chev{transform:rotate(180deg)}
-.qbody{padding:0 10px 10px}
-.qbody .fact{margin:8px 0 0}
-.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
-.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
-.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
-.tab.active .cnt{background:#cfdcf6;color:#172e89}
-.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
-.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
-.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
-.tab.active.no .cnt{background:#f7d5db;color:#a02436}
-.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
-.none{margin:6px 2px 0}
-.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
-.fact.ok{border-left-color:#28754b}
-.fact.no{border-left-color:#b52d3b}
-.fact p{margin:6px 0;font-size:15px;line-height:1.55}
-.fact p.kp{margin-top:2px}
-.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
-.scorebox h3{margin:6px 0;font-size:22px}
-.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
-.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-@media (max-width:420px){
-  .brand{font-size:23px}
-  h2.title{font-size:18px}
-  .chip{font-size:13px;padding:7px 10px}
-  .option{font-size:14.5px;padding:11px 12px}
-  #question{font-size:16px}
-}
+body{background:#f4f6f9;color:#1f2937;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.brand{text-align:center;font-size:24px;font-weight:800;color:#172e89}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:6px 0 2px;font-size:14px}
+h2.title{text-align:center;margin:8px 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #dbe4f0;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold}
+.maker{text-align:center;font-size:11.5px;color:#9aa4b2;margin:14px auto 4px}
+input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+.primary-btn{width:100%;margin-top:10px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700}
 
-.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
-#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
-#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
-@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+/* instructions screen */
+#intro{display:block}
+.itop{background:#0d1424;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px}
+.itop .iback{border:0;background:transparent;color:#fff;font-size:20px;padding:0;line-height:1}
+.itop .it{font-size:16px;font-weight:600}
+.ibody{padding:18px 16px 28px;max-width:760px;margin:auto}
+.iname{text-align:center;font-size:17px;font-weight:800;color:#111827;margin:6px 0 14px}
+.irow{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280;margin-bottom:16px}
+.irules{margin:0 0 18px;padding:0 0 0 4px;list-style:none}
+.irules li{position:relative;padding-left:16px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#4b5563}
+.irules li::before{content:'·';position:absolute;left:2px;top:-1px;font-size:18px;color:#4b5563}
+.ilang{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #111827;border-radius:6px;padding:14px 14px;font-size:14.5px;font-weight:600;color:#111827;margin-bottom:12px}
+.ilang span.hi{font-weight:700}
+.inamefield{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:8px;font-size:15px;font-family:inherit;background:#fbfcfe;margin-bottom:12px}
+.agreebtn{width:100%;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700}
+
+/* quiz screen */
+#quiz{display:none;min-height:100vh;padding-bottom:80px}
+.topbar{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pausebtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mid{flex:1 1 auto;min-width:0}
+.tb-timer{font-size:19px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tb-timer.low{color:#ff7a7a}
+.tb-name{font-size:11.5px;color:#aab4c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.qbody{background:#fff;padding:14px 14px 10px;min-height:calc(100vh - 146px);display:flex;flex-direction:column}
+.qheadrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qcircle{width:34px;height:34px;border-radius:50%;background:#8b95a5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vdiv{width:1px;height:22px;background:#e2e6ee}
+.qclock{display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mchip{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.mchip.plus{background:#e7f7ee;color:#1a9c5b}
+.mchip.minus{background:#fdecef;color:#e0567a}
+.icons{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icons button{border:0;background:transparent;font-size:16px;color:#9aa4b2;padding:2px;line-height:1}
+.icons button.on{color:#2f80ed}
+.icons button.star-on{color:#e0567a}
+.qtext{font-size:15.5px;line-height:1.6;color:#111827;margin:0 0 16px}
+.opts{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;justify-content:space-between;padding-bottom:4px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #d7dde6;border-radius:8px;padding:14px;font-size:15px;color:#111827;line-height:1.45;flex:1 1 auto;max-height:104px;min-height:56px}
+.opt .num{flex:0 0 auto;color:#6b7280;font-size:14px;font-style:italic;min-width:16px}
+.opt.sel{border-color:#2f80ed;background:#f2f7ff}
+.opt.sel .num{color:#2f80ed;font-weight:700}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e5e9f0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex}
+.bottombar .wrap{display:flex;gap:8px;width:100%;max-width:760px;margin:auto}
+.bbtn{flex:1 1 0;border-radius:8px;padding:12px 6px;font-size:13px;font-weight:700;border:1px solid #0d1424;background:#fff;color:#0d1424}
+.bbtn.fill{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.bbtn:active{opacity:.85}
+
+/* grid view sheet */
+.scrim{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:88%;max-width:420px;background:#fff;z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.sheet.show{transform:translateX(0)}
+.sheettabs{display:flex;border-bottom:1px solid #e5e9f0}
+.sheettabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14.5px;color:#6b7280;font-weight:600;border-bottom:2px solid transparent}
+.sheettabs button.active{color:#111827;border-bottom-color:#111827}
+.sheetbody{flex:1 1 auto;overflow-y:auto;padding:14px 16px 20px}
+.instr{display:flex;align-items:center;gap:8px;font-size:14px;color:#111827;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+.legend2{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;font-size:12.5px;color:#374151;margin-bottom:16px}
+.legend2 div{display:flex;align-items:center;gap:7px}
+.ldot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.ldot.star{color:#e0567a;font-size:15px;line-height:1;width:auto;height:auto}
+.ldot.unatt{background:#8b95a5}
+.ldot.att{background:#2f80ed}
+.ldot.unseen{background:#fff;border:1.5px solid #b9c2cf}
+.secrow{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:#111827;margin:4px 0 8px}
+.pbar{height:6px;border-radius:999px;background:#e5e9f0;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:#2f80ed}
+.secstats{display:flex;gap:14px;font-size:12.5px;color:#374151;margin-bottom:12px;flex-wrap:wrap}
+.secstats span{display:flex;align-items:center;gap:5px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px}
+.pal button{aspect-ratio:1/1;border-radius:50%;border:1.5px solid #b9c2cf;background:#fff;color:#374151;font-size:13.5px;font-weight:600;position:relative;padding:0}
+.pal button.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.marked{border-color:#e0567a;color:#e0567a}
+.pal button.marked.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.cur{box-shadow:0 0 0 2px #2f80ed;border-color:#2f80ed}
+.pal button .st{position:absolute;top:-6px;right:-2px;font-size:11px;color:#e0567a;background:#fff;border-radius:50%;line-height:1}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5}
+.submitbtn{width:100%;background:#7f9db3;color:#fff;border:0;border-radius:8px;padding:15px;font-size:15px;font-weight:800;letter-spacing:.5px}
+
+/* submit dialog */
+.dlg{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.show{display:flex}
+.dlgbox{background:#fff;border-radius:12px;width:100%;max-width:400px;padding:18px}
+.dlgrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f5;font-size:14.5px;color:#6b7280}
+.dlgrow .ic{width:20px;text-align:center;font-size:15px}
+.dlgrow .v{margin-left:auto;font-weight:800;color:#111827}
+.dlgrow .v.blue{color:#2f80ed}
+.dlgq{text-align:center;font-size:15.5px;font-weight:700;color:#111827;margin:16px 0 14px}
+.dlgbtns{display:flex;gap:10px}
+.dlgbtns button{flex:1 1 0;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:700;color:#fff}
+.dlgbtns .yes{background:#2f80ed}
+.dlgbtns .no{background:#8fa6b8}
+
+/* pause overlay */
+.pauseov{position:fixed;inset:0;background:rgba(9,14,26,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.pauseov.show{display:flex}
+.pauseov h3{margin:0;font-size:18px}
+.pauseov p{margin:0;color:#aab4c5;font-size:13.5px}
+.pauseov button{background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700}
+
+/* result */
+#result{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}
+.rtop .back{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;padding:0}
+.rtop .nm{flex:1 1 auto;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs{display:flex;background:#fff;border-bottom:1px solid #e5e9f0;position:sticky;top:56px;z-index:19}
+.rtabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14px;font-weight:600;color:#6b7280;border-bottom:2px solid transparent}
+.rtabs button.active{color:#111827;border-bottom-color:#111827}
+.pane{padding:12px 12px 28px}
+.qs-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7280;margin:6px 4px 10px;text-transform:uppercase}
+.sumcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sumcard .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef4ff}
+.sumcard .lb{font-size:14.5px;font-weight:600;color:#111827}
+.sumcard .vl{margin-left:auto;font-size:16.5px;font-weight:800;color:#111827}
+.sumcard .vl small{font-size:13px;font-weight:600;color:#6b7280}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 4px 14px}
+.schip{border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.schip.ok{background:#e7f7ee;color:#1a9c5b}
+.schip.no{background:#fdecef;color:#e0567a}
+.schip.un{background:#eef1f5;color:#6b7280}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;color:#374151;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.fchip.active{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.solcard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.solhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.snum{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snum.ok{background:#1a9c5b}
+.snum.no{background:#e0567a}
+.snum.un{background:#9aa4b2}
+.stime{display:flex;align-items:center;gap:4px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.solhead .bm{margin-left:auto;border:0;background:transparent;color:#9aa4b2;font-size:15px;padding:0}
+.solq{font-size:14.5px;line-height:1.55;color:#111827;margin:0 0 10px}
+.viewbtn{border:0;background:transparent;color:#2f80ed;font-size:13.5px;font-weight:700;padding:0}
+.solbody{margin-top:12px;border-top:1px solid #eef1f5;padding-top:12px;font-size:13.5px;color:#374151}
+.solbody p{margin:4px 0}
+.solbody .kp{color:#4b5563}
+.reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
+.muted{color:#6b7280}
+.center{text-align:center}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
@@ -104,7 +175,13 @@ input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-s
   window.gaEvent = function (name, params) {
     try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
   };
-  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
   window.caQuizName = function () {
     var t = (document.title || '').split('\u00b7')[0].trim();
     return t || location.pathname;
@@ -112,197 +189,406 @@ input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-s
 </script>
 </head>
 <body>
-<main>
 
-<section id="welcome" class="card">
-  <div class="brand">कक्षा 9 विज्ञान</div>
-  <div class="date">सेट 2 · भाग 2 — जल और कार्बन चक्र</div>
-  <h2 class="title">अध्याय 13 · पृथ्वी एक तंत्र के रूप में: ऊर्जा, पदार्थ और जीवन</h2>
-  <div class="chips">
-    <span class="chip">50 प्रश्न</span>
-    <span class="chip">2000 सेकंड</span>
-    <span class="chip">सही +1</span>
-    <span class="chip">गलत −1/3</span>
-    <span class="chip">अनुत्तरित 0</span>
+<section id="intro">
+  <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
+  <div class="ibody">
+    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
+    <ul class="irules" id="irules"></ul>
+    <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <input class="inamefield" id="candidate" placeholder="अभ्यर्थी का नाम (वैकल्पिक)" autocomplete="name" autocapitalize="words">
+    <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
   </div>
-  <p><b>अभ्यर्थी का नाम</b></p>
-  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
-  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
-  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
-  <div class="maker">Quiz created by Shubham</div>
 </section>
 
-<section id="quiz" class="card">
-  <div class="bar"><b>सेट 2 · भाग 2 — जल और कार्बन चक्र</b><b id="timer">33:20</b></div>
-  <p id="progress" class="muted"></p>
-  <h3 id="question"></h3>
-  <div id="options"></div>
-  <div class="navrow">
-    <button id="prevBtn" onclick="move(-1)">पिछला</button>
-    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
-    <button id="nextBtn" onclick="move(1)">अगला</button>
+<section id="quiz">
+  <div class="topbar">
+    <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
+    <div class="tb-mid">
+      <div class="tb-timer" id="timer">00:00:00</div>
+      <div class="tb-name" id="tbname">सेट 2 · भाग 2 — जल और कार्बन चक्र</div>
+    </div>
+    <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
+    <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
   </div>
-  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
-  <div class="legend">
-    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
-    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
-    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
+    <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
+    <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
   </div>
-  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
-  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+  <div class="qbody">
+    <div class="qheadrow">
+      <div class="qcircle" id="qcircle">1</div>
+      <div class="vdiv"></div>
+      <div class="qclock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="qtime">00:00</span></div>
+      <div class="mchip plus">+1.0</div>
+      <div class="mchip minus">−0.33</div>
+      <div class="icons">
+        <button id="bmBtn" onclick="toggleBook()" aria-label="बुकमार्क"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+        <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
+      </div>
+    </div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="bottombar"><div class="wrap">
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="clearResp()">Clear</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+  </div></div>
 </section>
 
-<section id="result" class="card">
-  <div class="brand">कक्षा 9 विज्ञान</div>
-  <div class="date">सेट 2 · भाग 2 — जल और कार्बन चक्र</div>
-  <h2 class="title">परिणाम</h2>
-  <div id="score"></div>
-  <div id="reviewBar" class="reviewbar">
-    <div id="reviewTabs" class="tabs" role="tablist"></div>
-    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheettabs">
+    <button class="active" id="tabGrid" onclick="sheetTab('grid')">Grid View</button>
+    <button id="tabList" onclick="sheetTab('list')">List View</button>
   </div>
-  <div id="review"></div>
-  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
-  <div class="maker">Quiz created by Shubham</div>
+  <div class="sheetbody">
+    <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
+    <div id="gridPane">
+      <div class="legend2">
+        <div><span class="ldot star">&#9733;</span>Marked for Review</div>
+        <div><span class="ldot unatt"></span>Unattempted</div>
+        <div><span class="ldot unseen"></span>Unseen</div>
+        <div><span class="ldot att"></span>Attempted</div>
+      </div>
+      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+      <div class="secstats">
+        <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
+        <span><span class="ldot att"></span><b id="cAtt">0</b></span>
+        <span><span class="ldot unatt"></span><b id="cUnatt">0</b></span>
+        <span><span class="ldot unseen"></span><b id="cUnseen">0</b></span>
+      </div>
+      <div class="pal" id="pal"></div>
+    </div>
+    <div id="listPane" style="display:none"></div>
+  </div>
+  <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dlgbox">
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
+    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgbtns">
+      <button class="yes" onclick="confirmSubmit()">Yes</button>
+      <button class="no" onclick="closeDlg()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="pauseov" id="pauseov">
+  <h3>टेस्ट रोका गया है</h3>
+  <p>समय भी रुका हुआ है</p>
+  <button onclick="resumeTest()">जारी रखें</button>
+</div>
+
+<section id="result">
+  <div class="rtop">
+    <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
+    <div class="nm" id="rname">फरवरी 2026 · हिंदी टेस्ट</div>
+    <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
+  </div>
+  <div class="rtabs">
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+  </div>
+  <div class="pane" id="paneAnalysis"></div>
+  <div class="pane" id="paneSolutions" style="display:none"></div>
 </section>
 
-</main>
 <script>
 var QS = [{"q":"अजैविक और जैविक घटकों के बीच पदार्थ और ऊर्जा के चक्रीय संचलन को क्या कहते हैं?","o":["जैव-भू-रासायनिक चक्र","इनसोलेशन","एल्बिडो","ग्रीनहाउस प्रभाव"],"a":0,"f":"अजैविक और जैविक घटकों के बीच पदार्थ तथा ऊर्जा के चक्रीय संचलन को जैव-भू-रासायनिक चक्र कहते हैं।"},{"q":"जैव-भू-रासायनिक चक्र किन पोषक तत्वों के पुनर्चक्रण को सुनिश्चित करते हैं?","o":["कार्बन, नाइट्रोजन और ऑक्सीजन","केवल लोहा","केवल सोना","केवल कैल्शियम"],"a":0,"f":"ये चक्र कार्बन, नाइट्रोजन और ऑक्सीजन जैसे आवश्यक पोषक तत्वों को पुनर्चक्रित करके जीवन के लिए उपलब्ध रखते हैं।"},{"q":"जल चक्र में जल वाष्प बनकर क्या बनाता है?","o":["बादल","हिमनद","मिट्टी","खनिज"],"a":0,"f":"जल वाष्पित होकर संघनित होता है और बादल बनाता है, फिर वर्षा, ओले या हिम के रूप में लौटता है।"},{"q":"वर्षा का कुछ भाग मिट्टी और चट्टानों से होकर नीचे जाने की प्रक्रिया क्या कहलाती है?","o":["अंतःस्रवण (infiltration)","वाष्पीकरण","संघनन","अपवाह"],"a":0,"f":"जल का कुछ भाग मिट्टी और चट्टानों से रिसकर भूजल में मिल जाता है; इसे अंतःस्रवण कहते हैं।"},{"q":"गर्म वायुमंडल अधिक नमी धारण करने से क्या होता है?","o":["कुछ क्षेत्रों में अधिक भारी वर्षा और अन्यत्र सूखा","सभी जगह समान वर्षा","वर्षा पूरी तरह बंद","तापमान घटना"],"a":0,"f":"गर्म वायुमंडल अधिक नमी रखता है, जिससे कुछ क्षेत्रों में तीव्र वर्षा तथा अन्यत्र सूखा पड़ता है।"},{"q":"जल चक्र में अत्यधिक तीव्र वर्षा का क्या परिणाम होता है?","o":["अपवाह बढ़ने से मिट्टी का कटाव और भूजल पुनर्भरण में कमी","भूजल स्तर बढ़ना","वाष्पीकरण बंद होना","हिमनद बढ़ना"],"a":0,"f":"तीव्र वर्षा से अपवाह बढ़ता है, मिट्टी का कटाव होता है और अंतःस्रवण घटने से भूजल पुनर्भरण कम हो जाता है।"},{"q":"कार्बन किस प्रकार जीवन की रीढ़ कहा जा सकता है?","o":["प्रत्येक प्रोटीन, कार्बोहाइड्रेट, वसा और DNA में कार्बन होता है","केवल जल में कार्बन होता है","केवल चट्टानों में कार्बन होता है","कार्बन केवल गैस है"],"a":0,"f":"प्रत्येक प्रोटीन, कार्बोहाइड्रेट, वसा और DNA में कार्बन होता है, इसलिए इसे जीवन की रीढ़ कहा जाता है।"},{"q":"कार्बन चक्र के तेज चक्र में पादप वायुमंडलीय CO₂ से क्या बनाते हैं?","o":["ग्लूकोज","कार्बोनेट चट्टानें","जीवाश्म ईंधन","ओज़ोन"],"a":0,"f":"तेज चक्र में पादप प्रकाश संश्लेषण द्वारा वायुमंडलीय CO₂ से ग्लूकोज बनाते हैं और श्वसन से CO₂ वापस छोड़ते हैं।"},{"q":"कार्बन का धीमा चक्र कितने समय में होता है?","o":["लाखों वर्षों में","कुछ दिनों में","कुछ वर्षों में","कुछ घंटों में"],"a":0,"f":"धीमे चक्र में मृत पादप और जंतु दबकर लाखों वर्षों में कोयला, पेट्रोलियम और गैस जैसे जीवाश्म ईंधन बनते हैं।"},{"q":"समुद्री जल वायुमंडलीय CO₂ से क्या बनाता है?","o":["कार्बोनेट और बाइकार्बोनेट आयन","केवल ऑक्सीजन","केवल नाइट्रेट","केवल मीथेन"],"a":0,"f":"समुद्री जल वायुमंडलीय CO₂ अवशोषित करके कार्बोनेट और बाइकार्बोनेट आयन बनाता है, जिन्हें प्लैंक्टन प्रकाश संश्लेषण में उपयोग करते हैं।"},{"q":"वायुमंडलीय CO₂ की सांद्रता 1960 से कितनी बढ़ी है?","o":["लगभग 35% (315 ppm से 420 ppm)","लगभग 5%","लगभग 80%","कोई वृद्धि नहीं"],"a":0,"f":"जीवाश्म ईंधन जलाने और वनोन्मूलन से 1960 के बाद वायुमंडलीय CO₂ लगभग 35% बढ़कर 315 ppm से 420 ppm हो गई।"},{"q":"वायुमंडलीय CO₂ सांद्रता के दीर्घकालिक मापन को किस वक्र के नाम से जाना जाता है?","o":["कीलिंग वक्र","एल्बिडो वक्र","इनसोलेशन वक्र","गायर वक्र"],"a":0,"f":"1960–2025 के CO₂ मापन को कीलिंग वक्र कहा जाता है; इसमें मौसमी उतार-चढ़ाव दाँतेदार प्रतिरूप बनाते हैं।"},{"q":"वैश्विक कार्बन का सबसे बड़ा भाग कहाँ है?","o":["महासागरों में (लगभग 71%)","वायुमंडल में","मिट्टी में","पादपों में"],"a":0,"f":"वैश्विक कार्बन का लगभग 71% महासागरों में है, जो वायुमंडलीय CO₂ को नियंत्रित करने वाला बड़ा भंडार है; वायुमंडल में लगभग 1% ही है।"},{"q":"जीवित जीवों के शुष्क भार का लगभग कितना भाग कार्बन है?","o":["लगभग 49%","लगभग 5%","लगभग 71%","लगभग 21%"],"a":0,"f":"जीवित जीवों के शुष्क भार का लगभग 49% कार्बन होता है।"},{"q":"पृथ्वी की सतह का लगभग कितना भाग महासागर है?","o":["लगभग 71%","लगभग 29%","लगभग 50%","लगभग 90%"],"a":0,"f":"पृथ्वी की सतह का लगभग 71% भाग महासागरों से ढका है, जो सौर ऊर्जा का बड़ा भाग अवशोषित करते हैं।"},{"q":"समुद्री जल का तापमान बढ़ने पर उसकी CO₂ अवशोषण क्षमता पर क्या प्रभाव पड़ता है?","o":["अवशोषण क्षमता घट जाती है","अवशोषण क्षमता बढ़ जाती है","कोई परिवर्तन नहीं","अवशोषण शून्य हो जाता है"],"a":0,"f":"गर्म समुद्री जल CO₂ अवशोषित करने की क्षमता खो देता है, जिससे कार्बन सिंक कमजोर होता है।"},{"q":"भारत में सौर ऊर्जा के तेज विकास का क्या महत्व है?","o":["कार्बन उत्सर्जन घटाने में सहायक","वर्षा बढ़ाने में सहायक","हिमनद बनाने में सहायक","कोई महत्व नहीं"],"a":0,"f":"भारत में सौर ऊर्जा तेजी से बढ़ रही है, जो जीवाश्म ईंधन पर निर्भरता और वायुमंडल में जाने वाले कार्बन को घटाने में सहायक है।"},{"q":"वन और महासागर किस रूप में कार्य करते हैं?","o":["प्राकृतिक कार्बन सिंक","नाइट्रोजन स्रोत","ओज़ोन छिद्र","एल्बिडो वृद्धि कारक"],"a":0,"f":"वन और महासागर प्राकृतिक कार्बन सिंक हैं; जीवाश्म ईंधन और वनोन्मूलन इन्हें संतृप्त कर देते हैं।"},{"q":"यूट्रोफिकेशन का मुख्य कारण क्या है?","o":["कृषि में उर्वरकों का अत्यधिक प्रयोग","वनरोपण","सौर ऊर्जा उत्पादन","वर्षा में कमी"],"a":0,"f":"उर्वरकों से अत्यधिक नाइट्रेट नदियों और झीलों में पहुँचकर शैवालों की वृद्धि कराते हैं, ऑक्सीजन घटाते हैं और मछलियाँ मरती हैं; यही यूट्रोफिकेशन है।"},{"q":"वनोन्मूलन से सतही एल्बिडो पर क्या प्रभाव पड़ सकता है?","o":["एल्बिडो बदल जाता है","एल्बिडो स्थिर रहता है","एल्बिडो शून्य हो जाता है","एल्बिडो केवल बढ़ता है"],"a":0,"f":"वन हटने से सतह का एल्बिडो बदल जाता है, जिससे स्थानीय ऊर्जा संतुलन प्रभावित होता है।"},{"q":"जैव-भू-रासायनिक चक्र बाधित होने पर पारिस्थितिक तंत्र पर क्या प्रभाव पड़ता है?","o":["पोषक तत्वों की आपूर्ति बाधित होकर जीवन प्रभावित होता है","कोई प्रभाव नहीं","सभी जीव अधिक स्वस्थ हो जाते हैं","केवल जल बढ़ता है"],"a":0,"f":"चक्र बाधित होने पर कार्बन, नाइट्रोजन और ऑक्सीजन का पुनर्चक्रण रुक जाता है, जिससे पोषक तत्वों की आपूर्ति और जीवन प्रभावित होते हैं।"},{"q":"अभिकथन (A): समुद्री जल अधिक CO₂ अवशोषित करके अधिक अम्लीय होता जा रहा है। कारण (R): वायुमंडलीय CO₂ की सांद्रता जीवाश्म ईंधन जलाने से बढ़ी है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"जीवाश्म ईंधन से CO₂ बढ़ने के कारण समुद्र अधिक CO₂ अवशोषित करता है और जल अधिक अम्लीय होता है; R, A की सही व्याख्या है।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["नाइट्रोबैक्टर — अमोनिया का नाइट्राइट में रूपांतरण","राइज़ोबियम — नाइट्रोजन स्थिरीकरण","नाइट्रोसोमोनास — नाइट्राइट का निर्माण","स्यूडोमोनास — विनाइट्रीकरण"],"a":0,"f":"नाइट्रोबैक्टर नाइट्राइट को नाइट्रेट में बदलता है; अमोनिया को नाइट्राइट में नाइट्रोसोमोनास बदलता है।"},{"q":"जल चक्र में जल किन रूपों में लौटता है?","o":["वर्षा, ओले और हिम","केवल वर्षा","केवल हिम","केवल ओस"],"a":0,"f":"संघनित जल वर्षा, ओले या हिम के रूप में पृथ्वी पर लौटता है।"},{"q":"वर्षा का वह भाग जो सतह पर बहकर नदियों में मिलता है, क्या कहलाता है?","o":["अपवाह (runoff)","अंतःस्रवण","वाष्पीकरण","संघनन"],"a":0,"f":"सतह पर बहने वाले जल को अपवाह कहते हैं; शेष जल अंतःस्रवण द्वारा भूजल बनता है।"},{"q":"जल चक्र के असंतुलन से जलवायु पर क्या प्रभाव पड़ता है?","o":["कुछ क्षेत्रों में बाढ़ तो कुछ में सूखा","सर्वत्र समान वर्षा","वर्षा पूर्णतः समाप्त","तापमान में कोई परिवर्तन नहीं"],"a":0,"f":"जल चक्र में बदलाव से वर्षा का वितरण बदलता है, जिससे कुछ क्षेत्रों में बाढ़ और कुछ में सूखा पड़ता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: वायुमंडल में कुल वैश्विक कार्बन का लगभग 1% है। कथन II: महासागर में लगभग 71% कार्बन है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"वैश्विक कार्बन का लगभग 71% महासागरों में और वायुमंडल में लगभग 1% है।"},{"q":"पादपों और जंतुओं द्वारा उत्सर्जित CO₂ वायुमंडल में किस प्रक्रिया से लौटता है?","o":["श्वसन","प्रकाश संश्लेषण","अंतःस्रवण","संघनन"],"a":0,"f":"श्वसन में जीव ऑक्सीजन लेकर CO₂ छोड़ते हैं, जिससे कार्बन वायुमंडल में लौटता है।"},{"q":"मृत जीवों के कार्बनिक पदार्थ से CO₂ वायुमंडल में लौटने का मुख्य कारण क्या है?","o":["अपघटन","प्रकाश संश्लेषण","नाइट्रीकरण","वर्षा"],"a":0,"f":"मृत पादपों और जंतुओं के अपघटन से CO₂ वायुमंडल में लौटता है।"},{"q":"गर्म हवा हल्की होकर ऊपर उठने से क्या बनता है?","o":["निम्न दाब क्षेत्र","उच्च दाब क्षेत्र","स्थिर दाब क्षेत्र","शून्य दाब क्षेत्र"],"a":0,"f":"गर्म हवा हल्की होकर ऊपर उठती है और उस स्थान पर निम्न दाब क्षेत्र बनता है; ठंडी हवा धँसकर उच्च दाब बनाती है।"},{"q":"वायुमंडलीय दाब में अंतर के कारण चलने वाली हवा को क्या कहते हैं?","o":["पवन","ज्वार","धारा","विकिरण"],"a":0,"f":"दाब अंतर के कारण हवा अधिक दाब से कम दाब की ओर चलती है और पवन कहलाती है।"},{"q":"पृथ्वी की सतह पर अधिकतम सौर ऊर्जा कहाँ प्राप्त होती है?","o":["भूमध्य रेखा के निकट","ध्रुवों पर","उपध्रुवीय क्षेत्रों में","60° अक्षांशों पर"],"a":0,"f":"भूमध्य रेखा के निकट सूर्य की किरणें लगभग सीधी पड़ती हैं, इसलिए वहाँ अधिकतम ऊर्जा प्राप्त होती है।"},{"q":"ध्रुवों पर सौर ऊर्जा क्यों कम मिलती है?","o":["किरणें तिरछी पड़ती हैं और अधिक क्षेत्र में फैलती हैं","वहाँ सूर्य नहीं उगता","वहाँ वायुमंडल नहीं है","वहाँ जल अधिक है"],"a":0,"f":"ध्रुवों पर सूर्य की किरणें तिरछी पड़ती और अधिक क्षेत्र पर फैलती हैं, इसलिए प्रति इकाई क्षेत्र ऊर्जा कम होती है।"},{"q":"सूर्य की किरणों के झुकाव के कारण किस अक्षांश पर ऊर्जा वितरण असमान होता है?","o":["भूमध्य रेखा से ध्रुवों की ओर","केवल भूमध्य रेखा पर","केवल ध्रुवों पर","सभी जगह समान"],"a":0,"f":"किरणों का झुकाव भूमध्य रेखा से ध्रुवों की ओर बढ़ता है, जिससे ऊर्जा का वितरण असमान होता है और पवनें व धाराएँ बनती हैं।"},{"q":"असमान सौर तापन का मुख्य परिणाम क्या है?","o":["पवनों और महासागरीय धाराओं का निर्माण","चुंबकीय क्षेत्र का निर्माण","ज्वालामुखी का निर्माण","पर्वतों का निर्माण"],"a":0,"f":"असमान तापन से दाब अंतर बनता है, जिससे पवनें और महासागरीय धाराएँ ऊष्मा को एक क्षेत्र से दूसरे क्षेत्र में ले जाती हैं।"},{"q":"पृथ्वी की सतह पर पहुँचने वाली सौर ऊर्जा का कुछ भाग किस प्रक्रिया से जल वाष्प बनाता है?","o":["वाष्पीकरण","संघनन","हिमीकरण","अवक्षेपण"],"a":0,"f":"सौर ऊर्जा जल का वाष्पीकरण कराती है, जिससे जल चक्र चलता है और वायुमंडल में नमी पहुँचती है।"},{"q":"प्रकाश संश्लेषण में सौर ऊर्जा का रूपांतरण किसमें होता है?","o":["रासायनिक ऊर्जा","ध्वनि ऊर्जा","विद्युत ऊर्जा","परमाणु ऊर्जा"],"a":0,"f":"प्रकाश संश्लेषण में पादप सौर ऊर्जा को ग्लूकोज की रासायनिक ऊर्जा में बदलते हैं, जो खाद्य शृंखलाओं का आधार है।"},{"q":"जैव-भू-रासायनिक चक्रों में ऊर्जा का प्रवाह कैसा होता है?","o":["एकदिश और पदार्थ का चक्रीय","दोनों चक्रीय","दोनों एकदिश","कोई प्रवाह नहीं"],"a":0,"f":"ऊर्जा पारिस्थितिक तंत्र में एकदिश रूप से बहती है और पुनः उपयोग नहीं होती, जबकि पदार्थ चक्रीय रूप से पुनर्चक्रित होता है।"},{"q":"महासागरीय धाराएँ पोषक तत्वों का परिवहन किस प्रकार करती हैं?","o":["गहरे जल से पोषक तत्व सतह तक लाकर","पोषक तत्व नष्ट करके","पोषक तत्व वायुमंडल में भेजकर","पोषक तत्व केवल जमीन पर छोड़कर"],"a":0,"f":"धाराएँ गहरे जल से पोषक तत्व सतह पर लाती हैं, जिससे प्लैंक्टन की वृद्धि और मत्स्य पालन को सहायता मिलती है।"},{"q":"महासागरीय धाराओं के अध्ययन से मौसम पूर्वानुमान में क्या सहायता मिलती है?","o":["समुद्र-वायुमंडल अंतःक्रिया समझकर पूर्वानुमान सुधरता है","पूर्वानुमान असंभव हो जाता है","केवल तापमान मापा जाता है","कोई सहायता नहीं"],"a":0,"f":"धाराएँ और वायुमंडल एक-दूसरे को प्रभावित करते हैं; इनकी अंतःक्रिया समझकर मौसम और मानसून का पूर्वानुमान सुधारा जाता है।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?","o":["गल्फ स्ट्रीम — गर्म महासागरीय धारा","हम्बोल्ट धारा — गर्म धारा","कैनरी धारा — गर्म धारा","अगुलहास धारा — गर्म धारा"],"a":0,"f":"गल्फ स्ट्रीम गर्म धारा है; हम्बोल्ट, कैनरी और अगुलहास धाराएँ ठंडी धाराएँ हैं।"},{"q":"वायुमंडल में ऊर्जा का स्थानांतरण किन प्रक्रियाओं से होता है?","o":["विकिरण, चालन और संवहन","केवल विकिरण","केवल चालन","केवल संवहन"],"a":0,"f":"वायुमंडल में ऊर्जा विकिरण, चालन और संवहन तीनों प्रक्रियाओं से स्थानांतरित होती है।"},{"q":"संवहन धाराएँ कहाँ बनती हैं?","o":["गर्म पदार्थ के ऊपर उठने और ठंडे के धँसने से","केवल ठोस चट्टानों में","केवल बादलों में","केवल हिमनदों में"],"a":0,"f":"गर्म पदार्थ हल्का होकर ऊपर उठता और ठंडा पदार्थ धँसता है; इसी संवहन से वायुमंडल और महासागर में ऊष्मा का स्थानांतरण होता है।"},{"q":"ग्रीनहाउस गैसों में वृद्धि से हिमनदों पर क्या प्रभाव पड़ता है?","o":["हिमनद पिघलते हैं","हिमनद बढ़ते हैं","हिमनद स्थिर रहते हैं","हिमनद ठंडे होते हैं"],"a":0,"f":"बढ़ते तापमान से हिमनद और आर्कटिक बर्फ पिघलती है, जिससे समुद्र स्तर बढ़ता है।"},{"q":"बढ़ते तापमान से समुद्र स्तर पर क्या प्रभाव पड़ता है?","o":["समुद्र स्तर बढ़ता है","समुद्र स्तर घटता है","समुद्र स्तर स्थिर रहता है","समुद्र सूख जाता है"],"a":0,"f":"हिमनद और बर्फ पिघलने तथा जल के फैलने से समुद्र स्तर बढ़ता है।"},{"q":"वायुमंडल की कौन-सी परत हानिकारक पराबैंगनी विकिरण रोकती है?","o":["ओज़ोन परत","आयनमंडल","क्षोभमंडल","बहिर्मंडल"],"a":0,"f":"ओज़ोन परत सूर्य की हानिकारक पराबैंगनी किरणों को रोककर पृथ्वी पर जीवन की रक्षा करती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: भूमध्य रेखा पर अधिक ऊर्जा मिलती है। कथन II: यह असमानता पवनों के रूप में ऊष्मा का परिवहन कराती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"भूमध्य रेखा पर अधिक ऊर्जा मिलती है और यह असमानता पवनों तथा धाराओं द्वारा ऊष्मा के परिवहन का कारण बनती है।"},{"q":"अभिकथन (A): पृथ्वी का तापमान स्थिर बना रहता है। कारण (R): आने वाली सौर ऊर्जा और अंतरिक्ष में लौटने वाली ऊष्मा संतुलित रहती हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"पृथ्वी का ऊर्जा बजट संतुलित रहने से औसत तापमान स्थिर रहता है; R, A की सही व्याख्या है।"},{"q":"मानसून पवनों का सर्वाधिक प्रभाव भारत के किस क्षेत्र पर पड़ता है?","o":["कृषि पर","खनन पर","परिवहन पर","उद्योग पर"],"a":0,"f":"मानसून की वर्षा भारतीय कृषि की मुख्य आधार है, इसलिए इसका सर्वाधिक प्रभाव कृषि पर पड़ता है।"},{"q":"सौर विकिरण के पृथ्वी की सतह तक पहुँचने की दर को क्या कहते हैं?","o":["इनसोलेशन","एल्बिडो","ग्रीनहाउस प्रभाव","संवहन"],"a":0,"f":"सूर्य से पृथ्वी की सतह तक पहुँचने वाली विकिरण ऊर्जा की दर को इनसोलेशन कहते हैं, जो अक्षांश के साथ बदलती है।"}];
 var TOTAL_TIME = 2000;
+var PER_Q = 40;
 var i = 0;
-var A = [];
-var M = [];
+var A = [], M = [], B = [], T = [];
 var s = TOTAL_TIME;
-var t = null;
-var finished = false;
-var started = false;
+var ticker = null;
+var started = false, finished = false, paused = false;
+var filter = 'all';
+window.addEventListener('DOMContentLoaded', function () {
+  try { fillIntro(); } catch (e) {}
+});
 
-function startTest() {
-  var name = document.getElementById('candidate').value.trim();
-  if (!name) {
-    alert('कृपया अपना नाम लिखें।');
-    return;
-  }
-  A = new Array(QS.length).fill(-1);
-  M = new Array(QS.length).fill(false);
-  i = 0;
-  s = TOTAL_TIME;
-  finished = false;
-  started = true;
-  document.getElementById('welcome').style.display = 'none';
-  document.getElementById('quiz').style.display = 'block';
-  updateTimer();
-  render();
-  t = setInterval(tick, 1000);
-  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+function fmtHMS(v) {
+  v = Math.max(0, v | 0);
+  var h = Math.floor(v / 3600), m = Math.floor((v % 3600) / 60), x = v % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
 }
-
-function tick() {
-  s--;
-  updateTimer();
-  if (s <= 0) {
-    finish();
-  }
+function fmtMS(v) {
+  v = Math.max(0, v | 0);
+  return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
 }
-
-function fmtTime(v) {
-  var t = Math.max(v, 0);
-  var h = Math.floor(t / 3600);
-  var m = Math.floor((t % 3600) / 60);
-  var sec = t % 60;
-  if (h > 0) {
-    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
-  }
-  return m + ':' + String(sec).padStart(2, '0');
-}
-
-function updateTimer() {
-  var el = document.getElementById('timer');
-  el.textContent = fmtTime(s);
-  el.className = s <= 60 ? 'low' : '';
-}
-
-function render() {
-  var q = QS[i];
-
-  document.getElementById('progress').textContent =
-    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
-    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
-    ' · चिह्नित: ' + M.filter(Boolean).length;
-
-  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
-
-  var opts = document.getElementById('options');
-  opts.innerHTML = '';
-  q.o.forEach(function (v, j) {
-    var b = document.createElement('button');
-    b.className = 'option' + (A[i] === j ? ' sel' : '');
-    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
-    b.onclick = function () {
-      A[i] = j;
-      render();
-    };
-    opts.appendChild(b);
-  });
-
-  var pal = document.getElementById('palette');
-  pal.innerHTML = '';
-  QS.forEach(function (qq, j) {
-    var b = document.createElement('button');
-    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
-    var pcls = '';
-    if (A[j] !== -1) { pcls += ' done'; }
-    if (j === i) { pcls += ' cur'; }
-    if (M[j]) { pcls += ' marked'; }
-    b.className = pcls.trim();
-    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
-    b.onclick = function () {
-      i = j;
-      render();
-    };
-    pal.appendChild(b);
-  });
-
-  revealInPalette(pal, pal.children[i]);
-
-  document.getElementById('prevBtn').disabled = i === 0;
-  document.getElementById('nextBtn').disabled = i === QS.length - 1;
-
-  window.scrollTo(0, 0);
-}
-
-function revealInPalette(pal, btn) {
-  if (!btn) { return; }
-  var wrap = pal.parentNode;
-  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
-  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
-  var max = wrap.scrollHeight - wrap.clientHeight;
-  wrap.scrollTop = Math.max(0, Math.min(max, top));
-}
-
-function move(d) {
-  i = Math.max(0, Math.min(QS.length - 1, i + d));
-  render();
-}
-
-function mark() {
-  M[i] = !M[i];
-  render();
-}
-
 function esc(x) {
   return String(x).replace(/[&<>"]/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
   });
 }
 
-function finish() {
-  if (finished || !started) {
-    return;
+function fillIntro() {
+  var n = QS.length;
+  var mins = Math.round(TOTAL_TIME / 60 * 10) / 10;
+  var minsTxt = (mins % 1 === 0) ? String(mins) : String(mins);
+  document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
+  document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
+  document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  document.getElementById('irules').innerHTML =
+    '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
+    '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
+    '<li>टेस्ट ' + minsTxt + ' मिनट में पूरा करना है (हर प्रश्न के लिए ' + PER_Q + ' सेकंड)।</li>' +
+    '<li>अनुमान मत लगाइए, क्योंकि नेगेटिव मार्किंग है।</li>' +
+    '<li>सही उत्तर पर 1 अंक मिलेगा और गलत उत्तर पर 0.33 अंक काटे जाएँगे।</li>' +
+    '<li>जिन प्रश्नों का उत्तर नहीं दिया, उन पर कोई नेगेटिव मार्किंग नहीं है।</li>' +
+    '<li>यह टेस्ट आप केवल एक बार दे सकते हैं। सबमिट करने से पहले टेस्ट पूरा कर लें।</li>' +
+    '<li>मैंने सभी निर्देश पढ़ लिए हैं और समझ लिए हैं। मैं अनुचित साधनों का उपयोग नहीं करूँगा।</li>';
+}
+
+function startTest() {
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  B = new Array(QS.length).fill(false);
+  T = new Array(QS.length).fill(0);
+  i = 0; s = TOTAL_TIME;
+  started = true; finished = false; paused = false;
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  render();
+  ticker = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  if (paused || finished) { return; }
+  s--;
+  T[i] = (T[i] || 0) + 1;
+  updateTimer();
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  if (s <= 0) { finish(); }
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtHMS(s);
+  el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+}
+
+function render() {
+  var q = QS[i];
+  document.getElementById('qcircle').textContent = i + 1;
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  document.getElementById('qtext').textContent = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (A[i] === j ? ' sel' : '');
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = (j + 1) + '.';
+    var t = document.createElement('span');
+    t.textContent = v;
+    b.appendChild(n); b.appendChild(t);
+    b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
+    box.appendChild(b);
+  });
+  var mk = document.getElementById('markBtn');
+  mk.textContent = M[i] ? '\u2605' : '\u2606';
+  mk.className = M[i] ? 'star-on' : '';
+  document.getElementById('bmBtn').className = B[i] ? 'on' : '';
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'Save & Submit' : 'Save & Next';
+  updateTimer();
+  renderSheet();
+}
+
+var IC = {
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  trophy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0567a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M9 21h6"/><path d="M10 21v-2h4v2"/></svg>',
+  target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9c5b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#1a9c5b"/></svg>',
+  pencil: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+
+function counts() {
+  var att = 0, un = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { att++; } else { un++; }
+    if (M[k]) { mk++; }
   }
+  return { att: att, un: un, mk: mk };
+}
+
+function renderSheet() {
+  var pal = document.getElementById('pal');
+  if (!pal) { return; }
+  pal.innerHTML = '';
+  QS.forEach(function (q, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var cls = [];
+    if (A[j] !== -1) { cls.push('att'); }
+    if (M[j]) { cls.push('marked'); }
+    if (j === i) { cls.push('cur'); }
+    b.className = cls.join(' ');
+    b.textContent = j + 1;
+    if (M[j]) {
+      var st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = '\u2605';
+      b.appendChild(st);
+    }
+    b.onclick = function () { i = j; render(); closeSheet(); window.scrollTo(0, 0); };
+    pal.appendChild(b);
+  });
+  var c = counts();
+  document.getElementById('cMark').textContent = c.mk;
+  document.getElementById('cAtt').textContent = c.att;
+  document.getElementById('cUnatt').textContent = c.un;
+  document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
+  document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
+  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var lp = document.getElementById('listPane');
+  if (lp && lp.style.display !== 'none') { renderList(); }
+}
+
+function renderList() {
+  var lp = document.getElementById('listPane');
+  var html = '';
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : 'ok';
+    html += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f1f4f8">' +
+      '<span class="snum ' + st + '" style="width:24px;height:24px;font-size:12px">' + (j + 1) + '</span>' +
+      '<span style="font-size:13.5px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto">' + esc(q.q) + '</span>' +
+      (M[j] ? '<span style="color:#e0567a">\u2605</span>' : '') +
+      '</div>';
+  });
+  lp.innerHTML = html;
+}
+
+function sheetTab(k) {
+  document.getElementById('tabGrid').className = k === 'grid' ? 'active' : '';
+  document.getElementById('tabList').className = k === 'list' ? 'active' : '';
+  document.getElementById('gridPane').style.display = k === 'grid' ? 'block' : 'none';
+  document.getElementById('listPane').style.display = k === 'list' ? 'block' : 'none';
+  if (k === 'list') { renderList(); }
+}
+
+function openSheet(tab) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  renderSheet();
+  if (tab === 'instr') { showInstr(); }
+}
+function closeSheet() {
+  document.getElementById('scrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+}
+function showInstr() {
+  var c = counts();
+  alert('निर्देश:\n1. कुल समय ' + fmtHMS(TOTAL_TIME) + ' (' + QS.length + ' प्रश्न × ' + PER_Q + ' सेकंड)।\n2. सही उत्तर +1, गलत −1/3, अनुत्तरित 0।\n3. अभी उत्तरित: ' + c.att + ', अनुत्तरित: ' + c.un + ', चिह्नित: ' + c.mk + '।');
+}
+function toggleMenu() {
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+}
+function toggleMark() { M[i] = !M[i]; render(); }
+function toggleBook() { B[i] = !B[i]; render(); }
+function clearResp() { A[i] = -1; render(); }
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
+function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  closeSheet();
+  var c = counts();
+  document.getElementById('dTime').textContent = fmtHMS(s);
+  document.getElementById('dAtt').textContent = c.att;
+  document.getElementById('dUnatt').textContent = c.un;
+  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlg').classList.add('show');
+}
+function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
+function confirmSubmit() { document.getElementById('dlg').classList.remove('show'); finish(); }
+
+function rTab(k) {
+  document.getElementById('rtAnalysis').className = k === 'analysis' ? 'active' : '';
+  document.getElementById('rtSolutions').className = k === 'solutions' ? 'active' : '';
+  document.getElementById('paneAnalysis').style.display = k === 'analysis' ? 'block' : 'none';
+  document.getElementById('paneSolutions').style.display = k === 'solutions' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f) {
+  filter = f;
+  var btns = document.querySelectorAll('#paneSolutions .fchip');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].className = 'fchip' + (btns[k].getAttribute('data-f') === f ? ' active' : '');
+  }
+  renderSolutions();
+}
+
+function renderSolutions() {
+  var list = document.getElementById('solList');
+  if (!list) { return; }
+  var out = '';
+  var shown = 0;
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    var overtime = (T[j] || 0) > PER_Q;
+    if (filter === 'ok' && st !== 'ok') { return; }
+    if (filter === 'no' && st !== 'no') { return; }
+    if (filter === 'un' && st !== 'un') { return; }
+    if (filter === 'over' && !overtime) { return; }
+    shown++;
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    out += '<div class="solcard">' +
+      '<div class="solhead">' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' +
+        '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
+        (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
+        '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
+        '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
+      '</div>' +
+      '<p class="solq">' + esc(q.q) + '</p>' +
+      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
+      '<div class="solbody" id="sol' + j + '" hidden>' +
+        '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
+        '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
+        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (!shown) { out = '<p class="muted center">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>'; }
+  list.innerHTML = out;
+}
+
+function toggleSol(j) {
+  var el = document.getElementById('sol' + j);
+  if (el) { el.hidden = !el.hidden; }
+}
+
+function finish() {
+  if (finished || !started) { return; }
   finished = true;
-  clearInterval(t);
+  clearInterval(ticker);
+  closeSheet(); closeDlg();
 
   var c = 0, w = 0, u = 0;
   QS.forEach(function (q, j) {
@@ -310,132 +596,44 @@ function finish() {
     else if (A[j] === q.a) { c++; }
     else { w++; }
   });
-
-  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
   var total = c - w / 3;
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
   gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
 
-  document.getElementById('score').innerHTML =
-    '<div class="scorebox">' +
-      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
-      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
-      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
-    '</div>';
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var over = 0;
+  for (var k = 0; k < QS.length; k++) { if ((T[k] || 0) > PER_Q) { over++; } }
 
-  function factInner(j) {
-    var q = QS[j];
-    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
-      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
-      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
-      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
-  }
+  document.getElementById('paneAnalysis').innerHTML =
+    '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.user + '</span><span class="lb">अभ्यर्थी</span><span class="vl" style="font-size:14px">' + esc(name) + '</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.clock + '</span><span class="lb">समय</span><span class="vl" style="font-size:14px">' + fmtHMS(TOTAL_TIME - s) + '</span></div>' +
+    '<div class="chiprow">' +
+      '<span class="schip ok">सही ' + c + '</span>' +
+      '<span class="schip no">गलत ' + w + '</span>' +
+      '<span class="schip un">अनुत्तरित ' + u + '</span>' +
+    '</div>' +
+    '<button class="reattempt" onclick="location.reload()">फिर से टेस्ट दें</button>';
 
-  function rowState(j) {
-    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
-  }
-
-  function rowHtml(j) {
-    var st = rowState(j);
-    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
-    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
-    return '<div class="qrow" data-i="' + j + '">' +
-      '<button type="button" class="qhead" aria-expanded="false">' +
-        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
-        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
-        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
-        '<span class="chev" aria-hidden="true">▾</span>' +
-      '</button>' +
-      '<div class="qbody" hidden></div>' +
-    '</div>';
-  }
-
-  var groups = [
-    { title: 'सही उत्तर', cls: 'ok', items: [] },
-    { title: 'गलत उत्तर', cls: 'no', items: [] },
-    { title: 'अनुत्तरित', cls: 'un', items: [] }
-  ];
-  QS.forEach(function (q, j) {
-    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
-    g.items.push(j);
-  });
-
-  var reviewEl = document.getElementById('review');
-  var tabsEl = document.getElementById('reviewTabs');
-  var toggleEl = document.getElementById('toggleAll');
-  var active = 0;
-  for (var g2 = 0; g2 < groups.length; g2++) {
-    if (groups[g2].items.length) { active = g2; break; }
-  }
-
-  function syncToggle() {
-    var rows = reviewEl.querySelectorAll('.qrow');
-    if (!rows.length) { toggleEl.style.display = 'none'; return; }
-    toggleEl.style.display = '';
-    var open = 0;
-    for (var k = 0; k < rows.length; k++) {
-      if (rows[k].classList.contains('open')) { open++; }
-    }
-    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
-  }
-
-  function paint() {
-    tabsEl.innerHTML = '';
-    groups.forEach(function (g, k) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
-      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
-      b.onclick = function () {
-        active = k;
-        paint();
-        tabsEl.scrollIntoView({ block: 'start' });
-      };
-      tabsEl.appendChild(b);
-    });
-
-    var g = groups[active];
-    reviewEl.innerHTML = g.items.length
-      ? g.items.map(rowHtml).join('')
-      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
-    syncToggle();
-  }
-
-  function toggleRow(row, force) {
-    var open = force === undefined ? !row.classList.contains('open') : force;
-    var body = row.querySelector('.qbody');
-    var j = +row.getAttribute('data-i');
-    if (open && !body.innerHTML) {
-      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
-    }
-    body.hidden = !open;
-    row.classList.toggle('open', open);
-    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  reviewEl.addEventListener('click', function (e) {
-    var head = e.target.closest ? e.target.closest('.qhead') : null;
-    if (!head || !reviewEl.contains(head)) { return; }
-    toggleRow(head.parentNode);
-    syncToggle();
-  });
-
-  toggleEl.addEventListener('click', function () {
-    var rows = reviewEl.querySelectorAll('.qrow');
-    var anyClosed = false;
-    for (var k = 0; k < rows.length; k++) {
-      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
-    }
-    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
-    syncToggle();
-  });
-
-  paint();
+  document.getElementById('paneSolutions').innerHTML =
+    '<div class="fchips">' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
+      '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
+      '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
+      '<button class="fchip" data-f="over" onclick="setFilter(\'over\')">Overtime (' + over + ')</button>' +
+    '</div><div id="solList"></div>';
 
   document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'none';
   document.getElementById('result').style.display = 'block';
+  document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
   window.scrollTo(0, 0);
+  renderSolutions();
 }
 </script>
 </body>
