@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · जनन · सेट 2</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — पुष्पी पादपों में लैंगिक जनन</div>
+  <h2 class="title">अध्याय 11 · जनन: जीवन की निरंतरता</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 2 · भाग 2 — पुष्पी पादपों में लैंगिक जनन</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 2 · भाग 2 — पुष्पी पादपों में लैंगिक जनन</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: लैंगिक जनन में दो जनक भाग लेते हैं। कथन II: लैंगिक जनन में संतान को दोनों जनकों से आनुवंशिक पदार्थ मिलता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"लैंगिक जनन में दो जनक होते हैं और संतान दोनों से आनुवंशिक पदार्थ प्राप्त करती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: युग्मक अर्धसूत्री विभाजन से बनते हैं। कथन II: युग्मकों में गुणसूत्रों की संख्या आधी होती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"अर्धसूत्री विभाजन से युग्मक बनते हैं, जिनमें गुणसूत्रों की संख्या जनक कोशिका की आधी होती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: मनुष्य की कोशिकाओं में 23 जोड़ी गुणसूत्र होते हैं। कथन II: मनुष्य के युग्मक में 23 गुणसूत्र होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"मनुष्य की कोशिकाओं में 23 जोड़ी यानी 46 गुणसूत्र होते हैं और युग्मक में प्रत्येक जोड़ी से एक, अर्थात् 23 गुणसूत्र होते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पादपों में परागकण में नर युग्मक होते हैं। कथन II: बीजांड में मादा युग्मक (अंड कोशिका) होती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"परागकण नर युग्मक बीजांड तक पहुँचाता है और बीजांड में अंड कोशिका अर्थात् मादा युग्मक होती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: अर्धसूत्री विभाजन में प्रत्येक जोड़ी के गुणसूत्र अलग हो जाते हैं। कथन II: इससे प्रत्येक युग्मक को प्रत्येक जोड़ी से एक गुणसूत्र मिलता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"अर्धसूत्री विभाजन में गुणसूत्रों के जोड़े अलग होते हैं, इसलिए हर युग्मक को प्रत्येक जोड़ी से एक गुणसूत्र मिलता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: तीन जोड़ी लक्षणों से आठ प्रकार के संयोजन बन सकते हैं। कथन II: युग्मकों में गुणसूत्रों का संयोजन यादृच्छिक होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"तीन जोड़ी लक्षणों से 2×2×2 = 8 संयोजन संभव हैं, क्योंकि युग्मक बनते समय गुणसूत्र यादृच्छिक रूप से चुने जाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: युग्मकों के यादृच्छिक संयोजन से संतानें जनक से भिन्न होती हैं। कथन II: यह विविधता प्रजाति के जीवित रहने के लिए महत्वपूर्ण है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"यादृच्छिक संयोजन से भाई-बहन भी एक-दूसरे से भिन्न होते हैं और यह विविधता प्रजाति के अनुकूलन में सहायक है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: आवृतबीजी (angiosperms) पृथ्वी पर पादपों का सर्वाधिक विविध समूह हैं। कथन II: आवृतबीजियों में पुष्प जनन अंग का कार्य करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"आवृतबीजी सर्वाधिक विविध पादप समूह हैं और इनमें पुष्प जनन अंग होते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पूर्ण पुष्प में बाह्यदल, दल, पुंकेसर और स्त्रीकेसर होते हैं। कथन II: बाह्यदल कली अवस्था में पुष्प की रक्षा करते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"पूर्ण पुष्प में चार भाग होते हैं और बाह्यदल (sepals) कली अवस्था में पुष्प की रक्षा करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पुंकेसर पुष्प का नर भाग है। कथन II: पुंकेसर में तंतु और परागकोश होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"पुंकेसर नर भाग है, जिसमें तंतु (filament) और परागकोश (anther) होते हैं; परागकोश में परागकण बनते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: स्त्रीकेसर के तीन भाग वर्तिकाग्र, वर्तिका और अंडाशय हैं। कथन II: अंडाशय में बीजांड होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"स्त्रीकेसर में वर्तिकाग्र (stigma), वर्तिका (style) और अंडाशय (ovary) होते हैं, तथा अंडाशय में बीजांड होते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परागकोश से वर्तिकाग्र तक परागकण के स्थानांतरण को परागण कहते हैं। कथन II: परागण के लिए परागकण का अंडाशय तक पहुँचना आवश्यक है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"परागण केवल परागकोश से वर्तिकाग्र तक स्थानांतरण है; अंडाशय तक पहुँचना पराग नलिका के विकास के बाद निषेचन की प्रक्रिया में होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: स्वपरागण में पराग उसी पुष्प या उसी पौधे के दूसरे पुष्प के वर्तिकाग्र पर पहुँचता है। कथन II: परपरागण में पराग दूसरे पौधे के पुष्प तक पहुँचता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"स्वपरागण उसी पौधे के भीतर होता है और परपरागण में पराग उसी प्रकार के दूसरे पौधे के पुष्प तक जाता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: गेहूँ, मक्का और धान में वायु द्वारा परागण होता है। कथन II: इन पौधों के परागकण हल्के और बहुत संख्या में बनते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"गेहूँ, मक्का और धान में वायु परागण होता है; इनके परागकण हल्के, छोटे और बड़ी संख्या में बनते हैं तथा वर्तिकाग्र लंबा और पंखदार होता है।"},{"q":"पुष्प का नर भाग कौन-सा है?","o":["पुंकेसर","स्त्रीकेसर","दल","बाह्यदल"],"a":0,"f":"पुंकेसर (stamen) पुष्प का नर भाग है, जिसमें परागकोश में परागकण बनते हैं।"},{"q":"परागकोश में क्या बनते हैं?","o":["परागकण","अंड कोशिकाएँ","बीजांड","फल"],"a":0,"f":"परागकोश (anther) में परागकण बनते हैं, जिनमें नर युग्मक होते हैं।"},{"q":"स्त्रीकेसर का वह भाग जो वर्तिकाग्र को अंडाशय से जोड़ता है, क्या कहलाता है?","o":["वर्तिका","वर्तिकाग्र","अंडाशय","बीजांड"],"a":0,"f":"वर्तिका (style) एक पतली लंबी नलिका है, जो वर्तिकाग्र को अंडाशय से जोड़ती है।"},{"q":"अंडाशय में क्या होते हैं?","o":["बीजांड","परागकण","दल","बाह्यदल"],"a":0,"f":"अंडाशय में बीजांड होते हैं और प्रत्येक बीजांड में एक अंड कोशिका (मादा युग्मक) होती है।"},{"q":"निम्नलिखित में से किस पौधे में जल द्वारा परागण होता है?","o":["वैलिसनेरिया","मक्का","सूरजमुखी","गेहूँ"],"a":0,"f":"वैलिसनेरिया और हाइड्रिला जैसे जलीय पौधों में जल की धाराओं द्वारा पराग एक पुष्प से दूसरे तक पहुँचता है।"},{"q":"सूरजमुखी, गुड़हल और गेंदा में परागण मुख्यतः किसके द्वारा होता है?","o":["कीट","वायु","जल","पक्षी"],"a":0,"f":"ये पुष्प चमकीले रंग के होते हैं, मकरंद और सुगंध देते हैं तथा मधुमक्खी और तितली जैसे कीटों द्वारा परागित होते हैं।"},{"q":"पक्षियों द्वारा परागित पुष्प का उदाहरण कौन-सा है?","o":["कोरल ट्री","मक्का","धान","वैलिसनेरिया"],"a":0,"f":"कोरल ट्री और गुड़हल जैसे पुष्पों में इंडियन व्हाइट-आई और सनबर्ड जैसे पक्षी परागण करते हैं।"},{"q":"परागण के संबंध में निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?","o":["वायु परागण — चमकीले रंग के बड़े पुष्प","वायु परागण — हल्के परागकण","कीट परागण — चिपचिपे परागकण","जल परागण — वैलिसनेरिया"],"a":0,"f":"वायु परागण वाले पुष्प प्रायः चमकीले नहीं होते और उनमें मकरंद तथा सुगंध कम होती है; वे हल्के परागकण और पंखदार वर्तिकाग्र पर निर्भर करते हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) बाह्यदल (B) दल (C) परागकोश (D) अंडाशय; स्तंभ-II: (i) आकर्षण और परागणकर्ता को बुलाना (ii) कली की रक्षा (iii) परागकण बनाना (iv) बीजांड धारण करना। सही उत्तर चुनिए —","o":["A-(ii), B-(i), C-(iii), D-(iv)","A-(i), B-(ii), C-(iv), D-(iii)","A-(ii), B-(iii), C-(i), D-(iv)","A-(iv), B-(i), C-(ii), D-(iii)"],"a":0,"f":"बाह्यदल कली की रक्षा करते हैं, दल आकर्षित करते हैं, परागकोश में परागकण बनते हैं और अंडाशय में बीजांड होते हैं।"},{"q":"अभिकथन (A): मक्का और धान में परागण के लिए कीटों की आवश्यकता नहीं होती। कारण (R): इनके परागकण हल्के होते हैं और वर्तिकाग्र लंबा तथा पंखदार होता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"हल्के परागकण वायु में उड़कर पंखदार वर्तिकाग्र पर पहुँच जाते हैं, इसलिए इन पौधों को कीटों की आवश्यकता नहीं होती।"},{"q":"निम्नलिखित में से कौन परागणकर्ता (pollinator) नहीं है?","o":["केंचुआ","मधुमक्खी","तितली","सनबर्ड"],"a":0,"f":"मधुमक्खी, तितली, पक्षी, वायु और जल परागणकर्ता हैं; केंचुआ परागण नहीं करता।"},{"q":"परागकण के वर्तिकाग्र पर अंकुरित होने के बाद क्या बनती है?","o":["पराग नलिका","बीजांड","फल","बीज"],"a":0,"f":"परागकण से पराग नलिका विकसित होती है, जो वर्तिका से होकर अंडाशय तक पहुँचती है।"},{"q":"निषेचन के बाद बीजांड और अंडाशय क्रमशः क्या बन जाते हैं?","o":["बीज और फल","फल और बीज","बीज और पुष्प","फल और पत्ती"],"a":0,"f":"निषेचन के बाद बीजांड बीज तथा अंडाशय फल में बदल जाता है।"},{"q":"पुष्प के भागों के संबंध में कौन-सा युग्म सही है?","o":["वायु परागण — मक्का","जल परागण — गेहूँ","कीट परागण — वैलिसनेरिया","पक्षी परागण — धान"],"a":0,"f":"मक्का में वायु द्वारा परागण होता है; वैलिसनेरिया में जल तथा सूरजमुखी में कीटों द्वारा परागण होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परागण के बाद पराग नलिका वर्तिका से होकर अंडाशय तक पहुँचती है। कथन II: नर युग्मक पराग नलिका के माध्यम से अंड कोशिका तक पहुँचता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"पराग नलिका वर्तिका से अंडाशय तक बढ़ती है और नर युग्मक इसी के माध्यम से अंड कोशिका तक पहुँचता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: निषेचन के बाद बनने वाला युग्मनज भ्रूण में विकसित होता है। कथन II: अंडाशय फल में बदल जाता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"निषेचित अंड कोशिका (युग्मनज) भ्रूण बनाती है और अंडाशय फल में विकसित होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: वायु परागण वाले पौधे लाखों परागकण बनाते हैं। कथन II: इनसे बनने वाले बीजों की संख्या परागकणों की संख्या के अनुपात में बहुत अधिक होती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"वायु परागण वाले पौधे 5–10 लाख परागकण बनाते हैं, परंतु बीज केवल 50–200 बनते हैं; इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कीट परागण वाले पौधों में परागकण चिपचिपे या कंटीले होते हैं। कथन II: इससे परागकण कीट के शरीर से चिपक जाते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"कीट परागण वाले पौधों के परागकण बड़े, चिपचिपे या कंटीले होते हैं, जिससे वे कीट के शरीर से चिपक जाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: स्वपरागण से संतानों में विविधता कम होती है। कथन II: परपरागण से विविधता अधिक होती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"स्वपरागण में एक ही पौधे का पराग लगता है, इसलिए विविधता कम होती है; परपरागण से अधिक विविधता आती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पी. महेश्वरी को भारतीय भ्रूणविज्ञान का जनक कहा जाता है। कथन II: उन्होंने परखनली में अंड और नर युग्मक के संलयन की तकनीक विकसित की। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"पी. महेश्वरी को भारतीय भ्रूणविज्ञान का जनक कहा जाता है और उन्होंने पुष्पी पादपों में परखनली निषेचन की तकनीक विकसित की।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कृत्रिम संकरण में पुष्प के पुंकेसर हटाए जाते हैं। कथन II: पुष्प को थैली से ढकने का उद्देश्य स्वपरागण रोकना है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"कृत्रिम संकरण में पुंकेसर हटाकर पुष्प को थैली से ढक देते हैं, जिससे स्वपरागण न हो और वांछित पराग डाला जा सके।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: बीज का प्रसर्पण वायु, जल और जंतुओं द्वारा होता है। कथन II: बीज अनुकूल परिस्थितियों में अंकुरित होकर नया पौधा बनाता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"बीज वायु, जल और जंतुओं द्वारा दूर तक फैलते हैं और अनुकूल परिस्थितियों में अंकुरित होते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पुष्प के दल चमकीले होकर परागणकर्ताओं को आकर्षित करते हैं। कथन II: दल सदैव हरे होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"दल प्रायः रंगीन और सुगंधित होते हैं, जबकि हरे रंग के बाह्यदल बाहरी व्होर्ल बनाते हैं; इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पूर्ण पुष्प में चारों भाग उपस्थित होते हैं। कथन II: कुछ पुष्पों में बाह्यदल और दल आपस में जुड़े होते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"पूर्ण पुष्प में बाह्यदल, दल, पुंकेसर और स्त्रीकेसर होते हैं तथा कुछ पुष्पों में बाह्यदल और दल जुड़े होते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: वर्तिकाग्र चिपचिपा होता है। कथन II: चिपचिपा वर्तिकाग्र परागकण को ग्रहण करने में सहायक है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"वर्तिकाग्र चपटा और/या चिपचिपा होता है, जिससे परागकण आसानी से चिपककर ग्रहण हो जाते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: मटर के पौधे पर मसलिन की थैली से ढके पुष्प में भी फल बनते हैं। कथन II: पुंकेसर हटाए गए पुष्प कली से फल नहीं बनते। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"प्रयोग में थैली से ढके पुष्पों में फल बनते हैं, परंतु जिस कली के पुंकेसर हटा दिए गए थे उसमें फल नहीं बनते; इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: परागण केवल परागकोश से वर्तिकाग्र तक पराग पहुँचने की प्रक्रिया है। कथन II: निषेचन युग्मकों के संलयन की प्रक्रिया है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"परागण में पराग वर्तिकाग्र तक पहुँचता है और निषेचन में नर तथा मादा युग्मक का संलयन होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: चयनात्मक प्रजनन में वांछित गुणों वाले पौधे चुने जाते हैं। कथन II: आनुवंशिक अभियांत्रिकी से उच्च उपज वाली किस्में विकसित की जा सकती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"चयनात्मक प्रजनन में वांछित गुणों वाले पौधे चुने जाते हैं और आनुवंशिक अभियांत्रिकी से नई किस्में विकसित होती हैं।"},{"q":"परागण और निषेचन में मुख्य अंतर क्या है?","o":["परागण में पराग वर्तिकाग्र तक पहुँचता है, निषेचन में युग्मक मिलते हैं","दोनों एक ही प्रक्रिया हैं","परागण में युग्मक मिलते हैं","निषेचन परागण से पहले होता है"],"a":0,"f":"परागण परागकण के स्थानांतरण की प्रक्रिया है, जबकि निषेचन में नर और मादा युग्मक का संलयन होता है।"},{"q":"निम्नलिखित में से कौन-सा पुष्प का मादा भाग है?","o":["स्त्रीकेसर","पुंकेसर","परागकोश","तंतु"],"a":0,"f":"स्त्रीकेसर (pistil) पुष्प का मादा भाग है, जिसमें वर्तिकाग्र, वर्तिका और अंडाशय होते हैं।"},{"q":"निम्नलिखित में से कौन वायु परागण वाले पौधे का लक्षण नहीं है?","o":["चमकीले रंग के बड़े पुष्प और अधिक मकरंद","हल्के और छोटे परागकण","बहुत अधिक संख्या में परागकण","लंबा और पंखदार वर्तिकाग्र"],"a":0,"f":"चमकीले पुष्प और मकरंद कीट परागण वाले पौधों के लक्षण हैं; वायु परागण वाले पौधों में ये कम होते हैं।"},{"q":"अभिकथन (A): स्वपरागण से प्राप्त बीजों से उगे पौधे जनक से बहुत भिन्न नहीं होते। कारण (R): स्वपरागण में एक ही पौधे का पराग लगता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"स्वपरागण में एक ही पौधे का आनुवंशिक पदार्थ मिलता है, इसलिए संतानें जनक से बहुत भिन्न नहीं होतीं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) वायु परागण (B) जल परागण (C) कीट परागण (D) पक्षी परागण; स्तंभ-II: (i) कोरल ट्री (ii) मक्का (iii) सूरजमुखी (iv) हाइड्रिला। सही उत्तर चुनिए —","o":["A-(ii), B-(iv), C-(iii), D-(i)","A-(iii), B-(iv), C-(ii), D-(i)","A-(ii), B-(iii), C-(iv), D-(i)","A-(iv), B-(ii), C-(iii), D-(i)"],"a":0,"f":"मक्का में वायु, हाइड्रिला में जल, सूरजमुखी में कीट और कोरल ट्री में पक्षी द्वारा परागण होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: फल अंडाशय से बनता है। कथन II: बीज बीजांड से बनता है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"निषेचन के बाद अंडाशय फल में और बीजांड बीज में परिवर्तित होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कीट परागण वाले पौधों में वायु परागण वाले पौधों की तुलना में प्रति पुष्प अधिक बीज बनते हैं। कथन II: कीट परागण अधिक कुशल होता है, इसलिए कम परागकणों से अधिक बीज बनते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"तालिका के अनुसार कीट परागण वाले पौधे 20,000–40,000 परागकणों से 800–1,000 बीज बनाते हैं, जबकि वायु परागण में 5–10 लाख परागकणों से केवल 50–200 बीज।"},{"q":"निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?","o":["बीजांड — बीज","अंडाशय — बीज","वर्तिकाग्र — फल","पुंकेसर — फल"],"a":0,"f":"बीजांड से बीज और अंडाशय से फल बनता है; शेष युग्म गलत हैं।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
