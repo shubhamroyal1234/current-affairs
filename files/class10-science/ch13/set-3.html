@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="ca-bar" content="सेट 3 · भाग 3 — खाद्य जाल और जैव-आवर्धन">
+<meta name="ca-date" content="सेट 3 · भाग 3 — खाद्य जाल और जैव-आवर्धन">
+<meta name="ca-title" content="अध्याय 13 · हमारा पर्यावरण">
+<title>कक्षा 10 विज्ञान · हमारा पर्यावरण · सेट 3</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#f4f6f9;color:#1f2937;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.brand{text-align:center;font-size:24px;font-weight:800;color:#172e89}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:6px 0 2px;font-size:14px}
+h2.title{text-align:center;margin:8px 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #dbe4f0;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold}
+.maker{text-align:center;font-size:11.5px;color:#9aa4b2;margin:14px auto 4px}
+input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+.primary-btn{width:100%;margin-top:10px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700}
+
+/* instructions screen */
+#intro{display:block}
+.itop{background:#0d1424;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px}
+.itop .iback{border:0;background:transparent;color:#fff;font-size:20px;padding:0;line-height:1}
+.itop .it{font-size:16px;font-weight:600}
+.ibody{padding:18px 16px 28px;max-width:760px;margin:auto}
+.iname{text-align:center;font-size:17px;font-weight:800;color:#111827;margin:6px 0 14px}
+.irow{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280;margin-bottom:16px}
+.irules{margin:0 0 18px;padding:0 0 0 4px;list-style:none}
+.irules li{position:relative;padding-left:16px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#4b5563}
+.irules li::before{content:'·';position:absolute;left:2px;top:-1px;font-size:18px;color:#4b5563}
+.ilang{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #111827;border-radius:6px;padding:14px 14px;font-size:14.5px;font-weight:600;color:#111827;margin-bottom:12px}
+.ilang span.hi{font-weight:700}
+.inamefield{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:8px;font-size:15px;font-family:inherit;background:#fbfcfe;margin-bottom:12px}
+.agreebtn{width:100%;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700}
+
+/* quiz screen */
+#quiz{display:none;min-height:100vh;padding-bottom:157px}
+.topbar{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pausebtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mid{flex:1 1 auto;min-width:0}
+.tb-timer{font-size:19px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tb-timer.low{color:#ff7a7a}
+.tb-name{font-size:11.5px;color:#aab4c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.qbody{background:#fff;padding:14px 14px 10px;min-height:calc(100vh - 231px);display:flex;flex-direction:column;justify-content:flex-start}
+.qheadrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qcircle{width:34px;height:34px;border-radius:50%;background:#8b95a5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vdiv{width:1px;height:22px;background:#e2e6ee}
+.qclock{display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mchip{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.mchip.plus{background:#e7f7ee;color:#1a9c5b}
+.mchip.minus{background:#fdecef;color:#e0567a}
+.icons{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icons button{border:0;background:transparent;font-size:16px;color:#9aa4b2;padding:2px;line-height:1}
+.icons button.on{color:#2f80ed}
+.icons button.star-on{color:#e0567a}
+.qtext{font-size:17px;line-height:1.65;color:#111827;margin:0 0 20px}
+.opts{flex:0 0 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:4px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #d7dde6;border-radius:8px;padding:18px 16px;font-size:16px;color:#111827;line-height:1.55;flex:0 0 auto}
+.opt .num{flex:0 0 auto;color:#6b7280;font-size:14px;font-style:italic;min-width:16px}
+.opt.sel{border-color:#2f80ed;background:#f2f7ff}
+.opt.sel .num{color:#2f80ed;font-weight:700}
+.bottombar{position:fixed;left:8px;right:8px;bottom:13px;z-index:30;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:31px 10px;display:flex;box-shadow:0 -2px 12px rgba(13,20,36,.10)}
+.bottombar .wrap{display:flex;gap:6px;width:100%;max-width:760px;margin:auto}
+.bbtn{flex:1 1 0;border-radius:10px;padding:17px 4px;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid #0d1424;background:#fff;color:#0d1424}
+.bbtn.fill{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.bbtn:active{opacity:.85}
+
+/* grid view sheet */
+.scrim{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:88%;max-width:420px;background:#fff;z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.sheet.show{transform:translateX(0)}
+.sheettabs{display:flex;border-bottom:1px solid #e5e9f0}
+.sheettabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14.5px;color:#6b7280;font-weight:600;border-bottom:2px solid transparent}
+.sheettabs button.active{color:#111827;border-bottom-color:#111827}
+.sheetbody{flex:1 1 auto;overflow-y:auto;padding:14px 16px 20px}
+.instr{display:flex;align-items:center;gap:8px;font-size:14px;color:#111827;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+.legend2{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;font-size:12.5px;color:#374151;margin-bottom:16px}
+.legend2 div{display:flex;align-items:center;gap:7px}
+.ldot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.ldot.star{color:#e0567a;font-size:15px;line-height:1;width:auto;height:auto}
+.ldot.unatt{background:#8b95a5}
+.ldot.att{background:#2f80ed}
+.ldot.unseen{background:#fff;border:1.5px solid #b9c2cf}
+.secrow{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:#111827;margin:4px 0 8px}
+.pbar{height:6px;border-radius:999px;background:#e5e9f0;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:#2f80ed}
+.secstats{display:flex;gap:14px;font-size:12.5px;color:#374151;margin-bottom:12px;flex-wrap:wrap}
+.secstats span{display:flex;align-items:center;gap:5px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px}
+.pal button{aspect-ratio:1/1;border-radius:50%;border:1.5px solid #b9c2cf;background:#fff;color:#374151;font-size:13.5px;font-weight:600;position:relative;padding:0}
+.pal button.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.marked{border-color:#e0567a;color:#e0567a}
+.pal button.marked.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.cur{box-shadow:0 0 0 2px #2f80ed;border-color:#2f80ed}
+.pal button .st{position:absolute;top:-6px;right:-2px;font-size:11px;color:#e0567a;background:#fff;border-radius:50%;line-height:1}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5}
+.submitbtn{width:100%;background:#7f9db3;color:#fff;border:0;border-radius:8px;padding:15px;font-size:15px;font-weight:800;letter-spacing:.5px}
+
+/* submit dialog */
+.dlg{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.show{display:flex}
+.dlgbox{background:#fff;border-radius:12px;width:100%;max-width:400px;padding:18px}
+.dlgrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f5;font-size:14.5px;color:#6b7280}
+.dlgrow .ic{width:20px;text-align:center;font-size:15px}
+.dlgrow .v{margin-left:auto;font-weight:800;color:#111827}
+.dlgrow .v.blue{color:#2f80ed}
+.dlgq{text-align:center;font-size:15.5px;font-weight:700;color:#111827;margin:16px 0 14px}
+.dlgbtns{display:flex;gap:10px}
+.dlgbtns button{flex:1 1 0;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:700;color:#fff}
+.dlgbtns .yes{background:#2f80ed}
+.dlgbtns .no{background:#8fa6b8}
+
+/* pause overlay */
+.pauseov{position:fixed;inset:0;background:rgba(9,14,26,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.pauseov.show{display:flex}
+.pauseov h3{margin:0;font-size:18px}
+.pauseov p{margin:0;color:#aab4c5;font-size:13.5px}
+.pauseov button{background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700}
+
+/* result */
+#result{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}
+.rtop .back{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;padding:0}
+.rtop .nm{flex:1 1 auto;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs{display:flex;background:#fff;border-bottom:1px solid #e5e9f0;position:sticky;top:56px;z-index:19}
+.rtabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14px;font-weight:600;color:#6b7280;border-bottom:2px solid transparent}
+.rtabs button.active{color:#111827;border-bottom-color:#111827}
+.pane{padding:12px 12px 28px}
+.qs-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7280;margin:6px 4px 10px;text-transform:uppercase}
+.sumcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sumcard .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef4ff}
+.sumcard .lb{font-size:14.5px;font-weight:600;color:#111827}
+.sumcard .vl{margin-left:auto;font-size:16.5px;font-weight:800;color:#111827}
+.sumcard .vl small{font-size:13px;font-weight:600;color:#6b7280}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 4px 14px}
+.schip{border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.schip.ok{background:#e7f7ee;color:#1a9c5b}
+.schip.no{background:#fdecef;color:#e0567a}
+.schip.un{background:#eef1f5;color:#6b7280}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;color:#374151;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.fchip.active{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.solcard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.solhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.snum{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snum.ok{background:#1a9c5b}
+.snum.no{background:#e0567a}
+.snum.un{background:#9aa4b2}
+.stime{display:flex;align-items:center;gap:4px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.solhead .bm{margin-left:auto;border:0;background:transparent;color:#9aa4b2;font-size:15px;padding:0}
+.solq{font-size:14.5px;line-height:1.55;color:#111827;margin:0 0 10px}
+.viewbtn{border:0;background:transparent;color:#2f80ed;font-size:13.5px;font-weight:700;padding:0}
+.solbody{margin-top:12px;border-top:1px solid #eef1f5;padding-top:12px;font-size:13.5px;color:#374151}
+.solbody p{margin:4px 0}
+.solbody .kp{color:#4b5563}
+.reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
+.muted{color:#6b7280}
+.center{text-align:center}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+
+<section id="intro">
+  <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
+  <div class="ibody">
+    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
+    <ul class="irules" id="irules"></ul>
+    <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="topbar">
+    <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
+    <div class="tb-mid">
+      <div class="tb-timer" id="timer">00:00:00</div>
+      <div class="tb-name" id="tbname">सेट 3 · भाग 3 — खाद्य जाल और जैव-आवर्धन</div>
+    </div>
+    <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
+    <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
+  </div>
+  <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
+    <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
+    <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
+  </div>
+  <div class="qbody">
+    <div class="qheadrow">
+      <div class="qcircle" id="qcircle">1</div>
+      <div class="vdiv"></div>
+      <div class="qclock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="qtime">00:00</span></div>
+      <div class="mchip plus">+1.0</div>
+      <div class="mchip minus">−0.33</div>
+      <div class="icons">
+        <button id="bmBtn" onclick="toggleBook()" aria-label="बुकमार्क"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+        <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
+      </div>
+    </div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="bottombar"><div class="wrap">
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="clearResp()">Clear</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+  </div></div>
+</section>
+
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheettabs">
+    <button class="active" id="tabGrid" onclick="sheetTab('grid')">Grid View</button>
+    <button id="tabList" onclick="sheetTab('list')">List View</button>
+  </div>
+  <div class="sheetbody">
+    <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
+    <div id="gridPane">
+      <div class="legend2">
+        <div><span class="ldot star">&#9733;</span>Marked for Review</div>
+        <div><span class="ldot unatt"></span>Unattempted</div>
+        <div><span class="ldot unseen"></span>Unseen</div>
+        <div><span class="ldot att"></span>Attempted</div>
+      </div>
+      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+      <div class="secstats">
+        <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
+        <span><span class="ldot att"></span><b id="cAtt">0</b></span>
+        <span><span class="ldot unatt"></span><b id="cUnatt">0</b></span>
+        <span><span class="ldot unseen"></span><b id="cUnseen">0</b></span>
+      </div>
+      <div class="pal" id="pal"></div>
+    </div>
+    <div id="listPane" style="display:none"></div>
+  </div>
+  <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="dlgbox">
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
+    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgbtns">
+      <button class="yes" onclick="confirmSubmit()">Yes</button>
+      <button class="no" onclick="closeDlg()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="pauseov" id="pauseov">
+  <h3>टेस्ट रोका गया है</h3>
+  <p>समय भी रुका हुआ है</p>
+  <button onclick="resumeTest()">जारी रखें</button>
+</div>
+
+<section id="result">
+  <div class="rtop">
+    <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
+    <div class="nm" id="rname">फरवरी 2026 · हिंदी टेस्ट</div>
+    <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
+  </div>
+  <div class="rtabs">
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+  </div>
+  <div class="pane" id="paneAnalysis"></div>
+  <div class="pane" id="paneSolutions" style="display:none"></div>
+</section>
+
+<script>
+var QS = [{"q":"खाद्य जाल क्या है?","o":["केवल एक खाद्य श्रृंखला","अनेक परस्पर जुड़ी खाद्य श्रृंखलाओं का जाल","जल स्रोतों का जाल","पौधों की सूची"],"a":1,"f":"जब जीव एक से अधिक प्रकार के जीवों को खाते हैं और स्वयं भी अनेक जीवों द्वारा खाए जाते हैं, तो खाद्य श्रृंखलाएँ शाखाओं की तरह जुड़कर खाद्य जाल बनाती हैं।"},{"q":"खाद्य जाल को किस रूप में दर्शाया जा सकता है?","o":["केवल एक सीधी रेखा के रूप में","केवल सूची के रूप में","केवल वृत्त के रूप में","शाखाओं वाली रेखाओं की श्रृंखला के रूप में"],"a":3,"f":"खाद्य जाल में सीधी रेखा के स्थान पर शाखाओं वाली रेखाएँ होती हैं, जो अनेक खाद्य संबंधों को दर्शाती हैं।"},{"q":"जैव-आवर्धन (बायोलॉजिकल मैग्निफिकेशन) किसे कहते हैं?","o":["जीवों का आकार बढ़ना","अपघटनीय न होने वाले हानिकारक रसायनों का प्रत्येक पोषी स्तर पर उत्तरोत्तर संचय","भोजन की मात्रा बढ़ना","जीवों की संख्या बढ़ना"],"a":1,"f":"जो रसायन अपघटित नहीं होते, वे प्रत्येक पोषी स्तर पर क्रमशः अधिक मात्रा में एकत्र होते जाते हैं; इस परिघटना को जैव-आवर्धन कहते हैं।"},{"q":"जैव-आवर्धन के लिए उत्तरदायी रसायनों की मुख्य विशेषता क्या है?","o":["वे शीघ्र टूट जाते हैं","वे अपघटनीय (डिग्रेडेबल) नहीं होते","वे जल में घुल जाते हैं","वे पौधों के लिए पोषक हैं"],"a":1,"f":"कीटनाशक तथा अन्य रसायन अ-अपघटनीय होते हैं, इसलिए वे पर्यावरण में बने रहते हैं और खाद्य श्रृंखला में संचित होते जाते हैं।"},{"q":"जैव-आवर्धन का सर्वाधिक प्रभाव किस पोषी स्तर पर पड़ता है?","o":["अपघटकों पर","शीर्ष उपभोक्ता (मनुष्य) पर","उत्पादकों पर","प्राथमिक उपभोक्ताओं पर"],"a":1,"f":"चूँकि रसायन प्रत्येक स्तर पर संचित होते जाते हैं और मनुष्य किसी भी खाद्य श्रृंखला में सबसे ऊपर होता है, इसलिए मनुष्य के शरीर में इनकी सर्वाधिक सांद्रता जमा होती है।"},{"q":"कीटनाशक किस प्रकार खाद्य श्रृंखला में प्रवेश करते हैं?","o":["केवल ध्वनि से","मिट्टी तथा जल से पौधों में, फिर पौधों से जंतुओं में","केवल वायु से सीधे मनुष्य में","केवल सूर्य के प्रकाश से"],"a":1,"f":"कीटनाशक मिट्टी अथवा जल में मिलकर पौधों द्वारा जल तथा खनिजों के साथ ग्रहण किए जाते हैं और फिर जंतुओं तथा मनुष्य तक पहुँचते हैं।"},{"q":"जैव-आवर्धन का सीधा परिणाम क्या है?","o":["जल का वाष्पीकरण","मिट्टी का रंग बदलना","खाद्यान्न, सब्जियों, फलों तथा मांस में कीटनाशकों के अवशेष मिलना","फसलों का उत्पादन शून्य होना"],"a":2,"f":"संचय के कारण गेहूँ-चावल, सब्जियों, फलों तथा मांस में भी विभिन्न मात्रा में कीटनाशक अवशेष रह जाते हैं।"},{"q":"खाद्य पदार्थों में कीटनाशकों के अवशेष क्या धोने से पूरी तरह हट जाते हैं?","o":["नहीं, वे धोने अथवा अन्य सामान्य उपायों से पूरी तरह नहीं हटते","केवल उबालने से हट जाते हैं","हाँ, पूरी तरह हट जाते हैं","हाँ, केवल पानी से हट जाते हैं"],"a":0,"f":"पाठ्यपुस्तक के अनुसार ये अवशेष धोने अथवा अन्य उपायों से सदैव पूरी तरह नहीं हटाए जा सकते।"},{"q":"कुछ राज्यों ने तैयार (रेडीमेड) खाद्य पदार्थों पर प्रतिबंध क्यों लगाया है?","o":["उनका स्वाद खराब होने के कारण","उनमें कीटनाशकों का स्तर निर्धारित सीमा से अधिक पाया जाने के कारण","उनका पैकेजिंग ठीक न होने के कारण","उनका मूल्य अधिक होने के कारण"],"a":1,"f":"समाचारों में तैयार खाद्य पदार्थों में कीटनाशकों के स्तर के बारे में रिपोर्टें आई हैं और कुछ राज्यों ने इन उत्पादों पर प्रतिबंध लगाया है।"},{"q":"जैव-आवर्धन किस प्रकार के रसायनों के कारण होता है?","o":["केवल ऑक्सीजन","कीटनाशक तथा अन्य अ-अपघटनीय रसायन","केवल कार्बन डाइऑक्साइड","केवल जल"],"a":1,"f":"फसलों को रोगों तथा कीटों से बचाने के लिए उपयोग किए जाने वाले कीटनाशक तथा अन्य रसायन अ-अपघटनीय होने के कारण जैव-आवर्धन करते हैं।"},{"q":"जैव-आवर्धन में रसायन की सांद्रता प्रत्येक पोषी स्तर पर क्या होती है?","o":["शून्य हो जाती है","समान रहती है","घटती जाती है","बढ़ती जाती है"],"a":3,"f":"प्रत्येक पोषी स्तर पर रसायन एकत्र होता जाता है, इसलिए उसकी सांद्रता उत्तरोत्तर बढ़ती जाती है।"},{"q":"मनुष्य के शरीर में कीटनाशकों की सांद्रता अधिक क्यों होती है?","o":["मनुष्य पौधे नहीं खाता","मनुष्य जल नहीं पीता","मनुष्य सबसे छोटा जीव है","मनुष्य खाद्य श्रृंखला के शीर्ष पर होता है"],"a":3,"f":"मनुष्य किसी भी खाद्य श्रृंखला में सबसे ऊपर होता है, इसलिए जैव-आवर्धन के कारण उसके शरीर में रसायनों की सर्वाधिक सांद्रता जमा होती है।"},{"q":"खाद्य जाल में एक जीव किस प्रकार के भोजन पर निर्भर हो सकता है?","o":["एक से अधिक प्रकार के जीवों पर","केवल अपघटकों पर","केवल एक ही जीव पर","केवल पौधों पर"],"a":0,"f":"खाद्य जाल में जीव सामान्यतः एक से अधिक प्रकार के जीवों को खाता है और स्वयं भी अनेक जीवों द्वारा खाया जाता है।"},{"q":"खाद्य जाल का पारितंत्र में क्या महत्व है?","o":["यह केवल जल चक्र दर्शाता है","यह केवल एक जीव को दर्शाता है","यह मिट्टी के पोषक तत्व दर्शाता है","यह पारितंत्र में जीवों के अनेक जटिल खाद्य संबंधों को दर्शाता है"],"a":3,"f":"खाद्य जाल जीवों के बीच अनेक खाद्य संबंधों को दर्शाता है, जिससे पारितंत्र में स्थिरता आती है; यदि एक श्रृंखला टूटे तो जीव अन्य स्रोतों से भोजन ले सकता है।"},{"q":"कीटनाशकों के अवशेष मुख्यतः किन स्रोतों से हमारे शरीर में पहुँचते हैं?","o":["भोजन तथा जल के माध्यम से","केवल ध्वनि से","केवल त्वचा से","केवल श्वसन से"],"a":0,"f":"कीटनाशक मिट्टी तथा जल से पौधों में और फिर भोजन के माध्यम से मनुष्य तथा अन्य जीवों के शरीर में पहुँचते हैं।"},{"q":"जैव-आवर्धन से बचाव का सर्वोत्तम उपाय क्या है?","o":["कीटनाशकों तथा रसायनों के उपयोग को कम करना","केवल अधिक पानी पीना","केवल भोजन उबालना","केवल फल छीलना"],"a":0,"f":"चूँकि ये रसायन अ-अपघटनीय हैं और भोजन से पूरी तरह हटाए नहीं जा सकते, इसलिए उनके उपयोग को कम करना ही मुख्य उपाय है।"},{"q":"खाद्य श्रृंखला तथा खाद्य जाल में कौन पारितंत्र में अधिक स्थिरता प्रदान करता है?","o":["कोई नहीं","दोनों में बराबर","खाद्य जाल","खाद्य श्रृंखला"],"a":2,"f":"खाद्य जाल में जीव के पास भोजन के अनेक विकल्प होते हैं, इसलिए एक श्रृंखला बाधित होने पर भी पारितंत्र स्थिर रहता है।"},{"q":"कथन I: जैव-आवर्धन में रसायन प्रत्येक पोषी स्तर पर संचित होते जाते हैं। कथन II: शीर्ष उपभोक्ता में रसायन की सांद्रता सबसे अधिक होती है। कौन-सा/से कथन सही है/हैं?","o":["I और II दोनों","न तो I न तो II","केवल II","केवल I"],"a":0,"f":"दोनों कथन सही हैं — संचय के कारण शीर्ष उपभोक्ता में सांद्रता सबसे अधिक होती है।"},{"q":"कथन I: खाद्य जाल में अनेक खाद्य श्रृंखलाएँ जुड़ी होती हैं। कथन II: खाद्य जाल में केवल उत्पादक तथा एक उपभोक्ता होता है। कौन-सा/से कथन सही है/हैं?","o":["न तो I न तो II","I और II दोनों","केवल I","केवल II"],"a":2,"f":"केवल कथन I सही है; खाद्य जाल में अनेक जीव तथा अनेक खाद्य संबंध होते हैं।"},{"q":"निम्नलिखित तीन कथनों पर विचार कीजिए — 1. कीटनाशक अ-अपघटनीय होते हैं। 2. जैव-आवर्धन के कारण भोजन में कीटनाशक अवशेष मिलते हैं। 3. कीटनाशक अवशेष धोने से पूरी तरह हट जाते हैं। कौन-से कथन सही हैं?","o":["1, 2 और 3","केवल 1 और 2","केवल 2 और 3","केवल 1 और 3"],"a":1,"f":"कथन 1 और 2 सही हैं; अवशेष धोने अथवा अन्य सामान्य उपायों से पूरी तरह नहीं हटते, इसलिए कथन 3 गलत है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) खाद्य जाल (B) जैव-आवर्धन (C) शीर्ष उपभोक्ता (D) अ-अपघटनीय रसायन; स्तंभ-II: (i) सर्वाधिक सांद्रता (ii) पर्यावरण में लंबे समय तक बने रहना (iii) अनेक खाद्य श्रृंखलाओं का जुड़ाव (iv) पोषी स्तरों पर संचय। सही उत्तर चुनिए —","o":["A-(iv), B-(iii), C-(ii), D-(i)","A-(iii), B-(iv), C-(i), D-(ii)","A-(iii), B-(i), C-(iv), D-(ii)","A-(ii), B-(iv), C-(iii), D-(i)"],"a":1,"f":"खाद्य जाल अनेक श्रृंखलाओं का जुड़ाव है, जैव-आवर्धन पोषी स्तरों पर संचय है, शीर्ष उपभोक्ता में सांद्रता सर्वाधिक होती है और अ-अपघटनीय रसायन पर्यावरण में बने रहते हैं।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) कीटनाशक का स्रोत (B) रसायन का पौधों में प्रवेश (C) रसायन का संचय (D) रसायन का अंतिम प्रभाव; स्तंभ-II: (i) मनुष्य का शरीर (ii) फसलों की सुरक्षा (iii) मिट्टी तथा जल (iv) प्रत्येक पोषी स्तर। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(iv), D-(i)","A-(iii), B-(ii), C-(i), D-(iv)","A-(ii), B-(iv), C-(iii), D-(i)","A-(iv), B-(iii), C-(ii), D-(i)"],"a":0,"f":"कीटनाशक फसलों की सुरक्षा के लिए उपयोग होते हैं, मिट्टी-जल से पौधों में जाते हैं, हर पोषी स्तर पर संचित होते हैं और अंततः मनुष्य के शरीर में सर्वाधिक प्रभाव डालते हैं।"},{"q":"निम्न में से कौन जैव-आवर्धन का कारण नहीं है?","o":["जल में घुलनशील खनिज लवण","कीटनाशक","अ-अपघटनीय औद्योगिक रसायन","खाद्य श्रृंखला में संचय"],"a":0,"f":"जल में घुलनशील पोषक खनिज जैव-आवर्धन नहीं करते; अ-अपघटनीय हानिकारक रसायन ही पोषी स्तरों पर संचित होते हैं।"},{"q":"अभिकथन (A): मनुष्य के शरीर में कीटनाशकों की सांद्रता सबसे अधिक होती है। कारण (R): मनुष्य खाद्य श्रृंखला में सबसे ऊपर होता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है"],"a":0,"f":"जैव-आवर्धन के कारण प्रत्येक स्तर पर रसायन बढ़ता है; मनुष्य शीर्ष पर होने से उसके शरीर में सर्वाधिक सांद्रता होती है।"},{"q":"अभिकथन (A): खाद्य जाल पारितंत्र को अधिक स्थिर बनाता है। कारण (R): खाद्य जाल में जीवों के पास भोजन के अनेक विकल्प होते हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है"],"a":0,"f":"अनेक विकल्प होने से एक खाद्य स्रोत समाप्त होने पर भी जीव जीवित रह सकता है, इसलिए पारितंत्र अधिक स्थिर रहता है।"},{"q":"किसी खाद्य श्रृंखला में शीर्ष उपभोक्ता की मृत्यु हो जाने पर क्या हो सकता है?","o":["कोई प्रभाव नहीं","उसके नीचे के पोषी स्तर के जीवों की संख्या बढ़ सकती है","उत्पादक बढ़ेंगे","सभी जीव मर जाएँगे"],"a":1,"f":"शीर्ष उपभोक्ता के हटने पर उसका शिकार बनने वाले जीवों की संख्या बढ़ सकती है, जिससे पूरे पारितंत्र में असंतुलन हो सकता है।"},{"q":"जैव-आवर्धन से सबसे अधिक प्रभावित कौन होता है?","o":["जल के कीट","अपघटक","उत्पादक पौधे","मनुष्य तथा शीर्ष मांसाहारी"],"a":3,"f":"खाद्य श्रृंखला के शीर्ष पर स्थित मनुष्य तथा बड़े मांसाहारी जैव-आवर्धन से सबसे अधिक प्रभावित होते हैं।"},{"q":"कीटनाशकों के अत्यधिक उपयोग से मिट्टी पर क्या प्रभाव पड़ता है?","o":["मिट्टी का रंग बदल जाता है","कोई प्रभाव नहीं","मिट्टी अधिक उपजाऊ हो जाती है","मिट्टी में रसायन जमा होते हैं और वे पौधों के माध्यम से खाद्य श्रृंखला में पहुँचते हैं"],"a":3,"f":"कीटनाशक मिट्टी में जमा होते हैं और पौधों द्वारा जल तथा खनिजों के साथ ग्रहण कर लिए जाते हैं, जिससे वे खाद्य श्रृंखला में प्रवेश करते हैं।"},{"q":"खाद्य जाल में एक ही जीव कभी शाकाहारी और कभी मांसाहारी हो सकता है। इसका उदाहरण कौन है?","o":["जीवाणु","घास","गाय","मनुष्य"],"a":3,"f":"मनुष्य पौधे तथा मांस दोनों खाता है, इसलिए खाद्य जाल में वह अलग-अलग खाद्य श्रृंखलाओं में भिन्न पोषी स्तरों पर आ सकता है।"},{"q":"खाद्य जाल में एक जीव के अनेक शिकारी होने का क्या लाभ है?","o":["जीव बढ़ता नहीं","कोई लाभ नहीं","जीव की मृत्यु निश्चित हो जाती है","पारितंत्र में खाद्य संबंध अधिक स्थिर रहते हैं"],"a":3,"f":"जब एक जीव को अनेक शिकारी खाते हैं, तो एक शिकारी की संख्या घटने पर भी जीव की संख्या नियंत्रित रहती है और पारितंत्र स्थिर रहता है।"},{"q":"जैव-आवर्धन की परिघटना किस प्रकार की रसायनों से जुड़ी है?","o":["जो पौधों के लिए आवश्यक हैं","जो जैविक प्रक्रियाओं से अपघटित नहीं होते","जो जल्दी अपघटित हो जाते हैं","जो वायु में तुरंत मिल जाते हैं"],"a":1,"f":"जैव-आवर्धन उन रसायनों में होता है जो जैविक प्रक्रियाओं द्वारा अपघटित नहीं होते और पर्यावरण में लंबे समय तक बने रहते हैं।"},{"q":"कीटनाशकों के प्रभाव को कम करने का उपाय क्या हो सकता है?","o":["केवल फलों का रस पीना","भोजन न खाना","जैविक (ऑर्गेनिक) खेती तथा कीटनाशकों के सीमित उपयोग को बढ़ावा देना","कीटनाशकों का उपयोग बढ़ाना"],"a":2,"f":"कीटनाशकों का उपयोग कम करना तथा जैविक खेती को बढ़ावा देना खाद्य श्रृंखला में रसायनों के प्रवेश को घटाता है।"},{"q":"जैव-आवर्धन में रसायन की मात्रा किस दिशा में बढ़ती है?","o":["शीर्ष उपभोक्ता से उत्पादक की ओर","केवल मिट्टी में","उत्पादक से शीर्ष उपभोक्ता की ओर","केवल जल में"],"a":2,"f":"रसायन उत्पादक से प्रारंभ होकर प्रत्येक पोषी स्तर पर संचित होता हुआ शीर्ष उपभोक्ता की ओर बढ़ता है, इसलिए सांद्रता ऊपर की ओर बढ़ती जाती है।"},{"q":"खाद्य जाल में जीवों के बीच संबंध किस पर आधारित होते हैं?","o":["कौन कहाँ रहता है","कौन कितना बड़ा है","कौन कितना तेज दौड़ता है","कौन किसे खाता है"],"a":3,"f":"खाद्य जाल जीवों के खाने-खाने के संबंधों का जाल है, अर्थात कौन किसे खाता है, इसी पर आधारित होता है।"},{"q":"किसी पारितंत्र में जैव-आवर्धन का पता लगाने के लिए किस पोषी स्तर के जीवों में रसायन की मात्रा सबसे अधिक मिलेगी?","o":["द्वितीयक उपभोक्ता में","प्राथमिक उपभोक्ता में","उत्पादक में","शीर्ष मांसाहारी में"],"a":3,"f":"जैव-आवर्धन के कारण सर्वाधिक सांद्रता शीर्ष मांसाहारी (शीर्ष उपभोक्ता) में मिलती है।"},{"q":"कथन I: खाद्य जाल में एक जीव अनेक पोषी स्तरों पर आ सकता है। कथन II: खाद्य श्रृंखला में ऊर्जा का प्रवाह एकदिश होता है। कौन-सा/से कथन सही है/हैं?","o":["केवल II","I और II दोनों","केवल I","न तो I न तो II"],"a":1,"f":"दोनों कथन सही हैं — खाद्य जाल में जीव भिन्न श्रृंखलाओं में भिन्न स्तरों पर आ सकता है और ऊर्जा का प्रवाह एकदिश रहता है।"},{"q":"कीटनाशकों के अवशेष मुख्यतः किन खाद्य पदार्थों में पाए जाते हैं?","o":["अनाज, सब्जियों, फलों तथा मांस में","केवल दूध में","केवल जल में","केवल नमक में"],"a":0,"f":"जैव-आवर्धन के कारण गेहूँ-चावल जैसे अनाज, सब्जियों, फलों तथा मांस में कीटनाशकों के अवशेष विभिन्न मात्रा में मिलते हैं।"},{"q":"खाद्य जाल में उत्पादकों का स्थान क्या होता है?","o":["सभी खाद्य श्रृंखलाओं के आधार पर","केवल एक श्रृंखला में","सबसे ऊपर","किसी में नहीं"],"a":0,"f":"उत्पादक सभी खाद्य श्रृंखलाओं के आधार हैं, क्योंकि वे सौर ऊर्जा को भोजन में बदलकर शेष जीवों को ऊर्जा देते हैं।"},{"q":"किसी क्षेत्र में कीटनाशक का उपयोग बंद कर देने पर भी उसका प्रभाव कुछ समय तक क्यों रहता है?","o":["क्योंकि ये रसायन अ-अपघटनीय होते हैं और मिट्टी-जल में बने रहते हैं","क्योंकि वे केवल वायु में रहते हैं","क्योंकि वे पौधों को तुरंत छोड़ देते हैं","क्योंकि वे तुरंत वाष्पित हो जाते हैं"],"a":0,"f":"अ-अपघटनीय होने के कारण ये रसायन मिट्टी तथा जल में लंबे समय तक बने रहते हैं और खाद्य श्रृंखला में प्रवेश करते रहते हैं।"},{"q":"जैव-आवर्धन तथा खाद्य श्रृंखला का संबंध क्या है?","o":["जैव-आवर्धन खाद्य श्रृंखला से स्वतंत्र है","जैव-आवर्धन केवल जल में होता है","जैव-आवर्धन खाद्य श्रृंखला के माध्यम से होता है","जैव-आवर्धन केवल मिट्टी में होता है"],"a":2,"f":"हानिकारक रसायन भोजन के माध्यम से एक पोषी स्तर से दूसरे तक पहुँचते हैं, इसलिए जैव-आवर्धन खाद्य श्रृंखला के माध्यम से ही होता है।"},{"q":"निम्न में से कौन खाद्य जाल का लाभ नहीं है?","o":["यह पारितंत्र को अस्थिर बनाता है","यह जीवों को भोजन के अनेक विकल्प देता है","यह पारितंत्र में संतुलन बनाए रखने में सहायक है","यह जीवों के जटिल संबंध दर्शाता है"],"a":0,"f":"खाद्य जाल पारितंत्र को अधिक स्थिर बनाता है, अस्थिर नहीं; शेष तीनों कथन इसके लाभ हैं।"},{"q":"जैव-आवर्धन से मनुष्य को होने वाली मुख्य हानि क्या है?","o":["शरीर में हानिकारक रसायनों का संचय तथा स्वास्थ्य पर दुष्प्रभाव","भोजन की कमी","जल की कमी","ऊर्जा की कमी"],"a":0,"f":"मनुष्य के शरीर में अ-अपघटनीय हानिकारक रसायनों के संचय से स्वास्थ्य पर बुरा प्रभाव पड़ सकता है।"},{"q":"कीटनाशकों के अवशेषों के विषय में जागरूकता बढ़ाने के लिए क्या किया जा सकता है?","o":["केवल तैयार खाद्य पदार्थ खाना","कीटनाशकों का अधिक उपयोग","खाद्य पदार्थों में कीटनाशक स्तर की जाँच तथा जनजागरण","खाद्य पदार्थों की जाँच बंद करना"],"a":2,"f":"खाद्य पदार्थों में कीटनाशक स्तर की नियमित जाँच तथा जनजागरण से उपभोक्ता सुरक्षित रह सकते हैं; कुछ राज्यों ने ऐसे आधार पर प्रतिबंध भी लगाए हैं।"},{"q":"खाद्य जाल में जीवों की संख्या तथा प्रकार में परिवर्तन का क्या प्रभाव होता है?","o":["केवल उसी जीव पर प्रभाव पड़ता है","केवल मिट्टी पर प्रभाव पड़ता है","पूरे पारितंत्र के संतुलन पर प्रभाव पड़ता है","कोई प्रभाव नहीं"],"a":2,"f":"खाद्य जाल में सभी जीव परस्पर जुड़े हैं; एक जीव की संख्या बदलने से उसके भोजन तथा शिकारियों पर प्रभाव पड़ता है और पूरे पारितंत्र का संतुलन बदल सकता है।"},{"q":"जैव-आवर्धन को रोकने के लिए किस प्रकार के कृषि उपाय सहायक हैं?","o":["केवल एक ही फसल उगाना","अधिक रासायनिक कीटनाशक","जैविक कीट नियंत्रण तथा सीमित रासायनिक उपयोग","मिट्टी को जलाना"],"a":2,"f":"जैविक कीट नियंत्रण तथा रासायनिक कीटनाशकों का सीमित उपयोग खाद्य श्रृंखला में हानिकारक रसायनों के प्रवेश को कम करता है।"},{"q":"जैव-आवर्धन में हानिकारक रसायन एक पोषी स्तर से दूसरे तक किस माध्यम से पहुँचता है?","o":["केवल प्रकाश से","केवल स्पर्श से","केवल वायु के माध्यम से","भोजन के माध्यम से"],"a":3,"f":"रसायन पौधों में संचित होकर उन्हें खाने वाले जीवों में और फिर उनके शिकारियों में पहुँचता है; इस प्रकार भोजन ही इसका माध्यम है।"},{"q":"कीटनाशकों का छिड़काव करने पर वे जल स्रोतों में कैसे पहुँचते हैं?","o":["केवल सूर्य के प्रकाश से","मिट्टी के साथ बहकर तथा वर्षा के जल से","केवल वायु में उड़कर","केवल पौधों की जड़ों में रुककर"],"a":1,"f":"कीटनाशक मिट्टी में अथवा जल स्रोतों में बह जाते हैं; वहाँ से जलीय पौधे तथा जंतु इन्हें ग्रहण कर लेते हैं।"},{"q":"खाद्य जाल में शीर्ष मांसाहारी की संख्या सामान्यतः कैसी होती है?","o":["उत्पादकों के बराबर","कम","शून्य","सबसे अधिक"],"a":1,"f":"शीर्ष मांसाहारी को बहुत कम ऊर्जा उपलब्ध होती है, इसलिए उनकी संख्या सामान्यतः कम होती है।"},{"q":"जैव-आवर्धन का अध्ययन किस कारण महत्वपूर्ण है?","o":["यह केवल पौधों की वृद्धि से जुड़ा है","यह केवल मिट्टी के रंग से जुड़ा है","यह केवल मौसम से जुड़ा है","यह खाद्य सुरक्षा तथा मानव स्वास्थ्य से जुड़ा है"],"a":3,"f":"जैव-आवर्धन के कारण हमारे भोजन में हानिकारक रसायन पहुँचते हैं, इसलिए इसका अध्ययन खाद्य सुरक्षा तथा स्वास्थ्य के लिए महत्वपूर्ण है।"},{"q":"कीटनाशक फसलों की रक्षा करते हैं, परंतु उनका मुख्य दुष्प्रभाव क्या है?","o":["फसल का उत्पादन शून्य होना","पौधों का रंग बदलना","पर्यावरण तथा खाद्य श्रृंखला में उनका संचय","मिट्टी का सूखना"],"a":2,"f":"कीटनाशक फसलों को रोगों तथा कीटों से बचाते हैं, लेकिन अ-अपघटनीय होने के कारण वे पर्यावरण में तथा खाद्य श्रृंखला में संचित होते जाते हैं।"}];
+var TOTAL_TIME = 2000;
+var PER_Q = 40;
+var i = 0;
+var A = [], M = [], B = [], T = [];
+var s = TOTAL_TIME;
+var ticker = null;
+var started = false, finished = false, paused = false;
+var filter = 'all';
+window.addEventListener('DOMContentLoaded', function () {
+  try { fillIntro(); } catch (e) {}
+});
+
+function fmtHMS(v) {
+  v = Math.max(0, v | 0);
+  var h = Math.floor(v / 3600), m = Math.floor((v % 3600) / 60), x = v % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+}
+function fmtMS(v) {
+  v = Math.max(0, v | 0);
+  return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+}
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function fillIntro() {
+  var n = QS.length;
+  var mins = Math.round(TOTAL_TIME / 60 * 10) / 10;
+  var minsTxt = (mins % 1 === 0) ? String(mins) : String(mins);
+  document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
+  document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
+  document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  document.getElementById('irules').innerHTML =
+    '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
+    '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
+    '<li>टेस्ट ' + minsTxt + ' मिनट में पूरा करना है (हर प्रश्न के लिए ' + PER_Q + ' सेकंड)।</li>' +
+    '<li>अनुमान मत लगाइए, क्योंकि नेगेटिव मार्किंग है।</li>' +
+    '<li>सही उत्तर पर 1 अंक मिलेगा और गलत उत्तर पर 0.33 अंक काटे जाएँगे।</li>' +
+    '<li>जिन प्रश्नों का उत्तर नहीं दिया, उन पर कोई नेगेटिव मार्किंग नहीं है।</li>' +
+    '<li>यह टेस्ट आप केवल एक बार दे सकते हैं। सबमिट करने से पहले टेस्ट पूरा कर लें।</li>' +
+    '<li>मैंने सभी निर्देश पढ़ लिए हैं और समझ लिए हैं। मैं अनुचित साधनों का उपयोग नहीं करूँगा।</li>';
+}
+
+function startTest() {
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  B = new Array(QS.length).fill(false);
+  T = new Array(QS.length).fill(0);
+  i = 0; s = TOTAL_TIME;
+  started = true; finished = false; paused = false;
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  render();
+  ticker = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  if (paused || finished) { return; }
+  s--;
+  T[i] = (T[i] || 0) + 1;
+  updateTimer();
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  if (s <= 0) { finish(); }
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtHMS(s);
+  el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+}
+
+function render() {
+  var q = QS[i];
+  document.getElementById('qcircle').textContent = i + 1;
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  document.getElementById('qtext').textContent = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (A[i] === j ? ' sel' : '');
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = (j + 1) + '.';
+    var t = document.createElement('span');
+    t.textContent = v;
+    b.appendChild(n); b.appendChild(t);
+    b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
+    box.appendChild(b);
+  });
+  var mk = document.getElementById('markBtn');
+  mk.textContent = M[i] ? '\u2605' : '\u2606';
+  mk.className = M[i] ? 'star-on' : '';
+  document.getElementById('bmBtn').className = B[i] ? 'on' : '';
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'Save & Submit' : 'Save & Next';
+  updateTimer();
+  renderSheet();
+}
+
+var IC = {
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  trophy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0567a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M9 21h6"/><path d="M10 21v-2h4v2"/></svg>',
+  target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9c5b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#1a9c5b"/></svg>',
+  pencil: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+
+function counts() {
+  var att = 0, un = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { att++; } else { un++; }
+    if (M[k]) { mk++; }
+  }
+  return { att: att, un: un, mk: mk };
+}
+
+function renderSheet() {
+  var pal = document.getElementById('pal');
+  if (!pal) { return; }
+  pal.innerHTML = '';
+  QS.forEach(function (q, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var cls = [];
+    if (A[j] !== -1) { cls.push('att'); }
+    if (M[j]) { cls.push('marked'); }
+    if (j === i) { cls.push('cur'); }
+    b.className = cls.join(' ');
+    b.textContent = j + 1;
+    if (M[j]) {
+      var st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = '\u2605';
+      b.appendChild(st);
+    }
+    b.onclick = function () { i = j; render(); closeSheet(); window.scrollTo(0, 0); };
+    pal.appendChild(b);
+  });
+  var c = counts();
+  document.getElementById('cMark').textContent = c.mk;
+  document.getElementById('cAtt').textContent = c.att;
+  document.getElementById('cUnatt').textContent = c.un;
+  document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
+  document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
+  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var lp = document.getElementById('listPane');
+  if (lp && lp.style.display !== 'none') { renderList(); }
+}
+
+function renderList() {
+  var lp = document.getElementById('listPane');
+  var html = '';
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : 'ok';
+    html += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f1f4f8">' +
+      '<span class="snum ' + st + '" style="width:24px;height:24px;font-size:12px">' + (j + 1) + '</span>' +
+      '<span style="font-size:13.5px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto">' + esc(q.q) + '</span>' +
+      (M[j] ? '<span style="color:#e0567a">\u2605</span>' : '') +
+      '</div>';
+  });
+  lp.innerHTML = html;
+}
+
+function sheetTab(k) {
+  document.getElementById('tabGrid').className = k === 'grid' ? 'active' : '';
+  document.getElementById('tabList').className = k === 'list' ? 'active' : '';
+  document.getElementById('gridPane').style.display = k === 'grid' ? 'block' : 'none';
+  document.getElementById('listPane').style.display = k === 'list' ? 'block' : 'none';
+  if (k === 'list') { renderList(); }
+}
+
+function openSheet(tab) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  renderSheet();
+  if (tab === 'instr') { showInstr(); }
+}
+function closeSheet() {
+  document.getElementById('scrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+}
+function showInstr() {
+  var c = counts();
+  alert('निर्देश:\n1. कुल समय ' + fmtHMS(TOTAL_TIME) + ' (' + QS.length + ' प्रश्न × ' + PER_Q + ' सेकंड)।\n2. सही उत्तर +1, गलत −1/3, अनुत्तरित 0।\n3. अभी उत्तरित: ' + c.att + ', अनुत्तरित: ' + c.un + ', चिह्नित: ' + c.mk + '।');
+}
+function toggleMenu() {
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+}
+function toggleMark() { M[i] = !M[i]; render(); }
+function toggleBook() { B[i] = !B[i]; render(); }
+function clearResp() { A[i] = -1; render(); }
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
+function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  closeSheet();
+  var c = counts();
+  document.getElementById('dTime').textContent = fmtHMS(s);
+  document.getElementById('dAtt').textContent = c.att;
+  document.getElementById('dUnatt').textContent = c.un;
+  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlg').classList.add('show');
+}
+function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
+function confirmSubmit() { document.getElementById('dlg').classList.remove('show'); finish(); }
+
+function rTab(k) {
+  document.getElementById('rtAnalysis').className = k === 'analysis' ? 'active' : '';
+  document.getElementById('rtSolutions').className = k === 'solutions' ? 'active' : '';
+  document.getElementById('paneAnalysis').style.display = k === 'analysis' ? 'block' : 'none';
+  document.getElementById('paneSolutions').style.display = k === 'solutions' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f) {
+  filter = f;
+  var btns = document.querySelectorAll('#paneSolutions .fchip');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].className = 'fchip' + (btns[k].getAttribute('data-f') === f ? ' active' : '');
+  }
+  renderSolutions();
+}
+
+function renderSolutions() {
+  var list = document.getElementById('solList');
+  if (!list) { return; }
+  var out = '';
+  var shown = 0;
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    var overtime = (T[j] || 0) > PER_Q;
+    if (filter === 'ok' && st !== 'ok') { return; }
+    if (filter === 'no' && st !== 'no') { return; }
+    if (filter === 'un' && st !== 'un') { return; }
+    if (filter === 'over' && !overtime) { return; }
+    shown++;
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    out += '<div class="solcard">' +
+      '<div class="solhead">' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' +
+        '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
+        (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
+        '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
+        '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
+      '</div>' +
+      '<p class="solq">' + esc(q.q) + '</p>' +
+      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
+      '<div class="solbody" id="sol' + j + '" hidden>' +
+        '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
+        '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
+        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (!shown) { out = '<p class="muted center">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>'; }
+  list.innerHTML = out;
+}
+
+function toggleSol(j) {
+  var el = document.getElementById('sol' + j);
+  if (el) { el.hidden = !el.hidden; }
+}
+
+function finish() {
+  if (finished || !started) { return; }
+  finished = true;
+  clearInterval(ticker);
+  closeSheet(); closeDlg();
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+  var total = c - w / 3;
+  var name = 'अभ्यर्थी';
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var over = 0;
+  for (var k = 0; k < QS.length; k++) { if ((T[k] || 0) > PER_Q) { over++; } }
+
+  document.getElementById('paneAnalysis').innerHTML =
+    '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.clock + '</span><span class="lb">समय</span><span class="vl" style="font-size:14px">' + fmtHMS(TOTAL_TIME - s) + '</span></div>' +
+    '<div class="chiprow">' +
+      '<span class="schip ok">सही ' + c + '</span>' +
+      '<span class="schip no">गलत ' + w + '</span>' +
+      '<span class="schip un">अनुत्तरित ' + u + '</span>' +
+    '</div>' +
+    '<button class="reattempt" onclick="location.reload()">फिर से टेस्ट दें</button>';
+
+  document.getElementById('paneSolutions').innerHTML =
+    '<div class="fchips">' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
+      '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
+      '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
+      '<button class="fchip" data-f="over" onclick="setFilter(\'over\')">Overtime (' + over + ')</button>' +
+    '</div><div id="solList"></div>';
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
+  window.scrollTo(0, 0);
+  renderSolutions();
+}
+</script>
+</body>
+</html>
