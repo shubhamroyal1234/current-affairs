@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>कक्षा 9 विज्ञान · जीवन के प्रतिरूप · सेट 1</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef3fb;color:#172554;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+main{max-width:760px;margin:auto;padding:12px 12px 28px}
+.card{background:#fff;border:1px solid #d9e2f1;border-radius:16px;padding:16px;margin:10px 0}
+.brand{text-align:center;font-size:27px;font-weight:900;color:#172e89;line-height:1.35}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:8px 0 4px}
+.maker{text-align:center;font-size:12px;color:#8794ab;letter-spacing:.3px;margin:18px auto 2px}
+.maker::before{content:"";display:block;width:28px;height:1px;background:#d5dfee;margin:0 auto 8px}
+h2.title{text-align:center;margin:10px 0 4px;font-size:20px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#19388e;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin:4px;font-family:inherit;line-height:1.4}
+button:active{opacity:.85}
+button.wide{display:block;width:100%;margin:10px 0 0;padding:14px}
+button.danger{background:#b52d3b}
+button:disabled{opacity:.45}
+.option{display:block;width:100%;text-align:left;background:#eaf3fc;color:#172554;margin:8px 0;font-weight:normal;font-size:15px}
+.option.sel{outline:2px solid #244db4;background:#dceaff}
+input{width:100%;padding:13px;border:1px solid #9aacc7;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#172554}
+.chips,.palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{background:#e6f0ff;border-radius:22px;padding:8px 11px;font-weight:bold;font-size:14px}
+#quiz,#result{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-size:16px;color:#19388e;font-variant-numeric:tabular-nums}
+#question{white-space:pre-line;line-height:1.55;margin:10px 0;font-size:17px}
+.muted{font-size:14px;color:#586781;margin:8px 0}
+.center{text-align:center}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.navrow button{margin:0;flex:1 1 auto}
+#prevBtn{order:1}
+.markbtn{order:2}
+#nextBtn{order:3}
+@media (max-width:420px){#nextBtn{flex:1 0 100%}}
+.palette{margin:14px 0 6px}
+.palette button{width:40px;height:40px;padding:0;margin:0;background:#dfe6f1;color:#172554;font-size:14px}
+.palette button.cur{background:#c33;color:#fff;box-shadow:0 0 0 3px #172e89}
+.palette button.done{background:#28754b;color:#fff}
+.palette button.done.cur{box-shadow:0 0 0 3px #172e89}
+.palette button.marked{outline:2px dashed #d99b12;outline-offset:3px}
+.reviewbar{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;border-bottom:1px solid #e8eef8;margin:0 0 8px}
+.tabs{display:flex;gap:6px}
+.tabtools{display:flex;justify-content:flex-end;margin-top:6px}
+.linkbtn{background:none;border:0;color:#19388e;font-size:13px;font-weight:bold;padding:2px;margin:0;text-decoration:underline;text-underline-offset:2px}
+.qrow{border:1px solid #e2e9f5;border-radius:10px;margin:8px 0;background:#fff;overflow:hidden}
+.qhead{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:11px 10px;background:#f7faff;color:#172554;border-radius:0;font-weight:normal;text-align:left;font-size:14px}
+.qhead:active{opacity:1;background:#eef4ff}
+.qrow.open .qhead{background:#eef4ff}
+.qnum{flex:0 0 auto;font-weight:bold;color:#19388e;font-size:13.5px;white-space:nowrap}
+.qtext{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35;color:#41506b;font-size:13.5px}
+.qmark{flex:0 0 auto;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:12px;font-weight:bold;color:#fff}
+.qmark.ok{background:#2f8a5c}
+.qmark.no{background:#b52d3b}
+.qmark.un{background:#98a4b8}
+.chev{flex:0 0 auto;color:#8794ab;font-size:11px;transition:transform .15s}
+.qrow.open .chev{transform:rotate(180deg)}
+.qbody{padding:0 10px 10px}
+.qbody .fact{margin:8px 0 0}
+.tab{flex:1 1 0;min-width:0;margin:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#eef3fb;border:1px solid #d9e2f1;border-radius:10px;color:#41506b;font-size:12.5px;font-weight:bold}
+.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:999px;background:#e0e7f3;color:#41506b}
+.tab.active{background:#e6f0ff;border-color:#244db4;color:#172e89}
+.tab.active .cnt{background:#cfdcf6;color:#172e89}
+.tab.active.ok{background:#e3f6ea;border-color:#2f8a5c;color:#1d6b41}
+.tab.active.ok .cnt{background:#c6ecd6;color:#1d6b41}
+.tab.active.no{background:#fdecef;border-color:#b52d3b;color:#a02436}
+.tab.active.no .cnt{background:#f7d5db;color:#a02436}
+.tab.active.un{background:#eef1f7;border-color:#7d8aa3;color:#41506b}
+.none{margin:6px 2px 0}
+.fact{background:#fff5d4;padding:12px;border-radius:10px;margin:10px 0;border-left:5px solid #c9a227}
+.fact.ok{border-left-color:#28754b}
+.fact.no{border-left-color:#b52d3b}
+.fact p{margin:6px 0;font-size:15px;line-height:1.55}
+.fact p.kp{margin-top:2px}
+.scorebox{background:#eaf3fc;border:1px solid #cddcf2;border-radius:12px;padding:14px;text-align:center}
+.scorebox h3{margin:6px 0;font-size:22px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#586781;margin:6px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:420px){
+  .brand{font-size:23px}
+  h2.title{font-size:18px}
+  .chip{font-size:13px;padding:7px 10px}
+  .option{font-size:14.5px;padding:11px 12px}
+  #question{font-size:16px}
+}
+
+.palette-wrap{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e9f5;border-radius:10px;padding:8px;margin:14px 0 6px;background:#fff}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;justify-content:stretch;position:relative;margin:0}
+#palette button{width:100%;height:34px;padding:0;margin:0;font-size:12.5px}
+@media (max-width:420px){.palette-wrap{max-height:190px;padding:6px}#palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}#palette button{height:30px;font-size:11.5px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () { return 'Class 9 Science'; };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+<main>
+
+<section id="welcome" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — जैव विविधता और वर्गीकरण की आवश्यकता</div>
+  <h2 class="title">अध्याय 12 · जीवन के प्रतिरूप: विविधता एवं वर्गीकरण</h2>
+  <div class="chips">
+    <span class="chip">50 प्रश्न</span>
+    <span class="chip">2000 सेकंड</span>
+    <span class="chip">सही +1</span>
+    <span class="chip">गलत −1/3</span>
+    <span class="chip">अनुत्तरित 0</span>
+  </div>
+  <p><b>अभ्यर्थी का नाम</b></p>
+  <input id="candidate" placeholder="अपना नाम लिखें" autocomplete="name" autocapitalize="words">
+  <p class="muted center"><a href="../../../class9-science.html">← सभी सेट</a></p>
+  <button class="wide" onclick="startTest()">टेस्ट शुरू करें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+<section id="quiz" class="card">
+  <div class="bar"><b>सेट 1 · भाग 1 — जैव विविधता और वर्गीकरण की आवश्यकता</b><b id="timer">33:20</b></div>
+  <p id="progress" class="muted"></p>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div class="navrow">
+    <button id="prevBtn" onclick="move(-1)">पिछला</button>
+    <button class="markbtn" onclick="mark()">समीक्षा हेतु चिह्नित करें</button>
+    <button id="nextBtn" onclick="move(1)">अगला</button>
+  </div>
+  <div class="palette-wrap"><div id="palette" class="palette"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#28754b"></span>उत्तरित</span>
+    <span><span class="dot" style="background:#fff;box-shadow:0 0 0 3px #172e89"></span>वर्तमान</span>
+    <span><span class="dot" style="background:#dfe6f1;outline:2px dashed #d99b12;outline-offset:2px"></span>चिह्नित</span>
+  </div>
+  <p class="muted center">सही +1 · गलत −1/3 · अनुत्तरित 0</p>
+  <button class="wide danger" onclick="finish()">टेस्ट सबमिट करें</button>
+</section>
+
+<section id="result" class="card">
+  <div class="brand">कक्षा 9 विज्ञान</div>
+  <div class="date">सेट 1 · भाग 1 — जैव विविधता और वर्गीकरण की आवश्यकता</div>
+  <h2 class="title">परिणाम</h2>
+  <div id="score"></div>
+  <div id="reviewBar" class="reviewbar">
+    <div id="reviewTabs" class="tabs" role="tablist"></div>
+    <div class="tabtools"><button type="button" id="toggleAll" class="linkbtn">सभी खोलें</button></div>
+  </div>
+  <div id="review"></div>
+  <button class="wide" onclick="location.reload()">फिर से टेस्ट दें</button>
+  <div class="maker">Quiz created by Shubham</div>
+</section>
+
+</main>
+<script>
+var QS = [{"q":"पृथ्वी पर जीवों की विशाल विविधता को क्या कहा जाता है?","o":["जैव विविधता","जैव वर्गीकरण","पारिस्थितिकी","जनसंख्या"],"a":0,"f":"पृथ्वी पर पाए जाने वाले जीवों की विशाल विविधता को जैव विविधता (biodiversity) कहते हैं।"},{"q":"किसी विशेष क्षेत्र में ही पाई जाने वाली और अन्यत्र प्राकृतिक रूप से न मिलने वाली प्रजाति क्या कहलाती है?","o":["स्थानिक (endemic) प्रजाति","प्रवासी प्रजाति","विदेशी प्रजाति","संकटग्रस्त प्रजाति"],"a":0,"f":"जो प्रजाति केवल किसी विशेष क्षेत्र में पाई जाती है, उसे स्थानिक प्रजाति कहते हैं, जैसे नीलगिरि तहर।"},{"q":"नीलगिरि तहर और शेरपुच्छी मकाक (Lion-tailed macaque) किस देश की स्थानिक प्रजातियाँ हैं?","o":["भारत","ऑस्ट्रेलिया","ब्राज़ील","चीन"],"a":0,"f":"नीलगिरि तहर और शेरपुच्छी मकाक भारत में ही पाई जाने वाली स्थानिक प्रजातियाँ हैं।"},{"q":"भारतीय घटपर्णी (pitcher plant) का वैज्ञानिक नाम क्या है?","o":["नेपेंथीस खासियाना","स्पाइरोगाइरा","मार्केन्शिया","पैंथेरा टाइग्रिस"],"a":0,"f":"भारतीय घटपर्णी का वैज्ञानिक नाम नेपेंथीस खासियाना (Nepenthes khasiana) है।"},{"q":"वे क्षेत्र जहाँ बड़ी संख्या में स्थानिक प्रजातियाँ हैं तथा आवास का महत्वपूर्ण ह्रास हुआ है, क्या कहलाते हैं?","o":["जैव विविधता हॉटस्पॉट","राष्ट्रीय उद्यान","जैवमंडल आरक्षित क्षेत्र","आर्द्रभूमि"],"a":0,"f":"अधिक स्थानिक प्रजातियों वाले और आवास-ह्रास से गुजरे क्षेत्रों को जैव विविधता हॉटस्पॉट कहते हैं।"},{"q":"निम्नलिखित में से कौन वैश्विक जैव विविधता हॉटस्पॉट है?","o":["पश्चिमी घाट","थार मरुस्थल","गंगा का मैदान","दक्कन का पठार"],"a":0,"f":"पश्चिमी घाट, इंडो-बर्मा, हिमालय और सुंडालैंड वैश्विक जैव विविधता हॉटस्पॉट के उदाहरण हैं।"},{"q":"समुद्र में पाए जाने वाले सूक्ष्म शैवाल पृथ्वी की अधिकांश ऑक्सीजन कैसे देते हैं?","o":["प्रकाश संश्लेषण द्वारा","श्वसन द्वारा","अपघटन द्वारा","वाष्पोत्सर्जन द्वारा"],"a":0,"f":"समुद्री सूक्ष्म शैवाल प्रकाश संश्लेषण द्वारा हमारी अधिकांश ऑक्सीजन छोड़ते हैं।"},{"q":"निम्नलिखित में से कौन परागण में सहायक है?","o":["पक्षी, मधुमक्खियाँ और चमगादड़","केवल मछलियाँ","केवल केंचुए","केवल कवक"],"a":0,"f":"पक्षी, मधुमक्खियाँ और चमगादड़ पुष्पों का परागण करते हैं, जिससे पौधों का प्रजनन होता है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जैव विविधता फसल विफलता का जोखिम कम करती है। कथन II: विविधता खाद्य सुरक्षा को मजबूत करती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"फसल विविधता से जोखिम घटता है और खाद्य सुरक्षा मजबूत होती है; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जैव विविधता हॉटस्पॉट में स्थानिक प्रजातियाँ अधिक होती हैं। कथन II: इन क्षेत्रों में आवास का ह्रास हुआ है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"हॉटस्पॉट की दोनों शर्तें हैं — अधिक स्थानिक प्रजातियाँ और महत्वपूर्ण आवास ह्रास।"},{"q":"अभिकथन (A): जैव विविधता हॉटस्पॉट का संरक्षण आवश्यक है। कारण (R): ये क्षेत्र खाद्य जालों को सहारा देते हैं और पारिस्थितिक तंत्र को स्वस्थ रखते हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"हॉटस्पॉट खाद्य जालों और पारिस्थितिक संतुलन के लिए महत्वपूर्ण हैं, इसलिए उनका संरक्षण आवश्यक है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जैव विविधता आज जैसी दिखती है, वह सदैव एक जैसी थी। कथन II: आज की विविधता लंबे समय में लगातार हुए परिवर्तनों का परिणाम है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":1,"f":"पृथ्वी पर विविधता सदैव एक जैसी नहीं रही; यह लंबे समय में पर्यावरण के साथ अंतःक्रिया से बदलती रही है, इसलिए कथन I गलत है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) बाह्य लक्षण (B) पोषण की विधि (C) कोशिका संरचना (D) पारिस्थितिक भूमिका; स्तंभ-II: (i) उत्पादक या अपघटक (ii) आकार और शरीर संगठन (iii) स्वपोषी या विषमपोषी (iv) प्रोकैरियोटिक या यूकैरियोटिक। सही उत्तर चुनिए —","o":["A-(ii), B-(iii), C-(iv), D-(i)","A-(iii), B-(ii), C-(iv), D-(i)","A-(ii), B-(iv), C-(iii), D-(i)","A-(i), B-(iii), C-(iv), D-(ii)"],"a":0,"f":"बाह्य लक्षण आकार-संगठन, पोषण विधि स्वपोषी-विषमपोषी, कोशिका संरचना प्रोकैरियोटिक-यूकैरियोटिक और पारिस्थितिक भूमिका उत्पादक-अपघटक से जुड़ी है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) पश्चिमी घाट (B) इंडो-बर्मा (C) हिमालय (D) सुंडालैंड; स्तंभ-II: (i) उत्तर-पूर्व भारत (ii) निकोबार द्वीप समूह (iii) भारत का पश्चिमी तट (iv) उत्तर का पर्वतीय क्षेत्र। सही उत्तर चुनिए —","o":["A-(iii), B-(i), C-(iv), D-(ii)","A-(i), B-(iii), C-(ii), D-(iv)","A-(iii), B-(iv), C-(i), D-(ii)","A-(ii), B-(i), C-(iv), D-(iii)"],"a":0,"f":"पश्चिमी घाट पश्चिमी तट, इंडो-बर्मा उत्तर-पूर्व भारत, हिमालय उत्तर का पर्वतीय क्षेत्र और सुंडालैंड निकोबार द्वीप समूह से संबंधित है।"},{"q":"अभिकथन (A): वर्गीकरण से विश्व भर के वैज्ञानिक एक ही जीव के बारे में आसानी से बात कर सकते हैं। कारण (R): वर्गीकरण एक साझा और सार्वभौमिक प्रणाली देता है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"साझा वर्गीकरण प्रणाली के कारण वैज्ञानिक एक ही जीव को एक ही नाम से पहचानते हैं; R, A की सही व्याख्या है।"},{"q":"अभिकथन (A): पक्के टाइगर रिज़र्व में अलग-अलग हॉर्नबिल प्रजातियाँ वन के अलग-अलग भागों में मिलती हैं। कारण (R): पेड़ों का आकार और फलों की उपलब्धता भिन्न होती है। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"हॉर्नबिल बड़े पुराने पेड़ों की कोटरों में घोंसला बनाते और विशेष फल खाते हैं, इसलिए उनका वितरण पेड़ों के आकार और फलों पर निर्भर है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: कवक और जीवाणु गिरी हुई पत्तियों को अपघटित करते हैं। कथन II: इससे मिट्टी उपजाऊ बनती है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"कवक और जीवाणु कार्बनिक पदार्थ अपघटित करके पोषक तत्व मिट्टी में लौटाते हैं, जिससे मिट्टी उपजाऊ होती है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: मनुष्य भोजन, आश्रय और औषधियों के लिए जैव विविधता पर निर्भर है। कथन II: जैव विविधता का मनुष्यों के जीवनयापन से कोई संबंध नहीं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"मनुष्य भोजन, आश्रय, औषधि और आजीविका के लिए जैव विविधता पर निर्भर है, इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जीवों में छोटे-छोटे अंतर उनके जीवित रहने और प्रजनन की संभावना को प्रभावित करते हैं। कथन II: ये अंतर पीढ़ियों में संचित होकर जीवन के नए रूप बनाते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"अंतर जीवों के अनुकूलन को प्रभावित करते हैं और कई पीढ़ियों में संचित होकर नए रूपों को जन्म देते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पक्के टाइगर रिज़र्व में भारत की लगभग एक-चौथाई पक्षी प्रजातियाँ दर्ज हैं। कथन II: यहाँ चार हॉर्नबिल प्रजातियाँ पाई जाती हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":1,"f":"भारत में लगभग 1,300 पक्षी प्रजातियाँ हैं और पक्के में लगभग 300 दर्ज हैं, जो लगभग एक-चौथाई नहीं; चार हॉर्नबिल प्रजातियाँ होने की बात सही है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: भारत में अनेक स्थानिक प्रजातियाँ पाई जाती हैं। कथन II: नीलकुरिंजी भारत में ही पाई जाने वाली प्रजाति है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"भारत में नीलगिरि तहर, शेरपुच्छी मकाक, घटपर्णी और नीलकुरिंजी जैसी स्थानिक प्रजातियाँ हैं; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जैव विविधता हॉटस्पॉट में आवास का महत्वपूर्ण ह्रास हुआ है। कथन II: सभी हॉटस्पॉट भारत में स्थित हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"हॉटस्पॉट की परिभाषा में आवास ह्रास शामिल है, परंतु हॉटस्पॉट विश्व के विभिन्न भागों में हैं, केवल भारत में नहीं; कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: वर्गीकरण जीवों के बीच संबंध समझने में सहायक है। कथन II: वर्गीकरण केवल जीवों के नामकरण तक सीमित है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"वर्गीकरण संबंध समझने, संरक्षण और अध्ययन में सहायक है; यह केवल नामकरण तक सीमित नहीं, इसलिए कथन II गलत है।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: समुद्री सूक्ष्म शैवाल वायुमंडल में ऑक्सीजन छोड़ते हैं। कथन II: कवक और जीवाणु मृत पत्तियों को अपघटित करते हैं। कथन III: पक्षी, मधुमक्खियाँ और चमगादड़ परागण करते हैं। कौन-सा विकल्प सही है?","o":["केवल I और II","केवल II और III","I, II और III","केवल I और III"],"a":2,"f":"तीनों कथन सही हैं — शैवाल ऑक्सीजन देते हैं, कवक-जीवाणु अपघटक हैं और पक्षी-कीट-चमगादड़ परागण करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: भारत में पर्वत, मरुस्थल, वर्षावन और पठार जैसे विविध आवास हैं। कथन II: ये विविध आवास अनेक प्रजातियों को सहारा देते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"भारत के विविध भू-दृश्य और जलवायु अनेक आवास बनाते हैं, जो विविध प्रजातियों को सहारा देते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: पक्के टाइगर रिज़र्व में लगभग 300 पक्षी प्रजातियाँ दर्ज हैं। कथन II: भारत में लगभग 1,300 पक्षी प्रजातियाँ हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"पक्के में लगभग 300 और भारत में लगभग 1,300 पक्षी प्रजातियाँ हैं; दोनों कथन सही हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: आनुवंशिक समानता DNA के अध्ययन से जानी जाती है। कथन II: समान लक्षण साझा पूर्वजों का संकेत देते हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":2,"f":"DNA की समानताओं से आनुवंशिक संबंध पता चलता है और समान लक्षण साझा पूर्वजों की ओर संकेत करते हैं।"},{"q":"निम्नलिखित कथनों पर विचार कीजिए — कथन I: जैव विविधता खाद्य सुरक्षा के लिए महत्वपूर्ण है। कथन II: मनुष्य औषधियों के लिए जैव विविधता पर निर्भर नहीं है। कौन-सा/से कथन सही है/हैं?","o":["केवल I","केवल II","I और II दोनों","न तो I और न II सही"],"a":0,"f":"जैव विविधता भोजन, आश्रय और औषधियों के लिए आवश्यक है, इसलिए कथन II गलत है।"},{"q":"जैव विविधता किसके लिए आवश्यक है?","o":["पृथ्वी पर जीवन के लिए","केवल कृषि के लिए","केवल वनों के लिए","केवल समुद्र के लिए"],"a":0,"f":"जैव विविधता पृथ्वी पर जीवन के लिए आवश्यक है; प्रत्येक जीव प्रकृति को स्थिर रखने में भूमिका निभाता है।"},{"q":"जीवों के समूहन और वर्गीकरण का आधार क्या है?","o":["साझा लक्षण और विकासवादी संबंध","केवल आवास","केवल आकार","केवल नाम"],"a":0,"f":"वैज्ञानिक जीवों को साझा लक्षणों और विकासवादी संबंधों के आधार पर वर्गीकृत करते हैं।"},{"q":"भारत के उत्तर-पूर्वी भाग में मुख्यतः कौन-सा आवास पाया जाता है?","o":["वर्षावन","मरुस्थल","बर्फीला मैदान","शुष्क पठार"],"a":0,"f":"भारत के उत्तर-पूर्व में वर्षावन हैं, जबकि पश्चिम में मरुस्थल और दक्षिण में पठार हैं।"},{"q":"भारत के पश्चिमी भाग में मुख्यतः कौन-सा आवास है?","o":["मरुस्थल","वर्षावन","हिमनद","प्रवाल भित्ति"],"a":0,"f":"भारत के पश्चिमी भाग में मरुस्थल है, जिसकी जलवायु और मिट्टी अन्य क्षेत्रों से भिन्न है।"},{"q":"नीलकुरिंजी किस लिए प्रसिद्ध है?","o":["भारत की स्थानिक प्रजाति होने के लिए","समुद्री जीव होने के लिए","कीट होने के लिए","कवक होने के लिए"],"a":0,"f":"नीलकुरिंजी भारत में ही पाई जाने वाली स्थानिक पादप प्रजाति है।"},{"q":"जैव विविधता हॉटस्पॉट में किस प्रकार की प्रजातियाँ अधिक होती हैं?","o":["स्थानिक प्रजातियाँ","प्रवासी प्रजातियाँ","विदेशी प्रजातियाँ","केवल जलज प्रजातियाँ"],"a":0,"f":"हॉटस्पॉट में स्थानिक प्रजातियों की संख्या अधिक होती है और वहाँ आवास का महत्वपूर्ण ह्रास हुआ है।"},{"q":"पक्के टाइगर रिज़र्व किस लिए प्रसिद्ध है?","o":["हॉर्नबिल पक्षियों की चार प्रजातियों के लिए","शेरों के लिए","हाथियों के लिए","मगरमच्छों के लिए"],"a":0,"f":"पक्के टाइगर रिज़र्व चार हॉर्नबिल प्रजातियों और लगभग 300 पक्षी प्रजातियों के लिए जाना जाता है।"},{"q":"जीवों के वर्गीकरण से क्या सुविधा होती है?","o":["जीवों का अध्ययन व्यवस्थित और सुगम हो जाता है","जीवों की संख्या बढ़ जाती है","जीवों का रंग बदल जाता है","जीवों का आकार बढ़ जाता है"],"a":0,"f":"वर्गीकरण से जीवों का अध्ययन व्यवस्थित और सुगम होता है तथा उनके संबंध समझ आते हैं।"},{"q":"निम्नलिखित में से कौन वर्गीकरण का लाभ है?","o":["विश्व भर के वैज्ञानिक एक साझा प्रणाली से जीवों पर चर्चा कर सकते हैं","जीवों के नाम बदल जाते हैं","जीवों की संख्या घट जाती है","जीवों का आवास बदल जाता है"],"a":0,"f":"वर्गीकरण एक साझा प्रणाली देता है, जिससे विश्व भर के वैज्ञानिक एक ही जीव को एक ही नाम से पहचानते हैं।"},{"q":"ऋग्वेद और बृहत् संहिता में जंतुओं को किन आवासों में बाँटा गया है?","o":["स्थलीय, जलीय और वायवीय","उष्ण और शीत","दिनचर और रात्रिचर","जंगली और पालतू"],"a":0,"f":"इन ग्रंथों में जंतुओं को स्थलीय, जलीय और वायवीय आवास के आधार पर वर्गीकृत किया गया है।"},{"q":"जैव विविधता के लिए खतरा क्या है?","o":["प्रदूषण और वनोन्मूलन","वर्षा","सूर्य का प्रकाश","मिट्टी"],"a":0,"f":"प्रदूषण, वनोन्मूलन, संसाधनों का अति-उपयोग और जलवायु परिवर्तन जैव विविधता के लिए खतरा हैं।"},{"q":"जीवों के बीच अंतर किस प्रकार नए जीवन-रूपों को जन्म देते हैं?","o":["पीढ़ियों में संचित होकर","एक ही पीढ़ी में तुरंत","बिना किसी परिवर्तन के","केवल प्रयोगशाला में"],"a":0,"f":"छोटे अंतर कई पीढ़ियों में संचित होकर नए जीवन-रूपों को जन्म देते हैं।"},{"q":"जैव विविधता के अध्ययन का व्यवस्थित ढाँचा क्या देता है?","o":["वर्गीकरण","प्रदूषण नियंत्रण","जलवायु पूर्वानुमान","कीट नियंत्रण"],"a":0,"f":"वर्गीकरण जैविक विविधता के अध्ययन का व्यवस्थित ढाँचा प्रदान करता है।"},{"q":"स्तंभ-I को स्तंभ-II से सुमेलित कीजिए — स्तंभ-I: (A) नीलगिरि तहर (B) नेपेंथीस खासियाना (C) नीलकुरिंजी (D) शेरपुच्छी मकाक; स्तंभ-II: (i) घटपर्णी (ii) स्थानिक पादप (iii) स्थानिक स्तनधारी (iv) स्थानिक स्तनधारी (मकाक)। सही उत्तर चुनिए —","o":["A-(iii), B-(i), C-(ii), D-(iv)","A-(i), B-(iii), C-(ii), D-(iv)","A-(iii), B-(ii), C-(i), D-(iv)","A-(iv), B-(i), C-(ii), D-(iii)"],"a":0,"f":"नीलगिरि तहर और शेरपुच्छी मकाक स्थानिक स्तनधारी हैं, नेपेंथीस खासियाना घटपर्णी है और नीलकुरिंजी स्थानिक पादप है।"},{"q":"अभिकथन (A): भारत जैव विविधता में समृद्ध देश है। कारण (R): यहाँ विविध जलवायु और आवास पाए जाते हैं। सही विकल्प चुनिए —","o":["A और R दोनों सही हैं, और R, A की सही व्याख्या है","A और R दोनों सही हैं, परंतु R, A की व्याख्या नहीं है","A सही है, परंतु R गलत है","A गलत है, परंतु R सही है"],"a":0,"f":"विविध जलवायु और आवास अनेक प्रजातियों को सहारा देते हैं, इसलिए भारत जैव विविधता में समृद्ध है।"},{"q":"निम्नलिखित में से कौन जैव विविधता हॉटस्पॉट नहीं है?","o":["सहारा मरुस्थल","पश्चिमी घाट","हिमालय","इंडो-बर्मा"],"a":0,"f":"पाठ्यपुस्तक में पश्चिमी घाट, इंडो-बर्मा, हिमालय और सुंडालैंड हॉटस्पॉट बताए गए हैं; सहारा मरुस्थल नहीं।"},{"q":"निम्नलिखित में से कौन स्थानिक प्रजाति है?","o":["नीलकुरिंजी","बाघ","हाथी","कौआ"],"a":0,"f":"नीलकुरिंजी भारत की स्थानिक प्रजाति है, जबकि बाघ, हाथी और कौआ अनेक देशों में पाए जाते हैं।"},{"q":"जैव विविधता से होने वाला लाभ कौन-सा है?","o":["ऑक्सीजन का उत्पादन और पोषक तत्वों का पुनर्चक्रण","केवल मनोरंजन","केवल व्यापार","केवल पर्यटन"],"a":0,"f":"शैवाल ऑक्सीजन देते हैं, अपघटक पोषक तत्व लौटाते हैं और परागणकर्ता प्रजनन में सहायता करते हैं।"},{"q":"किसानों के लिए फसल विविधता क्यों महत्वपूर्ण है?","o":["यह फसल विफलता का जोखिम घटाती है","इससे लागत शून्य हो जाती है","इससे वर्षा बढ़ती है","इससे मिट्टी का रंग बदलता है"],"a":0,"f":"विविध किस्में सूखा, कीट और खराब मिट्टी जैसी परिस्थितियों में जोखिम घटाकर खाद्य सुरक्षा मजबूत करती हैं।"},{"q":"पक्के टाइगर रिज़र्व में हॉर्नबिल किस पर निर्भर हैं?","o":["बड़े पुराने पेड़ों की कोटरों और विशेष फलों पर","केवल घास पर","केवल जल पर","केवल कीटों पर"],"a":0,"f":"हॉर्नबिल बड़े पुराने पेड़ों की उपयुक्त कोटरों में घोंसला बनाते हैं और विशेष फल खाते हैं।"},{"q":"जैव विविधता के संरक्षण के लिए कौन-सा कदम उपयुक्त है?","o":["हॉटस्पॉट क्षेत्रों की रक्षा करना","वनों को काटना","प्रदूषण बढ़ाना","आवास नष्ट करना"],"a":0,"f":"हॉटस्पॉट क्षेत्रों की रक्षा करना जैव विविधता संरक्षण का महत्वपूर्ण कदम है।"},{"q":"जैव विविधता और मानव के संबंध पर कौन-सा कथन सही है?","o":["मनुष्य भोजन, आश्रय, औषधि और आजीविका के लिए जैव विविधता पर निर्भर है","मनुष्य जैव विविधता पर निर्भर नहीं है","जैव विविधता से मनुष्य को कोई लाभ नहीं","जैव विविधता केवल जंगलों के लिए है"],"a":0,"f":"मनुष्य भोजन, आश्रय, औषधियों और आजीविका के लिए जैव विविधता पर निर्भर है।"}];
+var TOTAL_TIME = 2000;
+var i = 0;
+var A = [];
+var M = [];
+var s = TOTAL_TIME;
+var t = null;
+var finished = false;
+var started = false;
+
+function startTest() {
+  var name = document.getElementById('candidate').value.trim();
+  if (!name) {
+    alert('कृपया अपना नाम लिखें।');
+    return;
+  }
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  i = 0;
+  s = TOTAL_TIME;
+  finished = false;
+  started = true;
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  updateTimer();
+  render();
+  t = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  s--;
+  updateTimer();
+  if (s <= 0) {
+    finish();
+  }
+}
+
+function fmtTime(v) {
+  var t = Math.max(v, 0);
+  var h = Math.floor(t / 3600);
+  var m = Math.floor((t % 3600) / 60);
+  var sec = t % 60;
+  if (h > 0) {
+    return h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtTime(s);
+  el.className = s <= 60 ? 'low' : '';
+}
+
+function render() {
+  var q = QS[i];
+
+  document.getElementById('progress').textContent =
+    'प्रश्न ' + (i + 1) + ' / ' + QS.length +
+    ' · उत्तरित: ' + A.filter(function (v) { return v !== -1; }).length +
+    ' · चिह्नित: ' + M.filter(Boolean).length;
+
+  document.getElementById('question').textContent = 'प्रश्न ' + (i + 1) + '. ' + q.q;
+
+  var opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.className = 'option' + (A[i] === j ? ' sel' : '');
+    b.textContent = '(' + String.fromCharCode(97 + j) + ') ' + v;
+    b.onclick = function () {
+      A[i] = j;
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  var pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QS.forEach(function (qq, j) {
+    var b = document.createElement('button');
+    b.textContent = (j + 1) + (M[j] ? ' ★' : '');
+    var pcls = '';
+    if (A[j] !== -1) { pcls += ' done'; }
+    if (j === i) { pcls += ' cur'; }
+    if (M[j]) { pcls += ' marked'; }
+    b.className = pcls.trim();
+    b.setAttribute('aria-label', 'प्रश्न ' + (j + 1) + (M[j] ? ' समीक्षा हेतु चिह्नित' : '') + (A[j] !== -1 ? ' उत्तरित' : ' अनुत्तरित'));
+    b.onclick = function () {
+      i = j;
+      render();
+    };
+    pal.appendChild(b);
+  });
+
+  revealInPalette(pal, pal.children[i]);
+
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === QS.length - 1;
+
+  window.scrollTo(0, 0);
+}
+
+function revealInPalette(pal, btn) {
+  if (!btn) { return; }
+  var wrap = pal.parentNode;
+  if (!wrap || wrap.scrollHeight <= wrap.clientHeight + 1) { return; }
+  var top = btn.offsetTop - wrap.clientHeight / 2 + btn.offsetHeight / 2;
+  var max = wrap.scrollHeight - wrap.clientHeight;
+  wrap.scrollTop = Math.max(0, Math.min(max, top));
+}
+
+function move(d) {
+  i = Math.max(0, Math.min(QS.length - 1, i + d));
+  render();
+}
+
+function mark() {
+  M[i] = !M[i];
+  render();
+}
+
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function finish() {
+  if (finished || !started) {
+    return;
+  }
+  finished = true;
+  clearInterval(t);
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+
+  var name = document.getElementById('candidate').value.trim() || 'अभ्यर्थी';
+  var total = c - w / 3;
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  document.getElementById('score').innerHTML =
+    '<div class="scorebox">' +
+      '<p class="muted" style="margin:0">अभ्यर्थी: <b>' + esc(name) + '</b></p>' +
+      '<h3>कुल स्कोर: ' + total.toFixed(2) + ' / ' + QS.length + '</h3>' +
+      '<p class="muted" style="margin:0">सही: ' + c + ' · गलत: ' + w + ' · अनुत्तरित: ' + u + '</p>' +
+    '</div>';
+
+  function factInner(j) {
+    var q = QS[j];
+    return '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + String.fromCharCode(97 + A[j]) + ') ' + esc(q.o[A[j]])) + '</p>' +
+      '<p>सही उत्तर: (' + String.fromCharCode(97 + q.a) + ') ' + esc(q.o[q.a]) + '</p>' +
+      (q.f ? '<p><b>मुख्य बिंदु:</b></p>' +
+      '<p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
+  function rowState(j) {
+    return A[j] === -1 ? 'un' : (A[j] === QS[j].a ? 'ok' : 'no');
+  }
+
+  function rowHtml(j) {
+    var st = rowState(j);
+    var mark = st === 'ok' ? '✓' : (st === 'no' ? '✕' : '–');
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    return '<div class="qrow" data-i="' + j + '">' +
+      '<button type="button" class="qhead" aria-expanded="false">' +
+        '<span class="qnum">प्रश्न ' + (j + 1) + '</span>' +
+        '<span class="qtext">' + esc(QS[j].q.replace(/\n/g, ' ')) + '</span>' +
+        '<span class="qmark ' + st + '" title="' + label + '" aria-label="' + label + '">' + mark + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="qbody" hidden></div>' +
+    '</div>';
+  }
+
+  var groups = [
+    { title: 'सही उत्तर', cls: 'ok', items: [] },
+    { title: 'गलत उत्तर', cls: 'no', items: [] },
+    { title: 'अनुत्तरित', cls: 'un', items: [] }
+  ];
+  QS.forEach(function (q, j) {
+    var g = A[j] === -1 ? groups[2] : (A[j] === q.a ? groups[0] : groups[1]);
+    g.items.push(j);
+  });
+
+  var reviewEl = document.getElementById('review');
+  var tabsEl = document.getElementById('reviewTabs');
+  var toggleEl = document.getElementById('toggleAll');
+  var active = 0;
+  for (var g2 = 0; g2 < groups.length; g2++) {
+    if (groups[g2].items.length) { active = g2; break; }
+  }
+
+  function syncToggle() {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    if (!rows.length) { toggleEl.style.display = 'none'; return; }
+    toggleEl.style.display = '';
+    var open = 0;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].classList.contains('open')) { open++; }
+    }
+    toggleEl.textContent = open === rows.length ? 'सभी बंद करें' : 'सभी खोलें';
+  }
+
+  function paint() {
+    tabsEl.innerHTML = '';
+    groups.forEach(function (g, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab ' + g.cls + (k === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', k === active ? 'true' : 'false');
+      b.innerHTML = g.title + ' <span class="cnt">' + g.items.length + '</span>';
+      b.onclick = function () {
+        active = k;
+        paint();
+        tabsEl.scrollIntoView({ block: 'start' });
+      };
+      tabsEl.appendChild(b);
+    });
+
+    var g = groups[active];
+    reviewEl.innerHTML = g.items.length
+      ? g.items.map(rowHtml).join('')
+      : '<p class="muted none">इस भाग में कोई प्रश्न नहीं है।</p>';
+    syncToggle();
+  }
+
+  function toggleRow(row, force) {
+    var open = force === undefined ? !row.classList.contains('open') : force;
+    var body = row.querySelector('.qbody');
+    var j = +row.getAttribute('data-i');
+    if (open && !body.innerHTML) {
+      body.innerHTML = '<div class="fact ' + rowState(j) + '">' + factInner(j) + '</div>';
+    }
+    body.hidden = !open;
+    row.classList.toggle('open', open);
+    row.querySelector('.qhead').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  reviewEl.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.qhead') : null;
+    if (!head || !reviewEl.contains(head)) { return; }
+    toggleRow(head.parentNode);
+    syncToggle();
+  });
+
+  toggleEl.addEventListener('click', function () {
+    var rows = reviewEl.querySelectorAll('.qrow');
+    var anyClosed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].classList.contains('open')) { anyClosed = true; break; }
+    }
+    for (var m = 0; m < rows.length; m++) { toggleRow(rows[m], anyClosed); }
+    syncToggle();
+  });
+
+  paint();
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
