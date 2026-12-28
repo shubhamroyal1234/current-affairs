@@ -411,6 +411,13 @@
   "monthlyNotes": [],
   "dailyNotes": [
    {
+    "month": "28 Dec 2026",
+    "title": "Daily current affairs",
+    "href": "files/rojgar/daily/Rojgar-28-Dec-2026-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2026-12-28"
+   },
+   {
     "month": "26 Dec 2026",
     "title": "Daily current affairs",
     "href": "files/rojgar/daily/Rojgar-26-Dec-2026-Daily-CA.pdf",
@@ -447,6 +454,14 @@
    }
   ],
   "dailyQuiz": [
+   {
+    "date": "28 Dec 2026",
+    "month": "28 Dec 2026",
+    "title": "28 Dec 2026 quiz",
+    "href": "files/rojgar/daily-quiz/Rojgar-28-Dec-2026-Daily-Quiz.html",
+    "note": "10 questions · 40 seconds per question",
+    "added": "2026-12-28"
+   },
    {
     "date": "26 Dec 2026",
     "month": "26 Dec 2026",
