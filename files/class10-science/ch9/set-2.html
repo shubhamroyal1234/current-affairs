@@ -522,7 +522,7 @@ function render() {
   var q = QS[i];
   V[i] = true;
   document.getElementById('qcircle').textContent = i + 1;
-  var dq = document.getElementById('dqno'); if (dq) { dq.textContent = 'Question No. ' + (i + 1); }
+  var dq = document.getElementById('dqno'); if (dq) { dq.textContent = 'Question No. ' + (i + 1) + (q._o ? ' · मूल प्रश्न ' + q._o : ''); }
   var dqt = document.getElementById('dqtime'); if (dqt) { dqt.textContent = fmtMS(T[i]); }
   document.getElementById('qtime').textContent = fmtMS(T[i]);
   document.getElementById('qtext').textContent = q.q;
@@ -744,7 +744,7 @@ function renderSolutions() {
     var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
     out += '<div class="solcard">' +
       '<div class="solhead">' +
-        '<span class="snum ' + st + '">' + (j + 1) + '</span>' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' + (q._o ? '<span style="font-size:11px;color:#6b7280;margin-left:2px">मूल ' + q._o + '</span>' : '') +
         '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
         (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
         '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
@@ -820,6 +820,71 @@ function finish() {
   document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
   window.scrollTo(0, 0);
   renderSolutions();
+  caRetryUI();
+}
+
+/* ---------- गलत प्रश्नों का रीट्राय सेट ---------- */
+var RT = { on: false, saved: null, map: [] };
+function rtWrongIdx() {
+  var out = [];
+  for (var j = 0; j < QS.length; j++) { if (A[j] !== -1 && A[j] !== QS[j].a) { out.push(j); } }
+  return out;
+}
+function caRetryUI() {
+  var pane = document.getElementById('paneAnalysis');
+  if (!pane) { return; }
+  if (RT.on) {
+    pane.insertAdjacentHTML('beforeend',
+      '<button class="reattempt" style="margin-top:10px;background:#fff;color:#2f80ed;border:1px solid #2f80ed" onclick="rtBack()">मूल टेस्ट का परिणाम देखें</button>');
+    return;
+  }
+  var w = rtWrongIdx().length;
+  if (!w) { return; }
+  pane.insertAdjacentHTML('beforeend',
+    '<div style="margin-top:14px;padding:12px;border:1px dashed #cfd8e6;border-radius:12px;background:#f8fafd">' +
+      '<div style="font-size:13px;color:#4b5563;margin-bottom:8px">इस टेस्ट में ' + w + ' प्रश्न गलत हुए हैं। केवल इन्हीं प्रश्नों का छोटा टेस्ट दोबारा दे सकते हैं।</div>' +
+      '<button class="reattempt" onclick="rtStart()">गलत प्रश्नों का रीट्राय सेट (' + w + ')</button>' +
+    '</div>');
+}
+function rtStart() {
+  var idx = rtWrongIdx();
+  if (!idx.length) { return; }
+  RT.saved = {
+    QS: QS, A: A, M: M, B: B, T: T, V: V, TOTAL_TIME: TOTAL_TIME,
+    paneA: document.getElementById('paneAnalysis').innerHTML,
+    paneS: document.getElementById('paneSolutions').innerHTML,
+    rname: document.getElementById('rname').textContent
+  };
+  var nq = [], map = [];
+  for (var k = 0; k < idx.length; k++) {
+    var src = QS[idx[k]];
+    nq.push({ q: src.q, o: src.o, a: src.a, f: src.f, _o: (src._o || idx[k] + 1) });
+    map.push(idx[k] + 1);
+  }
+  QS = nq; RT.map = map; RT.on = true;
+  TOTAL_TIME = nq.length * PER_Q;
+  A = []; M = []; B = []; T = []; V = []; i = 0; s = TOTAL_TIME;
+  started = false; finished = false; paused = false; filter = 'all';
+  document.body.classList.remove('done');
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'block';
+  fillIntro();
+  var nm = document.title.split('\u00b7')[0].trim();
+  document.getElementById('iname').textContent = nm + ' · गलत प्रश्न रीट्राय';
+  window.scrollTo(0, 0);
+}
+function rtBack() {
+  var sv = RT.saved;
+  if (!sv) { return; }
+  QS = sv.QS; A = sv.A; M = sv.M; B = sv.B; T = sv.T; V = sv.V; TOTAL_TIME = sv.TOTAL_TIME;
+  RT.on = false; RT.saved = null; RT.map = [];
+  filter = 'all';
+  document.getElementById('paneAnalysis').innerHTML = sv.paneA;
+  document.getElementById('paneSolutions').innerHTML = sv.paneS;
+  document.getElementById('rname').textContent = sv.rname;
+  rTab('analysis');
+  window.scrollTo(0, 0);
 }
 </script>
 </body>
