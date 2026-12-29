@@ -354,9 +354,9 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <div class="opts" id="opts"></div>
   </div>
   <div class="bottombar"><div class="wrap">
-    <button class="bbtn" onclick="markNext()">Mark और Next</button>
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
     <button class="bbtn" onclick="clearResp()">Clear</button>
-    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save और Next</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
   </div></div>
 </section>
 
@@ -583,7 +583,7 @@ function fmtMS(v) {
 }
 function esc(x) {
   return String(x).replace(/[&<>"]/g, function (c) {
-    return { '&': 'और', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
   });
 }
 
