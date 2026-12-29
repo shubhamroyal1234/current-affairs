@@ -7,10 +7,10 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="ca-bar" content="रेलवे गणित · अध्याय 17 · ल.स.प. &amp; म.स.प.">
-<meta name="ca-date" content="रेलवे गणित · अध्याय 17 · ल.स.प. &amp; म.स.प.">
+<meta name="ca-bar" content="रेलवे गणित · अध्याय 17 · ल.स.प. और म.स.प.">
+<meta name="ca-date" content="रेलवे गणित · अध्याय 17 · ल.स.प. और म.स.प.">
 <meta name="ca-title" content="पूरा प्रश्न बैंक · सभी विषय">
-<title>रेलवे गणित · अध्याय 17 · ल.स.प. &amp; म.स.प.</title>
+<title>रेलवे गणित · अध्याय 17 · ल.स.प. और म.स.प.</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -295,7 +295,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 <section id="intro">
   <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
   <div class="ibody">
-    <h1 class="iname" id="iname">ल.स.प. &amp; म.स.प. टेस्ट</h1>
+    <h1 class="iname" id="iname">ल.स.प. और म.स.प. टेस्ट</h1>
     <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
     <ul class="irules" id="irules"></ul>
     <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
@@ -311,7 +311,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
     <div class="tb-mid">
       <div class="tb-timer" id="timer">00:00:00</div>
-      <div class="tb-name" id="tbname">रेलवे गणित · अध्याय 17 · ल.स.प. &amp; म.स.प.</div>
+      <div class="tb-name" id="tbname">रेलवे गणित · अध्याय 17 · ल.स.प. और म.स.प.</div>
     </div>
     <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
     <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
@@ -323,7 +323,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
   </div>
   <div class="dsecbar">
     <span class="dsections">SECTIONS</span>
-    <span class="dsec" id="dsecName">ल.स.प. &amp; म.स.प.</span>
+    <span class="dsec" id="dsecName">ल.स.प. और म.स.प.</span>
     <div class="dsecright">
       <span class="dlang">View in Hindi &#9662;</span>
       <button class="drep" onclick="reportQ()">&#9873; Report</button>
@@ -354,9 +354,9 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <div class="opts" id="opts"></div>
   </div>
   <div class="bottombar"><div class="wrap">
-    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="markNext()">Mark और Next</button>
     <button class="bbtn" onclick="clearResp()">Clear</button>
-    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save और Next</button>
   </div></div>
 </section>
 
@@ -383,7 +383,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
         <div><span class="ldot unseen"></span>Unseen</div>
         <div><span class="ldot att"></span>Attempted</div>
       </div>
-      <div class="secrow"><span id="secName">ल.स.प. &amp; म.स.प.</span><span>&#8963;</span></div>
+      <div class="secrow"><span id="secName">ल.स.प. और म.स.प.</span><span>&#8963;</span></div>
       <div class="pbar"><i id="pbar" style="width:0%"></i></div>
       <div class="secstats">
         <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
@@ -428,7 +428,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 <section id="result">
   <div class="rtop">
     <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
-    <div class="nm" id="rname">रेलवे गणित · अध्याय 17 · ल.स.प. &amp; म.स.प.</div>
+    <div class="nm" id="rname">रेलवे गणित · अध्याय 17 · ल.स.प. और म.स.प.</div>
     <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
   </div>
   <div class="rtabs">
@@ -583,7 +583,7 @@ function fmtMS(v) {
 }
 function esc(x) {
   return String(x).replace(/[&<>"]/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    return { '&': 'और', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
   });
 }
 
@@ -726,8 +726,8 @@ function renderSheet() {
   document.getElementById('cUnatt').textContent = c.un;
   document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
   document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
-  document.getElementById('secName').textContent = 'ल.स.प. &amp; म.स.प.';
-  var dSec = document.getElementById('dsecName'); if (dSec) { dSec.textContent = 'ल.स.प. &amp; म.स.प.'; }
+  document.getElementById('secName').textContent = 'ल.स.प. और म.स.प.';
+  var dSec = document.getElementById('dsecName'); if (dSec) { dSec.textContent = 'ल.स.प. और म.स.प.'; }
   var dAtt2 = 0, dMk2 = 0, dMa = 0, dNa = 0, dNv = 0;
   for (var z = 0; z < QS.length; z++) {
     var aa = A[z] !== -1, mm = M[z], vv = V[z];
@@ -955,7 +955,7 @@ function finish() {
 
 
 /* ---------- चैप्टर सेट चुनाव ---------- */
-var CA_TITLE = 'रेलवे गणित · अध्याय 17 · ल.स.प. &amp; म.स.प.';
+var CA_TITLE = 'रेलवे गणित · अध्याय 17 · ल.स.प. और म.स.प.';
 function renderSets() {
   var box = document.getElementById('setbox');
   if (!box) { return; }
