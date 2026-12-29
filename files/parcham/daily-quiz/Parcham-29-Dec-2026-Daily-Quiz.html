@@ -887,5 +887,78 @@ function rtBack() {
   window.scrollTo(0, 0);
 }
 </script>
+<script>
+/* finger swipe: left = next question, right = previous (no visible hint) */
+(function () {
+  var TH = 45;
+  function overlayOpen() {
+    var ids = ['menu', 'sheet', 'paper', 'dlg', 'pauseov'];
+    for (var k = 0; k < ids.length; k++) {
+      var el = document.getElementById(ids[k]);
+      if (!el) { continue; }
+      var cls = ' ' + (el.className || '') + ' ';
+      if (cls.indexOf(' show ') > -1) { return true; }
+      var st = el.style.display;
+      if (st && st !== 'none') { return true; }
+    }
+    return false;
+  }
+  function canSwipe() {
+    try {
+      return !!(started && !finished && !paused && QS && QS.length &&
+        typeof i === 'number' && !overlayOpen());
+    } catch (e) { return false; }
+  }
+  function go(dir) {
+    if (dir > 0) {
+      if (i < QS.length - 1) { i++; render(); window.scrollTo(0, 0); return true; }
+    } else {
+      if (i > 0) { i--; render(); window.scrollTo(0, 0); return true; }
+    }
+    return false;
+  }
+  var sx = 0, sy = 0, tracking = false, horiz = false;
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; tracking = true; horiz = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!tracking || e.touches.length !== 1) { return; }
+    var t = e.touches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (!horiz && Math.abs(dx) > Math.abs(dy) + 8 && Math.abs(dx) > 12) { horiz = true; }
+    if (horiz && e.cancelable) { e.preventDefault(); }
+  }, { passive: false });
+  document.addEventListener('touchend', function (e) {
+    if (!tracking) { return; }
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (!horiz) { return; }
+    if (Math.abs(dx) < TH || Math.abs(dx) < Math.abs(dy) * 1.4) { return; }
+    if (!canSwipe()) { return; }
+    go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+  var mDown = false, mx = 0, my = 0;
+  document.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) { return; }
+    var t = e.target;
+    if (t && t.closest && t.closest('input,textarea,select,button,a,label,option')) { mDown = false; return; }
+    mDown = true; mx = e.clientX; my = e.clientY;
+  });
+  document.addEventListener('mouseup', function (e) {
+    if (!mDown) { return; }
+    mDown = false;
+    var dx = e.clientX - mx, dy = e.clientY - my;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) { return; }
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) { return; }
+    if (!canSwipe()) { return; }
+    go(dx < 0 ? 1 : -1);
+  });
+})();
+</script>
 </body>
 </html>
