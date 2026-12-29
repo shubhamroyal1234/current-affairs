@@ -905,8 +905,14 @@ function rtBack() {
   }
   function canSwipe() {
     try {
-      return !!(started && !finished && !paused && QS && QS.length &&
-        typeof i === 'number' && !overlayOpen());
+      if (typeof QS === 'undefined' || !QS || !QS.length) { return false; }
+      if (typeof i !== 'number') { return false; }
+      if (typeof render !== 'function') { return false; }
+      if (typeof started !== 'undefined' && !started) { return false; }
+      if (typeof finished !== 'undefined' && finished) { return false; }
+      if (typeof paused !== 'undefined' && paused) { return false; }
+      if (overlayOpen()) { return false; }
+      return true;
     } catch (e) { return false; }
   }
   function go(dir) {
