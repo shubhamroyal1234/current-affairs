@@ -295,7 +295,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 <section id="intro">
   <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
   <div class="ibody">
-    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <h1 class="iname" id="iname">प्रतिशतता टेस्ट</h1>
     <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
     <ul class="irules" id="irules"></ul>
     <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
@@ -323,7 +323,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
   </div>
   <div class="dsecbar">
     <span class="dsections">SECTIONS</span>
-    <span class="dsec" id="dsecName">करेंट अफेयर्स</span>
+    <span class="dsec" id="dsecName">प्रतिशतता</span>
     <div class="dsecright">
       <span class="dlang">View in Hindi &#9662;</span>
       <button class="drep" onclick="reportQ()">&#9873; Report</button>
@@ -383,7 +383,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
         <div><span class="ldot unseen"></span>Unseen</div>
         <div><span class="ldot att"></span>Attempted</div>
       </div>
-      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="secrow"><span id="secName">प्रतिशतता</span><span>&#8963;</span></div>
       <div class="pbar"><i id="pbar" style="width:0%"></i></div>
       <div class="secstats">
         <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
@@ -849,8 +849,8 @@ function renderSheet() {
   document.getElementById('cUnatt').textContent = c.un;
   document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
   document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
-  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
-  var dSec = document.getElementById('dsecName'); if (dSec) { dSec.textContent = 'करेंट अफेयर्स'; }
+  document.getElementById('secName').textContent = 'प्रतिशतता';
+  var dSec = document.getElementById('dsecName'); if (dSec) { dSec.textContent = 'प्रतिशतता'; }
   var dAtt2 = 0, dMk2 = 0, dMa = 0, dNa = 0, dNv = 0;
   for (var z = 0; z < QS.length; z++) {
     var aa = A[z] !== -1, mm = M[z], vv = V[z];
