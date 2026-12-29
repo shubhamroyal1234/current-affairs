@@ -693,6 +693,7 @@ var started = false, finished = false, paused = false;
 var filter = 'all';
 window.addEventListener('DOMContentLoaded', function () {
   try { fillIntro(); } catch (e) {}
+  try { var m = /[?&]set=([0-9]+)/.exec(location.search || ''); if (m) { var k = parseInt(m[1], 10) - 1; if (k >= 0 && k < SETS.length) { pickSet(k); } } } catch (e) {}
 });
 
 function fmtHMS(v) {
