@@ -526,7 +526,15 @@
   ]
  },
  "rojgar": {
-  "monthlyNotes": [],
+  "monthlyNotes": [
+   {
+    "month": "2026",
+    "title": "Current Affairs Marathon 2026 (Hindi)",
+    "href": "files/marathon-2026/marathon-2026.pdf",
+    "note": "PDF · 272 prashn (draft)",
+    "added": "2026-12-30"
+   }
+  ],
   "dailyNotes": [
    {
     "month": "30 Dec 2026",
@@ -651,7 +659,15 @@
     "added": "2026-12-23"
    }
   ],
-  "monthlyQuiz": []
+  "monthlyQuiz": [
+   {
+    "month": "2026",
+    "title": "Current Affairs Marathon 2026 (Hindi) · 272 questions",
+    "href": "marathon-2026.html",
+    "note": "272 questions · 40 seconds per question",
+    "added": "2026-12-30"
+   }
+  ]
  },
  "crazyxyz": {
   "monthlyNotes": [],
