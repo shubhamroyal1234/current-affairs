@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="ca-bar" content="जुलाई 2026 · Parcham Sawaal जुलाई 2026">
+<meta name="ca-date" content="जुलाई 2026 · Parcham Sawaal जुलाई 2026">
+<meta name="ca-title" content="आज की क्लास के प्रश्न">
+<title>जुलाई 2026 करेंट अफेयर्स टेस्ट · Parcham Sawaal जुलाई 2026</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#f4f6f9;color:#1f2937;font-family:Arial,"Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;-webkit-text-size-adjust:100%;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.brand{text-align:center;font-size:24px;font-weight:800;color:#172e89}
+.date{text-align:center;color:#c52e42;font-weight:bold;margin:6px 0 2px;font-size:14px}
+h2.title{text-align:center;margin:8px 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:#eef3fb;border:1px solid #dbe4f0;color:#3b4a6b;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold}
+.maker{text-align:center;font-size:11.5px;color:#9aa4b2;margin:14px auto 4px}
+input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+.primary-btn{width:100%;margin-top:10px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700}
+
+/* instructions screen */
+#intro{display:block}
+.itop{background:#0d1424;color:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px}
+.itop .iback{border:0;background:transparent;color:#fff;font-size:20px;padding:0;line-height:1}
+.itop .it{font-size:16px;font-weight:600}
+.ibody{padding:18px 16px 28px;max-width:760px;margin:auto}
+.iname{text-align:center;font-size:17px;font-weight:800;color:#111827;margin:6px 0 14px}
+.irow{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280;margin-bottom:16px}
+.irules{margin:0 0 18px;padding:0 0 0 4px;list-style:none}
+.irules li{position:relative;padding-left:16px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#4b5563}
+.irules li::before{content:'·';position:absolute;left:2px;top:-1px;font-size:18px;color:#4b5563}
+.ilang{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #111827;border-radius:6px;padding:14px 14px;font-size:14.5px;font-weight:600;color:#111827;margin-bottom:12px}
+.ilang span.hi{font-weight:700}
+.inamefield{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:8px;font-size:15px;font-family:inherit;background:#fbfcfe;margin-bottom:12px}
+.agreebtn{width:100%;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700}
+
+/* quiz screen */
+#quiz{display:none;min-height:100vh;padding-bottom:157px}
+.topbar{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pausebtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mid{flex:1 1 auto;min-width:0}
+.tb-timer{font-size:19px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tb-timer.low{color:#ff7a7a}
+.tb-name{font-size:11.5px;color:#aab4c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:0 0 auto;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.qbody{background:#fff;padding:14px 14px 10px;min-height:calc(100vh - 231px);display:flex;flex-direction:column;justify-content:flex-start}
+.qheadrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qcircle{width:34px;height:34px;border-radius:50%;background:#8b95a5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.vdiv{width:1px;height:22px;background:#e2e6ee}
+.qclock{display:flex;align-items:center;gap:4px;color:#6b7280;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mchip{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.mchip.plus{background:#e7f7ee;color:#1a9c5b}
+.mchip.minus{background:#fdecef;color:#e0567a}
+.icons{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icons button{border:0;background:transparent;font-size:16px;color:#9aa4b2;padding:2px;line-height:1}
+.icons button.on{color:#2f80ed}
+.icons button.star-on{color:#e0567a}
+.qtext{font-size:17px;line-height:1.65;color:#111827;margin:0 0 20px}
+.opts{flex:0 0 auto;display:flex;flex-direction:column;gap:16px;padding-bottom:4px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #d7dde6;border-radius:8px;padding:18px 16px;font-size:16px;color:#111827;line-height:1.55;flex:0 0 auto}
+.opt .num{flex:0 0 auto;color:#6b7280;font-size:14px;font-style:italic;min-width:16px}
+.opt.sel{border-color:#2f80ed;background:#f2f7ff}
+.opt.sel .num{color:#2f80ed;font-weight:700}
+.bottombar{position:fixed;left:8px;right:8px;bottom:13px;z-index:30;background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:31px 10px;display:flex;box-shadow:0 -2px 12px rgba(13,20,36,.10)}
+.bottombar .wrap{display:flex;gap:6px;width:100%;max-width:760px;margin:auto}
+.bbtn{flex:1 1 0;border-radius:10px;padding:17px 4px;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid #0d1424;background:#fff;color:#0d1424}
+.bbtn.fill{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.bbtn:active{opacity:.85}
+
+/* grid view sheet */
+.scrim{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:88%;max-width:420px;background:#fff;z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.sheet.show{transform:translateX(0)}
+.sheettabs{display:flex;border-bottom:1px solid #e5e9f0}
+.sheettabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14.5px;color:#6b7280;font-weight:600;border-bottom:2px solid transparent}
+.sheettabs button.active{color:#111827;border-bottom-color:#111827}
+.sheetbody{flex:1 1 auto;overflow-y:auto;padding:14px 16px 20px}
+.instr{display:flex;align-items:center;gap:8px;font-size:14px;color:#111827;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+.legend2{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;font-size:12.5px;color:#374151;margin-bottom:16px}
+.legend2 div{display:flex;align-items:center;gap:7px}
+.ldot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.ldot.star{color:#e0567a;font-size:15px;line-height:1;width:auto;height:auto}
+.ldot.unatt{background:#8b95a5}
+.ldot.att{background:#2f80ed}
+.ldot.unseen{background:#fff;border:1.5px solid #b9c2cf}
+.secrow{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:#111827;margin:4px 0 8px}
+.pbar{height:6px;border-radius:999px;background:#e5e9f0;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:#2f80ed}
+.secstats{display:flex;gap:14px;font-size:12.5px;color:#374151;margin-bottom:12px;flex-wrap:wrap}
+.secstats span{display:flex;align-items:center;gap:5px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:10px}
+.pal button{aspect-ratio:1/1;border-radius:50%;border:1.5px solid #b9c2cf;background:#fff;color:#374151;font-size:13.5px;font-weight:600;position:relative;padding:0}
+.pal button.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.marked{border-color:#e0567a;color:#e0567a}
+.pal button.marked.att{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.pal button.cur{box-shadow:0 0 0 2px #2f80ed;border-color:#2f80ed}
+.pal button .st{position:absolute;top:-6px;right:-2px;font-size:11px;color:#e0567a;background:#fff;border-radius:50%;line-height:1}
+.sheetfoot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5}
+.submitbtn{width:100%;background:#7f9db3;color:#fff;border:0;border-radius:8px;padding:15px;font-size:15px;font-weight:800;letter-spacing:.5px}
+
+/* submit dialog */
+.dlg{position:fixed;inset:0;background:rgba(9,14,26,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.show{display:flex}
+.dlgbox{background:#fff;border-radius:12px;width:100%;max-width:400px;padding:18px}
+.dlgrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef1f5;font-size:14.5px;color:#6b7280}
+.dlgrow .ic{width:20px;text-align:center;font-size:15px}
+.dlgrow .v{margin-left:auto;font-weight:800;color:#111827}
+.dlgrow .v.blue{color:#2f80ed}
+.dlgq{text-align:center;font-size:15.5px;font-weight:700;color:#111827;margin:16px 0 14px}
+.dlgbtns{display:flex;gap:10px}
+.dlgbtns button{flex:1 1 0;border:0;border-radius:8px;padding:13px;font-size:15px;font-weight:700;color:#fff}
+.dlgbtns .yes{background:#2f80ed}
+.dlgbtns .no{background:#8fa6b8}
+
+/* pause overlay */
+.pauseov{position:fixed;inset:0;background:rgba(9,14,26,.92);z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.pauseov.show{display:flex}
+.pauseov h3{margin:0;font-size:18px}
+.pauseov p{margin:0;color:#aab4c5;font-size:13.5px}
+.pauseov button{background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700}
+
+/* result */
+#result{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:#0d1424;color:#fff;display:flex;align-items:center;gap:10px;padding:12px}
+.rtop .back{width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px;padding:0}
+.rtop .nm{flex:1 1 auto;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs{display:flex;background:#fff;border-bottom:1px solid #e5e9f0;position:sticky;top:56px;z-index:19}
+.rtabs button{flex:1 1 0;background:#fff;border:0;padding:14px 0;font-size:14px;font-weight:600;color:#6b7280;border-bottom:2px solid transparent}
+.rtabs button.active{color:#111827;border-bottom-color:#111827}
+.pane{padding:12px 12px 28px}
+.qs-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7280;margin:6px 4px 10px;text-transform:uppercase}
+.sumcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sumcard .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef4ff}
+.sumcard .lb{font-size:14.5px;font-weight:600;color:#111827}
+.sumcard .vl{margin-left:auto;font-size:16.5px;font-weight:800;color:#111827}
+.sumcard .vl small{font-size:13px;font-weight:600;color:#6b7280}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 4px 14px}
+.schip{border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+.schip.ok{background:#e7f7ee;color:#1a9c5b}
+.schip.no{background:#fdecef;color:#e0567a}
+.schip.un{background:#eef1f5;color:#6b7280}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.fchip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;color:#374151;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.fchip.active{background:#2f80ed;border-color:#2f80ed;color:#fff}
+.solcard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.solhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.snum{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snum.ok{background:#1a9c5b}
+.snum.no{background:#e0567a}
+.snum.un{background:#9aa4b2}
+.stime{display:flex;align-items:center;gap:4px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.solhead .bm{margin-left:auto;border:0;background:transparent;color:#9aa4b2;font-size:15px;padding:0}
+.solq{font-size:14.5px;line-height:1.55;color:#111827;margin:0 0 10px}
+.viewbtn{border:0;background:transparent;color:#2f80ed;font-size:13.5px;font-weight:700;padding:0}
+.solbody{margin-top:12px;border-top:1px solid #eef1f5;padding-top:12px;font-size:13.5px;color:#374151}
+.solbody p{margin:4px 0}
+.solbody .kp{color:#4b5563}
+.reattempt{width:100%;margin-top:6px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700}
+.muted{color:#6b7280}
+.center{text-align:center}
+
+/* ===== desktop (>=1024px) layer ===== */
+.dt-left,.dt-timer,.dt-actions,.dsecbar,.dqhead,.dsidehead,.dlegend,.dsidefoot{display:none}
+#paper{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#111827;color:#fff;font-size:13px;padding:10px 16px;border-radius:6px;z-index:80;display:none}
+#paper.show{display:block;position:fixed;inset:0;z-index:70;background:#fff;overflow-y:auto;padding:18px 20px 40px}
+#paper .ph{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;margin-bottom:14px;position:sticky;top:0;background:#fff;padding:6px 0}
+#paper .ph button{border:1px solid #cfd6e0;background:#fff;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:600}
+#paper .pq{margin-bottom:16px;font-size:14px;line-height:1.55}
+#paper .pq b{display:block;margin-bottom:5px}
+#paper .po{color:#374151;padding-left:18px}
+#paper .pa{color:#1a9c5b;font-weight:700;padding-left:18px;font-size:13px}
+@media (min-width:1024px){
+  body{background:#eef1f5}
+  #quiz{margin-right:320px;padding-bottom:0}
+  .topbar{background:#fff;color:#111827;border-bottom:1px solid #e2e6ee;padding:11px 20px;gap:18px}
+  .pausebtn,.iconbtn,.tb-mid{display:none}
+  .dt-left{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+  .dt-logo{background:#172e89;color:#fff;font-weight:800;font-size:13px;padding:5px 9px;border-radius:4px;letter-spacing:.3px;white-space:nowrap}
+  .dt-name{font-size:14.5px;color:#1f2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dt-timer{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:17px;font-weight:800;color:#111827}
+  .dt-timer b{position:relative;background:#111827;color:#fff;border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+  .dt-timer b + b{margin-left:14px}
+  .dt-timer b + b::before{content:':';position:absolute;left:-11px;top:3px;color:#9aa4b2;font-weight:700}
+  .dt-timer.low b{background:#c0392b}
+  .dt-actions{display:flex;gap:8px}
+  .dbtn{border:1px solid #b9c6d8;background:#fff;color:#1f2937;border-radius:4px;padding:9px 16px;font-size:13.5px;font-weight:600}
+  .dbtn:hover{background:#f3f6fa}
+  .dsecbar{display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid #e2e6ee;padding:9px 20px;position:sticky;top:56px;z-index:15}
+  .dsections{font-size:11.5px;font-weight:700;color:#6b7280;letter-spacing:.6px}
+  .dsec{background:#2f6fb3;color:#fff;font-size:12.5px;font-weight:700;padding:6px 16px;border-radius:4px}
+  .dsecright{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .dlang{font-size:12.5px;color:#1f2937;border:1px solid #cfd6e0;border-radius:4px;padding:5px 10px;background:#fff}
+  .drep{border:0;background:transparent;color:#1f2937;font-size:12.5px;display:flex;align-items:center;gap:5px}
+  .qbody{min-height:calc(100vh - 200px);padding:20px 28px 90px;justify-content:flex-start}
+  .qheadrow{display:none}
+  .dqhead{display:flex;align-items:center;gap:18px;font-size:14px;color:#1f2937;font-weight:700;margin-bottom:18px}
+  .dqhead .dqm{margin-left:auto;font-weight:600;font-size:12.5px;color:#6b7280;display:flex;align-items:center;gap:8px}
+  .dqhead .dqm b{background:#1a9c5b;color:#fff;border-radius:3px;padding:2px 7px;font-size:11.5px}
+  .dqhead .dqm b.minus{background:#c0392b}
+  .dqhead .dqt{font-weight:600;font-size:12.5px;color:#6b7280}
+  .qtext{font-size:15.5px;line-height:1.6;margin-bottom:20px}
+  .opt{border:0;border-radius:0;padding:9px 2px;font-size:15px;line-height:1.5;background:transparent;gap:12px;align-items:flex-start}
+  .opt:hover{background:#f6f9fd}
+  .opt .num{font-size:0;min-width:16px;font-style:normal}
+  .opt .num::before{content:'';display:block;width:15px;height:15px;margin-top:4px;border:1.5px solid #9aa4b2;border-radius:50%;box-sizing:border-box}
+  .opt.sel{border:0;background:#eef5ff}
+  .opt.sel .num::before{border-color:#2f80ed;box-shadow:inset 0 0 0 3.5px #2f80ed}
+  .bottombar{left:0;right:320px;bottom:0;border:0;border-top:1px solid #e2e6ee;border-radius:0;box-shadow:none;padding:10px 20px;background:#fff}
+  .bottombar .wrap{max-width:none;margin:0;gap:10px}
+  .bbtn{flex:0 0 auto;padding:11px 20px;font-size:13.5px;border-radius:4px;font-weight:700}
+  .bbtn.fill{margin-left:auto;border-color:#4a90c4;background:#4a90c4}
+  .sheet{width:320px;max-width:320px;transform:none;border-left:1px solid #e2e6ee;z-index:20;box-shadow:none}
+  .scrim{display:none!important}
+  .sheettabs{display:none}
+  .sheetbody{padding:14px 16px 16px}
+  .instr,.legend2,.secstats,.pbar{display:none}
+  .dsidehead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:12px}
+  .dsidehead .dav{width:30px;height:30px;border-radius:50%;background:#e8eef7;color:#172e89;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .dsidehead .nm{font-size:14px;font-weight:700;color:#111827}
+  .dlegend{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;font-size:12px;color:#374151;margin-bottom:14px}
+  .dlegend div{display:flex;align-items:center;gap:6px}
+  .dlegend div:nth-child(4){grid-column:1/-1}
+  .dlegend .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;border-radius:3px;font-size:11px;font-weight:700;color:#fff;padding:0 4px}
+  .dlegend .n.att{background:#1a9c5b}
+  .dlegend .n.mk{background:#7c3aed}
+  .dlegend .n.nv{background:#fff;color:#374151;border:1px solid #cfd6e0}
+  .dlegend .n.ma{background:#7c3aed}
+  .dlegend .n.na{background:#c0392b}
+  .secrow{background:#e8eef7;padding:8px 10px;border-radius:3px;font-size:13px;margin:6px 0 10px}
+  .pal{grid-template-columns:repeat(5,1fr);gap:8px}
+  .pal button{aspect-ratio:auto;height:32px;border-radius:4px;border:1px solid #cfd6e0;font-size:12.5px;background:#fff;color:#374151}
+  .pal button.att{background:#1a9c5b;border-color:#1a9c5b;color:#fff}
+  .pal button.marked{border-color:#7c3aed;color:#7c3aed}
+  .pal button.marked.att{background:#7c3aed;border-color:#7c3aed;color:#fff}
+  .pal button.cur{background:#c0392b;border-color:#c0392b;color:#fff;box-shadow:none}
+  .pal button .st{display:none}
+  .dsidefoot{display:block;padding:12px 16px;border-top:1px solid #eef1f5}
+  .dfrow{display:flex;gap:8px;margin-bottom:8px}
+  .dbtn2{flex:1 1 0;border:1px solid #b9c6d8;background:#fff;color:#1f2937;border-radius:4px;padding:9px 6px;font-size:12.5px;font-weight:600}
+  .dsubmit{width:100%;background:#4a90c4;color:#fff;border:0;border-radius:4px;padding:13px;font-size:14px;font-weight:700}
+  .sheetfoot{display:none}
+}
+@media (min-width:1024px){
+  body.done .sheet{display:none!important}
+  body.done #result{margin:0 auto}
+  .sumcard .vl{font-size:22px}
+  .sumcard .vl small{font-size:14px}
+  .sumcard{padding:18px 18px}
+  #result{max-width:1100px;margin:0 auto}
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T31NYGGS8Y');
+  window.gaEvent = function (name, params) {
+    try { if (typeof gtag === 'function') { gtag('event', name, params || {}); } } catch (e) {}
+  };
+  window.caQuizClass = function () {
+    if (/utkarsh/i.test(location.pathname)) { return 'Utkarsh'; }
+    if (/parcham/i.test(location.pathname)) { return 'Parcham'; }
+    if (/rojgar/i.test(location.pathname)) { return 'Rojgar'; }
+    if (/crazy/i.test(location.pathname)) { return 'CrazyGk'; }
+    return '';
+  };
+  window.caQuizName = function () {
+    var t = (document.title || '').split('\u00b7')[0].trim();
+    return t || location.pathname;
+  };
+</script>
+</head>
+<body>
+
+<section id="intro">
+  <div class="itop"><button class="iback" onclick="history.back()" aria-label="वापस">&#8592;</button><span class="it">आपके टेस्ट</span></div>
+  <div class="ibody">
+    <h1 class="iname" id="iname">करेंट अफेयर्स टेस्ट</h1>
+    <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
+    <ul class="irules" id="irules"></ul>
+    <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
+    <input class="inamefield" id="candidate" placeholder="अभ्यर्थी का नाम (वैकल्पिक)" autocomplete="name" autocapitalize="words">
+    <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="topbar">
+    <div class="dt-left"><span class="dt-logo">&#2361;&#2350;&#2366;&#2352;&#2366; &#2335;&#2375;&#2360;&#2381;&#2335;</span><span class="dt-name" id="dtName"></span></div>
+    <button class="pausebtn" onclick="askPause()" aria-label="टेस्ट रोकें">❚❚</button>
+    <div class="tb-mid">
+      <div class="tb-timer" id="timer">00:00:00</div>
+      <div class="tb-name" id="tbname">जुलाई 2026 · Parcham Sawaal जुलाई 2026</div>
+    </div>
+    <button class="iconbtn" onclick="openSheet()" aria-label="प्रश्न ग्रिड">▦</button>
+    <button class="iconbtn" onclick="toggleMenu()" aria-label="मेन्यू">☰</button>
+    <div class="dt-timer" id="dtTimer"><b>00</b><i>:</i><b>00</b><i>:</i><b>00</b></div>
+    <div class="dt-actions">
+      <button class="dbtn" onclick="toggleFS()">Switch Full Screen</button>
+      <button class="dbtn" onclick="askPause()">Pause</button>
+    </div>
+  </div>
+  <div class="dsecbar">
+    <span class="dsections">SECTIONS</span>
+    <span class="dsec" id="dsecName">करेंट अफेयर्स</span>
+    <div class="dsecright">
+      <span class="dlang">View in Hindi &#9662;</span>
+      <button class="drep" onclick="reportQ()">&#9873; Report</button>
+    </div>
+  </div>
+  <div id="menu" style="display:none;background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 14px;font-size:14px">
+    <div style="padding:8px 0;border-bottom:1px solid #f1f4f8" onclick="openSheet('instr')">निर्देश देखें</div>
+    <div style="padding:8px 0" onclick="askSubmit()">टेस्ट सबमिट करें</div>
+  </div>
+  <div class="qbody">
+    <div class="dqhead">
+      <span id="dqno">Question No. 1</span>
+      <span class="dqm">Marks <b>+1</b><b class="minus">-0.33</b></span>
+      <span class="dqt">Time <span id="dqtime">00:00</span></span>
+    </div>
+    <div class="qheadrow">
+      <div class="qcircle" id="qcircle">1</div>
+      <div class="vdiv"></div>
+      <div class="qclock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span id="qtime">00:00</span></div>
+      <div class="mchip plus">+1.0</div>
+      <div class="mchip minus">−0.33</div>
+      <div class="icons">
+        <button id="bmBtn" onclick="toggleBook()" aria-label="बुकमार्क"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+        <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
+      </div>
+    </div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div class="bottombar"><div class="wrap">
+    <button class="bbtn" onclick="markNext()">Mark &amp; Next</button>
+    <button class="bbtn" onclick="clearResp()">Clear</button>
+    <button class="bbtn fill" id="saveBtn" onclick="saveNext()">Save &amp; Next</button>
+  </div></div>
+</section>
+
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheettabs">
+    <button class="active" id="tabGrid" onclick="sheetTab('grid')">Grid View</button>
+    <button id="tabList" onclick="sheetTab('list')">List View</button>
+  </div>
+  <div class="sheetbody">
+    <div class="dsidehead"><span class="dav">&#2309;</span><span class="nm" id="dsideName">अभ्यर्थी</span></div>
+    <div class="dlegend">
+      <div><span class="n att" id="dAtt">0</span>Answered</div>
+      <div><span class="n mk" id="dMark">0</span>Marked</div>
+      <div><span class="n nv" id="dNotVis">0</span>Not Visited</div>
+      <div><span class="n ma" id="dMarkAtt">0</span>Marked and answered</div>
+      <div><span class="n na" id="dNotAns">0</span>Not Answered</div>
+    </div>
+    <div class="instr" onclick="showInstr()">&#9432; <span>View Instructions</span></div>
+    <div id="gridPane">
+      <div class="legend2">
+        <div><span class="ldot star">&#9733;</span>Marked for Review</div>
+        <div><span class="ldot unatt"></span>Unattempted</div>
+        <div><span class="ldot unseen"></span>Unseen</div>
+        <div><span class="ldot att"></span>Attempted</div>
+      </div>
+      <div class="secrow"><span id="secName">General Science</span><span>&#8963;</span></div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+      <div class="secstats">
+        <span><span class="ldot star">&#9733;</span><b id="cMark">0</b></span>
+        <span><span class="ldot att"></span><b id="cAtt">0</b></span>
+        <span><span class="ldot unatt"></span><b id="cUnatt">0</b></span>
+        <span><span class="ldot unseen"></span><b id="cUnseen">0</b></span>
+      </div>
+      <div class="pal" id="pal"></div>
+    </div>
+    <div id="listPane" style="display:none"></div>
+  </div>
+  <div class="dsidefoot">
+    <div class="dfrow"><button class="dbtn2" onclick="openPaper()">Question Paper</button><button class="dbtn2" onclick="showInstr()">Instructions</button></div>
+    <button class="dsubmit" onclick="askSubmit()">Submit Test</button>
+  </div>
+  <div class="sheetfoot"><button class="submitbtn" onclick="askSubmit()">SUBMIT TEST</button></div>
+</div>
+
+<div id="paper"><div class="ph"><span>Question Paper</span><button onclick="closePaper()">Close</button></div><div id="paperBody"></div></div>
+<div id="toast"></div>
+
+<div class="dlg" id="dlg">
+  <div class="dlgbox">
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
+    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgbtns">
+      <button class="yes" onclick="confirmSubmit()">Yes</button>
+      <button class="no" onclick="closeDlg()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="pauseov" id="pauseov">
+  <h3>टेस्ट रोका गया है</h3>
+  <p>समय भी रुका हुआ है</p>
+  <button onclick="resumeTest()">जारी रखें</button>
+</div>
+
+<section id="result">
+  <div class="rtop">
+    <button class="back" onclick="location.reload()" aria-label="वापस">&#8592;</button>
+    <div class="nm" id="rname">जुलाई 2026 · Parcham Sawaal जुलाई 2026</div>
+    <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
+  </div>
+  <div class="rtabs">
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+  </div>
+  <div class="pane" id="paneAnalysis"></div>
+  <div class="pane" id="paneSolutions" style="display:none"></div>
+</section>
+
+<script>
+var QS = [{"q":"2 जुलाई को मनाया जाने वाला World UFO Day किस ऐतिहासिक घटना से जुड़ा है?","o":["Moon Landing","Tunguska Event","Roswell Incident","Area 51 Formation"],"a":2,"f":"2 जुलाई - World UFO Day; 1947 में न्यू मैक्सिको (USA) के Roswell के पास एक रहस्यमय वस्तु गिरी थी।"},{"q":"World Sports Journalists Day प्रतिवर्ष किस तिथि को मनाया जाता है?","o":["1 जुलाई","2 जुलाई","30 जून","2 अगस्त"],"a":1,"f":"2 जुलाई; पहली बार 1994 में मनाया गया, AIPS (स्थापना 1924, Paris) के 70 वर्ष पूरे होने पर।"},{"q":"Goods and Services Tax (GST) के संदर्भ में कथन: 1. GST घरेलू उपभोग के लिए वस्तुओं और सेवाओं की आपूर्ति पर indirect tax है। 2. इसका भुगतान उपभोक्ता सीधे सरकार को करते हैं। 3. यह supply chain के प्रत्येक चरण पर value addition के सिद्धांत का पालन करता है। कौन-सा/से कथन सही है/हैं?","o":["केवल 1 और 3","केवल 2 और 3","केवल 1 और 2","1, 2 और 3"],"a":0,"f":"GST 1 जुलाई 2017 से लागू; 101वें Constitutional Amendment Act, 2016 के तहत; indirect tax उपभोक्ता सीधे नहीं देता।"},{"q":"International Day of Cooperatives प्रतिवर्ष कब मनाया जाता है?","o":["जुलाई का पहला रविवार","जुलाई का पहला शनिवार","जुलाई का दूसरा शनिवार","5 जुलाई"],"a":1,"f":"जुलाई का पहला शनिवार; 2026 की theme - 'Cooperatives for a peaceful world'।"},{"q":"World Badminton Day (2026) की theme थी:","o":["Play for All","Shuttle for Future","Raise A Racket","Smash the Limits"],"a":2,"f":"BWF (पहले International Badminton Federation) की स्थापना 5 जुलाई 1934; पहला World Badminton Day 2022 में।"},{"q":"World Zoonoses Day किस ऐतिहासिक घटना की स्मृति में मनाया जाता है?","o":["पेनिसिलिन की खोज","पहला smallpox vaccination","Louis Pasteur द्वारा rabies vaccine का प्रयोग","मलेरिया परजीवी की खोज"],"a":2,"f":"6 जुलाई; 1885 में Louis Pasteur ने पागल कुत्ते के काटे बच्चे को rabies vaccine दिया।"},{"q":"Sarcoma Awareness Month किस महीने में मनाया जाता है?","o":["जून","सितंबर","अगस्त","जुलाई"],"a":3,"f":"जुलाई; sarcoma हड्डियों और soft tissues (fat, muscles, nerves) के कैंसर का समूह है।"},{"q":"World Rural Development Day 2026 की theme है:","o":["Rural Innovation for Growth","Sustainable Villages and Livelihoods","Financing the First Mile","Inclusive Agriculture and Development"],"a":2,"f":"6 जुलाई - World Rural Development Day; theme 'Financing the First Mile'।"},{"q":"Kiswahili भाषा मुख्य रूप से किस क्षेत्र में बोली जाती है?","o":["दक्षिण अमेरिका","यूरोप","अफ्रीका","उत्तरी अमेरिका"],"a":2,"f":"7 जुलाई - World Kiswahili Language Day; UN का अपना दिवस पाने वाली पहली अफ्रीकी भाषा; African Union की official language।"},{"q":"World Bioproduct Day प्रतिवर्ष कब मनाया जाता है?","o":["5 जून","7 जुलाई","22 अप्रैल","16 सितंबर"],"a":1,"f":"पहला World Bioproduct Day 7 जुलाई 2021 को World BioEconomy Forum द्वारा; bioproducts जैसे ethanol और biodiesel।"},{"q":"Global Energy Independence Day किसकी जयंती भी मनाता है?","o":["Nikola Tesla","Michael Faraday","Thomas Edison","James Watt"],"a":0,"f":"10 जुलाई; Nikola Tesla का जन्म 10 जुलाई 1856 को हुआ था।"},{"q":"National Fish Farmers Day किसके सम्मान में मनाया जाता है?","o":["Hiralal Chaudhury और K.H. Alikunhi","M.S. Swaminathan और C. Subramaniam","Verghese Kurien और Norman Borlaug","B.P. Pal और R.A. Mashelkar"],"a":0,"f":"10 जुलाई; 1957 में Angul, Odisha में major carps का पहला सफल induced breeding इन्हीं वैज्ञानिकों ने किया।"},{"q":"World Population Day 2026 की theme है:","o":["Population and Sustainable Development","Investing in Youth for a Better Future","Realizing the hopes and aspirations of young people - today and for the future","Population Growth and Climate Change"],"a":2,"f":"11 जुलाई; UNDP Governing Council ने 1989 में स्थापित किया; पहली बार 11 जुलाई 1990 को 90 से अधिक देशों में मनाया गया।"},{"q":"पहली paper bag machine 1852 में किसने बनाई थी?","o":["Francis Wolle","Margaret Eloise Knight","Thomas Edison","Alexander Graham Bell"],"a":0,"f":"12 जुलाई - Paper Bag Day; Francis Wolle ने 1852 में पहली paper bag machine बनाई।"},{"q":"संयुक्त राष्ट्र ने किस अवधि को Decade on Combating Sand and Dust Storms घोषित किया है?","o":["2020-2030","2022-2032","2023-2033","2025-2034"],"a":3,"f":"12 जुलाई को International Day of Combating Sand and Dust Storms; 2025-2034 को UN Decade घोषित किया गया।"},{"q":"International Day of Hope की theme है:","o":["Hope for Humanity","A Universal Need in Uncertain Times","Building a Better Future","Together for Peace"],"a":1,"f":"UNGA ने 12 जुलाई को International Day of Hope घोषित किया; theme 'A Universal Need in Uncertain Times'।"},{"q":"Bastille Day किस देश का राष्ट्रीय दिवस है?","o":["इटली","जर्मनी","स्पेन","फ्रांस"],"a":3,"f":"14 जुलाई 1789 को Bastille जेल पर आक्रमण, French Revolution की प्रमुख घटना।"},{"q":"World Youth Skills Day 2026 की theme है:","o":["Skills for All","Future of Work","Skills for a Shared Future","Youth Empowerment through Innovation"],"a":2,"f":"15 जुलाई - World Youth Skills Day 2026; theme 'Skills for a Shared Future'।"},{"q":"Nelson Mandela Decade of Peace किस अवधि के लिए है?","o":["2010-2020","2015-2025","2019-2028","2020-2030"],"a":2,"f":"18 जुलाई - Nelson Mandela International Day; Nelson Mandela Decade of Peace (2019-2028)।"},{"q":"International Chess Day 2026 की theme है:","o":["Think Smart, Play Smart","Mind Games for Peace","Celebrate, create, and make a difference","Chess for Unity"],"a":2,"f":"20 जुलाई; 1924 में Paris में FIDE की स्थापना की तिथि पर; theme 'Celebrate, create, and make a difference'।"},{"q":"International Moon Day किस घटना की स्मृति में मनाया जाता है?","o":["Sputnik 1 का प्रक्षेपण","चंद्रमा पर मानव का पहला उतरना","NASA की स्थापना","पहला अंतरिक्ष स्टेशन"],"a":1,"f":"20 जुलाई; 1969 में Apollo 11 मिशन के तहत चंद्रमा पर पहला मानव अवतरण।"},{"q":"भारतीय राष्ट्रीय ध्वज के अपनाए जाने के संबंध में कौन-सा कथन सही है?","o":["इसे 1947 में ब्रिटिश संसद ने अपनाया","इसे 22 जुलाई 1947 को Constituent Assembly ने अपनाया","इसे 15 अगस्त 1947 को Interim Government ने अपनाया","इसे संविधान लागू होने के बाद अपनाया गया"],"a":1,"f":"22 जुलाई - National Flag Day; Dr. Rajendra Prasad की अध्यक्षता वाली Constituent Assembly ने अपनाया; डिज़ाइन Pingali Venkayya को श्रेय।"},{"q":"गणित में π प्रतीक को लोकप्रिय बनाने का श्रेय किसे दिया जाता है?","o":["Isaac Newton","Leonhard Euler","Euclid","Aryabhata"],"a":1,"f":"22 जुलाई - Pi Approximation Day (22/7); π का प्रतीक 1706 में Leonhard Euler ने बनाया।"},{"q":"World Day for International Justice किसकी वर्षगांठ है?","o":["संयुक्त राष्ट्र की स्थापना","Rome Statute को अपनाया जाना","International Court of Justice का गठन","Geneva Convention पर हस्ताक्षर"],"a":1,"f":"17 जुलाई 1998 को Rome Statute अपनाया गया, जो ICC की founding treaty है।"},{"q":"National Broadcasting Day के संदर्भ में कथन: 1. यह 'Akashvani' के अंतर्गत भारत के पहले radio broadcast को चिह्नित करता है। 2. Indian State Broadcasting Service का नाम 1936 में All India Radio रखा गया। 3. 'Akashvani' शब्द Rabindranath Tagore ने गढ़ा था। कौन-सा/से कथन सही है/हैं?","o":["केवल 2 और 3","केवल 1 और 2","केवल 3","1, 2 और 3"],"a":0,"f":"23 जुलाई; पहला broadcast 1927 में Bombay Station से Indian Broadcasting Company के अंतर्गत हुआ; ISBS 8 जून 1936 को AIR बना; 'Akashvani' Tagore ने लोकप्रिय बनाया।"},{"q":"1860 में भारत में income tax लागू करने का मुख्य उद्देश्य क्या था?","o":["1857 के विद्रोह के बाद हुए वित्तीय नुकसान की भरपाई","प्रशासनिक खर्चों के लिए colonial revenue बढ़ाना","सैन्य पुनर्गठन और रक्षा खर्च का वित्तपोषण","रेलवे जैसी infrastructure का विस्तार"],"a":0,"f":"24 जुलाई - Income Tax Day (Aaykar Divas); Sir James Wilson ने 1860 में 1857 Military Mutiny के नुकसान की भरपाई के लिए लागू किया।"},{"q":"International Day for Judicial Well-being की theme है:","o":["Justice for All","Equality and Law","Justice begins with well-being","Law and Society"],"a":2,"f":"25 जुलाई; मार्च 2025 में UNGA ने resolution पाकर इसे घोषित किया; theme 'Justice begins with well-being'।"},{"q":"Kargil War से जुड़ा Operation Vijay क्या है?","o":["पाकिस्तान की naval blockade","कब्जे वाली चौकियों को वापस लेने का Indian Army का अभियान","LoC पर Air Force का bombing अभियान","UN में राजनयिक पहल"],"a":1,"f":"26 जुलाई - Kargil Vijay Diwas; Operation Vijay में Indian Army ने Tiger Hill सहित प्रमुख चौकियां वापस लीं।"},{"q":"World Hepatitis Day 2026 की theme है:","o":["Hepatitis-Free Future","Invest in Eliminating Hepatitis","Hepatitis: Let's break it down","Find the Missing Millions"],"a":2,"f":"28 जुलाई; theme 'Hepatitis: Let's break it down'; viral hepatitis से liver रोग और liver cancer होते हैं।"},{"q":"Tx2 Initiative किससे संबंधित है?","o":["वैश्विक वन क्षेत्र दोगुना करना","जंगली बाघों की संख्या दोगुनी करना","हाथियों की संख्या बढ़ाना","समुद्री प्रदूषण रोकना"],"a":1,"f":"29 जुलाई - Global Tiger Day; 2010 Saint Petersburg Tiger Summit में 2022 तक जंगली बाघ दोगुने करने का Tx2 लक्ष्य।"},{"q":"World Ranger Day 2026 की theme है:","o":["Rangers for Climate Action","Protecting Wildlife for Future","Rangers: Guardians of a Changing Planet","Conservation through Communities"],"a":2,"f":"31 जुलाई - World Ranger Day; theme 'Rangers: Guardians of a Changing Planet'।"},{"q":"'My Journey with Vedic Rituals (Adhana, Agnihotra and Somayaga)' पुस्तक के लेखक कौन हैं?","o":["Dr. Ramesh Chandra","Dr. Anil Kumar","Prof. S. K. Sharma","Dr. Jayanta Kumar Dirghangi"],"a":3,"f":"लेखक Dr. Jayanta Kumar Dirghangi; प्रकाशक Purushottam Publishers, Kolkata।"},{"q":"'BuDo for Life' पुस्तक के लेखक कौन हैं?","o":["Masatoshi Nakayama","Eyal Nir","Gichin Funakoshi","Bruce Lee"],"a":1,"f":"Sensei Eyal Nir - martial arts practitioner, leadership mentor, 7th Dan Traditional Karate Black Belt।"},{"q":"'Fieldwork As a Sex Object' पुस्तक किसने प्रकाशित की है?","o":["Penguin Random House","Oxford University Press","HarperCollins","Rupa Publications"],"a":2,"f":"लेखिका Meena Kandasamy; प्रकाशक HarperCollins।"},{"q":"'The History of Anglo-Indians: A Graphic Novel' किस प्रकाशन गृह ने निकाली?","o":["Penguin India","HarperCollins India","Oxford University Press","Anglo Ink Publications"],"a":3,"f":"लेखक Keith Butler, चित्रकार Harry MacLure; Chennai के Anglo Ink publications से प्रकाशित।"},{"q":"'Women-O-Pause - A Mid-Life Guide for Women and Their Men' की लेखिका कौन हैं?","o":["Sudha Murty","Lenaa Kumar","Shashi Tharoor","Chetan Bhagat"],"a":1,"f":"लेखिका Lenaa Kumar; प्रकाशक Penguin Random House।"},{"q":"'The Typing Lady: And Other Fictions' किसने लिखी है?","o":["Margaret Atwood","Ruth Ozeki","Arundhati Roy","Jhumpa Lahiri"],"a":1,"f":"Ruth Ozeki का 2026 short story collection; उनका पहला short fiction संग्रह।"},{"q":"'The Things We Never Say' किसने लिखी है?","o":["Colleen Hoover","Elizabeth Strout","Donna Tartt","Jhumpa Lahiri"],"a":1,"f":"Elizabeth Strout का नया उपन्यास; मुख्य पात्र Artie Dam।"},{"q":"'The Voice of Justice: Justice Gavai Speaks' पुस्तक के संपादक कौन हैं?","o":["Prof. (Dr.) S. Sivakumar","Upendra Baxi","Fali Nariman","N.R. Madhava Menon"],"a":0,"f":"उपराष्ट्रपति Shri C. P. Radhakrishnan ने Uprashtrapati Bhavan में जारी की; संपादक Prof. (Dr.) S. Sivakumar।"},{"q":"'The Delimitation Debate: The Union and its Units' किसने प्रकाशित की?","o":["Penguin India","Oxford University Press","The Hindu Group","HarperCollins India"],"a":2,"f":"The Hindu Group; संपादक Suresh Nambath, Varghese K. George और Rajkamal Das।"},{"q":"'Limitless Traditions' पुस्तक की लेखिका कौन हैं?","o":["Shefali Vaidya","Gaurang Shah","Anita Dongre","Shobhaa De"],"a":0,"f":"Coffee table book; लेखिका Shefali Vaidya, Hyderabad के textile designer Gaurang Shah पर।"},{"q":"'Socrates: The Barefoot Philosopher' पुस्तक किसने लिखी है?","o":["Vijay Tankha","Amartya Sen","Romila Thapar","Ramachandra Guha"],"a":0,"f":"Vijay Tankha; Socrates को 'gadfly' कहा जाता है क्योंकि वे एथेनियन समाज से लगातार सवाल करते थे।"},{"q":"भारत के नए Ambassador to North Korea कौन बने हैं?","o":["Aliawati Longkumer","Sanjeev Jain","Ruchira Kamboj","Taranjit Singh Sandhu"],"a":1,"f":"MEA ने Sanjeev Jain को नियुक्त किया; वे Aliawati Longkumer का स्थान लेंगे।"},{"q":"Bureau of Police Research and Development (BPR&D) के Director General कौन नियुक्त हुए?","o":["Alok Kumar Mittal","Sujeet Pandey","Amit Garg","Rajesh Kumar"],"a":0,"f":"1993-batch IPS (Haryana cadre) Alok Kumar Mittal BPR&D के DG बने; NCRB और SVPNPA के भी नए प्रमुख नियुक्त।"},{"q":"Consumer Protection Law and Policy पर Intergovernmental Group of Experts (IGE) का नौवां session, जिसकी अध्यक्षता भारत करेगा, कहाँ होगा?","o":["New York, USA","Paris, France","Vienna, Austria","Geneva, Switzerland"],"a":3,"f":"UNCTAD द्वारा Palais des Nations, Geneva में 06-08 जुलाई 2026; भारत का प्रतिनिधित्व Smt. Nidhi Khare करेंगी।"},{"q":"CBDT के वर्तमान Chairman कौन हैं, जिनका कार्यकाल छह महीने बढ़ाकर दिसंबर 2026 तक किया गया?","o":["Tuhin Kanta Pandey","Ravi Agrawal","Sanjay Malhotra","Ajay Bhushan Pandey"],"a":1,"f":"CBDT Chairman Ravi Agrawal का कार्यकाल दिसंबर 2026 तक बढ़ाया गया; CBDT direct tax laws की statutory authority है।"},{"q":"मलेशिया में भारत के अगले High Commissioner कौन नियुक्त हुए?","o":["Somnath Ghosh","Rajiv Kumar","Taranjit Singh Sandhu","Vikram Doraiswami"],"a":0,"f":"Somnath Ghosh को Malaysia में भारत का अगला High Commissioner नियुक्त किया गया।"},{"q":"Lieutenant General Mohit Malhotra ने किस command के General Officer Commanding-in-Chief (GOC-in-C) का पदभार संभाला?","o":["Northern Command","Eastern Command","South Western Command","Central Command"],"a":2,"f":"Lt Gen Mohit Malhotra, AVSM, SM - South Western Command के GOC-in-C।"},{"q":"Lieutenant General Rajesh Pushkar ने किस command के GOC-in-C का पदभार संभाला?","o":["Northern Command","Eastern Command","Western Command","Southern Command"],"a":3,"f":"01 जुलाई 2026 को Southern Command; वे Lt Gen Sandeep Jain के स्थान पर, जो Vice Chief of the Army Staff बने।"},{"q":"Chairman Chiefs of Staff Committee के Chief of Integrated Defence Staff (CISC) कौन नियुक्त हुए?","o":["Air Marshal Rakesh Kumar Singh Bhadauria","Air Marshal Vivek Ram Chaudhari","Air Marshal Tejinder Singh","Air Chief Marshal Amar Preet Singh"],"a":2,"f":"01 जुलाई 2026 को Air Marshal Tejinder Singh; पहले वे South Western Air Command के AOC-in-C थे।"},{"q":"Reserve Bank of India (RBI) के Executive Director (ED) कौन नियुक्त हुए?","o":["Ravi Shankar","Shaktikanta Das","Urjit Patel","Viral Acharya"],"a":0,"f":"01 जुलाई 2026 से Ravi Shankar ED; पहले Department of Statistics and Information Management के Adviser-In-Charge थे।"},{"q":"Appointments Committee of the Cabinet ने भारत के Foreign Secretary का एक वर्ष का कार्यकाल विस्तार किसके लिए स्वीकृत किया?","o":["Harsh Vardhan Shringla","Vikram Misri","Vinay Mohan Kwatra","S. Jaishankar"],"a":1,"f":"1989 batch IFS officer Vikram Misri; 15 जुलाई 2024 से Foreign Secretary; 2019-2021 तक China में Ambassador रहे।"},{"q":"Shri Anupam Misra ने किस संगठन के Chairman and Managing Director (CMD) का पदभार संभाला?","o":["National Aluminium Company Limited (NALCO)","Hindustan Copper Limited (HCL)","Steel Authority of India Limited (SAIL)","Bharat Heavy Electricals Limited (BHEL)"],"a":1,"f":"Shri Anupam Misra - Hindustan Copper Limited (HCL) के CMD।"},{"q":"U.S. Air Force Academy में शामिल होने वाले पहले 'keshdhari' Sikh American कौन बने?","o":["Ajay Banga","Chirag Veer Singh Sarao","Vivek Ramaswamy","Parag Agrawal"],"a":1,"f":"Chirag Veer Singh Sarao; 'keshdhari' Sikh बिना कटे बाल और दाढ़ी रखते हैं।"},{"q":"Andrew Burnham किस देश के Prime Minister नियुक्त हुए हैं?","o":["Canada","Australia","United Kingdom","New Zealand"],"a":2,"f":"पूर्व Manchester Mayor Andrew Burnham U.K. के PM; उनसे पहले Keir Starmer PM थे।"},{"q":"NMDC Limited के Director (Commercial) का पदभार किसने संभाला?","o":["R.K. Sharma","Amitava Mukherjee","Vivek Nishant Nath","Sandeep Kumar"],"a":2,"f":"Shri Vivek Nishant Nath; NMDC भारत का सबसे बड़ा iron ore उत्पादक CPSE है।"},{"q":"National Commission for Minorities (NCM) के Chairperson कौन नियुक्त हुए?","o":["Harjit Singh Grewal","Iqbal Singh Lalpura","Kiren Rijiju","Najma Heptulla"],"a":0,"f":"Harjit Singh Grewal; Iqbal Singh Lalpura का कार्यकाल समाप्त होने पर; Ministry of Minority Affairs के अधीन statutory body।"},{"q":"Ministry of Earth Sciences (MoES) के Secretary कौन नियुक्त हुए?","o":["M. Ravichandran","Ramesh Chand","Srinivasa Kumar Tummala","Ajay Kumar"],"a":2,"f":"Oceanographer Dr. Srinivasa Kumar Tummala; दो वर्ष के लिए नियुक्ति।"},{"q":"दिल्ली के नए Police Commissioner कौन नियुक्त हुए?","o":["Satish Golcha","Anurag Kumar","Ravi Kumar","Rajesh Sharma"],"a":1,"f":"IPS Anurag Kumar; Satish Golcha का स्थान लिया; 2010 में PMMS मिला।"},{"q":"United Kingdom के पहले Minister for Artificial Intelligence कौन नियुक्त हुए?","o":["Rishi Sunak","Kanishka Narayan","Keir Starmer","Andy Burnham"],"a":1,"f":"भारतीय मूल के Labour politician Kanishka Narayan; जन्म Muzaffarpur, Bihar।"},{"q":"S. Somanath किस कंपनी के board of directors में observer के रूप में जुड़े हैं?","o":["Skyroot Aerospace","Agnikul Cosmos","Bellatrix Aerospace","Dhruva Space"],"a":1,"f":"Chennai-based Agnikul Cosmos; वे जनवरी 2022 से जनवरी 2025 तक ISRO Chairman रहे।"},{"q":"जुलाई 2026 में NITI Aayog के Chief Executive Officer (CEO) कौन नियुक्त हुए?","o":["Suman K. Bery","Ashok Kumar Lahiri","Rajiv Gauba","Anurag Jain"],"a":3,"f":"22 जुलाई 2026 को Anurag Jain, दो वर्ष के लिए; 1989-batch IAS (Madhya Pradesh cadre)।"},{"q":"Chief of the Army Staff की पहली महिला Aide-de-Camp (ADC) कौन बनीं?","o":["Captain Tania Shergill","Captain Shivani Sehrawat","Lieutenant Bhavana Kasturi","Major Madhumita"],"a":1,"f":"Captain Shivani Sehrawat; General Dhiraj Seth के साथ सेवा।"},{"q":"Oleksandr Syrskyi को किस देश की armed forces का नया प्रमुख नियुक्त किया गया?","o":["Russia","Ukraine","Belarus","Poland"],"a":1,"f":"यूक्रेन के राष्ट्रपति Volodymyr Zelenskyy ने Oleksandr Syrskyi को पद से हटाकर Mykhailo Drapatyi को armed forces का नया प्रमुख बनाया।"},{"q":"Department of Higher Education के नए Secretary कौन नियुक्त हुए?","o":["Naresh Pal Gangwar","T. K. Anil Kumar","Chandra Bhushan Kumar","Katikithala Srinivas"],"a":0,"f":"Naresh Pal Gangwar; Vineet Joshi Ministry of Panchayati Raj और T K Anil Kumar Department of School Education and Literacy के Secretary बने।"},{"q":"Union Minister of Education बनने के बाद Pralhad Joshi ने किन portfolios का प्रभार बनाए रखा?","o":["Ministry of Home Affairs और Ministry of Power","Ministry of Consumer Affairs, Food and Public Distribution और Ministry of New and Renewable Energy","Ministry of Commerce और Ministry of Heavy Industries","Ministry of Coal और Ministry of Mines"],"a":1,"f":"Kartavya Bhavan में Education Ministry का प्रभार; Dharmendra Pradhan के इस्तीफे के बाद Education Minister बने।"},{"q":"Shri Ngulkham Jathom Gangte भारत के अगले Ambassador के रूप में किस देश नियुक्त हुए?","o":["Brazil","Mexico","Spain","Argentina"],"a":1,"f":"IFS 1994; Mexico में Ambassador; 2021 से Tunisia में Ambassador रहे, Libya का concurrent accreditation भी।"},{"q":"Life Insurance Corporation of India के Executive Director (Finance & Accounts) और Chief Financial Officer कौन नियुक्त हुए?","o":["Shatmanyu Shrivastava","Sunil Agrawal","Rajesh Kumar","Anil Sharma"],"a":0,"f":"LIC ने Shatmanyu Shrivastava की नियुक्ति की घोषणा की।"},{"q":"Miyawaki Method से एक घंटे में 361,000 पौधे लगाकर Guinness World Records में कौन-सा शहर शामिल हुआ?","o":["Surat","Ahmedabad","Jaipur","Indore"],"a":1,"f":"Ahmedabad Municipal Corporation (AMC) द्वारा; एक घंटे में सबसे बड़ी Miyawaki plantation का record।"},{"q":"Ustad Bismillah Khan Yuva Puraskar के संदर्भ में कथन: 1. इसकी स्थापना 2006 में हुई। 2. यह 40 वर्ष से कम आयु के कलाकारों को दिया जाता है। कौन-सा/से कथन सही है/हैं?","o":["केवल 1","केवल 2","दोनों 1 और 2","न तो 1 न ही 2"],"a":2,"f":"Sangeet Natak Akademi ने 2006 में स्थापित किया; 40 वर्ष से कम आयु के कलाकारों के लिए; 25,000 रुपये, plaque और angavastram।"},{"q":"WSIS Prizes 2026 में Action Line C6 - Enabling Environment के अंतर्गत किस initiative ने पुरस्कार जीता?","o":["Digital India Programme","BharatNet Project","Samriddh Gram","PM-WANI Scheme"],"a":2,"f":"DoT की Samriddh Gram; BharatNet network पर आधारित rural digital transformation initiative।"},{"q":"Best Egmont Case Award (BECA) 2026 में Runner-up स्थान किसने प्राप्त किया?","o":["Reserve Bank of India (RBI)","Financial Intelligence Unit-India (FIU-IND)","Securities and Exchange Board of India (SEBI)","Enforcement Directorate (ED)"],"a":1,"f":"Baku, Azerbaijan में Egmont Group Plenary; FIU Ministry of Finance के अधीन स्थापित है।"},{"q":"Soumya Swaminathan Royal Society fellowship पाने वाली __________ भारतीय महिला वैज्ञानिक हैं।","o":["पहली","दूसरी","तीसरी","चौथी"],"a":1,"f":"Royal Society of London की Fellow बनीं; Prof. Gagandeep Kang 2019 में पहली भारतीय महिला Fellow बनी थीं।"},{"q":"National Water Awards के संदर्भ में कथन: 1. इसका पहला संस्करण 2018 में शुरू किया गया। 2. केवल राज्य सरकारें ही इन पुरस्कारों के लिए पात्र हैं। कौन-सा/से कथन सही है/हैं?","o":["केवल 1","केवल 2","दोनों 1 और 2","न तो 1 न ही 2"],"a":0,"f":"Ministry of Jal Shakti ने 7th National Water Awards शुरू किए; State, District, Urban Local Body, Dam Own Agencies और Industry सभी पात्र हैं।"},{"q":"MONUSCO, जो हाल में भारतीय peacekeepers को UN Medals मिलने के संदर्भ में चर्चा में था, किससे संबंधित है?","o":["South Sudan में peacekeeping mission","Democratic Republic of the Congo में stabilisation mission","Mali में counter-terrorism operation","Gulf of Aden में naval security mission"],"a":1,"f":"DRC के Sake में Medal Parade में 651 Indian Army personnel को UN Medal; भारत 2005 से MONUSCO में तैनाती कर रहा है।"},{"q":"'The Serpent in the Grove' कहानी के लिए Commonwealth Short Story Prize 2026 का overall winner किसे घोषित किया गया?","o":["Sharon Aruparayil","Lisa-Anne Julien","Jamir Nazir","Holly Ann Miller"],"a":2,"f":"Trinidadian लेखक Jamir Nazir (61); Commonwealth Foundation के साथ मिलकर दिया जाता है।"},{"q":"2026 का Rolex National Geographic Explorer of the Year किसे घोषित किया गया?","o":["Krithi K. Karanth","Sunita Narain","Vandana Shiva","Ramesh Agrawal"],"a":0,"f":"Conservation scientist Krithi K. Karanth; 100 wildlife reserves पर असर डालने वाले कार्यक्रम चलाए।"},{"q":"Bharat Life Sciences Award (BLSA) 2026 के संदर्भ में कथन: 1. यह FICCI द्वारा Lilly के सहयोग से आयोजित है। 2. यह केवल सरकारी अनुसंधान संस्थानों तक सीमित है। कौन-सा/से कथन सही है/हैं?","o":["केवल 1","केवल 2","दोनों 1 और 2","न तो 1 न ही 2"],"a":0,"f":"FICCI और Lilly; ₹7 crore grant support; researchers, public institutions, universities और private innovators सभी पात्र।"},{"q":"चीन के Lu Xun Literary Prize में 'Low Flight' संग्रह के लिए poetry श्रेणी किसने जीती?","o":["Wang Jibing","Mo Yan","Yu Hua","Bei Dao"],"a":0,"f":"Jiangsu के food delivery rider और कवि Wang Jibing; 'Low Flight' 2024 में प्रकाशित; पुरस्कार हर चार वर्ष में दिया जाता है।"},{"q":"72वें National Film Awards में Best Popular Film Providing Wholesome Entertainment कौन-सी फिल्म रही?","o":["Pushpa 2","Bramayugam","Swatantrya Veer Savarkar","Kalki 2898 AD"],"a":3,"f":"Best Feature Film - Article 370; Best Debut Film - Swatantrya Veer Savarkar; Best Popular Film - Kalki 2898 AD।"},{"q":"Lokmanya Tilak Award 2026 के लिए किसे चुना गया?","o":["Ajit Doval","Amit Shah","Rajnath Singh","S. Jaishankar"],"a":0,"f":"National Security Advisor Ajit Doval; पुरस्कार 1983 में स्थापित, पहली बार S M Joshi को मिला।"},{"q":"Yashoda Hospitals, Somajiguda (Hyderabad) ने किस कार्य के लिए Guinness World Records में स्थान पाया?","o":["सबसे बड़ा blood donation camp","Inflammatory Bowel Disease पर दुनिया का सबसे बड़ा awareness session","एक दिन में सबसे अधिक surgeries","सबसे बड़ा medical conference"],"a":1,"f":"578 प्रतिभागियों ने व्यक्तिगत और online दोनों तरह से भाग लिया।"},{"q":"Indian Film Festival of Melbourne (IFFM) 2026 में La Trobe University किसे Honorary Doctor of Letters देगा?","o":["Deepika Padukone","Alia Bhatt","Rani Mukerji","Vidya Balan"],"a":2,"f":"Rani Mukerji को सिनेमा में योगदान के लिए।"},{"q":"Jaipur, Rajasthan में हुए International Wedding and Tourism Conclave (IWTC) में 'Best Wedding Destination Emerging State Award' किस राज्य ने जीता?","o":["Rajasthan","Kerala","Andhra Pradesh","Goa"],"a":2,"f":"Andhra Pradesh Tourism को destination weddings के लिए राज्य की पहलों के लिए।"},{"q":"Indian Film Festival of Melbourne 2026 में 'Artist of Distinction' award किसे दिया जाएगा?","o":["Pankaj Tripathi","Nawazuddin Siddiqui","Manoj Bajpayee","Irrfan Khan"],"a":0,"f":"अभिनेता Pankaj Tripathi; भारतीय सिनेमा में योगदान के लिए।"},{"q":"National Tiger Conservation Authority (NTCA) Award of Excellence for Tiger Conservation (2026) किसने जीता?","o":["Murukesan N.","Ramesh Kumar","Suresh Babu","K. R. Ramesh"],"a":0,"f":"Parambikulam Tiger Reserve के forest watcher और naturalist; 29 जुलाई, World Tiger Day पर Bhupender Yadav देंगे।"},{"q":"Pandit Deendayal Upadhyaya Telecom Excellence Awards-2025 किन संगठनों को मिला? 1. Amantya Technologies Pvt. Ltd. 2. Finaara 3. Bharat Electronics Limited","o":["केवल 1","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":1,"f":"Jyotiraditya M. Scindia ने दो संगठनों - Amantya Technologies Pvt. Ltd. और Finaara - को दिया।"},{"q":"हाल में निधन हुए Poomani को 2014 में Sahitya Akademi Award किस उपन्यास के लिए मिला था?","o":["Vekkai","Agnaadi","Karisal","Piragu"],"a":1,"f":"Poomani (Pulithurai Manickavasagam), तमिल साहित्य के प्रमुख व्यक्तित्व, 79 वर्ष में निधन; 'Agnaadi' के लिए 2014 में सम्मान।"},{"q":"हाल में निधन हुए Sheikh Hamad bin Khalifa Al Thani किस देश से संबंधित थे?","o":["Kuwait","Qatar","Oman","Bahrain"],"a":1,"f":"Qatar के पूर्व Emir, 1995 से 2013 तक शासन; 74 वर्ष की आयु में निधन; आधुनिक Qatar के प्रमुख वास्तुकार।"},{"q":"हाल में निधन हुईं S. Janaki को किस वर्ष Padma Bhushan के लिए चुना गया था?","o":["2010","2011","2013","2015"],"a":2,"f":"'Nightingale of South India'; 20 भाषाओं में 40,000 से अधिक गाने रिकॉर्ड किए; 2013 में Padma Bhushan के लिए चुनी गईं।"},{"q":"हाल में निधन हुए Puviyarasu किस क्षेत्र में अपने योगदान के लिए जाने जाते हैं?","o":["भारतीय शास्त्रीय संगीत","तमिल साहित्य","हिंदी सिनेमा","राजनीतिक पत्रकारिता"],"a":1,"f":"कवि Puviyarasu; Sahitya Akademi Award दो बार; Vanampadi कविता आंदोलन के संस्थापकों में; 2006 में Translation का पुरस्कार।"},{"q":"M. M. Lakhera ने किस अवधि में Puducherry के Lieutenant Governor के रूप में कार्य किया?","o":["1999-2002","2002-2004","2004-2006","2006-2008"],"a":2,"f":"2004 से 2006 तक Puducherry के Lt. Governor; जुलाई 2006 से सितंबर 2011 तक Mizoram के Governor रहे।"},{"q":"हाल में निधन हुईं Vijaya Mehta किस भाषा के experimental theatre की प्रणेता थीं?","o":["हिंदी","बंगाली","मराठी","गुजराती"],"a":2,"f":"92 वर्ष की आयु में Mumbai में निधन; experimental Marathi theatre की अग्रणी; 'Bai' के नाम से प्रसिद्ध।"},{"q":"हाल में निधन हुए Girish Bharadwaj किससे संबंधित थे?","o":["अंतरिक्ष अनुसंधान और उपग्रह विकास","कम लागत के suspension foot bridges का निर्माण","metro rail प्रणालियों का विकास","परमाणु ऊर्जा उत्पादन"],"a":1,"f":"140 से अधिक hanging foot bridges बनाए; 2017 में Padma Shri; 'Bridge Man' of India कहे जाते थे।"},{"q":"हाल में निधन हुईं Teejan Bai किस लोक परंपरा से जुड़ी थीं?","o":["Lavani","Yakshagana","Bihu","Pandvani"],"a":3,"f":"Chhattisgarh की Pandvani परंपरा (Mahabharata का संगीतमय वाचन); Padma Shri (1988), Padma Bhushan (2003), Padma Vibhushan (2019)।"},{"q":"हाल में निधन हुए Sir Garfield Sobers किस देश के थे?","o":["West Indies","England","Australia","South Africa"],"a":0,"f":"महान West Indies all-rounder, 89 वर्ष में निधन; 1954-1974 के बीच 93 Tests, 8,032 runs और 235 wickets।"},{"q":"हाल में निधन हुए Alam Badi Azami किस विधानसभा क्षेत्र से MLA थे?","o":["Azamgarh","Nizamabad","Mau","Jaunpur"],"a":1,"f":"Uttar Pradesh Vidhan Sabha के सबसे वरिष्ठ सदस्य (90 वर्ष); Azamgarh जिले की Nizamabad सीट से पांच बार MLA।"},{"q":"हाल में निधन हुए Franco Baresi अपने पूरे professional करियर में किस football club से जुड़े रहे?","o":["Real Madrid","FC Barcelona","AC Milan","Juventus"],"a":2,"f":"इटली के World Cup विजेता और AC Milan के पूर्व defender, 66 वर्ष; 1977 से 1997 तक उसी क्लब के साथ।"},{"q":"हाल में निधन हुए General Vishwa Nath Sharma ने किस अवधि में भारत के Chief of Army Staff (COAS) के रूप में कार्य किया?","o":["1985-1987","1988-1990","1990-1992","1992-1994"],"a":1,"f":"14वें COAS, 1 मई 1988 से 30 जून 1990; 97 वर्ष की आयु में New Delhi में निधन; Army Chief बनने वाले पहले President's Commissioned Officer।"},{"q":"हाल में निधन हुए वरिष्ठ Congress नेता Hira Singh Bisht किस राज्य से संबंधित थे?","o":["Himachal Pradesh","Haryana","Uttar Pradesh","Uttarakhand"],"a":3,"f":"Uttarakhand के पूर्व मंत्री; 4 नवंबर 1940 को जन्म; तीन बार MLA, 1985 में पहली बार Dehradun सीट से चुने गए।"},{"q":"हाल में निधन हुए Brigadier Basant Kumar Ponwar (Retd) ने किस पहले सैन्य अभ्यास का संचालन किया था?","o":["Indra","Yudh Abhyas","Garuda","Malabar"],"a":1,"f":"1971 Indo-Pak War के veteran; CIJWS Vairengte, Mizoram के Commandant रहते हुए 2004 में पहला Indo-US अभ्यास 'Yudh Abhyas' कराया।"},{"q":"हाल में निधन हुए Gunther von Hagens किस विवादित प्रदर्शनी के निर्माता थे?","o":["Human Origins","Body Worlds","Life Inside","Anatomy Expo"],"a":1,"f":"'Body Worlds' प्रदर्शनी के निर्माता, 81 वर्ष में निधन; plastination तकनीक विकसित की; 'Doctor Death' कहे जाते थे।"},{"q":"NIDAR किस पहल के तहत शुरू किया गया है?","o":["Digital India","Make in India","SwaYaan","Startup India"],"a":2,"f":"MeitY और Drone Federation India ने National Innovation Challenge for Drone Research (NIDAR) को SwaYaan पहल (2022) के तहत शुरू किया, जो भारत में UAS/Drone ecosystem को मजबूत करती है।"},{"q":"PMFME योजना के फंडिंग पैटर्न के संदर्भ में निम्नलिखित युग्मों पर विचार करें:\n1. सामान्य राज्य – 60:40\n2. पूर्वोत्तर एवं हिमालयी राज्य – 90:10\n3. विधानमंडल रहित केंद्रशासित प्रदेश – 100% केंद्रीय फंडिंग\nउपर्युक्त में से कौन-से युग्म सही मिलाए गए हैं?","o":["केवल 1 और 2","केवल 2 और 3","1, 2 और 3","केवल 1"],"a":2,"f":"योजना 29 जून 2020 को शुरू हुई (outlay Rs. 10,000 crore, 2020-21 से 2025-26); व्यय केंद्र-राज्य 60:40, पूर्वोत्तर एवं हिमालयी राज्यों के साथ 90:10 तथा शेष केंद्रशासित प्रदेशों के लिए 100% केंद्र द्वारा।"},{"q":"नई दिल्ली का Central Vista पुनर्विकास क्षेत्र किस नाम से जाना जा रहा है?","o":["Kartavya Bhawan Complex","Shakti Bhawan Complex","Bharat Mandapam Complex","Samvidhan Bhawan Complex"],"a":0,"f":"Central Vista क्षेत्र अब Kartavya Bhawan Complex कहा जाता है, जिसमें सरकारी भवन, Kartavya Marg और भविष्य के ढांचे शामिल हैं।"},{"q":"TribeX को सबसे उपयुक्त रूप में कैसे परिभाषित किया जा सकता है?","o":["जनजातीय उत्पादों के लिए ई-कॉमर्स प्लेटफॉर्म","जनजातीय ज्ञान के लिए डिजिटल लर्निंग प्लेटफॉर्म","वित्तीय समावेशन योजना","पर्यटन प्रचार पोर्टल"],"a":1,"f":"Ministry of Tribal Affairs ने TribeX लॉन्च किया – अपनी तरह का पहला डिजिटल लर्निंग प्लेटफॉर्म, जो जनजातीय कला, संस्कृति, पारंपरिक ज्ञान और कौशल विकास को समर्पित है।"},{"q":"आस्था वन संरक्षण योजना की अवधि क्या है?","o":["2025–2030","2026–2031","2024–2029","2027–2032"],"a":1,"f":"MoEFCC ने 15,000 से अधिक sacred groves के संरक्षण के लिए योजना मंजूर की; corpus Rs. 3,000 crore, पांच वर्ष (2026-27 से 2030-31)।"},{"q":"MECON Limited को भारत सरकार ने कौन-सा दर्जा दिया है?","o":["Navratna Status","Maharatna Status","Miniratna Category-I Status","Miniratna Category-II Status"],"a":2,"f":"Ministry of Steel ने MECON Limited (Schedule 'A' CPSE, स्थापना 1959, मुख्यालय Ranchi) को Miniratna Category-I दर्जा दिया।"},{"q":"Per incuriam शब्द का अर्थ क्या है?","o":["तथ्य की भूल से","लापरवाही के कारण","न्यायिक पुनरावलोकन द्वारा","संवैधानिक आदेश द्वारा"],"a":1,"f":"Supreme Court के अनुसार per incuriam का अर्थ है 'लापरवाही से' – ऐसा निर्णय जो बाध्यकारी कानून या पूर्व के प्रामाणिक निर्णय की जानकारी के बिना दिया गया हो।"},{"q":"विकसित भारत – गारंटी फॉर रोजगार एंड आजीविका मिशन (ग्रामीण) पर विचार करें:\n1. इसे Centrally Sponsored Scheme के रूप में लागू किया जाता है।\n2. यह बुवाई और कटाई के peak season में 100 दिन का विराम देता है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":0,"f":"यह CSS है (पूर्वोत्तर/हिमालयी राज्यों के लिए 90:10, शेष के लिए 60:40)। VB-G RAM G Act, 2025 ने MGNREGA 2005 की जगह ली – 125 दिन रोजगार और 60 दिन का विराम (100 दिन नहीं)।"},{"q":"हाल ही में चर्चित Gait analysis का अर्थ क्या है?","o":["फिंगरप्रिंट का अध्ययन","मनुष्य के चलने के पैटर्न का अध्ययन","Brain waves का अध्ययन","आवाज के पैटर्न का अध्ययन"],"a":1,"f":"Gait analysis मानव locomotion का वैज्ञानिक अध्ययन है – कोई कैसे चलता, कूदता या दौड़ता है; Lohagad Fort हत्याकांड में Pune court ने इसकी अनुमति दी।"},{"q":"ICJS के rollout के बाद BNS, BNSS और BSS के तहत सभी investigations और trials कब से डिजिटल रूप में दर्ज होंगे?","o":["15 August, 2026","2 December, 2026","1 January, 2027","1 July, 2027"],"a":2,"f":"MHA के अनुसार 1 January, 2027 से सभी investigations और trials डिजिटल होंगे; ICJS एक एकीकृत राष्ट्रीय डिजिटल प्लेटफॉर्म है।"},{"q":"MANAS हेल्पलाइन किस मंत्रालय के अंतर्गत काम करती है?","o":["Ministry of Health and Family Welfare","Ministry of Social Justice and Empowerment","Ministry of Home Affairs","Ministry of Law and Justice"],"a":2,"f":"National Narcotics Helpline MANAS 18 जुलाई 2024 को NCB, Ministry of Home Affairs के अंतर्गत Digital India Corporation के सहयोग से शुरू हुई।"},{"q":"संसद के सत्र बुलाने की शक्ति किस Article के अंतर्गत है?","o":["Article 72","Article 85","Article 29","Article 108"],"a":1,"f":"Article 85 राष्ट्रपति को अधिकार देता है कि वे प्रत्येक House को छह महीने से अधिक के अंतराल पर summon करें।"},{"q":"Academic Bank of Credits (ABC) पर विचार करें:\n1. पंजीकरण पर unique APAAR/ABC ID मिलती है।\n2. Credits अधिकतम 10 वर्ष तक मान्य रहते हैं।\n3. छात्र HEIs के बीच credits transfer नहीं कर सकते।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":0,"f":"ABC Ministry of Education का UGC-नियंत्रित प्लेटफॉर्म है; credits अधिकतम 7 वर्ष मान्य हैं और HEIs के बीच accumulate, transfer एवं redeem किए जा सकते हैं।"},{"q":"निम्नलिखित पर विचार करें:\n1. Simla Agreement 1971 के युद्ध में भारत की जीत के बाद हुआ।\n2. इससे कश्मीर मुद्दे का तुरंत अंतिम समाधान हुआ।\n3. इसमें युद्धबंदियों की वापसी के प्रावधान थे।\nकौन-से कथन सही हैं?","o":["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":0,"f":"Simla Agreement 2 जुलाई 1972 को Indira Gandhi और Zulfikar Ali Bhutto ने किया; इसमें troop withdrawal, POW repatriation और द्विपक्षीय ढांचा था, कश्मीर का अंतिम समाधान नहीं।"},{"q":"PaleoIndia Portal किसने लॉन्च किया?","o":["Ministry of Science and Technology","Ministry of Environment, Forest and Climate Change","Ministry of Earth Sciences","Ministry of Education"],"a":1,"f":"MoEFCC ने लॉन्च किया; इसे ZSI और NCSCM Chennai ने GSI के geological maps का उपयोग करके बनाया।"},{"q":"'Swar Prerna Veethika' क्या है?","o":["एक संगीत प्रतियोगिता","एक फोटो गैलरी","एक रेडियो कार्यक्रम","एक सांस्कृतिक उत्सव"],"a":1,"f":"Akashvani की समर्पित फोटो गैलरी, जो Akashvani और दिग्गज संगीतकारों के जुड़ाव को दर्शाती है; उद्घाटन Pt. Hariprasad Chaurasia ने New Delhi में किया।"},{"q":"Amrit Bharat Station Scheme (ABSS) कब शुरू हुई?","o":["2020","2021","2022","2023"],"a":2,"f":"योजना 2022 में शुरू हुई; PM ने इसके तहत 20 राज्यों के 75 पुनर्विकसित स्टेशनों का उद्घाटन किया।"},{"q":"\"PARIVARTAN Scheme\" मुख्यतः किस उद्देश्य के लिए है?","o":["ग्रामीण सड़क कनेक्टिविटी","परिवहन से होने वाला वायु प्रदूषण घटाना","मेट्रो रेल नेटवर्क बढ़ाना","अंतर्देशीय जलमार्गों को प्रोत्साहन"],"a":1,"f":"MoHUA की योजना का उद्देश्य NCR के पुराने, अधिक प्रदूषण करने वाले trucks और buses को BS-VI या electric vehicles से बदलना है।"},{"q":"किस Article के तहत संसद Supreme Court के न्यायाधीशों की संख्या तय कर सकती है?","o":["Article 32","Article 124","Article 136","Article 142"],"a":1,"f":"Article 124 के तहत संख्या तय करने का अधिकार केवल संसद के पास है; Bill में संख्या 33 से 37 करने का प्रस्ताव है।"},{"q":"NHAI द्वारा शुरू किया गया Digital Local Pass System किस मोबाइल ऐप से जुड़ा है?","o":["FASTag App","DigiLocker App","mParivahan App","RajmargYatra App"],"a":3,"f":"RajmargYatra ऐप पर मासिक toll pass डिजिटल रूप से खरीदा जा सकता है, toll plaza जाने की जरूरत नहीं।"},{"q":"निम्नलिखित में से किस drug को अक्सर \"fighter drug\" कहा जाता है?","o":["Fentanyl","Tramadol","Methamphetamine","Buprenorphine"],"a":1,"f":"Central Bureau of Narcotics ने Operation Vajra में 120 million Tramadol Hydrochloride (250 mg) tablets की अवैध export consignment पकड़ी; Tramadol ही \"fighter drug\" है।"},{"q":"'Seafarer-First' पहल मुख्यतः किसके लिए है?","o":["समुद्री व्यापार को बढ़ावा","संघर्ष क्षेत्रों में भारतीय seafarers की सुरक्षा","बंदरगाह अवसंरचना बढ़ाना","shipping दरों का नियमन"],"a":1,"f":"MoPSW ने संघर्ष प्रभावित क्षेत्र में काम कर रहे हर भारतीय seafarer की सुरक्षा के लिए whole-of-government दृष्टिकोण के साथ इसे शुरू किया।"},{"q":"Mobile Phone Manufacturing Scheme (MPMS) की अवधि क्या है?","o":["3 वर्ष (2025–2028)","4 वर्ष (2026–2030)","5 वर्ष (2026–2031)","6 वर्ष (2025–2031)"],"a":2,"f":"Rs. 62,500 crore outlay के साथ मंजूर; योजना 5 वर्ष की है, FY 2026-27 से FY 2030-31 तक।"},{"q":"India Mining Week 2026 कब आयोजित होगा?","o":["1–3 October 2026","10–12 December 2026","15–17 November 2026","20–22 January 2026"],"a":2,"f":"15–17 November 2026 को Yashobhoomi Convention Centre, New Delhi में; घोषणा Coal and Mines मंत्री G. Kishan Reddy ने की।"},{"q":"CapaCITIES कार्यक्रम किस देश द्वारा वित्तपोषित है?","o":["Germany","Japan","France","Switzerland"],"a":3,"f":"यह 2016 में शुरू हुआ और Embassy of Switzerland to India and Bhutan द्वारा वित्तपोषित है; उद्देश्य low-carbon, climate-resilient शहरी विकास है।"},{"q":"BNSS, 2023 के तहत trial in absentia पर विचार करें:\n1. यह केवल proclaimed offenders पर लागू होता है।\n2. यह 5 वर्ष से कम सजा वाले अपराधों के लिए हो सकता है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":0,"f":"Section 356 BNSS के तहत पहले Section 84(4) में proclaimed offender होना जरूरी है; अपराध की सजा कम से कम 10 वर्ष, आजीवन कारावास या मृत्युदंड होनी चाहिए।"},{"q":"Rajya Sabha के Rule 267 पर विचार करें:\n1. कोई भी सदस्य notice दे सकता है।\n2. Chairman को allow या disallow करने का discretion है।\n3. Notice के बाद motion अपने आप मंजूर हो जाता है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":1,"f":"Rule 267 rules के suspension से जुड़ा है; सदस्य लिखित notice दे सकता है, लेकिन motion allow करने के लिए Chairman की सहमति जरूरी है।"},{"q":"BHAVYA Rasayan योजना किस अवधि में लागू होगी?","o":["FY 2025–26 से FY 2029–30","FY 2026–27 से FY 2030–31","FY 2027–28 से FY 2032–33","FY 2026–27 से FY 2035–36"],"a":1,"f":"तीन समर्पित chemical parks के लिए; योजना पांच वर्ष के लिए, FY 2026-27 से FY 2030-31 तक।"},{"q":"Registration of Births and Deaths (Amendment) Bill, 2026 के तहत दो वर्ष से अधिक देर से सूचना मिलने पर पंजीकरण कैसे होता है?","o":["District Collector की मंजूरी से","Registrar को जुर्माना देकर","State Government की मंजूरी से","First Class Judicial Magistrate के आदेश पर"],"a":3,"f":"Bill 1969 के Act को संशोधित करता है; दो वर्ष से अधिक देरी पर First Class Judicial Magistrate के आदेश पर पंजीकरण होता है।"},{"q":"'Nasha Mukta Yuva for Viksit Bharat Sankalp Abhiyaan' कितने समय तक चलेगा?","o":["50 सप्ताह","75 सप्ताह","100 सप्ताह","52 सप्ताह"],"a":2,"f":"PM 2 अगस्त को राष्ट्रव्यापी 100-सप्ताह का अभियान शुरू करेंगे; हर Sunday walkathons, खेल, ध्यान, street plays और art competitions होंगे।"},{"q":"2026 stockholding order के अनुसार एक sugar dealer किसी भी समय अधिकतम कितनी चीनी रख सकता है?","o":["2,000 क्विंटल","3,000 क्विंटल","4,000 क्विंटल","5,000 क्विंटल"],"a":2,"f":"1 अगस्त से 30 नवंबर 2026 तक सीमा लागू; dealer 4,000 क्विंटल (400 टन) से अधिक चीनी नहीं रख सकता और receipt से 30 दिन के भीतर उपयोग करना होगा।"},{"q":"SAMARTH Portal किस मंत्रालय की पहल है?","o":["Ministry of Rural Development","Ministry of Panchayati Raj","Ministry of Electronics and Information Technology","Ministry of Finance"],"a":1,"f":"Ministry of Panchayati Raj का पोर्टल, जो Own Source of Revenue (OSR) के technology-enabled प्रबंधन से Gram Panchayats की वित्तीय क्षमता मजबूत करता है।"},{"q":"कौन-सा Article नागरिकों का fundamental duty बनाता है कि वे National Anthem का सम्मान करें?","o":["Article 19","Article 21","Article 51A(a)","Article 370"],"a":2,"f":"Article 51A(a) National Flag और National Anthem का सम्मान कराता है, National Song का उल्लेख नहीं करता; Bill Vande Mataram को संरक्षण देने का प्रस्ताव रखता है।"},{"q":"Public Examinations (Prevention of Unfair Means) Amendment Bill, 2026 पर विचार करें:\n1. States और UTs में Special Fast Track Courts बनाने का प्रस्ताव।\n2. Trials छह महीने में पूरे करना अनिवार्य।\n3. अधिकतम कारावास पांच से दस वर्ष।\nकौन-से कथन सही हैं?","o":["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","1, 2 और 3"],"a":1,"f":"सजा पांच से दस वर्ष की गई है और Fast Track Courts का प्रस्ताव है; trial charge sheet के तीन महीने के भीतर पूरा करना है, छह महीने में नहीं।"},{"q":"NTA परीक्षा प्रणाली में सुधार के लिए बनाई गई high-powered task force के अध्यक्ष कौन होंगे?","o":["Sam Pitroda","Nandan Nilekani","Raghuram Rajan","Amitabh Kant"],"a":1,"f":"पूर्व UIDAI अध्यक्ष Nandan Nilekani अध्यक्ष होंगे; वे Aadhaar और UPI बनाने में भी केंद्र सरकार के साथ काम कर चुके हैं।"},{"q":"DAANVEER पहल नागरिकों को gram panchayats को ______ दान करने की सुविधा देती है।","o":["पुस्तकें","धन","भूमि","कंप्यूटर"],"a":3,"f":"Ministry of Panchayati Raj की पहल; 'Meri Panchayat' ऐप के जरिए कंप्यूटर दान किए जाते हैं (NIC और DigiHaat के सहयोग से विकसित)।"},{"q":"India Mobile Congress (IMC) 2026 का 10वां संस्करण कब होगा?","o":["1–4 September, 2026","7–10 October, 2026","15–18 November, 2026","5–8 December, 2026"],"a":1,"f":"7–10 October, 2026 को Yashobhoomi, New Delhi में; theme \"Scale without boundaries\" है।"},{"q":"'Samrasta Sankalp Abhiyan' किसकी जयंती के उपलक्ष्य में शुरू किया गया है?","o":["Sant Kabir","Sant Guru Ravidas","Guru Nanak Dev","Tulsidas"],"a":1,"f":"BJP ने Sant Guru Ravidas की 650वीं जयंती के लिए यह अभियान शुरू किया, जो 20 फरवरी (Magha Purnima) तक चलेगा।"},{"q":"Parliament of the World's Religions, जहां Swami Vivekananda ने हिंदू दर्शन पर अपना ऐतिहासिक भाषण दिया, किस वर्ष आयोजित हुई थी?","o":["1885","1890","1893","1901"],"a":2,"f":"Vivekananda ने 1893 में Chicago की Parliament of the World's Religions में हिंदू दर्शन का परिचय पश्चिमी दुनिया से कराया; जन्म 12 जनवरी 1863, Kolkata और निधन 4 जुलाई 1902।"},{"q":"Alluri Sitarama Raju पर विचार करें:\n1. उन्होंने अंग्रेजी शासन के विरुद्ध Hul विद्रोह का नेतृत्व किया।\n2. उन्होंने 1882 के Madras Forest Act का विरोध किया।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":1,"f":"जन्म 4 जुलाई 1897, Mogallu (Andhra Pradesh); उनका प्रमुख आंदोलन Rampa Rebellion (1922-24) था, जो 1882 के Madras Forest Act के विरोध में जनजातीय विद्रोह था (Hul नहीं)।"},{"q":"आचार्य Sushruta किस प्राचीन नगर से थे?","o":["Takshashila","Kashi","Pataliputra","Ujjain"],"a":1,"f":"Sushruta Jayanti 15 जुलाई को; वे Kashi के प्राचीन भारतीय शल्य चिकित्सक थे (लगभग 7वीं शताब्दी BC) और 'Sushruta Samhita' के रचनाकार, जिन्हें Father of Surgery कहा जाता है।"},{"q":"Batukeshwar Dutt किस क्रांतिकारी गतिविधि से सबसे अधिक जुड़े हैं?","o":["Kakori Conspiracy","Chauri Chaura Incident","Central Legislative Assembly bombing","Dandi March"],"a":2,"f":"8 अप्रैल 1929 को Dutt और Bhagat Singh ने Central Legislative Assembly में दो घरेलू बम फेंके; जन्म 18 नवंबर 1910, Khandaghosh (Burdwan, West Bengal)।"},{"q":"निम्नलिखित पर विचार करें:\n1. Mangal Pandey British East India Company की 34th Bengal Native Infantry में सिपाही थे।\n2. उन्होंने greased cartridges के कारण विद्रोह किया।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":2,"f":"जन्म 19 जुलाई 1827, Faizabad के पास; उन्होंने 34th Bengal Native Infantry जॉइन की और जानवरों की चर्बी लगे cartridges के विरोध में विद्रोह किया।"},{"q":"Kamaraj Plan (1963) का उद्देश्य क्या था?","o":["औद्योगिक सुधार","शिक्षा का विस्तार","नेताओं को मंत्रालय से पार्टी कार्य में भेजना","कृषि विकास"],"a":2,"f":"1963 में K. Kamaraj ने Nehru को सुझाव दिया कि वरिष्ठ Congress नेता मंत्री पद छोड़कर संगठन कार्य संभालें; यही 'Kamaraj Plan' कहलाया। उन्हें 1976 में Bharat Ratna मिला।"},{"q":"Chandra Shekhar Azad पर विचार करें:\n1. उन्होंने \"Azad\" नाम Mahatma Gandhi से सम्मानित होने के बाद रखा।\n2. उन्होंने 1928 में J.P. Saunders की हत्या में भाग लिया।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":1,"f":"गिरफ्तारी के बाद अदालत में उन्होंने अपना नाम \"Azad\" बताया; वे Kakori Train Robbery (1925) और Lala Lajpat Rai की मृत्यु का बदला लेने के लिए J.P. Saunders की गोलीबारी (1928) में शामिल थे।"},{"q":"Tilak ने Gopal Ganesh Agarkar के साथ कौन-सी संस्था स्थापित की?","o":["Indian National Congress","Servants of India Society","Deccan Education Society","Arya Samaj"],"a":2,"f":"Lokmanya Tilak (जन्म 23 जुलाई 1856, Ratnagiri) ने 1884 में Deccan Education Society स्थापित की; उनका नारा था \"Swaraj is my birthright and I shall have it!\""},{"q":"Dr. A.P.J. Abdul Kalam पर विचार करें:\n1. वे 2002 से 2007 तक भारत के 11वें राष्ट्रपति रहे।\n2. उन्हें 1981 में Padma Bhushan मिला।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":2,"f":"जन्म 15 अक्टूबर 1931, Rameswaram; 2002 में 11वें राष्ट्रपति बने और 2007 में कार्यकाल पूरा किया; Padma Bhushan 1981, Padma Vibhushan 1990 और Bharat Ratna 1997 मिला।"},{"q":"हिंदू परंपरा में Chaturmas के आरंभ को दर्शाने वाला पर्व कब मनाया जाता है?","o":["Ashadha के Krishna Paksha की Ekadashi","Ashadha के Shukla Paksha की Ekadashi","Kartika के Shukla Paksha की Ekadashi","Ashadha की Purnima"],"a":1,"f":"Ashadhi Ekadashi (Devshayani/Hari Shayani Ekadashi) Ashadha Shukla Paksha की Ekadashi को मनाई जाती है; यह Chaturmas के आरंभ का प्रतीक है, जब Lord Vishnu विश्राम करते हैं।"},{"q":"जुलाई 2026 तक Ladakh प्रशासन ने तहसीलों की संख्या बढ़ाकर कितनी कर दी?","o":["25","28","30","32"],"a":3,"f":"17 नई तहसीलें बनाई गईं, जिससे UT का कुल 32 हो गया; LAHDC Act, 1997 के लाभ सभी सात नए जिलों तक बढ़ाने की योजना है।"},{"q":"भारत के पहले और सबसे गहरे twin geothermal wells कहां commission किए गए?","o":["Puga Valley","Zanskar Valley","Nubra Valley","Spiti Valley"],"a":0,"f":"Ladakh के Lieutenant Governor ने पूर्वी Ladakh की Puga Valley में 14,000 feet से अधिक ऊंचाई पर भारत के पहले और सबसे गहरे twin geothermal wells commission किए।"},{"q":"Kwar Hydroelectric Power Project किस नदी पर है?","o":["Jhelum","Ravi","Chenab","Sutlej"],"a":2,"f":"540 MW का Kwar HEP Kishtwar जिले में Chenab नदी पर है; भारी बारिश से यहां बड़ा भूस्खलन हुआ।"},{"q":"Northern Railway द्वारा renaming के बाद Kathua Railway Station का नया नाम क्या है?","o":["Shaheed Captain Sunil Kumar Railway Station","Martyr Captain Sunil Kumar Choudhary Kathua Railway Station","Captain Sunil Kumar Memorial Railway Station","Veer Captain Sunil Kathua Junction"],"a":1,"f":"Northern Railway ने Jammu Division के Kathua स्टेशन का नाम तत्काल प्रभाव से \"Martyr Captain Sunil Kumar Choudhary Kathua\" Railway Station कर दिया।"},{"q":"ICMR high-altitude medicine और public health research के लिए भारत का पहला समर्पित केंद्र कहां बन रहा है?","o":["Uttarakhand","Himachal Pradesh","Sikkim","Arunachal Pradesh"],"a":1,"f":"केंद्र Lahaul and Spiti जिले के Keylong में बनेगा, जहां मौजूदा ICMR field station को multidisciplinary research hub बनाया जाएगा।"},{"q":"Sirmauri Loiya, जिसे Himachal Pradesh से GI tag मिला, क्या है?","o":["पारंपरिक ऊनी वस्त्र","धातु शिल्प","कृषि फसल","चित्रकला शैली"],"a":0,"f":"Sirmauri Loiya एक पारंपरिक ऊनी वस्त्र है; HP के आठ उत्पादों को GI मिला, जिससे राज्य के GI उत्पाद 17 हो गए (Spiti Seabuckthorn, Salooni Safed Makka भी शामिल)।"},{"q":"Island Tourism Project से जुड़ी Govind Sagar Lake किस राज्य में है?","o":["Uttarakhand","Jammu and Kashmir","Himachal Pradesh","Punjab"],"a":2,"f":"Bilaspur (HP) में Govind Sagar Lake के Jeori Pattan पर राज्य का पहला Island Tourism Project खुलने वाला है; Bhakra dam का reservoir 90 किमी लंबा और लगभग 170 वर्ग किमी में है।"},{"q":"NEP 2020 और ULLAS कार्यक्रम के तहत Uttarakhand भारत का ____ पूर्ण साक्षर राज्य बना है।","o":["चौथा","पांचवां","छठा","सातवां"],"a":2,"f":"Uttarakhand NEP 2020 और ULLAS (Understanding of Lifelong Learning for All in Society) – New India Literacy Programme के तहत भारत का छठा पूर्ण साक्षर राज्य बना।"},{"q":"Guru Ravidas द्वारा दिया गया \"Begampura\" का विचार क्या है?","o":["देवताओं द्वारा शासित दिव्य राज्य","दुख से मुक्त एक आध्यात्मिक तीर्थ","दुख, भय और असमानता से रहित आदर्श समाज","अनुष्ठानों पर केंद्रित धार्मिक सिद्धांत"],"a":2,"f":"Begampura Guru Ravidas का आदर्श विचार है – ऐसा नगर जहां दुख, भय और असमानता नहीं; Ravidassia समाज Census में अलग धर्म श्रेणी की मांग कर रहा है।"},{"q":"Hydrogen trains में Lithium Iron Phosphate (LiFePO₄) batteries का काम क्या है?","o":["Hydrogen fuel बनाना","Fuel cell को पूरी तरह बदलना","पानी को hydrogen में बदलना","अधिकतर बिजली संग्रहित करना और सहायता देना"],"a":3,"f":"LiFePO₄ batteries कम मांग के समय अतिरिक्त बिजली संग्रहित करती हैं; भारत की पहली green hydrogen train 17 जुलाई 2026 को Jind से चलेगी।"},{"q":"\"Tower of Justice\" का हाल ही में उद्घाटन कहां हुआ?","o":["Chandigarh","Gurugram","Faridabad","Panchkula"],"a":1,"f":"CJI Surya Kant ने Gurugram में \"Tower of Justice\" का उद्घाटन किया – 56 courtrooms और डिजिटल अवसंरचना वाला नया judicial complex।"},{"q":"Sirsa Kinnow पर विचार करें:\n1. यह Haryana का पहला फल है जिसे GI tag मिला।\n2. यह गर्मी और सर्दी दोनों का तापमान सहन कर सकता है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":2,"f":"Sirsa Kinnow को GI tag मिला और यह Haryana का पहला GI फल है; यह 40°C गर्मी और 0°C सर्दी सहन कर लेता है।"},{"q":"भारत की पहली hydrogen-powered train किस मार्ग पर flag off हुई?","o":["Delhi और Jaipur","Jind और Sonipat","Mumbai और Pune","Lucknow और Kanpur"],"a":1,"f":"PM Modi ने Jind (Haryana) से Jind–Sonipat के बीच लगभग 90 किमी की भारत की पहली hydrogen-powered train flag off की।"},{"q":"मुख्यमंत्री शिक्षक Cashless Medical Scheme में किस बैंक के साथ MoU हुआ है?","o":["State Bank of India","Punjab National Bank","Bank of Baroda","Canara Bank"],"a":0,"f":"CM Yogi ने Varanasi से योजना शुरू की – Rs. 5 लाख तक का cashless इलाज 15 लाख से अधिक teaching staff को; SBI के साथ social security cover का MoU हुआ।"},{"q":"सक्रिय runway के नीचे भारत का पहला six-lane underpass कहां बन रहा है?","o":["Varanasi Airport","Mumbai Airport","Delhi Airport","Bengaluru Airport"],"a":0,"f":"Varanasi Airport के नए terminal पर 450 मीटर लंबा यह underpass बन रहा है, जिसमें नीचे सड़क यातायात और ऊपर aircraft operations चालू रहेंगे।"},{"q":"Jay Prakash Narayan Sarvodaya Vidyalaya (JPNSV) स्कूल किस राज्य से जुड़े हैं?","o":["Bihar","Uttar Pradesh","Madhya Pradesh","Rajasthan"],"a":1,"f":"UP के ये स्कूल सामाजिक-आर्थिक रूप से पिछड़े छात्रों को निःशुल्क आवासीय शिक्षा देते हैं; Social Welfare विभाग के 100 से अधिक स्कूलों में NEET, JEE और CUET की कोचिंग भी होती है।"},{"q":"Garhwa Fort पर विचार करें:\n1. किला मूल रूप से 5वीं शताब्दी CE में Gupta शासकों ने बनाया।\n2. मंदिर panchakona design में बना है।\n3. Shiva Linga मूल रूप से British authorities ने स्थापित किया।\nकौन-से कथन सही हैं?","o":["केवल 1 और 2","केवल 2","केवल 1 और 3","1, 2 और 3"],"a":1,"f":"Garhwa Fort Prayagraj जिले में है; CBI ने 2002 के idol theft मामले में अंतिम फरार अभियुक्त को पकड़ा। मंदिर panchakona design में है, Shiva Linga British ने चुराया था (स्थापित नहीं किया)।"},{"q":"UP सरकार ने Shahjahanpur की Jalalabad तहसील का नया नाम क्या रखा है?","o":["Ram Janmabhoomi Nagar","Parshuram Puri","Shiv Shakti Dham","Maharishi Vishwamitra Nagar"],"a":1,"f":"Yogi Adityanath सरकार ने घोषणा की कि Shahjahanpur की Jalalabad तहसील का नाम Parshuram Puri होगा।"},{"q":"Varuna और Ganga River Elevated Corridor परियोजनाएं UP के किस शहर में बन रही हैं?","o":["Lucknow","Prayagraj","Varanasi","Kanpur"],"a":2,"f":"CCEA ने Rs. 25,445 crore से अधिक की दो परियोजनाएं मंजूर कीं – 43.218 किमी Varuna corridor (NH-31) और 46.039 किमी Ganga corridor (NH-19), दोनों Varanasi Ring Road से जुड़ते हैं।"},{"q":"Kaushal Setu और Kaushal Sarathi किस राज्य ने शुरू किए?","o":["Uttar Pradesh","Madhya Pradesh","Bihar","Rajasthan"],"a":0,"f":"UP ने Lucknow में World Youth Skills Day-2026 के अवसर पर शुरू किए; Kaushal Setu UPSDM का पोर्टल है और Kaushal Sarathi जिलेवार प्रशिक्षण की जानकारी देता है।"},{"q":"UP की Rani Lakshmibai Scooty Yojana पर विचार करें:\n1. आय सीमा सभी श्रेणियों पर एक समान लागू होती है।\n2. चयनित छात्राओं को दो वर्ष के लिए 4 लीटर पेट्रोल मिलता है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":3,"f":"टॉप 5% छात्राओं को scooty के साथ बीमा, registration, हेलमेट, accessories और 4 लीटर पेट्रोल मिलता है; आय सीमा दिव्यांग छात्राओं, शहीदों की बेटियों और निराश्रित परिवारों के लिए शिथिल है।"},{"q":"Sarnath के Ancient Buddhist Site पर विचार करें:\n1. इसे 1998 में भारत की Tentative List of World Heritage Sites में शामिल किया गया।\n2. यह अब भारत का 45वां और UP का चौथा World Heritage Site है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":2,"f":"Sarnath को UNESCO World Heritage List में शामिल किया गया (48वां session, Busan); यह भारत का 45वां और UP का चौथा site है। भारत के 69 sites Tentative List में हैं।"},{"q":"Bhadohi जिले के लिए घोषित नया नाम क्या है?","o":["Kabir Nagar","Ambedkar Nagar","Sant Ravidas Nagar","Guru Ravidas Dham"],"a":2,"f":"CM Yogi ने घोषणा की कि Bhadohi जिले का नाम दोबारा Sant Ravidas Nagar होगा; यह Sant Guru Ravidas की 650वीं जयंती (Magha Purnima, 1 फरवरी 2026) के अवसर पर हुआ।"},{"q":"Pashujanya Yudh Abhyas (PYA) किस राज्य में आयोजित हुआ?","o":["Rajasthan","Uttar Pradesh","Madhya Pradesh","Gujarat"],"a":2,"f":"DAHD ने Vidisha (MP) में पांच दिन का national mock drill कराया; यह National One Health Mission के तहत animal health emergency और zoonotic outbreak की तैयारी जांचता है।"},{"q":"हाल ही में चर्चित 'Chita Andolan' (चिता विरोध) किससे जुड़ा है?","o":["वनाग्नि प्रबंधन की लापरवाही के विरोध","जनजातीय क्षेत्रों में mining के विरोध","Ken–Betwa River Link Project के कारण विस्थापन","सरकारी नौकरी में आरक्षण की मांग"],"a":2,"f":"Ken–Betwa Link Project से प्रभावित लोग पुनर्वास और मुआवजे में देरी का आरोप लगा रहे हैं; चिता के पास बैठकर यह शांतिपूर्ण प्रतीकात्मक विरोध किया जाता है।"},{"q":"पारंपरिक नृत्य 'Gadli' किससे जुड़ा है?","o":["Santhal जनजाति","Bhil जनजाति","Gond जनजाति","Korku जनजाति"],"a":3,"f":"Gadli Korku जनजाति का पारंपरिक नृत्य है; Korku Munda/Kolarian समूह के हैं और MP, Chhattisgarh तथा Maharashtra के Melghat क्षेत्र में पाए जाते हैं।"},{"q":"Madhya Pradesh Uniform Civil Code (UCC) कानून पारित करने वाला ____ राज्य बना।","o":["पहला","दूसरा","तीसरा","चौथा"],"a":3,"f":"MP Assembly ने MP UCC, 2026 Bill पारित किया; Uttarakhand, Gujarat और Assam के बाद MP चौथा राज्य है; Article 342 और 366(25) के तहत Scheduled Tribes को छूट है।"},{"q":"भारत का पहला Telecom Manufacturing Zone कहां बनेगा?","o":["Indore","Bhopal","Jabalpur","Gwalior"],"a":3,"f":"Gwalior (MP) में बनेगा; MP सरकार और Department of Telecommunications के बीच New Delhi में MoU होगा।"},{"q":"radiocarbon dating से पहचाना गया सबसे पुराना सही तिथि वाला बरगद (Ficus benghalensis) किस राज्य में है?","o":["Bihar","Uttar Pradesh","Madhya Pradesh","Jharkhand"],"a":0,"f":"Bihar के Munger का लगभग 700 वर्ष पुराना बरगद radiocarbon dating से सबसे पुराना accurately dated Ficus benghalensis माना गया – यह पूरी तरह वैज्ञानिक प्रमाण पर आधारित है।"},{"q":"Belwa–Minapur Link Channel किन दो नदियों को जोड़ता है?","o":["Ganga और Kosi","Gandak और Son","Bagmati और Budhi Gandak","Kosi और Mahananda"],"a":2,"f":"CM ने Sheohar में 68.80 किमी लंबा Belwa-Minapur Link Channel (Belwadhar) उद्घाटित किया, Rs. 130.88 crore की लागत से; यह Bagmati-Budhi Gandak river interlinking का पहला चरण है।"},{"q":"Bhagaiya Silk मुख्यतः Jharkhand के किस जिले से जुड़ा है?","o":["Ranchi","Dhanbad","Godda","Hazaribagh"],"a":2,"f":"Jharkhand के चार उत्पाद – Bhagaiya silk, Kuchai silk, Munda jewellery और bamboo craft – को GI tag मिला; Bhagaiya silk Godda जिले के Bhagaiya belt से जुड़ा है, इसलिए Godda को Silk City कहा जाता है।"},{"q":"Direct Seeded Rice (DSR) पर विचार करें:\n1. यह पारंपरिक धान की खेती से कम पानी लेता है।\n2. यह सभी मिट्टी के लिए उपयुक्त है, हल्की और खराब drainage वाली मिट्टी समेत।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":0,"f":"DSR में बीज सीधे खेत में बोए जाते हैं; यह medium (loam) से भारी (clay) मिट्टी के लिए ठीक है, लेकिन हल्की और poorly drained मिट्टी के लिए अनुशंसित नहीं है।"},{"q":"DWEEPTI Yojana के जरिए महिला-नेतृत्व वाली distributed renewable energy policy अपनाने वाला पहला राज्य कौन बना?","o":["Kerala","Rajasthan","Chhattisgarh","Gujarat"],"a":2,"f":"Chhattisgarh ने DWEEPTI Yojana (Decentralised Women Empowerment on Energy and Policy for Transformative Inclusion) शुरू की; यह Panchayat और Rural Development विभाग की पहल है, Transform Rural India के सहयोग से।"},{"q":"हाल ही में चर्चित 'Naba Jaubana Darshan' अनुष्ठान किस मंदिर से जुड़ा है?","o":["Konark Sun Temple","Lingaraj Temple","Kamakhya Temple","Shree Jagannath Temple"],"a":3,"f":"Puri के Shree Jagannath Temple में Lord Jagannath, Lord Balabhadra और Devi Subhadra का Naba Jaubana Darshan Anasara अवधि के बाद पहला सार्वजनिक दर्शन होता है, जो Rath Yatra से पहले होता है।"},{"q":"Jagannath Rath Yatra कब मनाई जाती है?","o":["Chaitra Shukla Pratipada","Ashadha Shukla Dwitiya","Kartik Purnima","Magha Amavasya"],"a":1,"f":"Rath Yatra Ashadha Shukla Dwitiya को शुरू होकर नौ दिन चलती है; तीनों देवता Jagannath Temple से Gundicha Temple जाते हैं। मौजूदा मंदिर 12वीं शताब्दी CE में राजा Anantavarman Chodaganga Deva ने बनाया।"},{"q":"Karlapat-Pollingpadar bauxite block पर विचार करें:\n1. यह Western Ghats क्षेत्र में है।\n2. यह निक्षेप पूर्ववर्ती Precambrian चट्टानों के in-situ chemical weathering से बना।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":1,"f":"Block Eastern Ghats Mobile Belt में है (Western Ghats में नहीं), Karlapat Wildlife Sanctuary के पास; Adani, Reliance, Hindalco और Vedanta इसके लिए प्रतिस्पर्धा कर रहे हैं।"},{"q":"Janai की मिठाई 'Manohara' मुख्यतः किससे बनती है?","o":["चावल का आटा और गुड़","गेहूं का आटा और चीनी की चाशनी","Chhena और चीनी की परत","Milk powder और dry fruits"],"a":2,"f":"Janai की प्रसिद्ध Manohara को GI tag मिला; यह हाथ से बना ताजा chhena, नारियल और पिस्ता के मिश्रण को मोटी crystallized चीनी की परत में डुबोकर बनती है।"},{"q":"Jalbhara मिठाई पर विचार करें:\n1. यह मुख्यतः चावल के आटे और गुड़ से बनती है।\n2. इसकी filling में rose extract और गुड़ वाला तरल होता है।\n3. यह Odisha की पारंपरिक मिठाई है।\nकौन-से कथन सही हैं?","o":["केवल 1 और 2","केवल 2","केवल 2 और 3","1, 2 और 3"],"a":1,"f":"Jalbhara Chandannagar (West Bengal) की मिठाई है, जिसे GI मिला; इसमें aromatic rose extract और \"dolo\" कहलाने वाला गाढ़ा गुड़ भरा जाता है। यह Odisha की मिठाई नहीं है।"},{"q":"भारत का पहला immersive language museum \"Museum of Word\" कहां उद्घाटित हुआ?","o":["New Delhi","Mumbai","Chennai","Kolkata"],"a":3,"f":"Amit Shah ने Kolkata के National Library campus में Museum of Word (Shabdalok) का उद्घाटन किया – भारत का पहला immersive language museum।"},{"q":"Project INROAD क्या है?","o":["ग्रामीण भारत में solar energy की योजना","natural rubber के plantation विस्तार की पहल","industrial corridor development का कार्यक्रम","agricultural marketing का डिजिटल प्लेटफॉर्म"],"a":1,"f":"Project INROAD (Indian Natural Rubber Operations for Assisted Development) पूर्वोत्तर भारत और West Bengal में natural rubber plantation बढ़ाता है; 15-16 जुलाई 2026 तक 1.8 लाख हेक्टेयर नए plantation बन चुके थे (लक्ष्य 2 लाख हेक्टेयर, 113 जिले)।"},{"q":"West Bengal में दुनिया की सबसे बड़ी curd manufacturing facility कौन-सी कंपनी बना रही है?","o":["Nestlé","Mother Dairy","Amul","Britannia"],"a":2,"f":"Amul ने West Bengal में integrated dairy project शुरू किया, जिसमें दुनिया की सबसे बड़ी curd manufacturing facility होगी; यह Howrah जिले के Sankrail (Howrah Food Park) में है।"},{"q":"West Bengal में अपना पहला police station बनने के बाद NIA के कुल कितने operational police stations होंगे?","o":["15","16","17","18"],"a":2,"f":"Kolkata के New Town में NIA का WB का पहला समर्पित police station बनेगा; इसके साथ देश भर में NIA के 17 police stations हो जाएंगे।"},{"q":"\"Mission: Million Oak Trees by 2047\" किस राज्य में शुरू हुआ?","o":["Uttarakhand","Himachal Pradesh","Sikkim","Arunachal Pradesh"],"a":2,"f":"CM Prem Singh Tamang ने यह राज्यव्यापी ecological restoration कार्यक्रम शुरू किया; इसके साथ Oak Forest Restoration Manual जारी हुआ और \"Connect to Forest\" toll-free helpline (1926) शुरू हुई।"},{"q":"हाल ही में किस राज्य ने forest guard भर्ती में Agniveers के लिए 20% आरक्षण घोषित किया?","o":["Assam","Sikkim","Uttarakhand","Himachal Pradesh"],"a":1,"f":"Sikkim ने forest guard पद पर Agniveers के लिए 20% आरक्षण की घोषणा की, ताकि Armed Forces की सेवा के बाद उन्हें रोजगार मिले।"},{"q":"भारत की पहली व्यावसायिक रूप से उगाई गई Matcha tea हाल ही में कहां बनी?","o":["Darjeeling, West Bengal","Nilgiris, Tamil Nadu","Kangra, Himachal Pradesh","Tinsukia, Assam"],"a":3,"f":"Tinsukia जिले के Chota Tingrai Tea Estate ने भारत की पहली commercially grown Matcha tea बनाकर बेची; matcha shade-grown Camellia sinensis पत्तों का बारीक हरा powder होता है।"},{"q":"भारत BRICS Heads of Anti-Drug Agencies Meeting किस शहर में आयोजित कर रहा है?","o":["New Delhi","Mumbai","Guwahati","Hyderabad"],"a":2,"f":"6 जुलाई 2026 से दो दिन का BRICS Heads of Anti-Drug Agencies meeting Guwahati में हुआ, जिसे Narcotics Control Bureau (NCB) ने आयोजित किया।"},{"q":"Guwahati Declaration मुख्यतः किस पर केंद्रित है?","o":["climate change mitigation","counter-terrorism","trade liberalization","अवैध drug trafficking की रोकथाम"],"a":3,"f":"BRICS देशों ने Guwahati Declaration अपनाया, जिसमें अवैध drug trafficking और उससे जुड़े transnational organized crime के खिलाफ सहयोग बढ़ाने पर जोर दिया गया।"},{"q":"Brahmaputra नदी का उद्गम कहां से है?","o":["Kailash के पास Mansarovar Lake","Mount Kailash के पास Chemayungdung Glacier","Sikkim का Zemu Glacier","Ladakh का Siachen Glacier"],"a":1,"f":"Brahmaputra दक्षिण-पश्चिमी Tibet के Angsi Glacier क्षेत्र में Chemayungdung Glacier से निकलती है; फिर Arunachal Pradesh, Assam और Bangladesh से होकर Bay of Bengal में मिलती है।"},{"q":"Dree Festival, एक प्रमुख कृषि पर्व, किस जनजाति से जुड़ा है?","o":["Naga जनजाति","Apatani जनजाति","Mishing जनजाति","Garo जनजाति"],"a":1,"f":"Dree Arunachal Pradesh की Apatani जनजाति का प्रमुख कृषि पर्व है, जो हर वर्ष Ziro Valley में जुलाई के आरंभ में मनाया जाता है।"},{"q":"भारत का पहला kinetic energy demonstration plant कहां लगाया जाएगा?","o":["Arunachal Pradesh","Himachal Pradesh","Sikkim","Uttarakhand"],"a":0,"f":"Arunachal Pradesh ने Norway की Tidal Sails AS के साथ MoU किया; 500 kW का system नदी की धारा से बिना बड़े infrastructure के बिजली बनाएगा।"},{"q":"'Mission Golden Spice' किस राज्य में शुरू हुआ?","o":["Meghalaya","Assam","Manipur","Tripura"],"a":0,"f":"Union Minister Jyotiraditya Scindia ने Meghalaya CM Conrad Sangma के साथ Lakadong Turmeric Mission Golden Spice शुरू किया।"},{"q":"Jodhpuri Mojari footwear craft पारंपरिक रूप से किस समुदाय से जुड़ा है?","o":["Khatri","Bishnoi","Meena","Jinagar"],"a":3,"f":"Jodhpur की लगभग 200 वर्ष पुरानी Mojari craft को GI tag मिला; इसे Jinagar जाति के लोग बनाते हैं, जो पहले saddle makers थे।"},{"q":"भारत का पहला greenfield integrated refinery-cum-petrochemical complex कहां उद्घाटित हुआ?","o":["Jamnagar, Gujarat","Paradip, Odisha","Pachpadra, Rajasthan","Panipat, Haryana"],"a":2,"f":"PM Modi ने Balotra जिले (Rajasthan) के Pachpadra में इसका उद्घाटन किया; यह HPCL और Rajasthan सरकार का 74:26 joint venture है।"},{"q":"29वां National e-Governance Conference कहां हुआ?","o":["New Delhi","Mumbai","Jaipur","Bhopal"],"a":2,"f":"Jaipur के Rajasthan International Centre में हुआ; इस वर्ष का theme \"Viksit Bharat 2047: AI-Enabled, Data-Driven and Secure Digital Governance\" था।"},{"q":"rare earth elements (REEs) के लिए exploration licence निष्पादित करने वाला भारत का पहला राज्य कौन बना?","o":["Gujarat","Rajasthan","Jharkhand","Odisha"],"a":1,"f":"Rajasthan पहला राज्य बना; licence Balotra जिले के Navatala-Devigarh (Pachpadra) क्षेत्र और Jodhpur के Shergarh तहसील में 207.63 वर्ग किमी पर है।"},{"q":"Ashadhi Bij कब मनाई जाती है?","o":["Ashadha मास के Krishna Paksha का पहला दिन","Ashadha मास के Shukla Paksha का दूसरा दिन","Ashadha मास की पूर्णिमा","Ashadha मास की अमावस्या"],"a":1,"f":"Ashadhi Bij Kutchi New Year है, जो Ashadha Shukla Paksha के दूसरे दिन मनाया जाता है; यह Kutch क्षेत्र में monsoon के आरंभ के साथ आता है।"},{"q":"GI tag मिलने वाले Unjha Cumin और Unjha Fennel किस राज्य के हैं?","o":["Rajasthan","Maharashtra","Madhya Pradesh","Gujarat"],"a":3,"f":"Gujarat के ये दो महत्वपूर्ण कृषि उत्पाद GI tag पा चुके हैं; Unjha उत्तर Gujarat का बड़ा कृषि मंडी शहर है, जो जीरा और सौंफ के व्यापार के लिए जाना जाता है।"},{"q":"Pithora चित्रकला पर विचार करें:\n1. यह पारंपरिक रूप से कागज पर synthetic रंगों से बनाई जाती है।\n2. यह मुख्यतः abstract modern art patterns पर केंद्रित है।\n3. पौधों और खनिजों से बने natural pigments उपयोग होते हैं।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2 और 3","केवल 3","1, 2 और 3"],"a":2,"f":"Pithora Gujarat की Rathwa जनजाति की सदियों पुरानी wall art है (Panchmahal, Chhota Udaipur); इसमें खनिज, पौधे और organic सामग्री से बने natural pigments उपयोग होते हैं, कागज पर synthetic रंग नहीं।"},{"q":"Trimbakeshwar Temple पर विचार करें:\n1. मौजूदा संरचना Balaji Bajirao ने बनवाई।\n2. यह Dravidian architecture शैली में बना है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":0,"f":"मौजूदा मंदिर तीसरे Peshwa Balaji Bajirao (1740-1760) ने बनवाया; यह Hemadpanthi शैली में है, Dravidian में नहीं। Nashik के Trimbak गांव में Amrit Kund से एक छिपा Shivling मिला।"},{"q":"Women Farmers Empowerment Act, 2026 किस राज्य ने लागू किया?","o":["Maharashtra","Rajasthan","Gujarat","Punjab"],"a":0,"f":"Maharashtra ऐसा कानून बनाने वाला पहला राज्य बना; यह Act UN के International Year of the Woman Farmer के दौरान आया।"},{"q":"भारत BRICS Labour and Employment Ministers' Meeting किस शहर में आयोजित करेगा?","o":["New Delhi","Mumbai","Hyderabad","Bengaluru"],"a":2,"f":"15 और 16 जुलाई 2026 को Hyderabad में; भारत की 2026 BRICS chairship का theme \"Building for Resilience, Innovation, Cooperation and Sustainability\" है।"},{"q":"हाल ही में चर्चित Operation Muskaan-XII किससे जुड़ा है?","o":["पर्यावरण संरक्षण","महिला सशक्तिकरण योजनाएं","गुमशुदा बच्चों का rescue और rehabilitation","cybercrime prevention"],"a":2,"f":"Telangana Police की Women Safety Wing ने 1 से 31 जुलाई तक अभियान चलाया; इसका फोकस गुमशुदा बच्चों को खोजना, शोषण से बचाना और उनके rehabilitation पर था।"},{"q":"देश की सड़कों पर 4,000 electric buses तैनात करने वाली भारत की पहली कंपनी कौन बनी?","o":["Tata Motors Limited","Ashok Leyland Limited","JBM Auto Limited","Olectra Greentech Limited"],"a":3,"f":"Hyderabad की Olectra Greentech Limited पहली कंपनी बनी; उसकी 4,000 electric buses ने मिलकर 730 million से अधिक green किलोमीटर तय किए।"},{"q":"भारत का पहला Private Point-in-Space (PinS) Instrument Approach Procedure किसके लिए मंजूर हुआ?","o":["Undavalli Heliport","Delhi Airport","Mumbai Airport","Hyderabad Airport"],"a":0,"f":"Andhra Pradesh के Undavalli Heliport पर helicopter operations के लिए; इसे Airports Authority of India (AAI) ने बनाया और DGCA ने मंजूरी दी।"},{"q":"Renukasagar Dam किस नदी पर बना है?","o":["Malaprabha","Tungabhadra","Krishna","Ghataprabha"],"a":0,"f":"Malaprabha (Krishna की सहायक नदी) पर Renukasagar dam है; यह Western Ghats में Belgaum जिले के Kanakumbi गांव में 792 मीटर की ऊंचाई से निकलती है और हाल ही में सूख गई।"},{"q":"Palna Scheme पर विचार करें:\n1. इसे Mission Shakti के तहत लागू किया जाता है।\n2. इसका उद्देश्य Anganwadi-cum-Crèches (AWCCs) बनाना है।\n3. यह केवल ग्रामीण क्षेत्रों तक सीमित है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":1,"f":"Mission Shakti के तहत 17,000 AWCCs बनाने का लक्ष्य है; योजना केवल ग्रामीण नहीं है, और crèche 6 माह से बड़े बच्चों के लिए होता है जहां केवल महिला caregivers नियुक्त होती हैं।"},{"q":"हाल ही में चर्चित 'Operation RISE' किस पहल से जुड़ा है?","o":["cyber crime prevention","anti-drug जागरूकता अभियान","road safety कार्यक्रम","women safety पहल"],"a":1,"f":"Mysuru City और District Police ने राज्य के anti-drug अभियान के तहत 'Operation RISE' और 'Beda Bro' शुरू किए; RISE का अर्थ Refuse, Inform, Support, Empower है।"},{"q":"Dakshayani Scheme के तहत नए enterprises के लिए subsidy pattern क्या है?","o":["50% subsidy, कोई upper limit नहीं","75% subsidy, अधिकतम Rs. 10 लाख","सभी projects के लिए 100% subsidy","60% subsidy, अधिकतम Rs. 5 लाख"],"a":1,"f":"SC/ST महिलाओं के लिए योजना; नए enterprises को project cost पर 75% subsidy (अधिकतम Rs. 10 लाख) और शेष 25% bank loan/SC-ST Development Corporation से। पुराने enterprises के expansion पर Rs. 5 लाख तक।"},{"q":"हाल ही में चर्चित Sabarimala Temple कहां स्थित है?","o":["Periyar Tiger Reserve","Silent Valley National Park","Wayanad Wildlife Sanctuary","Eravikulam National Park"],"a":0,"f":"Pathanamthitta जिले के Periyar Tiger Reserve में, Lord Ayyappa को समर्पित; भक्त मंदिर जाने से पहले 41 दिन का व्रत करते हैं।"},{"q":"Tamil Nadu Day पर विचार करें:\n1. Tamil Nadu 1 नवंबर 1956 को Madras State के नाम से बना।\n2. Tamil Nadu Day हर वर्ष 18 जुलाई को राज्य के नाम परिवर्तन की स्मृति में मनाया जाता है।\nकौन-से कथन सही हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1 न 2"],"a":2,"f":"Madras State 1 नवंबर 1956 को बना और 18 जुलाई 1967 को Tamil Nadu नाम मिला; 18 जुलाई को Tamil Nadu Day मनाया जाता है।"},{"q":"हाल ही में चर्चित Killai किसके लिए जाना जाता है?","o":["भारत का पहला smart village","Tamil Nadu का पहला solar-powered village","Tamil Nadu का पहला पूर्ण रूप से कार्यरत Climate Resilient Village","Tamil Nadu का पहला coastal economic zone"],"a":2,"f":"Cuddalore जिले का Killai Tamil Nadu का पहला पूर्ण रूप से कार्यरत Climate Resilient Village बना; कार्यक्रम 2022-23 में शुरू हुआ और 11 जिलों के 11 गांव इसमें शामिल हैं।"},{"q":"BrahMos missile के वैश्विक निर्यात गंतव्यों में निम्नलिखित में से कौन-से देश शामिल हैं?\n1. Philippines\n2. Vietnam\n3. Indonesia\n4. Japan\nनीचे दिए गए code का प्रयोग कर सही उत्तर चुनिए:","o":["केवल 1 और 2","केवल 1, 2 और 3","केवल 2, 3 और 4","1, 2, 3 और 4"],"a":1,"f":"Indonesia ने BrahMos Aerospace के साथ दो coastal missile batteries की खरीद के लिए MoU किया। भारत से निर्यात: Philippines, Vietnam और Indonesia।"},{"q":"अंतरिक्ष यान Soyuz MS-29 किस देश द्वारा संचालित है?","o":["Russia","United States","China","France"],"a":0,"f":"भारतीय मूल के NASA astronaut Anil Menon Soyuz MS-29 से Kazakhstan के Baikonur Cosmodrome से ISS जा रहे हैं; यान Russia का है।"},{"q":"Pinaka Long Range Guided Rocket (LRGR) का परीक्षण न्यूनतम कितनी दूरी के लिए किया गया?","o":["30 km","45 km","60 km","75 km"],"a":2,"f":"DRDO ने 08 जुलाई 2026 को ITR, Chandipur से सफल flight-test किया; user defined न्यूनतम रेंज 60 km।"},{"q":"Carl Gustaf M4 क्या है?","o":["Surface-to-air missile","Shoulder-fired rocket launcher","Ballistic missile","Drone system"],"a":1,"f":"84 mm shoulder-fired rocket launcher, Swedish कंपनी Saab द्वारा निर्मित। भारतीय सेना 450 M4 variants शामिल करेगी; वजन 7 kg से कम।"},{"q":"Drishti-10 Starliner UAV भारत में किसके द्वारा बनाया जाता है?","o":["Hindustan Aeronautics Limited (HAL)","Defence Research and Development Organisation (DRDO)","Adani Defence and Aerospace","Bharat Electronics Limited (BEL)"],"a":2,"f":"Israel की Elbit Systems के Hermes 900 platform का variant; Adani Defence and Aerospace इसे Hyderabad facility में technology transfer के तहत बनाती है।"},{"q":"National Cadet Corps (NCC) का औपचारिक उद्घाटन कब हुआ?","o":["16 April 1948","15 July 1948","26 January 1950","15 August 1947"],"a":1,"f":"औपचारिक उद्घाटन 15 जुलाई 1948 को; NCC Act के तहत 16 अप्रैल 1948 को अस्तित्व में आया। 15 जुलाई 2026 को 78वीं वर्षगांठ।"},{"q":"भारत ने UNICORN naval communication mast के लिए किस देश के साथ रक्षा सह-विकास समझौता (MoU) किया है?","o":["United States","France","Japan","Russia"],"a":2,"f":"भारत और Japan का पहला द्विपक्षीय रक्षा सह-विकास समझौता; UNICORN कई communication systems व antennas को एक unified radar mast में जोड़ता है।"},{"q":"Underwater Fiber Optic Sensing System (UFOSS) किस संगठन द्वारा विकसित किया जा रहा है?","o":["Indian Space Research Organisation (ISRO)","Defence Research and Development Organisation (DRDO)","Indian Navy","National Institute of Ocean Technology (NIOT)"],"a":1,"f":"DRDO हिंद महासागर की समुद्री तल पर पनडुब्बी detection के लिए UFOSS तैनात कर रहा है; यह undersea acoustic व hydrographic sensors का स्थिर network है।"},{"q":"INS Mahendragiri (F38) का निर्माण निम्नलिखित में से किस संगठन ने किया?","o":["Garden Reach Shipbuilders & Engineers (GRSE)","Cochin Shipyard Limited (CSL)","Mazagon Dock Shipbuilders Limited (MDL)","Hindustan Shipyard Limited (HSL)"],"a":2,"f":"Project 17A का छठा स्वदेशी stealth frigate; निर्माण Mazagon Dock Shipbuilders Limited, Mumbai; 11 जुलाई को Visakhapatnam में commission।"},{"q":"K9 Vajra-T self-propelled howitzer भारत में किस कंपनी द्वारा विकसित किया गया है?","o":["Defence Research and Development Organisation (DRDO)","Bharat Electronics Limited (BEL)","Larsen & Toubro (L&T)","Hindustan Aeronautics Limited (HAL)"],"a":2,"f":"155 mm, 52-caliber tracked howitzer; South Korea की K9 Thunder का भारतीय रूप। L&T बनाती है, technology Hanwha Defense से।"},{"q":"भारतीय सेना के transformation roadmap में \"VIJAY\" का पूर्ण रूप क्या है?","o":["Vigilance, Integration, Jointness, Atmanirbharta, Youth","Vigilance, Innovation & Transformation, Jointness & Integration, Atmanirbharta, Yodha First","Vision, Intelligence, Joint Command, Automation, Yield","Valor, Initiative, Justice, Action, Youth"],"a":1,"f":"सेना प्रमुख General Dhiraj Seth का transformation roadmap — Vigilance, Innovation & Transformation, Jointness & Integration, Atmanirbharta, Yodha First।"},{"q":"Exercise Pitch Black 2026 की मेजबानी कौन कर रहा है?","o":["Indian Air Force","United States Air Force","Royal Australian Air Force","Royal Air Force (UK)"],"a":2,"f":"RAAF का सबसे बड़ा बहुराष्ट्रीय air combat exercise; Australia के Northern Territory में 20 जुलाई-7 अगस्त 2026; भारत के Rafale व C-17 भाग ले रहे हैं।"},{"q":"Farnborough International Airshow 2026 में भारत के स्वदेशी कार्यक्रमों का प्रतिनिधित्व कौन-सा संगठन करेगा?","o":["Defence Research and Development Organisation (DRDO)","Indian Space Research Organisation (ISRO)","Hindustan Aeronautics Limited (HAL)","Bharat Electronics Limited (BEL)"],"a":2,"f":"HAL LCA Tejas, Prachand, Rudra, Dhruv NG और LUH के scaled models दिखाएगी; airshow 20-24 जुलाई को Farnborough, UK में।"},{"q":"INS Malvan का निर्माण किसके द्वारा किया गया है?","o":["Mazagon Dock Shipbuilders Limited","Garden Reach Shipbuilders & Engineers","Cochin Shipyard Limited","Goa Shipyard Limited"],"a":2,"f":"Mahe-class ASW-SWC का दूसरा जहाज, Cochin Shipyard Limited द्वारा स्वदेशी रूप से निर्मित।"},{"q":"\"Operation Southern Readiness 26-2\" का सर्वोत्तम वर्णन क्या है?","o":["एक नौसेना combat operation","एक बहुराष्ट्रीय समुद्री प्रशिक्षण अभ्यास","एक तटीय निगरानी मिशन","एक मानवीय सहायता कार्यक्रम"],"a":1,"f":"भारतीय नौसेना द्वारा Southern Naval Command, Kochi में आयोजित बहुराष्ट्रीय maritime training exercise।"},{"q":"वार्षिक द्विपक्षीय सैन्य अभ्यास 'Tiger Lightning 2026' किन दो देशों के बीच होता है?","o":["India और United States","Bangladesh और United States","Bangladesh और China","Pakistan और United States"],"a":1,"f":"Bangladesh और United States का वार्षिक सैन्य अभ्यास, 19-31 जुलाई 2026 तक 13 दिन।"},{"q":"Gas Turbine Research Establishment (GTRE) ने भारत के स्वदेशी Expendable Turbo Jet Engine के निर्माण और assembly के लिए किस कंपनी को industry partner चुना?","o":["Tata Advanced Systems Limited (TASL)","Larsen & Toubro Limited (L&T)","Azad Engineering Limited","Bharat Dynamics Limited (BDL)"],"a":2,"f":"GTRE (DRDO) ने 350 kg thrust श्रेणी का पहला स्वदेशी Expendable Turbo Jet Engine बनाया; निर्माण के लिए industry partner Azad Engineering।"},{"q":"भारत द्वारा हाल में परीक्षण की गई स्वदेशी missile 'Kusha' किस श्रेणी की है?","o":["Long-range surface-to-air missile","Air-to-air missile","Short-range surface-to-surface missile","Anti-ship missile"],"a":0,"f":"DRDO ने LRSAM Kusha का पहला flight test APJ Abdul Kalam Island (Odisha) से किया; इसने high-speed, high-altitude electronic target को रोका।"},{"q":"Crown Representative Police की स्थापना कब हुई?","o":["1935","1939","1942","1947"],"a":1,"f":"CRPF की शुरुआत 27 जुलाई 1939 को Crown Representative Police के रूप में; 28 दिसंबर 1949 को CRPF Act के बाद नया नाम मिला।"},{"q":"हाल में भारतीय नौसेना के लिए launch किया गया Machilipatnam (BY 529), Anti-Submarine Warfare Shallow Water Craft (ASW-SWC) की किस श्रेणी का है?","o":["Kolkata-class","Shivalik-class","Kalvari-class","Mahe-class"],"a":3,"f":"Mahe-class ASW-SWC का सातवां जहाज, CSL निर्मित; नाम Andhra Pradesh के Krishna जिले के ऐतिहासिक बंदरगाह शहर से।"},{"q":"हाल में चर्चा में रही Kheybar Shekan missile किस देश की है?","o":["Israel","Iran","Saudi Arabia","Turkey"],"a":1,"f":"Iran की नवीनतम long-range solid-fuel ballistic missile; नाम का अर्थ अरबी में \"खैबर को भेदने वाला\"।"},{"q":"Dark Eagle missile किस देश ने विकसित किया है?","o":["Russia","China","United States","France"],"a":2,"f":"US Army की पहली operational hypersonic missile system, जिसे Long Range Hypersonic Weapon (LRHW) कहते हैं; पहली बार Guam में तैनात।"},{"q":"Xtreme Weather Grade (XWG) Diesel क्या है?","o":["नागरिक परिवहन के लिए विकसित एक biofuel","अत्यधिक ठंड की परिस्थितियों के लिए बना विशेष diesel fuel","ISRO द्वारा विकसित high-performance aviation fuel","नौसेना के जहाजों के लिए renewable energy fuel"],"a":1,"f":"सेना प्रमुख द्वारा लॉन्च स्वदेशी diesel, जो -42°C तक प्रभावी रहता है; कम तापमान में diesel के गाढ़े होकर fuel filter चोक होने की समस्या दूर करता है।"},{"q":"भारतीय नौसेना के Diving Support Vessel (DSV) INS Nipun का निर्माण किस संगठन ने किया?","o":["Cochin Shipyard Limited","Mazagon Dock Shipbuilders Limited","Hindustan Shipyard Limited","Garden Reach Shipbuilders & Engineers"],"a":2,"f":"Hindustan Shipyard Limited द्वारा निर्मित दूसरा DSV, जो Visakhapatnam में नौसेना को सौंपा गया।"},{"q":"Mission Drishti के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. यह दुनिया का पहला OptoSAR satellite है।\n2. यह हर मौसम में तथा दिन-रात निगरानी संभव बनाता है।\n3. इसे ISRO ने विकसित किया है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1 और 2","केवल 2","केवल 1 और 3","1, 2 और 3"],"a":0,"f":"Mission Drishti दुनिया का पहला OptoSAR satellite और भारत का सबसे बड़ा निजी Earth observation satellite है, जिसे Bengaluru की start-up GalaxEye ने बनाया (ISRO ने नहीं)। इसमें optical और radar imaging एक ही satellite पर जोड़ी गई है।"},{"q":"Hayabusa2 mission, जो हाल में चर्चा में रहा, किस देश की अंतरिक्ष एजेंसी से संबंधित है?","o":["Japan","United States","Russia","European Union"],"a":0,"f":"Japan की अंतरिक्ष एजेंसी का deep-space probe Hayabusa2 near-Earth asteroid Torifune के 800 मीटर के भीतर से गुजरा; Torifune impact mitigation testing के लिए भी महत्वपूर्ण लक्ष्य है।"},{"q":"GJ 3378b, जो हाल में चर्चा में रहा, क्या है?","o":["Solar System में नव खोजा गया asteroid","red dwarf तारे के habitable zone में स्थित super-Earth exoplanet","NASA द्वारा deep space exploration के लिए छोड़ा गया satellite","Milky Way galaxy में स्थित black hole"],"a":1,"f":"Gliese 3378 (red dwarf) की परिक्रमा करने वाला super-Earth exoplanet, पृथ्वी से लगभग 25 प्रकाश-वर्ष दूर Camelopardalis तारामंडल में; आकार पृथ्वी का लगभग दोगुना।"},{"q":"Bundibugyo Virus Disease (BVD) के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. इसकी मृत्यु दर लगभग 30–50% है।\n2. यह मुख्य रूप से हवा से फैलता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":0,"f":"Bundibugyo virus, Ebola समूह (Orthoebolavirus) की प्रजाति है; पिछले outbreaks में 30–50% मृत्यु दर दर्ज हुई। Fruit bats संभावित natural reservoir हैं; यह हवा से नहीं फैलता।"},{"q":"हाल में ISRO द्वारा परीक्षण किया गया 'SOLVE' solid motor मुख्य रूप से निम्नलिखित में से किस मिशन से जुड़ा है?","o":["Chandrayaan-3 mission","Gaganyaan Test Missions","Aditya-L1 mission","Mangalyaan (Mars Orbiter Mission)"],"a":1,"f":"SOLVE (Sub-Orbital Launch Vehicle for Experiments) का पहला ground test Sriharikota के Satish Dhawan Space Centre में हुआ; यह Gaganyaan Test Missions तथा Crew Module के deceleration (parachute) tests का platform है।"},{"q":"Gaganyaan Mission के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. मिशन की अवधि लगभग तीन दिन की योजना है।\n2. यह लगभग 36,000 km ऊंचाई की Geostationary Orbit को लक्षित करता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1 और 2","केवल 1","केवल 2","न 1, न ही 2"],"a":1,"f":"Gaganyaan 3 दिन का manned mission है, जिसमें 3 सदस्यीय crew को 400 km की Low Earth Orbit (LEO) में भेजा जाएगा — geostationary orbit नहीं। हाल में Sheopur (MP) में IMAT parachute test हुआ।"},{"q":"हाल में भारत में लॉन्च हुई Awiqli निम्नलिखित में से किससे संबंधित है?","o":["कैंसर का इलाज","मधुमेह (diabetes) प्रबंधन","उच्च रक्तचाप नियंत्रण","थायरॉइड विकार"],"a":1,"f":"Awiqli (insulin icodec) दुनिया की पहली once-weekly basal insulin है, जिससे रोज़ के injection की जगह हफ्ते में एक injection पर्याप्त हो जाता है।"},{"q":"Wenchang Commercial Space Launch Site कहाँ स्थित है?","o":["China","Russia","Japan","South Korea"],"a":0,"f":"China ने Wenchang Commercial Space Launch Site पर पहली reusable rocket landing की; Long March 10B booster का sea-based recovery हुआ; rocket CASC ने विकसित किया।"},{"q":"Eärendil-1 satellite, जो हाल में चर्चा में रहा, किस उद्देश्य से जुड़ा है?","o":["Greenhouse gas emissions की निगरानी","दूरदराज़ क्षेत्रों में internet connectivity","रात में पृथ्वी के विशिष्ट क्षेत्रों को रोशन करने के लिए सूर्य का प्रकाश परावर्तित करना","Low Earth Orbit में space debris की पहचान"],"a":2,"f":"US FCC ने Reflect Orbital को Eärendil-1 लॉन्च करने की अनुमति दी; कक्षा में बड़े thin-film mirror से रात में सूर्य का प्रकाश पृथ्वी के चुने हुए हिस्सों पर परावर्तित करना इसका उद्देश्य है।"},{"q":"निम्नलिखित में से किसे दुनिया का पहला व्यावसायिक रूप से निर्मित nuclear-powered satellite कहा जा रहा है?","o":["Voyager-1","BOHR","Chandrayaan-2","Starlink"],"a":1,"f":"BOHR (Betavoltaic Orbital High-Reliability) को Florida की City Labs ने बनाया; इसे SpaceX Falcon 9 से Transporter-17 rideshare mission में लॉन्च किया गया।"},{"q":"Vikram-1 के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. यह satellites को Low Earth Orbit में स्थापित करने में सक्षम है।\n2. इसे ISRO ने विकसित किया है।\n3. इसे 1000 kg तक payload ले जाने के लिए डिज़ाइन किया गया है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":0,"f":"Vikram-1 भारत का पहला निजी orbital-class rocket है, जिसे Hyderabad की Skyroot Aerospace ने बनाया (ISRO ने नहीं); यह LEO में 350 kg तक के small satellites ले जा सकता है। पहला मिशन: Mission Aagaman।"},{"q":"Wegovy (semaglutide 2.4 mg) किस कंपनी द्वारा विकसित है?","o":["Pfizer","Novartis","Novo Nordisk","Cipla"],"a":2,"f":"CDSCO ने Novo Nordisk की Wegovy (semaglutide 2.4 mg) को fatty liver disease (अब MASH) के इलाज के लिए मंजूरी दी; यह chronic inflammation और liver damage करने वाली गंभीर बीमारी है।"},{"q":"भारत का पहला full-scale electric vertical take-off and landing (eVTOL) aircraft prototype e200X (PT-01) किस कंपनी ने विकसित किया है?","o":["The ePlane Company","Skyroot Aerospace","Agnikul Cosmos","Pixxel"],"a":0,"f":"Chennai की deep-tech start-up The ePlane Company (IIT Madras incubated) ने e200X (PT-01) पेश किया; eVTOL यानी electric air taxi — शून्य-emission, battery-powered विमान जो helicopter की तरह उड़ान भरता है।"},{"q":"QDENGA (TAK-003) के बारे में निम्नलिखित में से कौन-सा कथन सही है?","o":["यह भारत का पहला स्वदेशी रूप से विकसित dengue vaccine है","यह भारत में उपयोग के लिए मंजूर पहला dengue vaccine है","यह केवल एक dengue serotype के विरुद्ध प्रभावी है","इसके लिए vaccination से पहले screening अनिवार्य है"],"a":1,"f":"DCGI ने Takeda Biopharmaceuticals India की QDENGA (TAK-003) को market authorisation दिया — भारत में मंजूर पहला dengue vaccine, 4 से 60 वर्ष के लोगों के लिए; इसे जापानी कंपनी Takeda ने विकसित किया।"},{"q":"Gravity-1 द्वारा प्रक्षेपित Dongpo satellite श्रृंखला मुख्य रूप से किसके लिए है?","o":["गहरे अंतरिक्ष की खोज","Navigation और positioning","हर मौसम, हर समय Earth observation","सैन्य संचार"],"a":2,"f":"चीनी कंपनी Orienspace ने Gravity-1 से 9 satellites कक्षा में भेजे; Dongpo satellites all-weather और all-time Earth observation के लिए बनाए गए हैं।"},{"q":"Borophene के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. यह single-atom-thick two-dimensional संरचना से बना है।\n2. इसकी electrical conductivity उच्च है।\n3. इसे lubricant additive के रूप में उपयोग किया जा सकता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 1 और 2","केवल 2 और 3","1, 2 और 3"],"a":3,"f":"Borophene boron का allotrope है — एक-परमाणु मोटी 2D परत, जिसमें thermal व electrical conductivity उत्कृष्ट है। भारतीय वैज्ञानिकों ने पहली बार castor oil में lubricant additive के रूप में इसका प्रयोग दिखाया।"},{"q":"Bitchat application, जो हाल में चर्चा में रही, मुख्य रूप से किससे संबंधित है?","o":["क्लाउड-आधारित data storage","Bluetooth-आधारित messaging","digital भुगतान सेवाएँ","online gaming में संचार"],"a":1,"f":"Indian Cybercrime Coordination Centre ने GitHub को Bluetooth-based messaging app Bitchat हटाने का आदेश दिया; इसमें बिना registration, phone verification और central logging के anonymous messaging होती है।"},{"q":"PRAXIS mission मुख्य रूप से किसकी समझ बढ़ाने के लिए है?","o":["गहरे अंतरिक्ष की खोज","केवल planetary atmospheres","asteroid mining तकनीकें","Planetary rings की संरचना और उत्पत्ति"],"a":3,"f":"NASA ने NIAC 2026 phase-I में PRAXIS (Planetary Rings Autonomous EXploration with In-situ Sampling) चुना; यह Saturn, Uranus, Neptune तथा Centaurs Chariklo और Chiron के rings के particles सीधे इकट्ठा कर अध्ययन करेगा।"},{"q":"Large Hadron Collider (LHC) किस संगठन द्वारा संचालित किया जाता है?","o":["National Aeronautics and Space Administration (NASA)","European Organization for Nuclear Research (CERN)","Indian Space Research Organisation (ISRO)","European Space Agency (ESA)"],"a":1,"f":"CERN ने LHC को 4 वर्ष के Long Shutdown 3 के लिए बंद किया; $1.5 billion upgrade के बाद यह High-Luminosity LHC बनेगा। LHC दुनिया का सबसे बड़ा और सर्वाधिक ऊर्जा वाला particle accelerator है।"},{"q":"Himalayan Chandra Telescope (HCT) एक ______ मीटर optical-infrared telescope है।","o":["1 मीटर","1.5 मीटर","2 मीटर","3 मीटर"],"a":2,"f":"Ladakh के Hanle में Indian Astronomical Observatory (IAO) में स्थित 2 मीटर optical-infrared telescope, जिसका नाम Nobel विजेता Subramaniam Chandrasekhar पर रखा गया; हाल में इसके 25 वर्ष पूरे हुए।"},{"q":"Kimi K3 किस कंपनी द्वारा विकसित किया गया है?","o":["Baidu AI","Moonshot AI","Alibaba Cloud","Tencent AI Lab"],"a":1,"f":"चीनी AI start-up Moonshot AI का multimodal open-weight reasoning LLM; 3-trillion-parameter श्रेणी का दुनिया का पहला open-source model (कुल 8 trillion parameters)।"},{"q":"Blue Straggler Stars (BSS) किस प्रकार के तारे माने जाते हैं?","o":["Nebulae में बने युवा, कम द्रव्यमान वाले तारे","पुराने star clusters में पाए जाने वाले गर्म, चमकीले और भारी तारे","अपनी अंतिम अवस्था में पहुँचे मरते तारे","Stellar explosions के बाद बने compact remnants"],"a":1,"f":"BSS पुराने globular या open clusters में पाए जाने वाले असामान्य रूप से गर्म, चमकीले और भारी तारे हैं; IIA के भारतीय खगोलविदों ने binary system TIC 327546480 में एक BSS बनते हुए खोजा।"},{"q":"SHetA2 मुख्य रूप से किसके इलाज के लिए विकसित की जा रही है?","o":["Virus से होने वाली liver inflammation","Human Papillomavirus संबंधित cervical abnormalities और cancer","Reproductive tract के bacterial infections","Reproductive organs को प्रभावित करने वाले hormonal disorders"],"a":1,"f":"SHetA2 एक small molecule therapy है, जो Human Papillomavirus (HPV) संक्रमण को cancer में बदलने से रोकती है; इसका उद्देश्य HPV-janit cervical dysplasia और cervical cancer का इलाज है।"},{"q":"Alanine Aminotransferase (ALT) मुख्य रूप से मानव शरीर के किस अंग से संबंधित है?","o":["हृदय (Heart)","गुर्दा (Kidney)","यकृत (Liver)","मस्तिष्क (Brain)"],"a":2,"f":"ALT (SGPT) मुख्यतः liver cells में पाया जाने वाला enzyme है; Health Ministry ने liver injury के शुरुआती संकेत के रूप में ALT स्तर की निगरानी की सलाह दी। यह liver function test का हिस्सा है।"},{"q":"Bureau of Indian Standards (BIS) किस ecosystem के restoration के लिए पहला भारतीय मानक लाने वाला है?","o":["प्रवाल भित्ति (coral reef) ecosystem","मैंग्रोव (mangrove) ecosystem","घासस्थल (grassland) ecosystem","आर्द्रभूमि (wetland) ecosystem"],"a":1,"f":"BIS 'Restoration of Mangrove Ecosystem — Guidelines' नामक भारत का पहला ऐसा मानक ला रहा है, जिससे Sundarbans में restoration प्रयासों को सुव्यवस्थित करने में मदद मिलेगी।"},{"q":"Aldrin, जो हाल में चर्चा में रहा, का सर्वोत्तम वर्णन क्या है?","o":["कृषि में प्रयुक्त biofertilizer","एक organochlorine pesticide","खरपतवार नियंत्रण के लिए प्रयुक्त herbicide","एक plant growth regulator"],"a":1,"f":"Aldrin organochlorine समूह का pesticide है; भारत सरकार ने इसे प्रतिबंधित pesticides की सूची में रखा है, क्योंकि यह पर्यावरण में लंबे समय तक बना रहता है और food chain में जमा होकर तंत्रिका तंत्र को गंभीर हानि पहुँचाता है।"},{"q":"Assam की Borjuli Wetland को मुख्य रूप से किस कारण Biodiversity Heritage Site घोषित किया गया है?","o":["Endemic avifauna और wetland ecology का संरक्षण","Climate-resilient aquaculture पद्धतियों का विकास","Floodplain grassland ecosystem और megafauna की सुरक्षा","Cultivated rice के wild progenitor का in-situ संरक्षण"],"a":3,"f":"Borjuli wetland में रोग व कीट-प्रतिरोधी जंगली धान Oryza rufipogon पाई जाती है, जो आज के cultivated rice (Oryza sativa) की पूर्वज है; इसीलिए इसे Biodiversity Heritage Site अधिसूचित किया गया।"},{"q":"Radio telemetry मुख्य रूप से निम्नलिखित में से किस उद्देश्य के लिए उपयोग की जाती है?","o":["सुलभ स्थानों से manual data collection","दूरस्थ स्रोतों से data का स्वचालित प्रसारण","Satellites की optical imaging","नमूनों का रासायनिक विश्लेषण"],"a":1,"f":"Radio telemetry में radio waves से दूरस्थ या दुर्गम स्रोतों से data स्वतः receiving station तक भेजा जाता है; इसका उपयोग wildlife tracking, weather monitoring, industrial process control और medical monitoring में होता है।"},{"q":"Sangno clan, जो हाल में Himalayan ray-finned fish संरक्षण पहल के लिए चर्चा में रहा, किस राज्य का है?","o":["Assam","Manipur","Nagaland","Arunachal Pradesh"],"a":3,"f":"Arunachal Pradesh के East Kameng जिले में Sangno clan ने endangered Himalayan ray-finned fish (Schizothorax pelzami) के संरक्षण के लिए समुदाय-आधारित translocation अभियान शुरू किया; Nyishi भाषा में इसे Ngarsing कहते हैं।"},{"q":"Typhoon Bavi, जो हाल में चर्चा में रहा, किस क्षेत्र में बन रहा है?","o":["North Atlantic Ocean","Western Pacific Ocean","Arabian Sea","Southern Ocean"],"a":1,"f":"Typhoon Bavi western Pacific Ocean में तेजी से शक्तिशाली हो रहा है और U.S. Mariana Islands की ओर बढ़ रहा है; यह Category 5 के बराबर विनाशकारी super typhoon बन सकता है।"},{"q":"2025 में भारत में सर्वाधिक नई पशु प्रजातियाँ किस राज्य में दर्ज हुईं?","o":["West Bengal","Kerala","Karnataka","Arunachal Pradesh"],"a":1,"f":"ZSI के 111वें स्थापना दिवस पर Animal Discoveries–2025 और Plant Discoveries–2025 जारी हुईं; Kerala में सर्वाधिक 98 नई पशु प्रजातियाँ, उसके बाद West Bengal (76), Karnataka (67) और Arunachal Pradesh (65)।"},{"q":"Mizoram University का Natural History Museum क्या बन गया है?","o":["भारत का 18वां Designated Repository","भारत का 19वां Designated Repository","भारत का 21वां Designated Repository","भारत का 25वां Designated Repository"],"a":2,"f":"Biological Diversity Act, 2002 की धारा 39 के तहत MoEFCC ने NHM, Mizoram University, Aizawl को Designated Repository घोषित किया — यह भारत का 21वां Designated Repository है।"},{"q":"Typhoon Noul, जो हाल में चर्चा में रहा, ने किस क्षेत्र में landfall किया?","o":["दक्षिणी China","उत्तरी Japan","पूर्वी Philippines","पश्चिमी Indonesia"],"a":0,"f":"Typhoon Noul ने दक्षिणी China में landfall किया और Hong Kong सहित तेज हवाएँ व भारी बारिश लाई; केंद्र के पास अधिकतम हवा की गति 145 kph (90 mph) रही।"},{"q":"Kutki (Picrorhiza kurroa) के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. यह हिमालय के ठंडे alpine और sub-alpine क्षेत्रों की मूल प्रजाति है।\n2. Kutki को IUCN Red List पर Endangered श्रेणी में रखा गया है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":2,"f":"Kutki हिमालय में 2,700–4,500 मीटर ऊंचाई पर पाई जाने वाली उच्च मूल्य की औषधीय herb है; अत्यधिक exploitation और विनाशकारी wild harvesting के कारण IUCN Red List में Endangered। Himachal के Mandi जिले के किसानों ने stolon-आधारित sustainable खेती शुरू की।"},{"q":"Lichens किससे बने होते हैं?","o":["Fungus और bacteria","Fungus और alga","Alga और moss","Fungus और virus"],"a":1,"f":"Lichen fungus और alga (या cyanobacteria) का सहजीवी रूप है; Western Ghats से Allographa genus की पाँच नई lichen-forming fungi प्रजातियाँ खोजी गईं, जिनमें एक का नाम lichenologist Dr. Sanjeeva Nayaka के सम्मान में Allographa nayakae रखा गया।"},{"q":"Meghalaya में हाल में खोजी गई Hedychium zubeengargianum पौधों के किस समूह की है?","o":["फर्न (Ferns)","ऑर्किड (Orchids)","अदरक-लिली (Ginger lilies)","ब्रायोफाइट (Bryophytes)"],"a":2,"f":"Shillong में ginger lily की नई प्रजाति मिली, जिसे Botanical Survey of India (Eastern Regional Centre) के वनस्पति वैज्ञानिकों ने पहचाना; नाम Meghalaya में जन्मे असमिया संगीतकार Zubeen Garg के सम्मान में रखा गया।"},{"q":"DeepDATA app का मुख्य उद्देश्य क्या है?","o":["तटीय क्षेत्रों में मौसम की निगरानी","Deep-sea मछली प्रजातियों का दस्तावेजीकरण","Marine pollution के स्तर की निगरानी","Satellite navigation data उपलब्ध कराना"],"a":1,"f":"ICAR-Central Marine Fisheries Research Institute (CMFRI) ने DeepDATA को deep-sea fish documentation के लिए mobile application के रूप में लॉन्च किया; इसमें वैज्ञानिक रूप से verified जानकारी मिलती है और field observations national digital repository में अपलोड किए जा सकते हैं।"},{"q":"ANNAM.AI (हाल में चर्चा में) क्या है?","o":["AI-आधारित मौसम पूर्वानुमान mobile application","फसलों के लिए satellite monitoring system","एक सरकारी irrigation project","कृषि में Artificial Intelligence के लिए Centre of Excellence"],"a":3,"f":"ANNAM.AI, IIT Ropar में कृषि में Artificial Intelligence का Centre of Excellence है, जो Ministry of Education के सहयोग से काम करता है; Kerala ने climate-smart agriculture के अपने 100-दिनी plan में इसके smart weather stations जोड़े हैं।"},{"q":"Malvi camel नस्ल को किस श्रेणी में रखा गया है?","o":["Vulnerable","Rare","Endangered","Extinct"],"a":2,"f":"भारत की नौ मान्यता प्राप्त ऊंट नस्लों में से एक Malvi के केवल 102 पशु बचे हैं; यह भारत की सबसे छोटी ऊंट नस्ल है और सफेद coat के लिए जानी जाती है; इसे endangered वर्ग में रखा गया है।"},{"q":"Global Liveability Index 2026 में New Delhi का कौन-सा स्थान है?","o":["110","115","120","125"],"a":2,"f":"Global Liveability Index 2026 में 173 शहरों में Delhi 120वें स्थान पर रहा; यह Economist Intelligence Unit (EIU) प्रकाशित करता है; Copenhagen दुनिया का सबसे liveable शहर रहा।"},{"q":"2026 Global Air Power Rankings के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. United States Air Force समग्र रैंकिंग में शीर्ष पर है।\n2. Indian Air Force (IAF) वैश्विक स्तर पर 5वें स्थान पर है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":0,"f":"WDMMA 2026 Global Air Power Rankings में USAF शीर्ष पर है, उसके बाद US Navy, Russian Air Force, US Army, US Marines और IAF। IAF लगातार पाँचवें वर्ष दुनिया की तीसरी सबसे शक्तिशाली वायुसेना रही।"},{"q":"Global Passport Index (GPI) 2026 के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. भारत Global Passport Index (GPI) 2026 में 125वें स्थान पर है।\n2. शीर्ष स्थान Netherlands और Denmark के पास संयुक्त रूप से है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":0,"f":"GPI 2026 में भारत 125वें स्थान पर है, पिछले वर्ष से एक स्थान नीचे। शीर्ष 5: Sweden, Switzerland, Finland, Germany तथा संयुक्त रूप से 5वें स्थान पर Netherlands और Denmark — शीर्ष स्थान संयुक्त नहीं है।"},{"q":"नवीनतम Unified District Information System for Education Plus (UDISE+) 2025–26 रिपोर्ट के अनुसार Pupil-Teacher Ratio (PTR) क्या है?","o":["40:1 से अधिक","30:1 के बराबर","30:1 से कम","मापा नहीं गया"],"a":2,"f":"UDISE+ 2025-26 के अनुसार PTR NEP benchmark 30:1 से काफी नीचे है; secondary स्तर पर GER 68.5% (2024-25) से बढ़कर 71.7% (2025-26) हुआ; single-teacher और zero-enrolment schools की संख्या rationalisation से घटी।"},{"q":"Performance Grading Index framework में निम्नलिखित में से कौन-से data sources उपयोग किए जाते हैं?\n1. Unified District Information System for Education Plus\n2. PARAKH Rashtriya Sarvekshan 2024\n3. PM POSHAN Portal\n4. PRABAND Portal\n5. Vidyanjali Portal\nसही उत्तर चुनिए:","o":["केवल 1, 2 और 3","केवल 2, 3 और 4","केवल 1, 2, 3 और 4","1, 2, 3, 4 और 5"],"a":3,"f":"PGI 2.0 (PGI-S और PGI-D, 2025-26) 73 indicators पर आधारित है; इसका framework UDISE+, PARAKH Rashtriya Sarvekshan 2024, PM POSHAN Portal, PRABAND Portal और Vidyanjali Portal — सभी पाँचों के data से पूरी तरह aligned है।"},{"q":"\"Demographic Futures Survey 2026\" किसने प्रकाशित किया है?","o":["World Bank","United Nations Development Programme (UNDP)","United Nations Population Fund (UNFPA)","World Health Organization (WHO)"],"a":2,"f":"UNFPA ने 'Lives, Choices and Futures — Demographic Futures Survey 2026' प्रकाशित किया; यह 18–39 वर्ष के young adults की aspirations, relationship patterns और family decisions पर वैश्विक अध्ययन है।"},{"q":"Investment Friendliness Index 2026 में किस राज्य ने शीर्ष स्थान पाया?","o":["Maharashtra","Tamil Nadu","Gujarat","Goa"],"a":2,"f":"NITI Aayog के पहले Investment Friendliness Index (IFI) में केवल पाँच राज्यों ने 50 से अधिक score किया — Gujarat (56.6) शीर्ष पर, उसके बाद Maharashtra (53.7), Tamil Nadu (53.3), Goa (53.1) और Odisha।"},{"q":"AAROH report किससे संबंधित है?","o":["कृषि उत्पादकता और सिंचाई योजना","वैज्ञानिक mine closure और भूमि का पुनः उपयोग","Digital governance और e-service delivery","Public health infrastructure का विकास"],"a":1,"f":"Ministry of Coal ने 'AAROH: Annual Report on Mine Closure' जारी की; Coal Controller Organisation द्वारा तैयार यह रिपोर्ट scientific mine closure और land repurposing का भारत का पहला व्यापक दस्तावेजीकरण है, जिसमें 42 coal mines शामिल हैं।"},{"q":"State of Food Security and Nutrition in the World (SOFI) 2026 रिपोर्ट के अनुसार किस क्षेत्र में भूख से पीड़ित लोगों की संख्या सबसे अधिक है?","o":["एशिया","लैटिन अमेरिका","यूरोप","अफ्रीका"],"a":3,"f":"पहली बार Africa में भूख से पीड़ित लोग सबसे अधिक — 309 million (20.0%), जो Asia के 292 million (6.0%) से अधिक है; दक्षिणी Asia में undernourishment 13.9% (2021) से घटकर 9.3% (2025) हुआ, जिसमें भारत का बड़ा योगदान रहा।"},{"q":"Environmental Performance Index (EPI) 2026 के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. भारत 177 देशों में 170वें स्थान पर रहा।\n2. EPI को World Economic Forum (WEF) जारी करता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":3,"f":"EPI को Yale Center for Environmental Law & Policy (Columbia University के CIESIN के सहयोग से) जारी करता है, WEF नहीं। 2026 EPI में भारत 177 देशों में 176वें स्थान पर रहा; Estonia पहले स्थान पर रहा।"},{"q":"2028–29 के लिए UNSC के अस्थायी सदस्य के रूप में भारत के चुनाव अभियान का नाम क्या है?","o":["SHAKTI","SHANTI","SAMRIDHI","SURAKSHA"],"a":1,"f":"भारत ने 2028-29 कार्यकाल के लिए UNSC अस्थायी सदस्यता का अभियान 'SHANTI: Securing Holistic Advancement through Norms, Trust, Integrity' नाम से शुरू किया; Asia-Pacific Group की एक सीट के लिए जून 2027 के चुनाव में Tajikistan से मुकाबला होगा।"},{"q":"निम्नलिखित में से कौन-सी जलसंधि South China Sea को East China Sea से जोड़ती है?","o":["Malacca Strait","Lombok Strait","Sunda Strait","Taiwan Strait"],"a":3,"f":"South China Sea, Taiwan Strait से East China Sea तथा Luzon Strait से Philippine Sea से जुड़ता है। 12 जुलाई 2026 को South China Sea Arbitral Award के 10 वर्ष पूरे हुए, जो 2016 में Permanent Court of Arbitration, The Hague ने UNCLOS framework के तहत दिया था।"},{"q":"भारतीय प्रतिनिधिमंडल 'Manas and Mahabharata' International Centre for Civilizational Studies के उद्घाटन के लिए किस देश गया?","o":["Kazakhstan","Uzbekistan","Kyrgyzstan","Tajikistan"],"a":2,"f":"4-7 जुलाई 2026 तक भारतीय प्रतिनिधिमंडल Kyrgyzstan के Bishkek में इस केंद्र के उद्घाटन में शामिल हुआ; Manas Kyrgyz महाकाव्य परंपरा है और Mahabharata प्राचीन भारत का संस्कृत महाकाव्य।"},{"q":"India–Australia नवीकरणीय ऊर्जा सहयोग के अंतर्गत संयुक्त 'Rooftop Solar Training Academy' कहाँ स्थापित की जाएगी?","o":["Maharashtra","Rajasthan","Gujarat","Karnataka"],"a":2,"f":"Melbourne में तीसरे Australia-India Annual Summit (8-10 जुलाई 2026) में Gujarat में Academy स्थापित करने पर सहमति बनी, जो PM Surya Ghar Yojana के तहत महिलाओं व युवाओं को तकनीकी क्षमता देगी; 2014 के Civil Nuclear Agreement को चालू करने की व्यवस्था भी तय हुई।"},{"q":"निम्नलिखित में से कौन Australia से भारत लौटाई जाने वाली प्राचीन वस्तुओं में शामिल नहीं है?","o":["पवित्र Nandi की मूर्ति","Bhadrakali की छवि वाला धातु त्रिशूल","छह मुखों वाली Karthikeya प्रतिमा","भगवान Buddha की कांस्य प्रतिमा"],"a":3,"f":"Australia से Tamil Nadu की 11वीं-12वीं सदी की तीन प्राचीन वस्तुएँ लौट रही हैं — पवित्र Nandi की पत्थर मूर्ति, Bhadrakali की छवि वाला धातु त्रिशूल और छह मुखों वाली Karthikeya प्रतिमा; Buddha की कांस्य प्रतिमा इनमें नहीं है।"},{"q":"हाल में चर्चा में रहा Māori Haka क्या है?","o":["New Zealand का पारंपरिक औपचारिक नृत्य","योद्धाओं द्वारा प्रयुक्त पारंपरिक हथियार","Polynesian समुदायों द्वारा मनाया जाने वाला धार्मिक उत्सव","New Zealand का पारंपरिक वाद्य यंत्र"],"a":0,"f":"PM Narendra Modi का Auckland (New Zealand) दौरे पर Māori Haka से स्वागत हुआ; यह Māori पहचान का प्रतीक सामूहिक नृत्य है, जिसमें chanting, चेहरे के भाव, हाथ की मुद्राएँ और पैर पटकना शामिल होता है।"},{"q":"Phu Quoc Island, जो हाल में चर्चा में रहा, किस देश में स्थित है?","o":["Thailand","Vietnam","Cambodia","Malaysia"],"a":1,"f":"Phu Quoc (Pearl Island) Vietnam का सबसे बड़ा द्वीप है, जो Gulf of Thailand में है; इसका बड़ा हिस्सा Phú Quốc National Park के अंतर्गत आता है, जिसे UNESCO Biosphere Reserve मान्यता है।"},{"q":"Operation 'Hardball' निम्नलिखित में से किससे संबंधित है?","o":["अंतरराष्ट्रीय संगठित अपराध नेटवर्क के विरुद्ध US law enforcement कार्रवाई","United States द्वारा किया गया सैन्य अभ्यास","FBI द्वारा शुरू की गई cybersecurity पहल","आतंकवाद के मुकाबले का राजनयिक मिशन"],"a":0,"f":"FBI ने Operation 'Hardball' के तहत gangster Goldy Brar की गिरफ्तारी में सहायक सूचना पर $50,000 का इनाम घोषित किया; यह भारतीय crime syndicates के खिलाफ वर्षों की संघीय जाँच का परिणाम है।"},{"q":"'Bintang Adipurna of the Republic of Indonesia' प्राप्त करने वाले पहले भारतीय प्रधानमंत्री कौन थे?","o":["Indira Gandhi","Rajiv Gandhi","Jawaharlal Nehru","Lal Bahadur Shastri"],"a":2,"f":"PM Narendra Modi को Indonesia का सर्वोच्च सम्मान मिला, जो उनका 34वां अंतरराष्ट्रीय सम्मान है; उनसे पहले यह सम्मान Jawaharlal Nehru को मिला था, इसलिए Modi दूसरे भारतीय PM हैं।"},{"q":"Prambanan Temple Complex के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. यह Trimurti — Brahma, Vishnu और Shiva को समर्पित है।\n2. इसे 9वीं सदी में Mataram Kingdom के दौरान बनाया गया।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":2,"f":"Prambanan, Indonesia (Yogyakarta) का सबसे बड़ा और वास्तुशिल्प रूप से जटिल Hindu temple complex है, जो Trimurti को समर्पित है; यह 9वीं सदी में प्राचीन Mataram Kingdom के Sanjaya Dynasty के अधीन बना और 1991 से UNESCO World Heritage Site है।"},{"q":"IIM Bangalore का पहला overseas campus कहाँ स्थापित होगा?","o":["Vietnam","Indonesia","Malaysia","Singapore"],"a":1,"f":"PM Narendra Modi ने Jakarta दौरे में Indonesia के Singhasari Special Economic Zone (SEZ) में IIM Bangalore का पहला overseas campus स्थापित करने की घोषणा की; शुरुआत में executive education programmes चलेंगे।"},{"q":"PM Narendra Modi किस देश की संसद को संबोधित करने वाले पहले भारतीय प्रधानमंत्री बने?","o":["Indonesia","Thailand","Malaysia","Vietnam"],"a":0,"f":"PM Modi Indonesia की संसद को संबोधित करने वाले पहले भारतीय प्रधानमंत्री बने; उन्होंने भारत को \"Mother of Democracy\" बताते हुए Indonesia के साथ लोकतांत्रिक संबंध मजबूत करने की प्रतिबद्धता जताई।"},{"q":"कढ़ाई तकनीक 'Pukhoor' किससे संबंधित है?","o":["Bidriware","Maheshwari silk","Kanchivaram weaving","Toda embroidery"],"a":3,"f":"Pukhoor, Tamil Nadu की Nilgiri Hills के indigenous pastoral समुदाय Toda की पूर्णतः हाथ से की जाने वाली कढ़ाई है; PM Modi ने Seychelles यात्रा में Toda embroidered shawl भेंट की।"},{"q":"किस देश ने Council of the European Union की Presidency संभाली है?","o":["France","Germany","Ireland","Italy"],"a":2,"f":"Ireland ने Council of the European Union की Presidency संभाली; हर EU देश 6 महीने के rotation पर presidency लेता है; इसकी स्थापना 1958 में Council of the European Economic Community के रूप में हुई।"},{"q":"Brahmi अभिलेख वाली 2,000 वर्ष पुरानी सोने की अंगूठी हाल में किस देश में मिली?","o":["Vietnam","Cambodia","Thailand","Indonesia"],"a":2,"f":"Thailand के Don Yai Thong archaeological site में मानव कंकाल के पास मिली अंगूठी पर प्राचीन Brahmi लिपि में 'pusarakhitasa' अंकित है, जिसका अर्थ है \"Pushya द्वारा संरक्षित\"।"},{"q":"I-2SEA cable system भारत को किससे जोड़ता है?","o":["USA और Europe","Malaysia और Singapore","Japan और Korea","Australia और New Zealand"],"a":1,"f":"Microsoft, Singtel, Tata Communications और Lightstorm का consortium I-2SEA (India–Southeast Asia) submarine cable बनाएगा, जो भारत, Malaysia और Singapore को जोड़ेगा; यह hyperscalers और AI workloads की बढ़ती मांग पूरी करेगा।"},{"q":"Cricket Kizuna-75 पहल में क्या शामिल है?","o":["भारतीय कोचों द्वारा जापानी क्रिकेटरों का प्रशिक्षण","अंतरराष्ट्रीय क्रिकेट टूर्नामेंट का आयोजन","Japan में stadium निर्माण","क्रिकेट मैचों का प्रसारण"],"a":0,"f":"जापानी PM Sanae Takaichi की भारत यात्रा (1-3 जुलाई) के दौरान तय हुआ; Cricket Kizuna-75 के तहत भारतीय कोच युवा जापानी क्रिकेटरों को प्रशिक्षण देंगे; 2027 में दोनों देशों के राजनयिक संबंधों के 75 वर्ष पूरे होंगे।"},{"q":"भारत Codex Alimentarius Commission का सदस्य कब बना?","o":["1956","1960","1964","1972"],"a":2,"f":"भारत 1964 में CAC का सदस्य बना; Geneva में 6-10 जुलाई 2026 तक हुए CAC49 सत्र में भारत की chairmanship व co-chairmanship में बने सात Codex standards और guidelines अपनाए गए।"},{"q":"Pickaxe Mountain किससे संबंधित है?","o":["मिसाइल परीक्षण स्थल","भूमिगत nuclear-संबंधित facility","अंतरिक्ष प्रक्षेपण केंद्र","तेल भंडार क्षेत्र"],"a":1,"f":"Tehran के दक्षिण में स्थित Pickaxe Mountain ईरान का अत्यधिक सुरक्षित nuclear-संबंधित ठिकाना है, जिसमें दो गहरे underground tunnel complexes हैं; US President Donald Trump ने इसे निशाना बनाने की धमकी दी।"},{"q":"ECOWAS के नवनिर्वाचित अध्यक्ष Bassirou Faye किस देश के राष्ट्रपति हैं?","o":["Senegal","Nigeria","Ghana","Sierra Leone"],"a":0,"f":"Senegal के राष्ट्रपति Bassirou Faye ECOWAS के नए Chairman चुने गए और उन्होंने Sierra Leone के President Julius Maada Bio का स्थान लिया; ECOWAS की स्थापना 28 मई 1975 को Treaty of Lagos से हुई, मुख्यालय Abuja (Nigeria)।"},{"q":"\"Storm Fighter\" कार्यक्रम किस देश ने शुरू किया है?","o":["United States","France","Germany","United Kingdom"],"a":3,"f":"United Kingdom ने Royal Air Force के लिए 'Storm Fighter' नामक नया collaborative combat aircraft कार्यक्रम शुरू किया; इसका लक्ष्य Typhoon, F-35 और भविष्य के Tempest के साथ उड़ने वाले autonomous loyal wingman drones विकसित करना है।"},{"q":"Greater Tunb Island वर्तमान में किस देश के नियंत्रण में है?","o":["United Arab Emirates","Saudi Arabia","Oman","Iran"],"a":3,"f":"US Central Command ने Strait of Hormuz में Greater Tunb Island पर हवाई हमले किए; Persian Gulf का यह छोटा द्वीप 1971 से ईरान के नियंत्रण में है।"},{"q":"NATO Ankara Summit 2026 की मेजबानी किस देश ने की?","o":["Greece","Germany","Poland","Türkiye"],"a":3,"f":"NATO Ankara Summit (2026) में रक्षा खर्च बढ़ाने, Ukraine के समर्थन और Europe के defence industrial base को मजबूत करने पर बड़ी प्रतिबद्धताएँ बनीं; NATO के 32 सदस्य देशों की यह बैठक Ankara, Türkiye में हुई।"},{"q":"Droupadi Murmu ने किस देश में महात्मा गांधी की प्रतिमा का अनावरण किया?","o":["Serbia","Albania","Bulgaria","North Macedonia"],"a":3,"f":"राष्ट्रपति Droupadi Murmu ने North Macedonia की राजकीय यात्रा के दौरान Skopje के Museum of the City में महात्मा गांधी की bust का अनावरण किया; Lake Ohrid भी देखा जाएगा, जो यूरोप की सबसे गहरी व पुरानी झीलों में है।"},{"q":"Kalapani, Lipulekh और Limpiyadhura पर India–Nepal सीमा विवाद मुख्य रूप से किस संधि की भिन्न व्याख्याओं से जुड़ा है?","o":["Treaty of Seringapatam (1792)","Sugauli Treaty (1816)","Treaty of Yandabo (1826)","Panchsheel Agreement (1954)"],"a":1,"f":"विवाद का केंद्र 1816 की Sugauli Treaty की भिन्न व्याख्याएँ हैं; Nepal ने Re 1 सिक्के का नया डिज़ाइन मंजूर किया, जिसमें विवादित क्षेत्रों वाला नक्शा हटाकर Lo Ghyakar Monastery की तस्वीर रखी गई।"},{"q":"हाल में कौन-सा देश European Union में पहला बना है जिसने 15 वर्ष से कम बच्चों के social media उपयोग पर प्रतिबंध लगाया?","o":["France","Germany","Italy","Spain"],"a":0,"f":"France ने 15 वर्ष से कम बच्चों के social media उपयोग पर प्रतिबंध लगाया — EU में ऐसा करने वाला पहला देश; विधेयक में high schools में mobile phones पर भी रोक है, पर online encyclopedias व educational/scientific directories शामिल नहीं।"},{"q":"Okinotori Island के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. यह Indian Ocean में स्थित है।\n2. इसके चारों ओर Exclusive Economic Zone (EEZ) पर China का दावा है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 2","1 और 2 दोनों","न 1, न ही 2"],"a":3,"f":"Okinotori (Parece Vela) Japan का निर्जन atoll है, जो Philippine Sea (Pacific Ocean) में है — Indian Ocean में नहीं; Japan इसे अपना EEZ मानता है, China का दावा नहीं। हाल में चीनी व रूसी जहाजों ने इसके पास live-fire drill की।"},{"q":"UNESCO की List of World Heritage in Danger में हाल में जोड़ा गया \"Ancient City of Tauric Chersonese and its Chora\" किस क्षेत्र में स्थित है?","o":["Crimea, Ukraine","Sicily, Italy","Anatolia, Turkey","Crete, Greece"],"a":0,"f":"Busan (South Korea) में 48वें World Heritage Committee सत्र में छह संवेदनशील स्थल Danger List में जोड़े गए; Tauric Chersonese, Ukraine के Autonomous Republic of Crimea में Black Sea तट पर स्थित प्राचीन यूनानी नगर और उसका कृषि क्षेत्र (Chora) है।"},{"q":"UNESCO World Heritage List में हाल में शामिल Asuka और Fujiwara स्थल किस देश में हैं?","o":["China","South Korea","Japan","Vietnam"],"a":2,"f":"Japan की प्राचीन राजधानियों Asuka और Fujiwara को देश के शुरुआती केंद्रीकृत राज्य के निर्माण में भूमिका के लिए UNESCO मान्यता मिली; ये 6वीं-8वीं सदी के राजनीतिक व सांस्कृतिक विकास के पुरातात्विक प्रमाण संरक्षित रखते हैं।"},{"q":"पुनर्स्थापित संरचनाएँ Shree Gusthal Mahavihar और Agam of Prathamshree Mahavihar किस देश में स्थित हैं?","o":["India","Bhutan","Nepal","Sri Lanka"],"a":2,"f":"ये बौद्ध धरोहर संरचनाएँ Nepal की Kathmandu Valley में Lalitpur Metropolitan City में हैं; 2015 के भूकंप में इन्हें गंभीर नुकसान हुआ था।"},{"q":"United Nations Commission on International Trade Law (UNCITRAL) का मुख्यालय कहाँ स्थित है?","o":["Geneva","Vienna","New York","Paris"],"a":2,"f":"1966 में स्थापित UNCITRAL (UN General Assembly का subsidiary body) अंतरराष्ट्रीय व्यापार कानून का मुख्य legal body है; इसका मुख्यालय New York में है और वार्षिक सत्र बारी-बारी Vienna में होते हैं।"},{"q":"Arctic Council में भारत की वर्तमान स्थिति क्या है?","o":["सदस्य देश","स्थायी प्रतिभागी","पर्यवेक्षक देश","संस्थापक सदस्य"],"a":2,"f":"भारत Arctic Council के 13 observer देशों में से एक है; 1996 की Ottawa Declaration से स्थापित यह अंतर-सरकारी मंच Arctic क्षेत्र के मुद्दों पर काम करता है; संसदीय समिति ने Polar Ambassador नियुक्त करने की सिफारिश की।"},{"q":"Khelo India Youth Games (KIYG) के 2026 संस्करण की मेजबानी कौन-सा राज्य करेगा?","o":["Telangana","Bihar","Maharashtra","Haryana"],"a":0,"f":"Telangana KIYG 2026 की मेजबानी करेगा; यह आयोजन संभवतः नवंबर में होगा।"},{"q":"Under-20 Asian Wrestling Championships 2026 की team standings में भारतीय पुरुष freestyle टीम किस स्थान पर रही?","o":["पहला","दूसरा","तीसरा","चौथा"],"a":2,"f":"भारतीय पहलवानों ने 20 पदक (4 स्वर्ण, 7 रजत, 9 कांस्य) जीते; महिला wrestling में भारत दूसरे स्थान पर रहा और पुरुष freestyle टीम overall तीसरे स्थान पर रही।"},{"q":"22वीं Commonwealth Table Tennis Championships 2026 का आधिकारिक mascot क्या है?","o":["Shera","Mayur","Tiger","Ashoka"],"a":1,"f":"मुख्यमंत्री Rekha Gupta ने 'Mayur' mascot का अनावरण किया; यह भारत के राष्ट्रीय पक्षी मोर से प्रेरित है और इसके पंखों में भाग लेने वाले Commonwealth देशों के झंडे दर्शाए गए हैं।"},{"q":"Hangzhou, China में हुई ISSF World Cup (Rifle/Pistol/Shotgun) की महिला 25 मीटर pistol स्पर्धा में स्वर्ण पदक किसने जीता?","o":["Manu Bhaker","Anjum Moudgil","Apurvi Chandela","Esha Singh"],"a":3,"f":"Esha Singh ने स्वर्ण जीता और Manu Bhaker ने कांस्य लेकर भारत का double podium पूरा किया।"},{"q":"Hangzhou, China में हुई ISSF World Cup में भारत के Sonam Uttam Maskar और Himanshu Dhillon ने किस स्पर्धा में कांस्य पदक जीता?","o":["25m Pistol Mixed Team","10m Air Rifle Mixed Team","50m Rifle 3 Positions","Trap Shooting Mixed Team"],"a":1,"f":"10m Air Rifle Mixed Team स्पर्धा में कांस्य पदक।"},{"q":"Hangzhou में हुए ISSF World Cup 2026 में भारत के पदकों का विवरण क्या रहा?","o":["2 स्वर्ण, 1 रजत, 1 कांस्य","1 स्वर्ण, 1 रजत, 2 कांस्य","1 स्वर्ण, 2 रजत, 1 कांस्य","2 स्वर्ण, 2 रजत, 0 कांस्य"],"a":1,"f":"भारत ने कुल चार पदक जीते — एक स्वर्ण, एक रजत और दो कांस्य।"},{"q":"Baku, Azerbaijan में हुए 2026 U17 World Wrestling Championships की महिला स्पर्धा में भारत ने कितने पदक जीते?","o":["एक स्वर्ण और दो कांस्य","एक रजत और दो कांस्य","दो रजत और एक कांस्य","तीन कांस्य"],"a":1,"f":"Nikita Sehrawat ने रजत तथा Kamna Babal और Garima ने कांस्य पदक जीते।"},{"q":"2026 Commonwealth Games का आधिकारिक mascot क्या है?","o":["Shera","Leo","Finnie","Vira"],"a":2,"f":"2026 Commonwealth Games Scotland (United Kingdom) के Glasgow में हो रहे हैं; Finnie इसका आधिकारिक mascot है; खेल मंत्री Dr. Mansukh Mandaviya ने Glasgow में 'Cheer for Bharat' cycling rally की अगुवाई की।"},{"q":"महिला 75 kg boxing में semifinal में पहुँचकर Commonwealth Games में भारत का पहला पदक किसने सुनिश्चित किया?","o":["Nikhat Zareen","Mary Kom","Lovlina Borgohain","Mirabai Chanu"],"a":2,"f":"Lovlina Borgohain को semifinal में सीधी entry मिली, जिससे कम से कम कांस्य पदक पक्का हुआ; 3 जुलाई को semifinal में Tuvalu की TKBP Taafaki से मुकाबला; यह उनका पहला CWG पदक है।"},{"q":"Commonwealth Games 2026 के पुरुष 60 kg weightlifting में भारत का पहला रजत पदक किसने जीता?","o":["Rishikanta Singh","Achinta Sheuli","Raja Muthupandi","Jeremy Lalrinnunga"],"a":0,"f":"Glasgow में 23 जुलाई से 2 अगस्त 2026 तक CWG हो रहे हैं; Mirabai Chanu ने महिला 48kg में स्वर्ण (कुल 190kg = 85kg snatch + 105kg clean and jerk) और Rishikanta Singh ने पुरुष 60kg में रजत जीता।"},{"q":"2.25 मीटर कूदकर Commonwealth Games में पुरुष high jump में रजत पदक जीतने वाले पहले भारतीय कौन बने?","o":["Tejaswin Shankar","Sarvesh Kushare","Neeraj Chopra","Avinash Sable"],"a":1,"f":"National record holder Sarvesh Kushare ने 2.25 मीटर के साथ इतिहास रचा; Tejaswin Shankar ने Birmingham 2022 में high jump का कांस्य जीता था।"},{"q":"Valluri Ajaya Babu ने Commonwealth Games के पुरुष weightlifting में किस भार वर्ग में रजत पदक जीता?","o":["73 kg","79 kg","81 kg","85 kg"],"a":1,"f":"पुरुष 79kg में रजत; snatch में Games record 149kg और clean and jerk में 181kg, कुल 330kg।"},{"q":"महिला Shot Put F57 स्पर्धा जीतकर Commonwealth Games में भारत की पहली para-athletics स्वर्ण पदक विजेता कौन बनीं?","o":["Deepa Malik","Sharmila Dhankar","Sakshi Malik","Ranjith Kumar Jayaseelan"],"a":1,"f":"Sharmila Dhankar ने season-best 9.81 मीटर के साथ खिताब जीता और Games में para-athletics में भारत का पहला स्वर्ण पदक दिलाया।"},{"q":"Commonwealth Games 2026 में रजत जीतने वाली Gyaneshwari Yadav किस खेल से संबंधित हैं?","o":["एथलेटिक्स","कुश्ती (Wrestling)","भारोत्तोलन (Weightlifting)","मुक्केबाजी (Boxing)"],"a":2,"f":"महिला 53kg weightlifting में रजत; personal best कुल 199kg (88kg snatch + 111kg clean and jerk)।"},{"q":"Bindyarani Devi Sorokhaibam ने Commonwealth Games 2026 की महिला 58kg weightlifting में कुल कितना भार उठाकर कांस्य पदक जीता?","o":["189 kg","195 kg","199 kg","205 kg"],"a":2,"f":"कुल 199kg (87kg snatch + 112kg clean and jerk) के साथ तीसरा स्थान।"},{"q":"Glasgow में Commonwealth Games की पुरुष 10,000 मीटर स्पर्धा में रजत जीतने वाले Gulveer Singh का समय क्या रहा?","o":["28:10.50","27:49.78","29:00.00","26:59.10"],"a":1,"f":"Gulveer Singh ने 27 मिनट 49.78 सेकंड में रजत जीता; Harjinder Kaur ने भी रजत पदक जीता।"},{"q":"Mohammed Basil Morssinganakath ने Commonwealth Games 2026 में किस स्पर्धा में रजत पदक जीता?","o":["Men's 200m T46","Men's 100m T47","Men's 400m T47","Men's 100m T46"],"a":1,"f":"पुरुष 100m T47 final में भारत का one-two रहा — Dilip Mahadu Gavit ने Games record 10.71 सेकंड के साथ स्वर्ण और Basil ने season-best 10.83 सेकंड के साथ रजत जीता।"},{"q":"Glasgow में हुए Commonwealth Games में पुरुष long jump में Murali Sreeshankar की सर्वश्रेष्ठ कूद कितनी थी?","o":["7.95 मीटर","8.09 मीटर","8.15 मीटर","8.25 मीटर"],"a":1,"f":"उनकी कूद 8.09 मीटर रही; वे दो CWG पदक जीतने वाले पहले भारतीय पुरुष long jumper बने (Glasgow रजत और Birmingham 2022 रजत)।"},{"q":"Glasgow में हुए Commonwealth Games 2026 में भारतीय weightlifter Lovepreet Singh ने किस वर्ग में रजत पदक जीता?","o":["पुरुष 96 kg","पुरुष 102 kg","पुरुष +110 kg","पुरुष 109 kg"],"a":2,"f":"पुरुष +110kg में रजत, New Zealand के David Liti से केवल 1kg पीछे; Seema Kaliramna ने महिला discus throw में 58.66 मीटर के साथ कांस्य जीता।"},{"q":"Wimbledon 2026 में महिला doubles का खिताब किस जोड़ी ने जीता?","o":["Guo Hanyu और Kristina Mladenovic","Sara Errani और Jasmine Paolini","Coco Gauff और Jessica Pegula","Hsieh Su-wei और Elise Mertens"],"a":0,"f":"Wimbledon 2026 29 जून से 12 जुलाई तक खेला गया; पुस्तक के अनुसार महिला doubles खिताब Guo Hanyu–Kristina Mladenovic की जोड़ी ने जीता।"},{"q":"Commonwealth Table Tennis Championships 2026 में पुरुष और महिला दोनों team खिताब किस देश ने जीते?","o":["Malaysia","India","Singapore","England"],"a":1,"f":"New Delhi के Thyagraj Stadium में खेले गए दोनों finals में भारत ने Malaysia को हराया; championships 27 जुलाई से 2 अगस्त तक चली।"},{"q":"World Junior Squash Championship खिताब जीतने वाले पहले भारतीय कौन बने?","o":["Joshna Chinappa","Dipika Pallikal","Anahat Singh","Tanvi Khanna"],"a":2,"f":"Top seed Anahat Singh ने Canada के Niagara-on-the-Lake में World Squash Junior Championships 2026 के girls' singles final में Egypt की Ruqayya Salem को हराया।"},{"q":"निम्नलिखित में से किसने Japan Open Super 750 खिताब जीता?","o":["Saina Nehwal","P.V. Sindhu","Carolina Marin","Tai Tzu Ying"],"a":1,"f":"दो बार की Olympic पदक विजेता P.V. Sindhu ने Tokyo में Japan Open में अपना पहला Super 750 खिताब जीता और यह खिताब जीतने वाली पहली भारतीय बनीं।"},{"q":"2026 Women's T20 World Cup किस देश ने जीता?","o":["England","India","Australia","South Africa"],"a":2,"f":"Australia ने सातवाँ खिताब जीता; ICC ने 2026 edition का कुल prize money $8.76 million (लगभग Rs 73.1 crore) किया — Women's T20 World Cup का अब तक का सबसे बड़ा prize pool।"},{"q":"England के विरुद्ध Test में five-wicket haul लेकर Lord's Honours Board पर नाम अंकित कराने वाली पहली महिला क्रिकेटर कौन बनीं?","o":["Harmanpreet Kaur","Deepti Sharma","Kranti Gaud","Jhulan Goswami"],"a":2,"f":"Kranti Gaud ने one-off Test में five-wicket haul लिया; वे Test में 5 wickets लेने वाली सबसे युवा भारतीय महिला pacer भी बनीं।"},{"q":"Mixed Disability Ashes 2027 की मेजबानी कौन करेगा?","o":["England","Australia","India","South Africa"],"a":0,"f":"England 2027 में पहली बार Mixed Disability Ashes की मेजबानी करेगा और यह उसके 2027 Ashes summer का हिस्सा होगी; यह mixed disability पुरुष टीमों के बीच पहली द्विपक्षीय Ashes series है।"},{"q":"2026 में retirement की घोषणा करने वाले Ajinkya Rahane किस प्रकार के क्रिकेटर थे?","o":["बाएं हाथ का wicketkeeper-batter","दाएं हाथ का batter","दाएं हाथ का fast bowler","बाएं हाथ का spinner"],"a":1,"f":"Rahane ने 30 जुलाई 2026 को अंतरराष्ट्रीय क्रिकेट से retirement की घोषणा की; Test में 5,077 runs (12 शतक, 26 अर्धशतक) और 90 ODIs में 2,962 runs (3 शतक, 24 अर्धशतक)।"},{"q":"Marshal of the Air Force Arjan Singh Memorial Hockey Tournament के 7वें संस्करण का खिताब किस टीम ने जीता?","o":["Indian Army","Indian Navy","Indian Air Force","Railways"],"a":2,"f":"23 जून से 3 जुलाई 2026 तक Air Force Station Jalahalli के Amit Singh Bakshi Hockey Stadium में आयोजन हुआ; Indian Air Force ने final जीता; विजेता को Rs 10,00,000 और runner-up को Rs 8,00,000 मिले।"},{"q":"FIH Youth Hockey5s Asian Championship (पुरुष वर्ग) में स्वर्ण पदक किस देश ने जीता?","o":["Pakistan","India","Oman","Japan"],"a":1,"f":"भारतीय sub-junior पुरुष टीम ने Pakistan को हराकर स्वर्ण जीता; हर खिलाड़ी को 2 लाख रुपये और support staff के प्रत्येक सदस्य को 1 लाख रुपये मिलेंगे।"},{"q":"France में हुई Menuires International Chess Championship में स्वर्ण पदक किसने जीता?","o":["S. Rohith Krishna","Raja Rithvik","Viswanathan Anand","R. Praggnanandhaa"],"a":0,"f":"Menuires (France) में हुए open event में Tamil Nadu के Grandmaster S. Rohith Krishna ने स्वर्ण और Telangana के Grandmaster Raja Rithvik ने रजत जीता।"},{"q":"_____ भारत के 98वें Grandmaster बने।","o":["Arjun Erigaisi","Vidit Gujrathi","Aswath S","Nihal Sarin"],"a":2,"f":"Kanyakumari (Tamil Nadu) के 17 वर्षीय Aswath S ने 2026 Pune International Grandmaster Round Robin में अपना अंतिम GM norm पूरा किया।"},{"q":"International Chess Federation (FIDE) के interim President का पद किसने संभाला?","o":["Viswanathan Anand","Magnus Carlsen","Garry Kasparov","Hikaru Nakamura"],"a":0,"f":"पाँच बार के विश्व चैंपियन Viswanathan Anand ने interim president का पद संभाला; European Union और Swiss sanctions के बाद Arkady Dvorkovich ने FIDE अध्यक्ष के रूप में अपने कर्तव्य निलंबित किए थे।"},{"q":"Durand Cup की ट्रॉफियों के संदर्भ में निम्नलिखित कथनों पर विचार करें:\n1. Durand Cup मूल पुरस्कार है, जो 1880 में बना।\n2. Shimla Trophy 1900 में शिमला के निवासियों ने भेंट की।\n3. President's Cup को Dr. Rajendra Prasad ने 1956 में शुरू किया।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?","o":["केवल 1","केवल 1 और 2","केवल 3","1, 2 और 3"],"a":2,"f":"President's Cup 1956 में Dr. Rajendra Prasad ने शुरू किया — यही सही कथन है। Durand Cup मूल पुरस्कार 1888 में बना (1880 नहीं) और Shimla Trophy 1904 में शिमला के निवासियों ने भेंट की (1900 नहीं)।"},{"q":"मिलान कीजिए: FIFA World Cup 2026 Awards\nसूची I (Award) — सूची II (Player/Country)\n1. Golden Ball — A. Kylian Mbappé\n2. Golden Boot — B. Rodri\n3. Golden Glove — C. Unai Simón\n4. Best Young Player — D. Pau Cubarsí\nCodes:","o":["1-B, 2-A, 3-C, 4-D","1-A, 2-B, 3-D, 4-C","1-B, 2-C, 3-A, 4-D","1-D, 2-A, 3-C, 4-B"],"a":0,"f":"Spain ने extra time में Argentina को 1-0 से हराकर FIFA World Cup 2026 जीता; Golden Ball–Rodri, Golden Boot–Kylian Mbappé, Golden Glove–Unai Simón, Best Young Player–Pau Cubarsí।"},{"q":"19वां Governor's Taekwondo Cup 2026 किस राज्य में आयोजित हुआ?","o":["Assam","Manipur","Mizoram","Nagaland"],"a":1,"f":"Manipur के मुख्यमंत्री Yumnam Khemchand Singh ने Imphal के Khuman Lampak Indoor Stadium में इसका उद्घाटन किया; आयोजक All Manipur Taekwondo Association।"},{"q":"56वें International Physics Olympiad 2026 में भारत ने कितने स्वर्ण पदक जीते?","o":["3","4","5","6"],"a":2,"f":"पाँच भारतीय छात्रों ने स्वर्ण जीते; IPhO 4-12 जुलाई तक Bucaramanga, Colombia में हुआ; 87 देशों के 381 छात्रों के बीच भारत Russia, China, Kazakhstan, South Korea और Taiwan के साथ संयुक्त पहले स्थान पर रहा।"},{"q":"Hokato Hotozhe Sema किस खेल से संबंधित हैं?","o":["गोला फेंक (Shot Put)","चक्का फेंक (Discus Throw)","भाला फेंक (Javelin Throw)","लंबी कूद (Long Jump)"],"a":0,"f":"Nagaland के Paralympian Hokato Hotozhe Sema ने पुरुष Shot Put F57 में World No. 1 रैंक हासिल की; वे 9 Assam Rifles में Subedar हैं।"},{"q":"58वें International Chemistry Olympiad (IChO) 2026 में भारत ने कितने स्वर्ण पदक जीते?","o":["2","3","4","5"],"a":2,"f":"Uzbekistan में हुए IChO में भारतीय टीम ने चार स्वर्ण जीते; भारत China, Vietnam और Individual Participant (Russia) के साथ संयुक्त Rank 1 पर रहा।"},{"q":"67वें International Mathematical Olympiad (IMO) 2026 में भारत का वैश्विक स्थान क्या रहा?","o":["5वां","6ठा","7वां","8वां"],"a":2,"f":"Shanghai में हुए IMO में छह सदस्यीय भारतीय टीम ने 2 स्वर्ण और 4 रजत जीते; 166 अंकों के साथ भारत देशों में सातवें स्थान पर रहा।"},{"q":"37वें International Biology Olympiad (IBO) 2026 में भारत ने कितने स्वर्ण पदक जीते?","o":["0","1","2","3"],"a":1,"f":"Vilnius (Lithuania) में हुए IBO में भारत को एक स्वर्ण और तीन रजत मिले; स्वर्ण Haryana की Bhavyaa Gunwal ने जीता, जबकि West Bengal के Soumil Maity, Rajasthan के Nishit Kalani और Punjab के Anmol Kumar ने रजत जीते।"},{"q":"Commonwealth Games 2026 Opening Ceremony के लिए भारत के baton bearer किसे चुना गया?","o":["Mary Kom","Vinesh Phogat","Sakshi Malik","Lovlina Borgohain"],"a":3,"f":"Olympic पदक विजेता Mirabai Chanu को flag bearer और Lovlina Borgohain को baton bearer नामित किया गया।"},{"q":"हाल में Diamond League में mile की लंबे समय से बनी विश्व रिकॉर्ड टूटी। यह उपलब्धि किसने हासिल की और समय क्या रहा?","o":["Jakob Ingebrigtsen – 3:43.13","Josh Kerr – 3:42.66","Hicham El Guerrouj – 3:42.66","Mo Farah – 3:44.00"],"a":1,"f":"British धावक Josh Kerr ने London में Diamond League meet में mile 3 मिनट 42.66 सेकंड में दौड़कर 27 वर्ष पुराना रिकॉर्ड तोड़ा।"},{"q":"2027 में 14वें South Asian Federation Games की मेजबानी कौन-सा देश करेगा?","o":["India","Bangladesh","Pakistan","Sri Lanka"],"a":2,"f":"Pakistan 23-31 मार्च 2027 तक XIV South Asian Games की मेजबानी करेगा; यह तीसरी बार है (1989 और 2004 के बाद)।"},{"q":"MMA में Asian Championship खिताब जीतने वाले पहले भारतीय कौन बने?","o":["Bajrang Punia","Sangram Singh","Ravi Kumar Dahiya","Vinesh Phogat"],"a":1,"f":"Wrestling से MMA में आए Sangram Singh ने Pakistani fighter Mohammad Abid Ali को 1 मिनट 20 सेकंड में हराया; यह उनकी चौथी MMA जीत है।"},{"q":"पहली Karma Fight League (KFL) World Strawweight Champion कौन बनीं?","o":["Mary Kom","Ritu Phogat","Sonam Zomba","Lovlina Borgohain"],"a":2,"f":"Arunachal Pradesh की Sonam Zomba ने Colombo (Sri Lanka) में KFL 8 में यह खिताब जीता।"},{"q":"11वीं All India Police Judo Cluster Championship 2026 की मेजबानी कौन करेगा?","o":["Central Industrial Security Force","Border Security Force","Central Reserve Police Force","Indo-Tibetan Border Police"],"a":0,"f":"CISF, All India Police Sports Control Board (AIPSCB) के तत्वावधान में 23-30 जुलाई 2026 तक Hyderabad के GMC Balayogi Indoor Stadium में आयोजन करेगा; championship का mascot 'VIRA' है, जो Telangana के राज्य पशु Spotted Deer (Chital) से प्रेरित है।"},{"q":"Drass, Ladakh में हुए 6वें Lieutenant Governor's Cup Horse Polo Tournament का खिताब किसने जीता?","o":["Ladakh Scouts Regimental Centre","Animal Husbandry Department","Indian Army Polo Team","Army Service Corps Polo Team"],"a":0,"f":"Drass के Goshan International Polo Stadium में Indian Army के Ladakh Scouts Regimental Centre ने Animal Husbandry Department की टीम को हराकर खिताब जीता।"},{"q":"11वीं All India Police Judo Cluster Championship 2026 में शीर्ष तीन टीमों का सही क्रम कौन-सा है?","o":["Sashastra Seema Bal – Central Industrial Security Force – Indo-Tibetan Border Police","Central Industrial Security Force – Sashastra Seema Bal – Indo-Tibetan Border Police","Indo-Tibetan Border Police – Central Industrial Security Force – Sashastra Seema Bal","Sashastra Seema Bal – Indo-Tibetan Border Police – Central Industrial Security Force"],"a":0,"f":"Sashastra Seema Bal overall champion (203 अंक), CISF दूसरे (198 अंक) और ITBP तीसरे (139 अंक) स्थान पर रहा; championship में Judo, Wushu, Taekwondo, Karate और Pencak Silat पाँच disciplines शामिल थे।"},{"q":"Negotiated Dealing System – Order Matching (NDS-OM) किसने शुरू किया?","o":["Ministry of Finance","Securities and Exchange Board of India","Reserve Bank of India","Clearing Corporation of India Limited"],"a":2,"f":"RBI ने 2005 में NDS-OM शुरू किया — Government securities के secondary market trading के लिए screen-based electronic anonymous order matching system; Bloomberg ने इससे सीधे जुड़कर पहला electronic IGB trade किया।"},{"q":"\"VISHWAS, 2026\" किससे संबंधित है?","o":["असंगठित श्रमिकों के लिए pension reform योजना","EPF संबंधी penalties के लिए एकमुश्त विवाद समाधान योजना","MSMEs के लिए wage subsidy कार्यक्रम","Labour registration के लिए digital platform"],"a":1,"f":"EPFO ने VISHWAS, 2026 शुरू किया — EPF Act 1952 की धारा 14B और Code on Social Security, 2020 की धारा 128 के तहत damages/penalty से जुड़े विवादों के सौहार्दपूर्ण एकमुश्त समाधान के लिए; यह अधिसूचना से छह महीने तक लागू रहेगा।"},{"q":"'Boss Scam' मुख्य रूप से किस प्रकार का है?","o":["पर्यावरणीय अपराध","Cyber-enabled financial fraud","बैंकिंग नियमन सुधार","Trading के जरिए market manipulation"],"a":1,"f":"SEBI ने 'Boss Scam' पर चेतावनी दी, जिसमें fraudsters CEOs/MDs और वरिष्ठ अधिकारियों का रूप धरकर finance teams से funds transfer करा लेते हैं।"},{"q":"किस कंपनी ने अपने Meal Card पर UPI-आधारित भुगतान शुरू किया?","o":["Razorpay","Paytm","EnKash","PhonePe"],"a":2,"f":"EnKash ने Meal Card पर UPI भुगतान शुरू किया; कर्मचारी meal card balance से सीधे UPI QR scan कर भुगतान कर सकते हैं — meal benefit balance से UPI सक्षम करने वाला भारत का पहला provider।"},{"q":"Ministry of Finance ने भारत का पहला sovereign-backed Protection and Indemnity (P&I) insurance product किस पहल के तहत लॉन्च किया?","o":["Bharat Maritime Insurance Pool (BMIP)","National Shipping Insurance Scheme (NSIS)","Sagarmala Insurance Programme","Maritime Security Insurance Fund"],"a":0,"f":"Ministry of Finance के Department of Financial Services ने BMIP के तहत यह product लॉन्च किया, जिसे New India Assurance Company ने डिज़ाइन किया; Crew व Cargo liability, pollution liability और wreck removal सहित third-party liabilities पर $1.5 billion तक की indemnity limit।"},{"q":"Favara और UPI के जरिए cross-border payment सुविधा भारत और किस देश के बीच शुरू हुई?","o":["Maldives","Nepal","Sri Lanka","Bhutan"],"a":0,"f":"Maldives ने अपने instant payment system Favara को भारत के Unified Payments Interface (UPI) से जोड़कर भारत में real-time fund transfer शुरू किया।"}];
+var TOTAL_TIME = 15200;
+var PER_Q = 40;
+var i = 0;
+var A = [], M = [], B = [], T = [], V = [];
+var s = TOTAL_TIME;
+var ticker = null;
+var started = false, finished = false, paused = false;
+var filter = 'all';
+window.addEventListener('DOMContentLoaded', function () {
+  try { fillIntro(); } catch (e) {}
+});
+
+function fmtHMS(v) {
+  v = Math.max(0, v | 0);
+  var h = Math.floor(v / 3600), m = Math.floor((v % 3600) / 60), x = v % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+}
+function fmtMS(v) {
+  v = Math.max(0, v | 0);
+  return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+}
+function esc(x) {
+  return String(x).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function fillIntro() {
+  var n = QS.length;
+  var mins = Math.round(TOTAL_TIME / 60 * 10) / 10;
+  var minsTxt = (mins % 1 === 0) ? String(mins) : String(mins);
+  document.getElementById('iname').textContent = document.title.split('\u00b7')[0].trim();
+  document.getElementById('idur').textContent = 'अवधि: ' + minsTxt + ' मिनट';
+  document.getElementById('imarks').textContent = 'अधिकतम अंक: ' + n;
+  var dn = document.getElementById('dtName'); if (dn) { dn.textContent = document.title.split('\u00b7')[0].trim(); }
+  document.getElementById('irules').innerHTML =
+    '<li>इस टेस्ट में एक ही सेक्शन है जिसमें ' + n + ' प्रश्न हैं।</li>' +
+    '<li>हर प्रश्न में 4 विकल्प हैं, जिनमें से केवल एक सही है।</li>' +
+    '<li>टेस्ट ' + minsTxt + ' मिनट में पूरा करना है (हर प्रश्न के लिए ' + PER_Q + ' सेकंड)।</li>' +
+    '<li>अनुमान मत लगाइए, क्योंकि नेगेटिव मार्किंग है।</li>' +
+    '<li>सही उत्तर पर 1 अंक मिलेगा और गलत उत्तर पर 0.33 अंक काटे जाएँगे।</li>' +
+    '<li>जिन प्रश्नों का उत्तर नहीं दिया, उन पर कोई नेगेटिव मार्किंग नहीं है।</li>' +
+    '<li>यह टेस्ट आप केवल एक बार दे सकते हैं। सबमिट करने से पहले टेस्ट पूरा कर लें।</li>' +
+    '<li>मैंने सभी निर्देश पढ़ लिए हैं और समझ लिए हैं। मैं अनुचित साधनों का उपयोग नहीं करूँगा।</li>';
+}
+
+function startTest() {
+  A = new Array(QS.length).fill(-1);
+  M = new Array(QS.length).fill(false);
+  B = new Array(QS.length).fill(false);
+  T = new Array(QS.length).fill(0);
+  V = new Array(QS.length).fill(false);
+  i = 0; s = TOTAL_TIME;
+  started = true; finished = false; paused = false;
+  document.body.classList.remove('done');
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  var cnEl = document.getElementById('candidate'), dnEl = document.getElementById('dsideName');
+  if (dnEl) { dnEl.textContent = (cnEl && cnEl.value.trim()) || 'अभ्यर्थी'; }
+  render();
+  ticker = setInterval(tick, 1000);
+  gaEvent('quiz_started', { quiz_name: caQuizName(), class_name: caQuizClass() });
+}
+
+function tick() {
+  if (paused || finished) { return; }
+  s--;
+  T[i] = (T[i] || 0) + 1;
+  updateTimer();
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  var dq2 = document.getElementById('dqtime'); if (dq2) { dq2.textContent = fmtMS(T[i]); }
+  if (s <= 0) { finish(); }
+}
+
+function updateTimer() {
+  var el = document.getElementById('timer');
+  el.textContent = fmtHMS(s);
+  el.className = 'tb-timer' + (s <= 60 ? ' low' : '');
+  var d = document.getElementById('dtTimer');
+  if (d) {
+    var p = fmtHMS(s).split(':');
+    d.innerHTML = '<b>' + p[0] + '</b><b>' + p[1] + '</b><b>' + p[2] + '</b>';
+    d.className = 'dt-timer' + (s <= 60 ? ' low' : '');
+  }
+}
+
+function render() {
+  var q = QS[i];
+  V[i] = true;
+  document.getElementById('qcircle').textContent = i + 1;
+  var dq = document.getElementById('dqno'); if (dq) { dq.textContent = 'Question No. ' + (i + 1) + (q._o ? ' · मूल प्रश्न ' + q._o : ''); }
+  var dqt = document.getElementById('dqtime'); if (dqt) { dqt.textContent = fmtMS(T[i]); }
+  document.getElementById('qtime').textContent = fmtMS(T[i]);
+  document.getElementById('qtext').textContent = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+  q.o.forEach(function (v, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (A[i] === j ? ' sel' : '');
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = (j + 1) + '.';
+    var t = document.createElement('span');
+    t.textContent = v;
+    b.appendChild(n); b.appendChild(t);
+    b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
+    box.appendChild(b);
+  });
+  var mk = document.getElementById('markBtn');
+  mk.textContent = M[i] ? '\u2605' : '\u2606';
+  mk.className = M[i] ? 'star-on' : '';
+  document.getElementById('bmBtn').className = B[i] ? 'on' : '';
+  document.getElementById('saveBtn').textContent = (i === QS.length - 1) ? 'Save & Submit' : 'Save & Next';
+  updateTimer();
+  renderSheet();
+}
+
+var IC = {
+  clock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  trophy: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0567a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M9 21h6"/><path d="M10 21v-2h4v2"/></svg>',
+  target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a9c5b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#1a9c5b"/></svg>',
+  pencil: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+
+function counts() {
+  var att = 0, un = 0, mk = 0;
+  for (var k = 0; k < QS.length; k++) {
+    if (A[k] !== -1) { att++; } else { un++; }
+    if (M[k]) { mk++; }
+  }
+  return { att: att, un: un, mk: mk };
+}
+
+function renderSheet() {
+  var pal = document.getElementById('pal');
+  if (!pal) { return; }
+  pal.innerHTML = '';
+  QS.forEach(function (q, j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    var cls = [];
+    if (A[j] !== -1) { cls.push('att'); }
+    if (M[j]) { cls.push('marked'); }
+    if (j === i) { cls.push('cur'); }
+    b.className = cls.join(' ');
+    b.textContent = j + 1;
+    if (M[j]) {
+      var st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = '\u2605';
+      b.appendChild(st);
+    }
+    b.onclick = function () { i = j; render(); closeSheet(); window.scrollTo(0, 0); };
+    pal.appendChild(b);
+  });
+  var c = counts();
+  document.getElementById('cMark').textContent = c.mk;
+  document.getElementById('cAtt').textContent = c.att;
+  document.getElementById('cUnatt').textContent = c.un;
+  document.getElementById('cUnseen').textContent = Math.max(0, QS.length - c.att - c.mk);
+  document.getElementById('pbar').style.width = Math.round(c.att / QS.length * 100) + '%';
+  document.getElementById('secName').textContent = 'करेंट अफेयर्स';
+  var dSec = document.getElementById('dsecName'); if (dSec) { dSec.textContent = 'करेंट अफेयर्स'; }
+  var dAtt2 = 0, dMk2 = 0, dMa = 0, dNa = 0, dNv = 0;
+  for (var z = 0; z < QS.length; z++) {
+    var aa = A[z] !== -1, mm = M[z], vv = V[z];
+    if (aa && mm) { dMa++; } else if (aa) { dAtt2++; } else if (mm) { dMk2++; } else if (vv) { dNa++; } else { dNv++; }
+  }
+  var put = function (id, val) { var e = document.getElementById(id); if (e) { e.textContent = val; } };
+  put('dAtt', dAtt2); put('dMark', dMk2); put('dNotVis', dNv); put('dMarkAtt', dMa); put('dNotAns', dNa);
+  var lp = document.getElementById('listPane');
+  if (lp && lp.style.display !== 'none') { renderList(); }
+}
+
+function renderList() {
+  var lp = document.getElementById('listPane');
+  var html = '';
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : 'ok';
+    html += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #f1f4f8">' +
+      '<span class="snum ' + st + '" style="width:24px;height:24px;font-size:12px">' + (j + 1) + '</span>' +
+      '<span style="font-size:13.5px;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto">' + esc(q.q) + '</span>' +
+      (M[j] ? '<span style="color:#e0567a">\u2605</span>' : '') +
+      '</div>';
+  });
+  lp.innerHTML = html;
+}
+
+function sheetTab(k) {
+  document.getElementById('tabGrid').className = k === 'grid' ? 'active' : '';
+  document.getElementById('tabList').className = k === 'list' ? 'active' : '';
+  document.getElementById('gridPane').style.display = k === 'grid' ? 'block' : 'none';
+  document.getElementById('listPane').style.display = k === 'list' ? 'block' : 'none';
+  if (k === 'list') { renderList(); }
+}
+
+function openSheet(tab) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  renderSheet();
+  if (tab === 'instr') { showInstr(); }
+}
+function closeSheet() {
+  document.getElementById('scrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+}
+function showInstr() {
+  var c = counts();
+  alert('निर्देश:\n1. कुल समय ' + fmtHMS(TOTAL_TIME) + ' (' + QS.length + ' प्रश्न × ' + PER_Q + ' सेकंड)।\n2. सही उत्तर +1, गलत −1/3, अनुत्तरित 0।\n3. अभी उत्तरित: ' + c.att + ', अनुत्तरित: ' + c.un + ', चिह्नित: ' + c.mk + '।');
+}
+function toggleMenu() {
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+}
+function toggleMark() { M[i] = !M[i]; render(); }
+function toggleBook() { B[i] = !B[i]; render(); }
+function clearResp() { A[i] = -1; render(); }
+function saveNext() {
+  if (i === QS.length - 1) { askSubmit(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function markNext() {
+  M[i] = true;
+  if (i === QS.length - 1) { render(); return; }
+  i++; render(); window.scrollTo(0, 0);
+}
+function toggleFS() {
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  } else if (document.exitFullscreen) { document.exitFullscreen(); }
+}
+
+function toast(m) {
+  var t = document.getElementById('toast');
+  if (!t) { return; }
+  t.textContent = m;
+  t.style.display = 'block';
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(function () { t.style.display = 'none'; }, 2200);
+}
+
+function reportQ() { toast('प्रश्न रिपोर्ट हो गया - धन्यवाद'); }
+
+function openPaper() {
+  var body = document.getElementById('paperBody');
+  var html = '';
+  QS.forEach(function (q, j) {
+    html += '<div class="pq"><b>' + (j + 1) + '. ' + esc(q.q) + '</b>';
+    q.o.forEach(function (o, k) {
+      html += '<div class="po">(' + 'abcd'.charAt(k) + ') ' + esc(o) + '</div>';
+    });
+    html += '</div>';
+  });
+  body.innerHTML = html;
+  document.getElementById('paper').classList.add('show');
+}
+
+function closePaper() { document.getElementById('paper').classList.remove('show'); }
+
+function askPause() { paused = true; document.getElementById('pauseov').classList.add('show'); }
+function resumeTest() { paused = false; document.getElementById('pauseov').classList.remove('show'); }
+
+function askSubmit() {
+  if (!started || finished) { return; }
+  closeSheet();
+  var c = counts();
+  document.getElementById('dTime').textContent = fmtHMS(s);
+  document.getElementById('dAtt').textContent = c.att;
+  document.getElementById('dUnatt').textContent = c.un;
+  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlg').classList.add('show');
+}
+function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
+function confirmSubmit() { document.getElementById('dlg').classList.remove('show'); finish(); }
+
+function rTab(k) {
+  document.getElementById('rtAnalysis').className = k === 'analysis' ? 'active' : '';
+  document.getElementById('rtSolutions').className = k === 'solutions' ? 'active' : '';
+  document.getElementById('paneAnalysis').style.display = k === 'analysis' ? 'block' : 'none';
+  document.getElementById('paneSolutions').style.display = k === 'solutions' ? 'block' : 'none';
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f) {
+  filter = f;
+  var btns = document.querySelectorAll('#paneSolutions .fchip');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].className = 'fchip' + (btns[k].getAttribute('data-f') === f ? ' active' : '');
+  }
+  renderSolutions();
+}
+
+function renderSolutions() {
+  var list = document.getElementById('solList');
+  if (!list) { return; }
+  var out = '';
+  var shown = 0;
+  QS.forEach(function (q, j) {
+    var st = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    var overtime = (T[j] || 0) > PER_Q;
+    if (filter === 'ok' && st !== 'ok') { return; }
+    if (filter === 'no' && st !== 'no') { return; }
+    if (filter === 'un' && st !== 'un') { return; }
+    if (filter === 'over' && !overtime) { return; }
+    shown++;
+    var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
+    out += '<div class="solcard">' +
+      '<div class="solhead">' +
+        '<span class="snum ' + st + '">' + (j + 1) + '</span>' + (q._o ? '<span style="font-size:11px;color:#6b7280;margin-left:2px">मूल ' + q._o + '</span>' : '') +
+        '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
+        (overtime ? '<span class="schip un" style="font-size:11px;padding:3px 8px">' + PER_Q + 's+</span>' : '') +
+        '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
+        '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
+      '</div>' +
+      '<p class="solq">' + esc(q.q) + '</p>' +
+      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
+      '<div class="solbody" id="sol' + j + '" hidden>' +
+        '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
+        '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
+        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (!shown) { out = '<p class="muted center">इस फ़िल्टर में कोई प्रश्न नहीं है।</p>'; }
+  list.innerHTML = out;
+}
+
+function toggleSol(j) {
+  var el = document.getElementById('sol' + j);
+  if (el) { el.hidden = !el.hidden; }
+}
+
+function finish() {
+  if (finished || !started) { return; }
+  finished = true;
+  document.body.classList.add('done');
+  clearInterval(ticker);
+  closeSheet(); closeDlg();
+
+  var c = 0, w = 0, u = 0;
+  QS.forEach(function (q, j) {
+    if (A[j] === -1) { u++; }
+    else if (A[j] === q.a) { c++; }
+    else { w++; }
+  });
+  var total = c - w / 3;
+  var cEl = document.getElementById('candidate');
+  var name = (cEl && cEl.value.trim()) || 'अभ्यर्थी';
+  gaEvent('quiz_submitted', { quiz_name: caQuizName(), class_name: caQuizClass(), score: Math.round(total * 100) / 100, total: QS.length });
+
+  var attempted = c + w;
+  var acc = attempted ? Math.round((c / attempted) * 1000) / 10 : 0;
+  var over = 0;
+  for (var k = 0; k < QS.length; k++) { if ((T[k] || 0) > PER_Q) { over++; } }
+
+  document.getElementById('paneAnalysis').innerHTML =
+    '<div class="qs-h"><span>Quick Summary</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.user + '</span><span class="lb">अभ्यर्थी</span><span class="vl" style="font-size:14px">' + esc(name) + '</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.trophy + '</span><span class="lb">स्कोर</span><span class="vl">' + total.toFixed(2) + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.target + '</span><span class="lb">सटीकता</span><span class="vl">' + acc + '%</span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.pencil + '</span><span class="lb">प्रयास</span><span class="vl">' + attempted + '<small>/' + QS.length + '</small></span></div>' +
+    '<div class="sumcard"><span class="ic">' + IC.clock + '</span><span class="lb">समय</span><span class="vl" style="font-size:14px">' + fmtHMS(TOTAL_TIME - s) + '</span></div>' +
+    '<div class="chiprow">' +
+      '<span class="schip ok">सही ' + c + '</span>' +
+      '<span class="schip no">गलत ' + w + '</span>' +
+      '<span class="schip un">अनुत्तरित ' + u + '</span>' +
+    '</div>' +
+    '<button class="reattempt" onclick="location.reload()">फिर से टेस्ट दें</button>';
+
+  document.getElementById('paneSolutions').innerHTML =
+    '<div class="fchips">' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
+      '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
+      '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
+      '<button class="fchip" data-f="over" onclick="setFilter(\'over\')">Overtime (' + over + ')</button>' +
+    '</div><div id="solList"></div>';
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('rname').textContent = document.getElementById('tbname').textContent;
+  window.scrollTo(0, 0);
+  renderSolutions();
+  caRetryUI();
+}
+
+/* ---------- गलत प्रश्नों का रीट्राय सेट ---------- */
+var RT = { on: false, saved: null, map: [] };
+function rtWrongIdx() {
+  var out = [];
+  for (var j = 0; j < QS.length; j++) { if (A[j] !== -1 && A[j] !== QS[j].a) { out.push(j); } }
+  return out;
+}
+function caRetryUI() {
+  var pane = document.getElementById('paneAnalysis');
+  if (!pane) { return; }
+  if (RT.on) {
+    pane.insertAdjacentHTML('beforeend',
+      '<button class="reattempt" style="margin-top:10px;background:#fff;color:#2f80ed;border:1px solid #2f80ed" onclick="rtBack()">मूल टेस्ट का परिणाम देखें</button>');
+    return;
+  }
+  var w = rtWrongIdx().length;
+  if (!w) { return; }
+  pane.insertAdjacentHTML('beforeend',
+    '<div style="margin-top:14px;padding:12px;border:1px dashed #cfd8e6;border-radius:12px;background:#f8fafd">' +
+      '<div style="font-size:13px;color:#4b5563;margin-bottom:8px">इस टेस्ट में ' + w + ' प्रश्न गलत हुए हैं। केवल इन्हीं प्रश्नों का छोटा टेस्ट दोबारा दे सकते हैं।</div>' +
+      '<button class="reattempt" onclick="rtStart()">गलत प्रश्नों का रीट्राय सेट (' + w + ')</button>' +
+    '</div>');
+}
+function rtStart() {
+  var idx = rtWrongIdx();
+  if (!idx.length) { return; }
+  RT.saved = {
+    QS: QS, A: A, M: M, B: B, T: T, V: V, TOTAL_TIME: TOTAL_TIME,
+    paneA: document.getElementById('paneAnalysis').innerHTML,
+    paneS: document.getElementById('paneSolutions').innerHTML,
+    rname: document.getElementById('rname').textContent
+  };
+  var nq = [], map = [];
+  for (var k = 0; k < idx.length; k++) {
+    var src = QS[idx[k]];
+    nq.push({ q: src.q, o: src.o, a: src.a, f: src.f, _o: (src._o || idx[k] + 1) });
+    map.push(idx[k] + 1);
+  }
+  QS = nq; RT.map = map; RT.on = true;
+  TOTAL_TIME = nq.length * PER_Q;
+  A = []; M = []; B = []; T = []; V = []; i = 0; s = TOTAL_TIME;
+  started = false; finished = false; paused = false; filter = 'all';
+  document.body.classList.remove('done');
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('intro').style.display = 'block';
+  fillIntro();
+  var nm = document.title.split('\u00b7')[0].trim();
+  document.getElementById('iname').textContent = nm + ' · गलत प्रश्न रीट्राय';
+  window.scrollTo(0, 0);
+}
+function rtBack() {
+  var sv = RT.saved;
+  if (!sv) { return; }
+  QS = sv.QS; A = sv.A; M = sv.M; B = sv.B; T = sv.T; V = sv.V; TOTAL_TIME = sv.TOTAL_TIME;
+  RT.on = false; RT.saved = null; RT.map = [];
+  filter = 'all';
+  document.getElementById('paneAnalysis').innerHTML = sv.paneA;
+  document.getElementById('paneSolutions').innerHTML = sv.paneS;
+  document.getElementById('rname').textContent = sv.rname;
+  rTab('analysis');
+  window.scrollTo(0, 0);
+}
+</script>
+<script>
+/* finger swipe: left = next question, right = previous (no visible hint) */
+(function () {
+  var TH = 45;
+  function overlayOpen() {
+    var ids = ['menu', 'sheet', 'paper', 'dlg', 'pauseov'];
+    for (var k = 0; k < ids.length; k++) {
+      var el = document.getElementById(ids[k]);
+      if (!el) { continue; }
+      var cls = ' ' + (el.className || '') + ' ';
+      if (cls.indexOf(' show ') > -1) { return true; }
+      var st = el.style.display;
+      if (st && st !== 'none') { return true; }
+    }
+    return false;
+  }
+  function canSwipe() {
+    try {
+      if (typeof QS === 'undefined' || !QS || !QS.length) { return false; }
+      if (typeof i !== 'number') { return false; }
+      if (typeof render !== 'function') { return false; }
+      if (typeof started !== 'undefined' && !started) { return false; }
+      if (typeof finished !== 'undefined' && finished) { return false; }
+      if (typeof paused !== 'undefined' && paused) { return false; }
+      if (overlayOpen()) { return false; }
+      return true;
+    } catch (e) { return false; }
+  }
+  function go(dir) {
+    if (dir > 0) {
+      if (i < QS.length - 1) { i++; render(); window.scrollTo(0, 0); return true; }
+    } else {
+      if (i > 0) { i--; render(); window.scrollTo(0, 0); return true; }
+    }
+    return false;
+  }
+  var sx = 0, sy = 0, tracking = false, horiz = false;
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    var t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; tracking = true; horiz = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!tracking || e.touches.length !== 1) { return; }
+    var t = e.touches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (!horiz && Math.abs(dx) > Math.abs(dy) + 8 && Math.abs(dx) > 12) { horiz = true; }
+    if (horiz && e.cancelable) { e.preventDefault(); }
+  }, { passive: false });
+  document.addEventListener('touchend', function (e) {
+    if (!tracking) { return; }
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (!horiz) { return; }
+    if (Math.abs(dx) < TH || Math.abs(dx) < Math.abs(dy) * 1.4) { return; }
+    if (!canSwipe()) { return; }
+    go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+  var mDown = false, mx = 0, my = 0;
+  document.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) { return; }
+    var t = e.target;
+    if (t && t.closest && t.closest('input,textarea,select,button,a,label,option')) { mDown = false; return; }
+    mDown = true; mx = e.clientX; my = e.clientY;
+  });
+  document.addEventListener('mouseup', function (e) {
+    if (!mDown) { return; }
+    mDown = false;
+    var dx = e.clientX - mx, dy = e.clientY - my;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) { return; }
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) { return; }
+    if (!canSwipe()) { return; }
+    go(dx < 0 ? 1 : -1);
+  });
+})();
+</script>
+
+</body>
+</html>
