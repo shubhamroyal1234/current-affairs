@@ -2,6 +2,13 @@
  "parcham": {
   "monthlyNotes": [
    {
+    "month": "August 2026",
+    "title": "Parcham Sawaal · August 2026 (Hindi)",
+    "href": "files/parcham/monthly/parcham-sawaal-aug-2026.pdf",
+    "note": "MCQ cards · PDF",
+    "added": "2026-12-30"
+   },
+   {
     "month": "June 2026",
     "title": "June 2026 current affairs",
     "href": "files/parcham/monthly/parcham-jun-2026.pdf",
@@ -154,6 +161,13 @@
    }
   ],
   "monthlyQuiz": [
+   {
+    "month": "August 2026",
+    "title": "Parcham Sawaal · August 2026 (Hindi) · 361 questions",
+    "href": "parcham-sawaal-aug-2026.html",
+    "note": "361 questions · 40 seconds per question",
+    "added": "2026-12-30"
+   },
    {
     "month": "June 2026",
     "title": "Full set · 485 questions",
