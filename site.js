@@ -143,10 +143,10 @@
    Everything is switched from the NEWYEAR block below; nothing else needs editing.
      on:false    -> the overlay never shows at all (that is the off switch)
      demo:true   -> shows right now, whatever today's date (this is the demo)
-     demo:false  -> shows only between `from` and `to` (Indian dates, Asia/Kolkata), once per browser session
+     demo:false  -> shows only between `from` and `to` (Indian dates, Asia/Kolkata), on every page load
 */
 (function () {
-  var NEWYEAR = { on: true, demo: false, from: "2027-01-01", to: "2027-01-02", key: "ca-ny-2027" };
+  var NEWYEAR = { on: true, demo: false, from: "2027-01-01", to: "2027-01-02" };
 
   // the dates below are Indian dates: compare the day in Asia/Kolkata (UTC+5:30, no daylight
   // saving), never the browser's own clock or UTC, so it turns on at midnight IST wherever it is opened
@@ -192,7 +192,6 @@
     var btn = document.getElementById("ny-continue");
     function onKey(e) { if (e.key === "Escape" || e.key === "Esc") close(); }
     function close() {
-      try { sessionStorage.setItem(NEWYEAR.key, "1"); } catch (e) {}
       root.style.overflow = prevOverflow;
       document.body.style.paddingRight = prevPad;
       document.removeEventListener("keydown", onKey);
@@ -209,9 +208,7 @@
     try {
       if (!NEWYEAR.on) return;
       if (window.top !== window.self) return; // never inside an embedded frame
-      var seen = false;
-      try { seen = sessionStorage.getItem(NEWYEAR.key) === "1"; } catch (e) {}
-      if (seen) return;
+      // no session gate: the greeting shows on every page load inside the window
       if (!NEWYEAR.demo && !inWindow()) return;
       show();
     } catch (e) {}
