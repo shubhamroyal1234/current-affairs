@@ -12,6 +12,8 @@
   function isExternal(href) { return /^https?:/i.test(href || ""); }
   function isPdf(href) { return /\.pdf($|\?)/i.test(href || ""); }
   function list(C, cls, key) { return (C[cls] && C[cls][key]) || []; }
+  // a channel marked ready:false in content.json shows "Coming soon" instead of an empty list
+  function isSoon(C, cls) { return !!(C[cls] && C[cls].ready === false); }
   function keyOf(item) { return (item.month || "").trim().toLowerCase(); }
 
   function quizMap(C, cls, quizKey) {
@@ -56,7 +58,7 @@
 
       ul.innerHTML = items.length
         ? items.map(function (it) { return itemHtml(it, cls, quizzes[keyOf(it)], mode); }).join("")
-        : '<li class="item is-empty">Nothing added yet.</li>';
+        : '<li class="item is-empty">' + (isSoon(C, cls) ? 'Coming soon.' : 'Nothing added yet.') + '</li>';
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-card-latest]"), function (el) {
@@ -73,7 +75,7 @@
                      Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
         label = (full[daily[1]] || daily[1]) + " " + daily[2];
       }
-      el.innerHTML = label ? 'Latest · <b>' + esc(label) + "</b>" : "";
+      el.innerHTML = isSoon(C, cls) ? "" : (label ? 'Latest · <b>' + esc(label) + "</b>" : "");
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-card-count]"), function (el) {
@@ -83,7 +85,7 @@
       var bits = [];
       if (notes) bits.push(notes + (notes === 1 ? " note" : " notes"));
       if (tests) bits.push(tests + (tests === 1 ? " test" : " tests"));
-      el.textContent = bits.length ? bits.join(" · ") : "0 notes · 0 tests";
+      el.textContent = isSoon(C, cls) ? "Coming soon" : (bits.length ? bits.join(" · ") : "0 notes · 0 tests");
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-latest]"), function (ul) {

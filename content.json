@@ -855,5 +855,13 @@
    }
   ],
   "monthlyQuiz": []
+ },
+ "speedy": {
+  "label": "Speedy Current Affairs",
+  "ready": false,
+  "monthlyNotes": [],
+  "dailyNotes": [],
+  "dailyQuiz": [],
+  "monthlyQuiz": []
  }
 }

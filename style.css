@@ -18,3 +18,11 @@
 @keyframes ny-fade{from{opacity:0}to{opacity:1}}
 @keyframes ny-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ny,.ny-inner{animation:none}}
+
+/* Speedy Current Affairs (coming soon) */
+.class-card.speedy{--accent:#7c3aed;--accent-ink:#fff;--accent-soft:rgba(124,58,237,.1);--wash:rgba(139,92,246,.1)}
+[data-theme=dark] .class-card.speedy{--accent:#a78bfa;--accent-ink:#140b2e;--accent-soft:rgba(167,139,250,.16);--wash:rgba(167,139,250,.07)}
+.theme-speedy{--accent:#7c3aed;--accent-ink:#fff;--accent-soft:rgba(124,58,237,.1);--wash:rgba(139,92,246,.1)}
+[data-theme=dark] .theme-speedy{--accent:#a78bfa;--accent-ink:#140b2e;--accent-soft:rgba(167,139,250,.15);--wash:rgba(167,139,250,.07)}
+.btn-class.speedy{--accent:#7c3aed;--accent-ink:#fff}
+[data-theme=dark] .btn-class.speedy{--accent:#a78bfa;--accent-ink:#140b2e}
