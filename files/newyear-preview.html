@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Year popup — design previews</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0a0d;font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .ny{position:fixed;inset:0;display:none;place-items:center;overflow:hidden}
+  .ny.on{display:grid}
+  .ny-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
+    display:grid;place-items:center;font-size:18px;line-height:1;z-index:5;background:rgba(255,255,255,.14);color:#fff}
+  .ny-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-weight:650;font-size:15px;
+    padding:13px 26px;border-radius:999px;margin-top:26px}
+
+  /* 1 — fireworks night */
+  #v1{background:radial-gradient(120% 90% at 50% 0%,#1b2a6b 0%,#0b1230 45%,#05070f 100%);color:#fff;text-align:center}
+  #v1 .burst{position:absolute;width:260px;height:260px;border-radius:50%;opacity:.9}
+  #v1 .burst i{position:absolute;left:50%;top:50%;width:2px;height:120px;transform-origin:50% 0;
+    background:linear-gradient(to bottom,rgba(255,214,102,.95),rgba(255,214,102,0));border-radius:2px}
+  #v1 .b1{top:-40px;left:-70px}#v1 .b2{bottom:-60px;right:-80px}#v1 .b3{top:34%;right:-120px}
+  #v1 .b2 i{background:linear-gradient(to bottom,rgba(120,200,255,.9),rgba(120,200,255,0))}
+  #v1 .b3 i{background:linear-gradient(to bottom,rgba(255,140,190,.9),rgba(255,140,190,0))}
+  #v1 .card{position:relative;z-index:2;padding:0 26px}
+  #v1 .yr{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;
+    background:linear-gradient(180deg,#ffe9a8,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #v1 h2{font-size:30px;font-weight:750;letter-spacing:-.02em;margin:14px 0 10px}
+  #v1 p{color:#b9c2e0;font-size:14.5px;line-height:1.6;margin:0 auto;max-width:28ch}
+  #v1 .ny-btn{background:linear-gradient(180deg,#ffd97a,#f0b429);color:#2a1b00;box-shadow:0 12px 30px rgba(240,180,41,.35)}
+
+  /* 2 — gradient glass */
+  #v2{background:linear-gradient(140deg,#7c3aed,#2563eb 40%,#06b6d4 75%,#22d3ee);color:#fff;text-align:center}
+  #v2:before,#v2:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.7}
+  #v2:before{width:280px;height:280px;background:#f472b6;top:-90px;left:-70px}
+  #v2:after{width:320px;height:320px;background:#34d399;bottom:-120px;right:-90px}
+  #v2 .card{position:relative;z-index:2;margin:0 22px;padding:34px 26px 30px;border-radius:26px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 30px 60px rgba(10,20,60,.35)}
+  #v2 .yr{font-size:52px;font-weight:800;letter-spacing:-.05em;line-height:1}
+  #v2 h2{font-size:26px;font-weight:750;margin:12px 0 8px}
+  #v2 p{font-size:14px;color:rgba(255,255,255,.85);margin:0 auto;max-width:26ch;line-height:1.6}
+  #v2 .ny-btn{background:#fff;color:#1e1b4b}
+
+  /* 3 — confetti */
+  #v3{background:#fffdf7;color:#111;text-align:center}
+  #v3 .c{position:absolute;width:10px;height:16px;border-radius:2px;opacity:.9;z-index:1}
+  #v3 .card{position:relative;z-index:3;padding:0 28px}
+  #v3 .yr{font-size:58px;font-weight:850;letter-spacing:-.04em;line-height:1;color:#111}
+  #v3 .yr span{color:#e11d48}
+  #v3 h2{font-size:28px;font-weight:750;margin:12px 0 10px;letter-spacing:-.02em}
+  #v3 p{font-size:14.5px;color:#5b5b66;margin:0 auto;max-width:28ch;line-height:1.6}
+  #v3 .ny-btn{background:#111;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+  #v3 .ny-close{background:rgba(0,0,0,.08);color:#333;z-index:6}
+
+  /* 4 — minimal typography */
+  #v4{background:#f4f1ea;color:#111}
+  #v4 .card{padding:0 30px;width:100%;box-sizing:border-box}
+  #v4 .rule{height:1px;background:#111;opacity:.2;margin:18px 0}
+  #v4 .kick{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#6b6b63}
+  #v4 .yr{font-size:92px;font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:14px}
+  #v4 h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:14px 0 8px}
+  #v4 p{font-size:13.5px;color:#5b5b55;line-height:1.7;max-width:30ch}
+  #v4 .ny-btn{background:#111;color:#f4f1ea;border-radius:6px;font-size:13px;letter-spacing:.06em;
+    text-transform:uppercase;padding:14px 22px}
+  #v4 .ny-close{background:rgba(0,0,0,.06);color:#111}
+
+  /* 5 — dark + gold */
+  #v5{background:#08070a;color:#f7e7c0;text-align:center;
+    font-family:"Times New Roman",Georgia,serif}
+  #v5:before{content:"";position:absolute;inset:18px;border:1px solid rgba(212,175,55,.45);border-radius:4px}
+  #v5 .card{position:relative;z-index:2;padding:0 30px}
+  #v5 .kick{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(212,175,55,.85);
+    font-family:Inter,Arial,sans-serif}
+  #v5 .yr{font-size:74px;letter-spacing:.02em;line-height:1;margin:14px 0 6px;
+    background:linear-gradient(180deg,#fff2c9,#d4af37 60%,#8a6d1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #v5 h2{font-size:27px;font-weight:400;letter-spacing:.01em;margin:6px 0 10px}
+  #v5 p{font-size:14px;color:rgba(247,231,192,.75);line-height:1.7;max-width:28ch;margin:0 auto}
+  #v5 .ny-btn{background:transparent;color:#f0d58a;border:1px solid rgba(212,175,55,.8);border-radius:2px;
+    font-family:Inter,Arial,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+  #v5 .ny-close{background:rgba(212,175,55,.12);color:#f0d58a}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="ny" id="v1">
+  <div class="burst b1"><i style="transform:rotate(0deg)"></i><i style="transform:rotate(45deg)"></i><i style="transform:rotate(90deg)"></i><i style="transform:rotate(135deg)"></i><i style="transform:rotate(180deg)"></i><i style="transform:rotate(225deg)"></i><i style="transform:rotate(270deg)"></i><i style="transform:rotate(315deg)"></i></div>
+  <div class="burst b2"><i style="transform:rotate(20deg)"></i><i style="transform:rotate(65deg)"></i><i style="transform:rotate(110deg)"></i><i style="transform:rotate(155deg)"></i><i style="transform:rotate(200deg)"></i><i style="transform:rotate(245deg)"></i><i style="transform:rotate(290deg)"></i><i style="transform:rotate(335deg)"></i></div>
+  <div class="burst b3"><i style="transform:rotate(10deg)"></i><i style="transform:rotate(70deg)"></i><i style="transform:rotate(130deg)"></i><i style="transform:rotate(190deg)"></i><i style="transform:rotate(250deg)"></i><i style="transform:rotate(310deg)"></i></div>
+  <button class="ny-close" aria-label="Close">×</button>
+  <div class="card">
+    <div class="yr">2027</div>
+    <h2>Happy New Year</h2>
+    <p>May every hour you put in pay off, and every goal be yours.</p>
+    <button class="ny-btn">Click here to continue</button>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="ny" id="v2">
+  <button class="ny-close" aria-label="Close">×</button>
+  <div class="card">
+    <div class="yr">2027</div>
+    <h2>Happy New Year</h2>
+    <p>New year, same focus. Let's make this one count.</p>
+    <button class="ny-btn">Click here to continue</button>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="ny" id="v3">
+  <button class="ny-close" aria-label="Close">×</button>
+  <div class="card">
+    <div class="yr">20<span>2</span>7</div>
+    <h2>Happy New Year</h2>
+    <p>Wishing you a year of steady prep and big results.</p>
+    <button class="ny-btn">Click here to continue</button>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="ny" id="v4">
+  <button class="ny-close" aria-label="Close">×</button>
+  <div class="card">
+    <div class="kick">Shubham Kumar · Current Affairs</div>
+    <div class="yr">2027</div>
+    <div class="rule"></div>
+    <h2>Happy New Year</h2>
+    <p>One page a day. That is the whole plan.</p>
+    <button class="ny-btn">Click here to continue</button>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="ny" id="v5">
+  <button class="ny-close" aria-label="Close">×</button>
+  <div class="card">
+    <div class="kick">The year ahead</div>
+    <div class="yr">2027</div>
+    <h2>Happy New Year</h2>
+    <p>May your preparation stay steady and your results surprise you.</p>
+    <button class="ny-btn">Click here to continue</button>
+  </div>
+</div>
+
+<script>
+  // confetti pieces for variant 3
+  (function () {
+    var host = document.getElementById('v3');
+    var colors = ['#e11d48', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+    for (var i = 0; i < 46; i++) {
+      var d = document.createElement('span');
+      d.className = 'c';
+      d.style.left = (Math.random() * 96 + 2) + '%';
+      // keep confetti clear of the middle text block: top band or bottom band only
+      d.style.top = (Math.random() < 0.55 ? (Math.random() * 22 + 2) : (Math.random() * 22 + 74)) + '%';
+      d.style.background = colors[i % colors.length];
+      d.style.transform = 'rotate(' + Math.floor(Math.random() * 180) + 'deg)';
+      d.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+      d.style.height = (8 + Math.random() * 12).toFixed(0) + 'px';
+      host.appendChild(d);
+    }
+  })();
+
+  // one variant per view: ?v=1..5  (all five at once with ?v=all)
+  (function () {
+    var v = new URLSearchParams(location.search).get('v') || '1';
+    var ids = ['v1', 'v2', 'v3', 'v4', 'v5'];
+    ids.forEach(function (id) {
+      if (v === 'all' || v === id.slice(1)) document.getElementById(id).classList.add('on');
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.ny-close') || e.target.closest('.ny-btn')) {
+        var box = e.target.closest('.ny');
+        if (box) box.classList.remove('on');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
