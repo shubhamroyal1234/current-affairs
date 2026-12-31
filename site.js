@@ -173,13 +173,26 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-labelledby", "ny-title");
     overlay.setAttribute("tabindex", "-1");
-    overlay.innerHTML = '<div class="ny-scrim"></div>' +
-      '<div class="ny-inner">' +
-        '<span class="ny-year">2027</span>' +
+    overlay.innerHTML = '<button class="ny-close" id="ny-close" type="button" aria-label="Close">\u00d7</button>' +
+      '<div class="ny-card">' +
+        '<div class="ny-yr">20<span>2</span>7</div>' +
         '<h2 class="ny-title" id="ny-title">Happy New Year</h2>' +
-        '<p class="ny-line">May every hour you put in pay off, and every goal be yours.</p>' +
+        '<p class="ny-line">Wishing you a year of steady prep and big results.</p>' +
         '<button class="ny-btn" id="ny-continue" type="button">Click here to continue</button>' +
       '</div>';
+    // confetti: only in the top and bottom bands, so the text stays clear
+    var COLORS = ['#e11d48', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+    for (var ci = 0; ci < 46; ci++) {
+      var piece = document.createElement('span');
+      piece.className = 'ny-c';
+      piece.style.left = (Math.random() * 96 + 2) + '%';
+      piece.style.top = (Math.random() < 0.55 ? (Math.random() * 22 + 2) : (Math.random() * 22 + 74)) + '%';
+      piece.style.background = COLORS[ci % COLORS.length];
+      piece.style.transform = 'rotate(' + Math.floor(Math.random() * 180) + 'deg)';
+      piece.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+      piece.style.height = (8 + Math.random() * 12).toFixed(0) + 'px';
+      overlay.appendChild(piece);
+    }
     document.body.appendChild(overlay);
 
     var root = document.documentElement;
@@ -198,6 +211,8 @@
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
     }
     btn.addEventListener("click", close);
+    var x = document.getElementById("ny-close");
+    if (x) x.addEventListener("click", close);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
     document.addEventListener("keydown", onKey);
     // focus the dialog itself, so the keyboard lands here without ringing the button
