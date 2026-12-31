@@ -26,3 +26,5 @@
 [data-theme=dark] .theme-speedy{--accent:#a78bfa;--accent-ink:#140b2e;--accent-soft:rgba(167,139,250,.15);--wash:rgba(167,139,250,.07)}
 .btn-class.speedy{--accent:#7c3aed;--accent-ink:#fff}
 [data-theme=dark] .btn-class.speedy{--accent:#a78bfa;--accent-ink:#140b2e}
+.class-card.is-off{cursor:default}
+.class-card.is-off:hover{border-color:var(--line);box-shadow:var(--shadow-sm);transform:none}
