@@ -266,6 +266,25 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 .setbtn small{display:block;font-weight:400;color:#6b7280;font-size:11px;margin-top:2px}
 .setbtn.on{background:#2f80ed;border-color:#2f80ed;color:#fff}
 .setbtn.on small{color:#e8f0fe}
+
+/* ---- book-style data table + math ---- */
+.dtwrap{overflow-x:auto;margin:12px 0 14px;-webkit-overflow-scrolling:touch}
+table.dt{border-collapse:collapse;width:100%;font-size:14px;table-layout:auto}
+table.dt td{border:1px solid #3d4859;padding:9px 8px;text-align:center;vertical-align:middle;color:#111827;line-height:1.35;white-space:nowrap}
+table.dt.c6 td{font-size:12.5px;padding:7px 4px}
+table.dt.c7 td{font-size:11.8px;padding:6px 3px}
+table.dt.c9 td{font-size:11px;padding:6px 2px}
+table.dt td.lb{background:#f1f5fb;font-weight:700;text-align:left;white-space:nowrap;padding-left:11px;color:#1f2937}
+.qtag{display:block;width:max-content;max-width:100%;background:#2f6fd0;color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:3px;margin:0 0 18px;letter-spacing:.2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;white-space:nowrap;text-align:center;font-size:.82em;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+.opt .frac{vertical-align:middle}
+.sol{font-size:13.5px;line-height:1.7;color:#374151;margin:0 0 10px;background:#f7f9fc;border-left:3px solid #2f80ed;padding:9px 11px;border-radius:0 6px 6px 0}
+.sol b{color:#1f2937}
+.qtext sub,.qtext sup{font-size:.72em}
+.solq .qtag{margin-bottom:10px}
+.solq .dtwrap{margin:8px 0 10px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
@@ -299,7 +318,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <div class="irow"><span id="idur">अवधि: 0 मिनट</span><span id="imarks">अधिकतम अंक: 0</span></div>
     <ul class="irules" id="irules"></ul>
     <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
-    <div class="setwrap"><div class="setlbl">सेट चुनें (हर सेट 30 प्रश्न, 35 मिनट)</div><div class="setbox" id="setbox"></div></div>
+    <div class="setwrap"><div class="setlbl">सेट चुनें (हर सेट 35 मिनट)</div><div class="setbox" id="setbox"></div></div>
     <input class="inamefield" id="candidate" placeholder="अभ्यर्थी का नाम (वैकल्पिक)" autocomplete="name" autocapitalize="words">
     <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
   </div>
@@ -350,7 +369,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
         <button id="markBtn" onclick="toggleMark()" aria-label="समीक्षा हेतु चिह्नित करें">&#9734;</button>
       </div>
     </div>
-    <p class="qtext" id="qtext"></p>
+    <div class="qtext" id="qtext"></div>
     <div class="opts" id="opts"></div>
   </div>
   <div class="bottombar"><div class="wrap">
@@ -440,166 +459,9 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 </section>
 
 <script>
-var SETS = [[0, 30], [30, 60], [60, 90], [90, 120], [120, 150], [150, 156]];
+var SETS = [[0,30],[30,53]];
 var chosenSet = 0;
-var ALLQ = [
-{"q": "यदि tanθ = 12/5 है, तो secθ का मान ज्ञात कीजिए।", "o": ["13/5", "5/13", "12/5", "13/12"], "a": 0, "f": "RRB Group D, 27/11/2025 (Shift-01)", "t": "TYPE-I", "no": 1},
-{"q": "यदि tan A = 1 है, तो sinA + cosA का मान ज्ञात कीजिए।", "o": ["2", "1", "√2", "√3"], "a": 2, "f": "RRB Group D, 27/11/2025 (Shift-02)", "t": "TYPE-I", "no": 2},
-{"q": "यदि cosθ = 8/17 है, तो sinθ का मान ज्ञात कीजिए।", "o": ["5/18", "17/15", "15/17", "8/15"], "a": 2, "f": "RRB Group D, 02/12/2025 (Shift-03)", "t": "TYPE-I", "no": 3},
-{"q": "यदि cosecA = 5/4 है, तो 4cotA.secA + 3 का मान ज्ञात कीजिए।", "o": ["6", "8", "3", "5"], "a": 1, "f": "RRB NTPC G CBT-I, 27/03/2026 (Shift-02)", "t": "TYPE-I", "no": 4},
-{"q": "यदि sinA = √3/7 है, और A एक न्यून कोण है, तो √23 secA.cosecA का मान ज्ञात कीजिए।", "o": ["14√3/45", "14√46/3", "7√3/4", "49√6/6"], "a": 3, "f": "RRB NTPC G CBT-I, 17/03/2026 (Shift-02)", "t": "TYPE-I", "no": 5},
-{"q": "यदि cosθ = 5/13 है, तो √((1−sinθ)/(1+sinθ)) का मान ज्ञात कीजिए।", "o": ["1/3", "1/25", "12/13", "1/5"], "a": 3, "f": "RRB Group D, 27/11/2025 (Shift-03)", "t": "TYPE-I", "no": 6},
-{"q": "यदि cosα = 5/13, जहाँ α न्यून कोण है, तो secα − tanα का मान ज्ञात कीजिए।", "o": ["1/5", "1/5", "4/5", "13/12"], "a": 0, "f": "RRB Group D 02/12/2025 (Shift-02)", "t": "TYPE-I", "no": 7},
-{"q": "यदि sinA = 3/5, जहाँ A न्यून कोण है, तो 2cot²A − cosec²A का मान ज्ञात कीजिए।", "o": ["2/9", "7/9", "8/9", "1/9"], "a": 1, "f": "RRB Group D 03/12/2025 (Shift-02)", "t": "TYPE-I", "no": 8},
-{"q": "यदि sinA = 3/5 है, तो √((11 + 3 cosecA)/(4 − 5 sinA)) का मान ज्ञात कीजिए।", "o": ["3", "4", "√3", "√2"], "a": 1, "f": "RRB NTPC G CBT-I, 22/03/2026 (Shift-03)", "t": "TYPE-I", "no": 9},
-{"q": "समकोण त्रिभुज ABC में, जिसका कोण B समकोण है, यदि tanA = 3/4 है, तो cosecA ज्ञात कीजिए।", "o": ["4/3", "5/2", "3/2", "5/3"], "a": 3, "f": "RRB Group D, 19/12/2025 (Shift-01)", "t": "TYPE-I", "no": 10},
-{"q": "एक समकोण त्रिभुज में, यदि कोण θ की सम्मुख भुजा और उसकी आसन्न भुजा की लंबाई क्रमशः 7 सेमी और 21 सेमी है, तो tanθ का मान कितना होगा?", "o": ["1/3", "1/7", "2/21", "1/21"], "a": 0, "f": "RRB NTPC G CBT-I, 25/03/2026 (Shift-02)", "t": "TYPE-I", "no": 11},
-{"q": "मान लीजिए ABC एक समकोण त्रिभुज है जिसमें ∠B = 90° है। यदि tan A = 1 है, तो cosec A sec A का मान ज्ञात कीजिए।", "o": ["4", "2", "1", "3"], "a": 1, "f": "RRB NTPC G CBT-1, 18/03/2026 (Shift-02)", "t": "TYPE-I", "no": 12},
-{"q": "मान लीजिए ABC एक समकोण त्रिभुज है जिसमें ∠B = 90°, AB = 12 सेमी और AC = 13 सेमी है। tanA − cotC का मान ज्ञात कीजिए।", "o": ["2", "6", "0", "5"], "a": 2, "f": "RRB NTPC G CBT-I, 19/03/2026 (Shift-03)", "t": "TYPE-I", "no": 13},
-{"q": "यदि √3 tanA = 3 sinA है, तो (2√3 cosecA × tanA) का मान ज्ञात कीजिए।", "o": ["6", "5", "2√3", "2"], "a": 0, "f": "RRB NTPC G CBT-I 20/06/2025 (Shift-02)", "t": "TYPE-I", "no": 14},
-{"q": "यदि x/y = cotθ, जहाँ θ एक न्यून कोण है, तो cosecθ = ____", "o": ["y/x", "√(x²+y²)/y", "√(y²−x²)/y", "√(x²+y²)/x"], "a": 1, "f": "RRB NTPC UG CBT-I 12/08/2025 (Shift-01)", "t": "TYPE-I", "no": 15},
-{"q": "यदि tanθ = 7/8 है, तो (1+sinθ)(1−sinθ) / (1+cosθ)(1−cosθ)(cotθ) का मान ज्ञात कीजिए।", "o": ["8/7", "7/8", "49/64", "64/49"], "a": 0, "f": "RRB NTPC G CBT-I 06/06/2025 (Shift-01)", "t": "TYPE-I", "no": 16},
-{"q": "यदि (sinθ+cosθ)/(sinθ−cosθ) = 12 है, तो (121tan²θ−3)/(169cot²θ+1) का मान ज्ञात कीजिए।", "o": ["−83/21", "83/21", "−83/61", "83/61"], "a": 3, "f": "RRB ALP CBT-II 06/05/2025 (Shift-01)", "t": "TYPE-I", "no": 17},
-{"q": "यदि cotθ = 7/8 है, तो 8(1+sinθ)(1−sinθ) / 7(1+cosθ)(1−cosθ) का मान ज्ञात कीजिए।", "o": ["7/8", "49/64", "64/49", "8/7"], "a": 0, "f": "RRB NTPC G CBT-I 14/06/2025 (Shift-01)", "t": "TYPE-I", "no": 18},
-{"q": "यदि (secθ−tanθ)/(secθ+tanθ) = 3/5 है, तो 2sinθ बराबर है:", "o": ["1/2", "1/4", "1/8", "1"], "a": 0, "f": "RRB NTPC G CBT-I 17/06/2025 (Shift-02)", "t": "TYPE-I", "no": 19},
-{"q": "यदि (18cosθ+5sinθ)/(5cosθ+4sinθ) = 2 है, तो cotθ का मान ज्ञात कीजिए।", "o": ["1/3", "3/5", "3/8", "1/7"], "a": 2, "f": "RRB Tech. G.I 19/12/2024 (Shift-01)", "t": "TYPE-I", "no": 20},
-{"q": "ΔPQR में, ∠Q = 90° है। यदि tanR = 1/2 है तो secP(3cosR − sinP) / 4cosecR(4sinR − cosP) का मान क्या है?", "o": ["−8/7", "8/7", "−1/3", "1/3"], "a": 3, "f": "RRB ALP CBT-II 02/05/2025 (Shift-02)", "t": "TYPE-I", "no": 21},
-{"q": "यदि A एक न्यून कोण है और ptanA = nsecA है, तो (p²−n²)/pn का मान क्या है?", "o": ["sinA. cosA", "cosA cotA", "tanA/secA", "उपरोक्त में से कोई नहीं"], "a": 1, "f": "RRB ALP CBT-II 02/05/2025 (Shift-01)", "t": "TYPE-I", "no": 22},
-{"q": "sin²45° + cos²45° का मान ज्ञात कीजिए।", "o": ["1/2", "1", "2", "√2"], "a": 1, "f": "", "t": "TYPE-II", "no": 23},
-{"q": "sin45° × cosec45° का मान ज्ञात कीजिए।", "o": ["1", "0", "√2", "1/√2"], "a": 0, "f": "RRB Group D, 28/11/2025 (Shift-03)", "t": "TYPE-II", "no": 24},
-{"q": "tan30° × cos30° का मान ज्ञात कीजिए।", "o": ["√3/2", "1/√2", "1", "1/2"], "a": 3, "f": "", "t": "TYPE-II", "no": 25},
-{"q": "2tan30°/(1+tan²30°) का मान ज्ञात कीजिए।", "o": ["cos45°", "cos30°", "cos60°", "cos90°"], "a": 1, "f": "RRB NTPC G CBT-1, 25/03/2026 (Shift-01)", "t": "TYPE-II", "no": 26},
-{"q": "निम्नलिखित का मूल्यांकन करें: sin60° + tan30° + cos45°", "o": ["(5√2+3√3)/4", "(3√2+5√3)/4", "(5√2+3√3)/6", "(3√2+5√3)/6"], "a": 3, "f": "NTPC CBT-02 15/06/2022 (Shift-01)", "t": "TYPE-II", "no": 27},
-{"q": "tanθ + 3cotθ = 2√3 जहाँ 0° < θ < 90° तब cosec²θ का मान ज्ञात करें?", "o": ["7/6", "2/3", "4/3", "1/4"], "a": 2, "f": "NTPC CBT-2 (17/06/2022) (Shift-01)", "t": "TYPE-II", "no": 28},
-{"q": "यदि sin2x = cos60°cos30° + sin60°sin30°, तो निम्नलिखित में से कौन-सा tanx + secx का संभावित मान है? (0 < x < 90°)", "o": ["√3", "√3/4", "√3/2", "3√3/2"], "a": 0, "f": "NTPC CBT-02 12/06/2022 (Shift-02)", "t": "TYPE-II", "no": 29},
-{"q": "यदि cosecθ × tanθ = 2/√3 और θ एक न्यून कोण है, तो θ का मान ज्ञात कीजिए?", "o": ["45°", "90°", "60°", "30°"], "a": 3, "f": "NTPC CBT-II 16/06/2022 (Shift-02)", "t": "TYPE-II", "no": 30},
-{"q": "यदि sin²β − sin30° = 0 है और β एक न्यून कोण है, तो β का मान ज्ञात कीजिए।", "o": ["60°", "0°", "90°", "45°"], "a": 3, "f": "NTPC CBT-II 15/06/2022 (Shift-03)", "t": "TYPE-II", "no": 31},
-{"q": "यदि sinA = 1/2 और cosB = 1/2 है, तो A + B का मान ज्ञात कीजिए?", "o": ["60°", "90°", "30°", "75°"], "a": 1, "f": "RRB NTPC 19/01/2021 (Shift-01)", "t": "TYPE-II", "no": 32},
-{"q": "यदि cos(x+y) = 1/2 और sin(x−y) = 0 है, जहाँ x और y धनात्मक न्यून कोण हैं और x ≥ y है, तो x और y के मान क्या होंगे?", "o": ["80° और 80°", "60° और 60°", "45° और 45°", "30° और 30°"], "a": 3, "f": "RRB NTPC 12/01/2021 (Shift-03)", "t": "TYPE-II", "no": 33},
-{"q": "यदि x+y = 75 है और sinx : siny = 1/√2 : 1/2 है तो x : y का मान क्या है?", "o": ["3 : 1", "2 : 3", "1 : 3", "3 : 2"], "a": 3, "f": "RRB NTPC 28/01/2021 (Shift-03)", "t": "TYPE-II", "no": 34},
-{"q": "sin(45° + A) − cos(45° − A) का मान ज्ञात करें?", "o": ["2cosA", "2sinA", "0", "1"], "a": 2, "f": "RRB NTPC 05/01/2021 (Shift-01)", "t": "TYPE-III", "no": 35},
-{"q": "sin(90°−θ)cos(90°−θ)cot(90°−θ) / (cos²θ−1) का मान ज्ञात करें?", "o": ["tanθ", "0", "−1", "2sinθ·cosθ"], "a": 2, "f": "Group-D 19/09/2022 (Shift-01)", "t": "TYPE-III", "no": 36},
-{"q": "sinx + cosx/tan(90°−x) का मान ज्ञात करें?", "o": ["2cosecx", "2sinx", "cotx", "tanx"], "a": 1, "f": "Group-D 16/09/2022 (Shift-02)", "t": "TYPE-III", "no": 37},
-{"q": "निम्नलिखित का मान ज्ञात कीजिए? cos²(270° − φ) − sin²(180° − φ) + sin²(π/2) sin²(270° − φ).", "o": ["cos²φ", "sin²(π/2)", "sin²(φ) − 1", "sin²(φ)"], "a": 0, "f": "RRB NTPC 08/01/2021 (Shift-01)", "t": "TYPE-III", "no": 38},
-{"q": "यदि cot35° = 2 − √3 है, तो tan35° cot55° + tan55° cot35° का मान क्या है?", "o": ["13", "12", "15", "14"], "a": 3, "f": "RRB NTPC 29/01/2021 (Shift-03)", "t": "TYPE-III", "no": 39},
-{"q": "tan(13π/12) का मान ज्ञात कीजिए?", "o": ["3 − √3", "2 + √3", "4 − √3", "2 − √3"], "a": 3, "f": "RRB NTPC 10/02/2021 (Shift-01)", "t": "TYPE-III", "no": 40},
-{"q": "sin(5π/3) का मान ज्ञात कीजिए?", "o": ["√3/2", "1/2", "−√3/2", "1/√2"], "a": 2, "f": "RRB NTPC 07/03/2021 (Shift-01)", "t": "TYPE-III", "no": 41},
-{"q": "यदि 2sin(3x − 3)° = tan240° है, तो x का मान डिग्री में क्या होगा?", "o": ["21°", "25°", "27°", "23°"], "a": 0, "f": "RRB NTPC 23/01/2021 (Shift-01)", "t": "TYPE-III", "no": 42},
-{"q": "यदि cosx = −3/5 है और x तीसरे चतुर्थांश में है, तो sinx का मान क्या होगा?", "o": ["0", "−4/5", "1", "4/5"], "a": 1, "f": "RRB NTPC 10/02/2021 (Shift-03)", "t": "TYPE-III", "no": 43},
-{"q": "यदि A दूसरे चतुर्थांश में है और 13sinA − 12 = 0 है, तो 5sinA + 12cosA + tan²A − (sec²A − 1) = ?", "o": ["24/5", "48/5", "0", "−24/5"], "a": 2, "f": "RRB NTPC 05/03/2021 (Shift-01)", "t": "TYPE-III", "no": 44},
-{"q": "sin80°/cos10° − sin57° sec33° + 2 का मान ज्ञात कीजिए?", "o": ["2", "1", "3", "0"], "a": 0, "f": "RRB Group D, 01/12/2025 (Shift-02)", "t": "TYPE-IV(A)", "no": 45},
-{"q": "sin15°/cos75° + cos78°/sin12° − 1 का मान ज्ञात कीजिए?", "o": ["2", "0", "3", "1"], "a": 3, "f": "RRB Group D, 10/12/2025 (Shift-03)", "t": "TYPE-IV(A)", "no": 46},
-{"q": "यदि sin5A = cos(A − 42°) है, जहाँ 5A एक न्यून कोण है, तो A का मान ज्ञात कीजिए।", "o": ["21°", "22°", "20°", "23°"], "a": 1, "f": "RRB NTPC G CBT I 13/06/2025 (Shift-02)", "t": "TYPE-III", "no": 47},
-{"q": "यदि cosec2θ = sec(θ − 30°) है, तो θ का मान ज्ञात कीजिए?", "o": ["40°", "25°", "45°", "35°"], "a": 0, "f": "RRB Tech. Grade-III, 23/12/2024 (Shift-01)", "t": "TYPE-III", "no": 48},
-{"q": "cos35°/sin55° + sin11°/cos79° − 2cos27° cosec63° का मान ज्ञात कीजिए?", "o": ["0", "1", "−1", "2"], "a": 0, "f": "RRB NTPC G CBT I 18/06/2025 (Shift-01)", "t": "TYPE-IV(A)", "no": 49},
-{"q": "(sin²68° + sin²22°) / (2(cos²17° + cos²73°)) का मान ज्ञात कीजिए?", "o": ["−1", "0", "1", "1/2"], "a": 3, "f": "RRB NTPC G CBT I 14/06/2025 (Shift-01)", "t": "TYPE-IV(A)", "no": 50},
-{"q": "(tan1° tan2° tan3°....... tan89°) / tan45° का मान बराबर है:", "o": ["परिभाषित नहीं", "0", "1", "90"], "a": 2, "f": "RRB NTPC 31/07/2021 (Shift-01)", "t": "TYPE-IV(A)", "no": 51},
-{"q": "निम्नलिखित व्यंजक का मान क्या है? (tan2°tan88°)(tan3°tan87°)...(tan43°tan47°)tan45°.", "o": ["0", "∞", "1", "−1"], "a": 2, "f": "RRB NTPC 21/01/2021 (Shift-01)", "t": "TYPE-IV(A)", "no": 52},
-{"q": "tan5° tan25° tan45° tan65° tan85° का मान ज्ञात करें?", "o": ["1", "4", "2", "3"], "a": 0, "f": "RRB NTPC 20/01/2021 (Shift-03)", "t": "TYPE-IV(A)", "no": 53},
-{"q": "यदि tan3θ tan6θ = 1 है, तो tan30θ का मान क्या होगा?", "o": ["3√3", "−√3", "−1/√3", "0"], "a": 1, "f": "RRB NTPC 23/01/2021 (Shift-01)", "t": "TYPE-IV(A)", "no": 54},
-{"q": "यदि cot3θ cot6θ = 1 है, तो tan15θ का मान क्या होगा?", "o": ["−√3", "0", "−1/√3", "3√3"], "a": 2, "f": "RRB NTPC 03/02/2021 (Shift-01)", "t": "TYPE-IV(A)", "no": 55},
-{"q": "यदि cot(A + B) cot(A − B) = 1 है, तो cot(2A/3) का मान ज्ञात कीजिए?", "o": ["√3/2", "2/√3", "1/√3", "√3"], "a": 3, "f": "RRB NTPC 09/02/2021 (Shift-03)", "t": "TYPE-IV(A)", "no": 56},
-{"q": "sin27°cos63°/cos²27° − sec27°cosec63°/tan²45° का मान ज्ञात कीजिए?", "o": ["0", "2", "1", "−1"], "a": 3, "f": "RRB NTPC 29/12/2020 (Shift-03)", "t": "TYPE-IV(A)", "no": 57},
-{"q": "cosec²63° + 3sec²56° − 3cot²34° − tan²27° का मान ज्ञात कीजिए?", "o": ["4", "3", "2", "1"], "a": 0, "f": "RRB NTPC G CBT-1, 27/03/2026 (Shift-03)", "t": "TYPE-IV(B)", "no": 58},
-{"q": "(sin²48° + sin²42°) / (tan²40° − cosec²50°) का मान है:", "o": ["1", "2", "0", "−1"], "a": 3, "f": "RRB Tech. G-III 29/12/2024 (Shift-01)", "t": "TYPE-IV(B)", "no": 59},
-{"q": "sin²5° + sin²10° + sin²80° + sin²85° का मान ज्ञात कीजिए?", "o": ["0", "2", "1", "3"], "a": 1, "f": "RRB NTPC 23/04/2021 (Shift-03)", "t": "TYPE-IV(B)", "no": 60},
-{"q": "यदि 6(sec²59° − cot²31°) + (2/3) sin90° − 3tan²56° y tan²34° = y/3 है, तो y का मान क्या होगा?", "o": ["1", "2", "3", "4"], "a": 1, "f": "RRB NTPC 08/01/2021 (Shift-03)", "t": "TYPE-IV(B)", "no": 61},
-{"q": "यदि 1 − sin²B = K sin²B है, तो K का मान क्या होगा?", "o": ["sec²B", "cosecB", "cot²B", "tanB"], "a": 2, "f": "RRB Group D, 10/12/2025 (Shift-01)", "t": "TYPE-V(A)", "no": 62},
-{"q": "सरल कीजिए: sinA/(1−cosA) + (1−cosA)/sinA", "o": ["secA", "2secA", "cosecA", "2cosecA"], "a": 3, "f": "RRB ALP CBT 1, 17/02/2026 (Shift-03)", "t": "TYPE-V(A)", "no": 63},
-{"q": "यदि cosecA = 5/3 है, तो 9(1+cot²A) / (80(1−secA)(1+secA)) का मान ज्ञात कीजिए?", "o": ["5/7", "−7/9", "3/7", "−5/9"], "a": 3, "f": "RRB NTPC G CBT-1, 18/03/2026 (Shift-03)", "t": "TYPE-V(A)", "no": 64},
-{"q": "यदि 5cosA = 4 है, तो 3√(cosec²A − 1) / 4√(sec²A − 1) का मान ज्ञात कीजिए?", "o": ["1", "16/9", "4/3", "3/4"], "a": 2, "f": "RRB Group D, 28/11/2025 (Shift-01)", "t": "TYPE-V(A)", "no": 65},
-{"q": "सरल कीजिए: ((4 + 4cot²A)tanA) / ((3 + 3tan²A)cosecA)", "o": ["4sinA/3", "4cosA/3", "sinA/3", "cosA/3"], "a": 1, "f": "RRB NTPC G CBT-1, 17/03/2026 (Shift-03)", "t": "TYPE-V(A)", "no": 66},
-{"q": "यदि 2cosecA = 3secA है, तो ((1−cosA)(1+cosA)) / ((1−sinA)(1+sinA)) का मान ज्ञात कीजिए?", "o": ["4/√13", "4/9", "√13/9", "2/3"], "a": 1, "f": "RRB NTPC G CBT-1, 24/03/2026 (Shift-03)", "t": "TYPE-V(A)", "no": 67},
-{"q": "सरल कीजिए: (1 − secx) / (cosecx × cotx)", "o": ["(cosx + 1)tan²x", "(cosx − 1)cot²x", "(cosx − 1)tan²x", "(cosx + 1)cot²x"], "a": 2, "f": "RRB Group D, 11/12/2025 (Shift-02)", "t": "TYPE-V(A)", "no": 68},
-{"q": "सरल कीजिए: sinA.tanA/(1−cosA) − cosA.cotA/(1−sinA)", "o": ["secA − cosecA", "cosecA − secA", "cosA − sinA", "sinA − cosA"], "a": 0, "f": "RRB ALP CBT 1, 16/02/2026 (Shift-03)", "t": "TYPE-V(A)", "no": 69},
-{"q": "यदि 6siny + cosy = √9 siny है, तो tany का मान ज्ञात कीजिए।", "o": ["−1/3", "−1/9", "1/3", "−1/10"], "a": 0, "f": "RRB ALP CBT 1, 16/02/2026 (Shift-03)", "t": "TYPE-V(A)", "no": 70},
-{"q": "यदि x = asinθ और y = acosθ है, तो x, y और a के बीच संबंध ज्ञात कीजिए।", "o": ["x² − y² = −a²", "x² − y² = a²", "x² + y² = −a²", "x² + y² = a²"], "a": 3, "f": "RRB NTPC G CBT 1, 18/03/2026 (Shift-01)", "t": "TYPE-V(A)", "no": 71},
-{"q": "यदि 3(sin²θ + cosec²θ) = 10 है, तो cot⁶θ + cosec⁶θ का मान कितना होगा?", "o": ["35", "43", "28", "37"], "a": 0, "f": "RRB NTPC G CBT-1, 24/03/2026 (Shift-01)", "t": "TYPE-V(A)", "no": 72},
-{"q": "tanA + 1/tanA बराबर है:", "o": ["cosecA cotA", "cosecA secA", "cosA secA", "cosecA sinA"], "a": 1, "f": "RRB Tech. G-III 23/12/2024 (Shift-02)", "t": "TYPE-V(A)", "no": 73},
-{"q": "सरल कीजिए: (1/sin²A − 1), जहाँ 0 < A ≤ 90°.", "o": ["cot²A", "sec²A", "tan²A", "cos²A"], "a": 0, "f": "RRB Tech. G-I 20/12/2024 (Shift-01)", "t": "TYPE-V(A)", "no": 74},
-{"q": "(50 + 50 cot²A) / (25 + 25 tan²A) बराबर है:", "o": ["2 cot²A", "(1/2) cot²A", "2 tan²A", "(1/2) tan²A"], "a": 0, "f": "RRB Tech. G-III 30/12/2024 (Shift-02)", "t": "TYPE-V(A)", "no": 75},
-{"q": "2sec²A + 6cosec²A − 2tan²A − 6cot²A का मान ज्ञात कीजिए?", "o": ["8", "6", "4", "2"], "a": 0, "f": "RRB Tech. G-III 26/12/2024 (Shift-03)", "t": "TYPE-V(A)", "no": 76},
-{"q": "(1 + cot²θ)(1 + cosθ)(1 − cosθ) − (1 − sinθ)(1 + sinθ)(1 + tan²θ) का मान हैं:", "o": ["0", "1", "4", "2"], "a": 0, "f": "RRB Tech. G-III 23/12/2024 (Shift-03)", "t": "TYPE-V(A)", "no": 77},
-{"q": "sec²A + (cosec²A − 1) + (1 + tan²A) − cot²A = _____.", "o": ["0", "1", "2sec²A", "cot²A"], "a": 2, "f": "RRB Tech. G-III 20/12/2024 (Shift-02)", "t": "TYPE-V(A)", "no": 78},
-{"q": "[ZOOM CHECK] sin²θ + cos²θ − (sec²θ − tan²θ) + cotθ / sinθ − cosθ बराबर हैं:", "o": ["sec²θ", "0", "4sinθcosθ", "−1"], "a": 1, "f": "RRB Tech. G-III 26/12/2024 (Shift-01)", "t": "TYPE-V(A)", "no": 79},
-{"q": "sin²θ + cos²θ − (sec²θ − tan²θ) + tanθ cosθ + sinθ बराबर हैं:", "o": ["sec²θ", "2sinθ", "−1", "0"], "a": 1, "f": "RRB Tech. G-III 30/12/2024 (Shift-03)", "t": "TYPE-V(A)", "no": 80},
-{"q": "sec²A + (cosec²A − 1) − (1 + tan²A) + cot²A का मान हैं:", "o": ["2cot²A", "1", "sec²A", "0"], "a": 0, "f": "RRB Tech. G-III 24/12/2024 (Shift-01)", "t": "TYPE-V(A)", "no": 81},
-{"q": "(secA + tanA)(1 − sinA) बराबर हैं:", "o": ["tanA", "cotA", "sinA", "cosA"], "a": 3, "f": "RRB Tech. G-III 30/12/2024 (Shift-01)", "t": "TYPE-V(A)", "no": 82},
-{"q": "sinθ(1 + cosθ) / (1 + cosθ − sin²θ), 0° < θ < 90°, बराबर हैं:", "o": ["cosecθ", "sinθ", "tanθ", "secθ"], "a": 2, "f": "RRB Tech. G-III 29/12/2024 (Shift-03)", "t": "TYPE-V(A)", "no": 83},
-{"q": "θ के लिए हल करें: cosθ/(1−sinθ) + cosθ/(1+sinθ) = 4", "o": ["90°", "30°", "60°", "45°"], "a": 2, "f": "RRB NTPC G CBT-I 23/06/2025 (Shift-03)", "t": "TYPE-V(A)", "no": 84},
-{"q": "सरल कीजिए: (secθ − 1/secθ) × (cosecθ − 1/cosecθ) × (sinθ − 1/sinθ)", "o": ["cos³θ", "−sin³θ", "sin³θ", "−cos³θ"], "a": 3, "f": "RRB NTPC G CBT-I 12/06/2025 (Shift-03)", "t": "TYPE-V(A)", "no": 85},
-{"q": "((3 + 3tan²A)cotA) / ((1 + cot²A)secA) का मान ज्ञात कीजिए?", "o": ["tanA", "sinA", "3sinA", "3tanA"], "a": 2, "f": "RRB NTPC G CBT-I 21/06/2025 (Shift-01)", "t": "TYPE-V(A)", "no": 86},
-{"q": "यदि tanθ + cotθ = 13 है, तो 8tan²θ + 8cot²θ का मान ज्ञात कीजिए।", "o": ["1336", "169", "167", "1372"], "a": 0, "f": "RRB Tech. G-III 27/12/2024 (Shift-03)", "t": "TYPE-V(B)", "no": 87},
-{"q": "यदि tanθ + cotθ = 21 है, तो 6tan²θ + 6cot²θ का मान ज्ञात कीजिए।", "o": ["439", "2634", "2636", "441"], "a": 1, "f": "RRB Tech. G-III 26/12/2024 (Shift-02)", "t": "TYPE-V(B)", "no": 88},
-{"q": "यदि 2(cosθ + secθ) = 5 है, तो sec²θ + cos²θ का मान ज्ञात कीजिए।", "o": ["4/17", "25/2", "17/4", "5/4"], "a": 2, "f": "RRB NTPC 23/07/2021 (Shift-03)", "t": "TYPE-V(B)", "no": 89},
-{"q": "यदि sinθ + cosecθ = √5 है, तो sin³θ + cosec³θ का मान ज्ञात कीजिए।", "o": ["3√5", "1/√5", "0", "2√5"], "a": 3, "f": "RRB NTPC 28/01/2021 (Shift-03)", "t": "TYPE-V(B)", "no": 90},
-{"q": "यदि secθ + tanθ = 2 है, तो 3secθ + 4 का मान ज्ञात कीजिए।", "o": ["31/4", "15/4", "17/4", "33/4"], "a": 0, "f": "RRB NTPC G CBT-I 18/06/2025 (Shift-02)", "t": "TYPE-V(C)", "no": 91},
-{"q": "यदि secθ − tanθ = 2.5 है, तो secθ का मान ज्ञात कीजिए।", "o": ["1.30", "1.60", "1.45", "1.70"], "a": 2, "f": "NTPC CBT-II 15/06/2022 (Shift-02)", "t": "TYPE-V(C)", "no": 92},
-{"q": "यदि A एक न्यून कोण है और tan²A + secA = 11 है, तो cotA का मान ज्ञात कीजिए।", "o": ["1/(2√3)", "1/(2√5)", "1/(2√2)", "1/(2√7)"], "a": 2, "f": "Group-D 26/08/2022 (Shift-02)", "t": "TYPE-V(D)", "no": 93},
-{"q": "यदि 3cos²θ + 1 = 4sinθ, 0° < θ < 90° है, तो sec²θ का मान ज्ञात कीजिए।", "o": ["9/5", "4/5", "5/4", "5/9"], "a": 0, "f": "NTPC CBT-II (14/06/2022) (Shift-02)", "t": "TYPE-V(D)", "no": 94},
-{"q": "यदि 3sin²θ + 7cos²θ = 6 और 0 < θ ≤ 90° है, तो θ का मान ज्ञात कीजिए।", "o": ["90°", "60°", "30°", "45°"], "a": 2, "f": "Group-D 29/09/2022 (Shift-02)", "t": "TYPE-V(D)", "no": 95},
-{"q": "यदि sinθ + (1/4)cosecθ = 1 और 0 ≤ θ ≤ 90° है, तो θ का मान ज्ञात कीजिए।", "o": ["45°", "30°", "60°", "0°"], "a": 1, "f": "NTPC CBT-II (13/06/2022) (Shift-01)", "t": "TYPE-V(D)", "no": 96},
-{"q": "(3 − 4sin²θ)/cos²θ + 2tan²θ बराबर हैं:", "o": ["0", "3 tan²θ", "3+tan²θ", "3"], "a": 2, "f": "RRB Tech. G-III 24/12/2024 (Shift-03)", "t": "TYPE-V(E)", "no": 97},
-{"q": "सरल कीजिए: cotθ/(cosecθ + 1) + (cosecθ + 1)/cotθ", "o": ["2cosecθ", "2sinθ", "2secθ", "2cosθ"], "a": 2, "f": "RRB NTPC G CBT-I 23/06/2025 (Shift-02)", "t": "TYPE-V(E)", "no": 98},
-{"q": "[2cosA/(1−sinA) + 2cosA/(1+sinA)] × 3√(sec²A − 1) का मान ज्ञात कीजिए।", "o": ["12secA.tanA", "4", "18 secA.tanA", "12tanA"], "a": 0, "f": "RRB NTPC G CBT-I 21/06/2025 (Shift-03)", "t": "TYPE-V(E)", "no": 99},
-{"q": "(1/(sec²θ − cos²θ) + 1/(cosec²θ − sin²θ)) × (sin²θ cos²θ) का मान ज्ञात कीजिए।", "o": ["(1 + cos²θ sin²θ)/(2 − cos²θ sin²θ)", "(1 + cos²θ sin²θ)/(2 + cos²θ sin²θ)", "(1 − cos²θ sin²θ)/(2 + cos²θ sin²θ)", "(1 − cos²θ sin²θ)/(2 − cos²θ sin²θ)"], "a": 2, "f": "Group-D 22/09/2022 (Shift-03)", "t": "TYPE-V(E)", "no": 100},
-{"q": "tan⁶A + 3tan²A sec²A + 1 का मान ज्ञात कीजिए।", "o": ["sec⁶A", "sec⁴A + tan²A", "sec⁵A", "sec⁴A"], "a": 0, "f": "Group-D 22/09/2022 (Shift-03)", "t": "TYPE-V(E)", "no": 101},
-{"q": "(cosecθ − sinθ)(secθ − cosθ)(tanθ + cotθ) / (cosθ(secθ − tanθ)²(secθ + tanθ)) = 1/(1−k), जहाँ 0° < θ < 90° है, तो k का मान ज्ञात कीजिए।", "o": ["cosθ", "sinθ", "cotθ", "secθ"], "a": 1, "f": "Group-D 05/09/2022 (Shift-03)", "t": "TYPE-V(E)", "no": 102},
-{"q": "यदि cot⁴θ − cot²θ = 1 है, तो cos⁴θ + cos²θ का मान ज्ञात कीजिए।", "o": ["2", "1", "1/√3", "3/2"], "a": 1, "f": "", "t": "TYPE-V(F)", "no": 103},
-{"q": "यदि cot⁴A + cot²A = 1 है, तो cos⁴A − 3cos²A का मान ज्ञात कीजिए।", "o": ["2", "−1", "1", "−2"], "a": 1, "f": "", "t": "TYPE-V(F)", "no": 104},
-{"q": "यदि sinA + sin²A = 1 है, तो cos⁴A + cos⁶A का मान ज्ञात कीजिए।", "o": ["1", "cosA", "sinA", "0"], "a": 2, "f": "", "t": "TYPE-V(F)", "no": 105},
-{"q": "व्यंजक √((1+sinθ)/(1−sinθ)) निम्नलिखित में से किसके बराबर है?", "o": ["cosecθ + cotθ", "secθ + tanθ", "secθ − tanθ", "secθ − cotθ"], "a": 1, "f": "RRB Group D 15/12/2025 (Shift-02)", "t": "TYPE-V(G)", "no": 106},
-{"q": "सरल कीजिए: cosθ/(1 + sinθ) + (1 + sinθ)/cosθ", "o": ["2cosecθ", "2sinθ", "2secθ", "2cosθ"], "a": 2, "f": "RRB NTPC G CBT-1, 22/03/2026 (Shift-02)", "t": "TYPE-V(G)", "no": 107},
-{"q": "नीचे दिए गए व्यंजक को हल करें: cosθ/(1−sinθ) + (1−sinθ)/cosθ", "o": ["2 secθ", "2 cosθ", "2 sinθ", "1 + 2 sinθ"], "a": 0, "f": "RRB Tech. G-III 28/12/2024 (Shift-03)", "t": "TYPE-V(G)", "no": 108},
-{"q": "सरल कीजिए: (cotθ − cosθ)/(cotθ + cosθ)", "o": ["(secθ − 1)/(secθ + 1)", "(cosecθ − 1)/(cosecθ + 1)", "(secθ + 1)/(secθ − 1)", "(cosecθ + 1)/(cosecθ − 1)"], "a": 1, "f": "RRB NTPC G CBT-1, 19/03/2026 (Shift-02)", "t": "TYPE-V(G)", "no": 109},
-{"q": "सरल कीजिए: √((1+sinA)/(1−sinA)) + √((1−sinA)/(1+sinA))", "o": ["2 cosA", "2 secA", "2 cosecA", "2 sinA"], "a": 2, "f": "RRB NTPC G CBT-1 24/06/2025 (Shift-02)", "t": "TYPE-V(G)", "no": 110},
-{"q": "निम्नलिखित को हल करें: (tanθ + secθ + 1)(cotθ − cosecθ + 1) = ?", "o": ["2", "1", "0", "−1"], "a": 0, "f": "", "t": "TYPE-V(G)", "no": 111},
-{"q": "(1 + tanθ − secθ)(1 + cotθ + cosecθ) का मान हैं।", "o": ["−1", "0", "1", "2"], "a": 3, "f": "", "t": "TYPE-V(G)", "no": 112},
-{"q": "यदि acosθ + b sinθ = 5 और bcosθ − asinθ = 3 है, तो a और b के बीच संबंध ___ है।", "o": ["1/a² + 1/b² = 2", "a² − b² = 16", "a² + b² = 34", "1/a² − 1/b² = 1"], "a": 2, "f": "RRB NTPC 11/04/2021 (Shift-03)", "t": "TYPE-VI", "no": 113},
-{"q": "यदि x = a cosecθ + b cotθ, y = b cosecθ + a cotθ, है, तो x² − y² का मान क्या होगा?", "o": ["a² − b²", "a² + b²", "a + b", "0"], "a": 0, "f": "RRB NTPC 22/01/2021 (Shift-03)", "t": "TYPE-VI", "no": 114},
-{"q": "यदि x = asecθ + b tanθ, y = a tanθ + b secθ है, तो x² − y² का मान क्या होगा?", "o": ["a² + b²", "√(a² + b²)", "a + b", "a² − b²"], "a": 3, "f": "RRB JE 29/05/2019 (Shift-03)", "t": "TYPE-VI", "no": 115},
-{"q": "दिए गए व्यंजक का मान ज्ञात कीजिए। cosA/(1−tanA) + sin²A/(sinA−cosA) + 2sinA − cosA.", "o": ["3sinA", "sinA", "3cosA", "cosA"], "a": 0, "f": "RRB Tech. G-I 19/12/2024 (Shift-02)", "t": "TYPE-VII", "no": 116},
-{"q": "सरल कीजिए: sinA tanA/(1 − cosA)", "o": ["1 + cosA", "1 + secA", "1 + cosecA", "1 + sinA"], "a": 1, "f": "RRB NTPC UG CBT-I 21/08/2025 (Shift-03)", "t": "TYPE-VII", "no": 117},
-{"q": "यदि cosA + secA = 5/2 है और A एक न्यून कोण है, तो sinA + cosecA का मान क्या होगा?", "o": ["7/√3", "5/(2√3)", "7/(2√3)", "2√(3/5)"], "a": 2, "f": "RRB NTPC 22/02/2021 (Shift-03)", "t": "TYPE-VII", "no": 118},
-{"q": "यदि sinθ + cosθ = p और secθ + cosecθ = q है, तो q(p² − 1) का मान ज्ञात कीजिए।", "o": ["p²", "p² + 1", "2p", "p"], "a": 2, "f": "RRB NTPC 13/03/2021 (Shift-01)", "t": "TYPE-VII", "no": 119},
-{"q": "यदि tanθ − cotθ = x और cosθ − sinθ = y है, तो (x² + 4)(y² − 1)² का मान ज्ञात कीजिए?", "o": ["2", "4", "9", "3"], "a": 1, "f": "RRB NTPC 15/02/2021 (Shift-01)", "t": "TYPE-VII", "no": 120},
-{"q": "यदि x = acosecθ, y = bcotθ है, तो b²x² − a²y² का मान हैं:", "o": ["a² + b²", "a² − b²", "a²b²", "(a² + b²)/(a² − b²)"], "a": 2, "f": "RRB ALP CBT-II 19/03/2025 (Shift-01)", "t": "TYPE-VIII", "no": 121},
-{"q": "यदि m = acos³β और n = b sin³β है, तो (m/a)^(2/3) + (n/b)^(2/3) का मान ज्ञात कीजिए।", "o": ["3", "0", "1", "2"], "a": 2, "f": "RRB NTPC G CBT-I 24/06/2025 (Shift-03)", "t": "TYPE-VIII", "no": 122},
-{"q": "यदि x = a cosecA sinB, y = b cosecA cosB, और z = c cotA है, तो x²/a² + y²/b² − z²/c² का मान क्या है?", "o": ["−2", "−1", "0", "1"], "a": 3, "f": "RRB NTPC UG CBT-I 22/08/2025 (Shift-02)", "t": "TYPE-VIII", "no": 123},
-{"q": "यदि x = [(1+cosθ)(2−2cosθ)] / [(2+2sinθ)(1−sinθ)] है, तो x + 1/x + 2 का मान हैं।", "o": ["cot²θ", "cos²θ + sec²θ", "sec²θ.sin²θ", "cosec²θ.sec²θ"], "a": 3, "f": "RRB NTPC UG CBT-I 1/09/2025 (Shift-03)", "t": "TYPE-VIII", "no": 124},
-{"q": "यदि X = sin²θ/(1+cosθ) − sinθ/(cotθ−cosecθ) है, तो (X − 1) का मान हैं।", "o": ["cos²θ − cot²θ", "cosec²θ + cot²θ", "sec²θ − tan²θ", "sin²θ + tan²θ"], "a": 2, "f": "RRB NTPC UG CBT-I 09/08/2025 (Shift-02)", "t": "TYPE-VIII", "no": 125},
-{"q": "यदि cotθ = 3/4 हैं, तो sin3θ का मान ज्ञात कीजिए।", "o": ["44/125", "117/125", "81/125", "−117/125"], "a": 0, "f": "RRB NTPC G CBT-I 06/06/2025 (Shift-03)", "t": "TYPE-VIII", "no": 126},
-{"q": "यदि 2siny + cosy = √5 siny है, तो tany का मान ज्ञात कीजिए।", "o": ["√5 − 1", "√5 − 2", "√5 + 2", "√5 + 1"], "a": 2, "f": "NTPC CBT-II (09/05/2022) (Shift-01)", "t": "TYPE-VIII", "no": 127},
-{"q": "यदि 1 + tanθ = √3 है, तो √3 cotθ − 1 का मान ज्ञात कीजिए।", "o": ["(√3 + 1)/2", "(2√3 − 1)/2", "(√3 − 1)/2", "(2√3 + 1)/2"], "a": 0, "f": "RRB NTPC 25/01/2021 (Shift-03)", "t": "TYPE-VIII", "no": 128},
-{"q": "यदि cosx − 3sinx = √3 sinx है, तो tanx का मान ज्ञात कीजिए।", "o": ["(3 − √3)/6", "3 − √3", "(3 + √3)/6", "√3"], "a": 0, "f": "RRB NTPC 27/02/2021 (Shift-02)", "t": "TYPE-VIII", "no": 129},
-{"q": "यदि 2xy cosθ + (x² − y²) sinθ = x² + y² है, तो tanθ का मान ज्ञात कीजिए।", "o": ["(x² − y²)/(x² + y²)", "(x² + y²)/(2xy)", "(x² − y²)/(2xy)", "(y² − x²)/(2xy)"], "a": 2, "f": "RRB NTPC 09/03/2021 (Shift-01)", "t": "TYPE-VIII", "no": 130},
-{"q": "यदि √((1−cos2θ)/(1+cos2θ)) = 1/√3 है, तो θ का मान ज्ञात कीजिए।", "o": ["nπ + π/3", "2nπ + π/6", "nπ + π/4", "nπ + π/6"], "a": 3, "f": "RRB NTPC 02/03/2021 (Shift-03)", "t": "TYPE-VIII", "no": 131},
-{"q": "यदि cotA = 3/4 और A एक न्यून कोण है, तो sin2A − cos3A का मान ज्ञात कीजिए।", "o": ["3/125", "141/125", "237/125", "273/125"], "a": 2, "f": "RRB NTPC G CBT-1 17/03/2026 (Shift-01)", "t": "TYPE-IX(A)", "no": 132},
-{"q": "यदि cosecA = 5/4 है, तो sin2A + 2cos2A का मान ज्ञात कीजिए।", "o": ["7/5", "2/5", "4/5", "9/5"], "a": 1, "f": "RRB Group D, 16/12/2025 (Shift-01)", "t": "TYPE-IX(A)", "no": 133},
-{"q": "सरल कीजिए: (1−cos2θ)/sin2θ", "o": ["tanθ", "cotθ", "sinθ", "cosecθ"], "a": 0, "f": "RRB Group D, 01/12/2025 (Shift-03)", "t": "TYPE-IX(A)", "no": 134},
-{"q": "यदि sin2A = 2sinA तो A = ?", "o": ["30°", "90°", "0°", "60°"], "a": 2, "f": "RRB NTPC 05/01/2021 (Shift-03)", "t": "TYPE-IX(A)", "no": 135},
-{"q": "√((1+cos2A)/(1−cos2A)) का मान ज्ञात करें? (जब A शून्य नहीं है)", "o": ["tanA", "sinA", "cosA", "cotA"], "a": 3, "f": "RRB NTPC 16/01/2021 (Shift-03)", "t": "TYPE-IX(A)", "no": 136},
-{"q": "(1 − tan²A)/(1 + tan²A) का मान ज्ञात करें?", "o": ["cos2A", "cos²A", "sin2A", "1"], "a": 0, "f": "RRB NTPC 22/01/2021 (Shift-03)", "t": "TYPE-IX(A)", "no": 137},
-{"q": "निम्नलिखित व्यंजक का मान क्या हैं? (cos3x + cosx)/(sin3x − sinx)", "o": ["tanx", "sinx", "cosx", "cotx"], "a": 3, "f": "RRB NTPC 31/01/2021 (Shift-03)", "t": "TYPE-IX(A)", "no": 138},
-{"q": "sin15° sin30° sin75° का मान ज्ञात करें?", "o": ["1/2", "1/8", "3/2", "1/4"], "a": 1, "f": "RRB NTPC 27/02/2021 (Shift-03)", "t": "TYPE-IX(A)", "no": 139},
-{"q": "यदि (1 + tanα)(1 + tan4α) = 2, α ∈ (0, π/16) है, तो α किसके बराबर है:", "o": ["π/40", "π/60", "π/20", "π/30"], "a": 2, "f": "NTPC CBT-I 12/03/2021 (Shift-03)", "t": "TYPE-IX(B)", "no": 140},
-{"q": "tan15° का मान क्या है?", "o": ["2 − √3", "√3 − 2", "−√3 − 2", "2 + √3"], "a": 0, "f": "RRB NTPC 24/07/2021 (Shift-01)", "t": "TYPE-IX(B)", "no": 141},
-{"q": "cot15° − tan15° का मान क्या है?", "o": ["√3/2", "2", "2√3", "4"], "a": 2, "f": "RRB NTPC 15/03/2021 (Shift-03)", "t": "TYPE-IX(B)", "no": 142},
-{"q": "cos75° + sin15° किसके बराबर है?", "o": ["(√3 − 1)/√2", "√3/√2", "√2/√3", "(√3 + 1)/√2"], "a": 0, "f": "RRB NTPC 18/01/2021 (Shift-03)", "t": "TYPE-IX(B)", "no": 143},
-{"q": "tan15° + cot15° का मान क्या है?", "o": ["4", "6", "8", "2"], "a": 0, "f": "RRB NTPC 04/01/2021 (Shift-03)", "t": "TYPE-IX(B)", "no": 144},
-{"q": "यदि sinα = 1/√5 और cosβ = 3/√10 है, तो α + β का मान ज्ञात कीजिए?", "o": ["30°", "45°", "90°", "60°"], "a": 1, "f": "RRB NTPC 12/03/2021 (Shift-01)", "t": "TYPE-IX(B)", "no": 145},
-{"q": "यदि sinA + sinB = x और cosA + cosB = y है, तो cos(A − B) = ?", "o": ["(x² + y² + 2)/2", "(x² − y² + 2)/2", "(x² − y² − 2)/2", "(x² + y² − 2)/2"], "a": 3, "f": "RRB NTPC 14/03/2021 (Shift-03)", "t": "TYPE-IX(B)", "no": 146},
-{"q": "यदि tanα = 5/3 और tanβ = 4 है, तो α + β का मान ज्ञात कीजिए?", "o": ["135°", "145°", "125°", "160°"], "a": 0, "f": "RRB NTPC 19/03/2021 (Shift-03)", "t": "TYPE-IX(B)", "no": 147},
-{"q": "यदि tanA + tanB = p और cotA + cotB = q है, तो cot(A + B) का मान हैं:", "o": ["(p−q)/pq", "(q−p)/pq", "pq/(p−q)", "pq/(p+q)"], "a": 1, "f": "RRB NTPC 07/04/2021 (Shift-01)", "t": "TYPE-IX(B)", "no": 148},
-{"q": "tan100° + tan125° + tan100° tan125° का मान क्या है?", "o": ["1/2", "1", "0", "−1"], "a": 1, "f": "RRB NTPC 11/03/2021 (Shift-01)", "t": "TYPE-IX(C)", "no": 149},
-{"q": "निम्नलिखित को हल कीजिए: sin2x + 2sin4x + sin6x", "o": ["4 cos²x sin4x", "4 cos²x sinx", "2 cos²x sin4x", "4 sin²x sin4x"], "a": 0, "f": "", "t": "TYPE-IX(C)", "no": 150},
-{"q": "sinα − sinβ क्या हैं?", "o": ["2cos((α+β)/2) sin((α−β)/2)", "2sin((α+β)/2) sin((α−β)/2)", "2cos((α−β)/2) sin((α+β)/2)", "2cos((α+β)/2) cos((α−β)/2)"], "a": 0, "f": "", "t": "TYPE-IX(C)", "no": 151},
-{"q": "(sin4θ + sin2θ)/(cos4θ + cos2θ) का मान हैं:", "o": ["tan3θ", "cot3θ", "tanθ", "cotθ"], "a": 0, "f": "", "t": "TYPE-IX(C)", "no": 152},
-{"q": "निम्नलिखित को हल कीजिए: cos(36° + A).cos(36°−A) + cos(54° + A).cos(54°−A)", "o": ["sin2A", "cosA", "sinA", "cos2A"], "a": 3, "f": "", "t": "TYPE-IX(D)", "no": 153},
-{"q": "sinx + cosx का अधिकतम मान क्या है?", "o": ["1/4", "1", "√2", "1/√2"], "a": 2, "f": "RRB NTPC 27/02/2021 (Shift-03)", "t": "TYPE-IX(E)", "no": 155},
-{"q": "11 sin²θ + 12cos²θ का न्यूनतम मान क्या है?", "o": ["12", "0", "11", "1"], "a": 2, "f": "RRB NTPC 04/02/2021 (Shift-01)", "t": "TYPE-IX(E)", "no": 156},
-{"q": "9sin²θ + 10cos²θ का न्यूनतम मान क्या हैं?", "o": ["1", "0", "8", "9"], "a": 3, "f": "RRB NTPC 09/03/2021 (Shift-03)", "t": "TYPE-IX(E)", "no": 157}
-];
+var ALLQ = [{"no":1,"t":"TYPE-I","q":"यदि tanθ = 12/5 है, तो secθ का मान ज्ञात कीजिए।","o":["13/5","5/13","12/5","13/12"],"f":"RRB Group D, 27/11/2025 (Shift-01)","a":0,"s":"tanθ = 12/5 = लंब/आधार → लंब 12, आधार 5\nकर्ण = √(12² + 5²) = √169 = 13\nsecθ = कर्ण/आधार = 13/5"},{"no":5,"t":"TYPE-I","q":"यदि sinA = √3/7 है, और A एक न्यून कोण है, तो √23 secA.cosecA का मान ज्ञात कीजिए।","o":["14√3/45","14√46/3","7√3/4","49√6/6"],"f":"RRB NTPC G CBT-I, 17/03/2026 (Shift-02)","a":3,"s":"sinA = √3/7 → cosA = √(1 − 3/49) = {{√46|7}}\nsecA·cosecA = 1/(sinA·cosA) = 49/√138\n√23 × 49/√138 = 49/√6 = {{49√6|6}}"},{"no":6,"t":"TYPE-I","q":"यदि cosθ = 5/13 है, तो √((1−sinθ)/(1+sinθ)) का मान ज्ञात कीजिए।","o":["1/3","1/25","12/13","1/5"],"f":"RRB Group D, 27/11/2025 (Shift-03)","a":3,"s":"cosθ = 5/13 → sinθ = 12/13\n√((1−sinθ)/(1+sinθ)) = (1 − sinθ)/cosθ = (1/13) ÷ (5/13) = 1/5"},{"no":14,"t":"TYPE-I","q":"यदि √3 tanA = 3 sinA है, तो (2√3 cosecA × tanA) का मान ज्ञात कीजिए।","o":["6","5","2√3","2"],"f":"RRB NTPC G CBT-I 20/06/2025 (Shift-02)","a":0,"s":"√3 tanA = 3 sinA → √3 sinA/cosA = 3 sinA → cosA = 1/√3, sinA = √(2/3)\ncosecA = √(3/2), tanA = √2\n2√3 × √(3/2) × √2 = 2√3 × √3 = 6"},{"no":15,"t":"TYPE-I","q":"यदि x/y = cotθ, जहाँ θ एक न्यून कोण है, तो cosecθ = ____","o":["y/x","√(x²+y²)/y","√(y²−x²)/y","√(x²+y²)/x"],"f":"RRB NTPC UG CBT-I 12/08/2025 (Shift-01)","a":1,"s":"cotθ = x/y → आधार x, लंब y\nकर्ण = √(x² + y²)\ncosecθ = कर्ण/लंब = √(x² + y²)/y"},{"no":17,"t":"TYPE-I","q":"यदि (sinθ+cosθ)/(sinθ−cosθ) = 12 है, तो (121tan²θ−3)/(169cot²θ+1) का मान ज्ञात कीजिए।","o":["−83/21","83/21","−83/61","83/61"],"f":"RRB ALP CBT-II 06/05/2025 (Shift-01)","a":3,"s":"(sinθ + cosθ)/(sinθ − cosθ) = 12 → cosθ से भाग देने पर (tanθ + 1)/(tanθ − 1) = 12\n13 = 11 tanθ → tanθ = 13/11, cotθ = 11/13\n121 tan²θ = 169, 169 cot²θ = 121\n(169 − 3)/(121 + 1) = 166/122 = 83/61"},{"no":23,"t":"TYPE-II","q":"sin²45° + cos²45° का मान ज्ञात कीजिए।","o":["1/2","1","2","√2"],"f":"","a":1,"s":"sin45° = cos45° = 1/√2\nsin²45° + cos²45° = 1/2 + 1/2 = 1"},{"no":27,"t":"TYPE-II","q":"निम्नलिखित का मूल्यांकन करें: sin60° + tan30° + cos45°","o":["(5√2+3√3)/4","(3√2+5√3)/4","(5√2+3√3)/6","(3√2+5√3)/6"],"f":"NTPC CBT-02 15/06/2022 (Shift-01)","a":3,"s":"sin60° = √3/2, tan30° = 1/√3, cos45° = 1/√2\n√3/2 + 1/√3 = 5/(2√3) = {{5√3|6}}; 1/√2 = {{3√2|6}}\nयोग = {{5√3 + 3√2|6}}"},{"no":30,"t":"TYPE-II","q":"यदि cosecθ × tanθ = 2/√3 और θ एक न्यून कोण है, तो θ का मान ज्ञात कीजिए?","o":["45°","90°","60°","30°"],"f":"NTPC CBT-II 16/06/2022 (Shift-02)","a":3,"s":"cosecθ·tanθ = (1/sinθ)(sinθ/cosθ) = 1/cosθ = secθ\nsecθ = 2/√3 → cosθ = √3/2 → θ = 30°"},{"no":32,"t":"TYPE-II","q":"यदि sinA = 1/2 और cosB = 1/2 है, तो A + B का मान ज्ञात कीजिए?","o":["60°","90°","30°","75°"],"f":"RRB NTPC 19/01/2021 (Shift-01)","a":1,"s":"sinA = 1/2 → A = 30°; cosB = 1/2 → B = 60° (दोनों न्यून कोण)\nA + B = 90°"},{"no":35,"t":"TYPE-III","q":"sin(45° + A) − cos(45° − A) का मान ज्ञात करें?","o":["2cosA","2sinA","0","1"],"f":"RRB NTPC 05/01/2021 (Shift-01)","a":2,"s":"cos(45° − A) = sin(90° − (45° − A)) = sin(45° + A)\nइसलिए sin(45° + A) − sin(45° + A) = 0"},{"no":36,"t":"TYPE-III","q":"sin(90°−θ)cos(90°−θ)cot(90°−θ) / (cos²θ−1) का मान ज्ञात करें?","o":["tanθ","0","−1","2sinθ·cosθ"],"f":"Group-D 19/09/2022 (Shift-01)","a":2,"s":"sin(90°−θ) = cosθ, cos(90°−θ) = sinθ, cot(90°−θ) = tanθ\nअंश = cosθ·sinθ·tanθ = sin²θ\nहर = cos²θ − 1 = −sin²θ\nमान = −1"},{"no":40,"t":"TYPE-III","q":"tan(13π/12) का मान ज्ञात कीजिए?","o":["3 − √3","2 + √3","4 − √3","2 − √3"],"f":"RRB NTPC 10/02/2021 (Shift-01)","a":3,"s":"13π/12 = 195° = 180° + 15°\ntan(180° + 15°) = tan15° = 2 − √3"},{"no":43,"t":"TYPE-III","q":"यदि cosx = −3/5 है और x तीसरे चतुर्थांश में है, तो sinx का मान क्या होगा?","o":["0","−4/5","1","4/5"],"f":"RRB NTPC 10/02/2021 (Shift-03)","a":1,"s":"cosx = −3/5 और x तीसरे चतुर्थांश में है → sinx ऋणात्मक\nsinx = −√(1 − 9/25) = −4/5"},{"no":45,"t":"TYPE-IV(A)","q":"sin80°/cos10° − sin57° sec33° + 2 का मान ज्ञात कीजिए?","o":["2","1","3","0"],"f":"RRB Group D, 01/12/2025 (Shift-02)","a":0,"s":"sin80°/cos10° = sin80°/sin80° = 1\nsin57°·sec33° = sin57°/cos33° = sin57°/sin57° = 1\n1 − 1 + 2 = 2"},{"no":47,"t":"TYPE-III","q":"यदि sin5A = cos(A − 42°) है, जहाँ 5A एक न्यून कोण है, तो A का मान ज्ञात कीजिए।","o":["21°","22°","20°","23°"],"f":"RRB NTPC G CBT I 13/06/2025 (Shift-02)","a":1,"s":"sin5A = cos(A − 42°) → sin5A = sin(90° − (A − 42°)) = sin(132° − A)\n5A = 132° − A → 6A = 132° → A = 22°"},{"no":51,"t":"TYPE-IV(A)","q":"(tan1° tan2° tan3°....... tan89°) / tan45° का मान बराबर है:","o":["परिभाषित नहीं","0","1","90"],"f":"RRB NTPC 31/07/2021 (Shift-01)","a":2,"s":"tanθ·tan(90° − θ) = 1, इसलिए tan1°·tan89° = 1, tan2°·tan88° = 1, ... tan44°·tan46° = 1\nगुणनफल = 1 × tan45° = 1\n1/tan45° = 1"},{"no":54,"t":"TYPE-IV(A)","q":"यदि tan3θ tan6θ = 1 है, तो tan30θ का मान क्या होगा?","o":["3√3","−√3","−1/√3","0"],"f":"RRB NTPC 23/01/2021 (Shift-01)","a":1,"s":"tan3θ·tan6θ = 1 → 3θ + 6θ = 90° → θ = 10°\ntan30θ = tan300° = −tan60° = −√3"},{"no":58,"t":"TYPE-IV(B)","q":"cosec²63° + 3sec²56° − 3cot²34° − tan²27° का मान ज्ञात कीजिए?","o":["4","3","2","1"],"f":"RRB NTPC G CBT-1, 27/03/2026 (Shift-03)","a":0,"s":"sec56° = cosec34° → sec²56° − cot²34° = cosec²34° − cot²34° = 1\ncosec²63° = 1 + cot²63° = 1 + tan²27°\nमान = 1 + tan²27° + 3 − tan²27° = 4"},{"no":59,"t":"TYPE-IV(B)","q":"(sin²48° + sin²42°) / (tan²40° − cosec²50°) का मान है:","o":["1","2","0","−1"],"f":"RRB Tech. G-III 29/12/2024 (Shift-01)","a":3,"s":"sin48° = cos42° → अंश = cos²42° + sin²42° = 1\ntan40° = cot50° → हर = cot²50° − cosec²50° = −1\nमान = 1/(−1) = −1"},{"no":60,"t":"TYPE-IV(B)","q":"sin²5° + sin²10° + sin²80° + sin²85° का मान ज्ञात कीजिए?","o":["0","2","1","3"],"f":"RRB NTPC 23/04/2021 (Shift-03)","a":1,"s":"sin²5° + sin²85° = sin²5° + cos²5° = 1\nsin²10° + sin²80° = 1\nयोग = 2"},{"no":62,"t":"TYPE-V(A)","q":"यदि 1 − sin²B = K sin²B है, तो K का मान क्या होगा?","o":["sec²B","cosecB","cot²B","tanB"],"f":"RRB Group D, 10/12/2025 (Shift-01)","a":2,"s":"1 − sin²B = cos²B = K sin²B\nK = cos²B/sin²B = cot²B"},{"no":63,"t":"TYPE-V(A)","q":"सरल कीजिए: sinA/(1−cosA) + (1−cosA)/sinA","o":["secA","2secA","cosecA","2cosecA"],"f":"RRB ALP CBT 1, 17/02/2026 (Shift-03)","a":3,"s":"sinA/(1−cosA) + (1−cosA)/sinA = (sin²A + (1−cosA)²)/(sinA(1−cosA))\nअंश = 1 − cos²A + 1 − 2cosA + cos²A = 2(1 − cosA)\n= 2(1 − cosA)/(sinA(1−cosA)) = 2/sinA = 2cosecA"},{"no":72,"t":"TYPE-V(A)","q":"यदि 3(sin²θ + cosec²θ) = 10 है, तो cot⁶θ + cosec⁶θ का मान कितना होगा?","o":["35","43","28","37"],"f":"RRB NTPC G CBT-1, 24/03/2026 (Shift-01)","a":0,"s":"3(sin²θ + cosec²θ) = 10 → sin²θ + 1/sin²θ = 10/3\nx = sin²θ रखें: 3x² − 10x + 3 = 0 → x = 3 या 1/3; x = 1/3 लेने पर cos²θ = 2/3\ncot²θ = 2, cosec²θ = 3\ncot⁶θ + cosec⁶θ = 8 + 27 = 35"},{"no":84,"t":"TYPE-V(A)","q":"θ के लिए हल करें: cosθ/(1−sinθ) + cosθ/(1+sinθ) = 4","o":["90°","30°","60°","45°"],"f":"RRB NTPC G CBT-I 23/06/2025 (Shift-03)","a":2,"s":"cosθ/(1−sinθ) + cosθ/(1+sinθ) = 2cosθ/(1 − sin²θ) = 2cosθ/cos²θ = 2/cosθ\n2/cosθ = 4 → cosθ = 1/2 → θ = 60°"},{"no":87,"t":"TYPE-V(B)","q":"यदि tanθ + cotθ = 13 है, तो 8tan²θ + 8cot²θ का मान ज्ञात कीजिए।","o":["1336","169","167","1372"],"f":"RRB Tech. G-III 27/12/2024 (Shift-03)","a":0,"s":"tanθ + cotθ = 13 → दोनों तरफ वर्ग: tan²θ + cot²θ + 2 = 169\ntan²θ + cot²θ = 167\n8tan²θ + 8cot²θ = 8 × 167 = 1336"},{"no":90,"t":"TYPE-V(B)","q":"यदि sinθ + cosecθ = √5 है, तो sin³θ + cosec³θ का मान ज्ञात कीजिए।","o":["3√5","1/√5","0","2√5"],"f":"RRB NTPC 28/01/2021 (Shift-03)","a":3,"s":"sinθ + cosecθ = √5, तथा sinθ·cosecθ = 1\na³ + b³ = (a + b)³ − 3ab(a + b)\n= 5√5 − 3√5 = 2√5"},{"no":91,"t":"TYPE-V(C)","q":"यदि secθ + tanθ = 2 है, तो 3secθ + 4 का मान ज्ञात कीजिए।","o":["31/4","15/4","17/4","33/4"],"f":"RRB NTPC G CBT-I 18/06/2025 (Shift-02)","a":0,"s":"sec²θ − tan²θ = 1 और secθ + tanθ = 2 → secθ − tanθ = 1/2\nजोड़ने पर 2secθ = 5/2 → secθ = 5/4\n3secθ + 4 = 15/4 + 4 = 31/4"},{"no":93,"t":"TYPE-V(D)","q":"यदि A एक न्यून कोण है और tan²A + secA = 11 है, तो cotA का मान ज्ञात कीजिए।","o":["1/(2√3)","1/(2√5)","1/(2√2)","1/(2√7)"],"f":"Group-D 26/08/2022 (Shift-02)","a":2,"s":"tan²A + secA = 11 → sec²A − 1 + secA = 11 → sec²A + secA − 12 = 0\nsecA = 3 (secA = −4 अमान्य) → cosA = 1/3, tan²A = 8, tanA = 2√2\ncotA = 1/(2√2)"},{"no":96,"t":"TYPE-V(D)","q":"यदि sinθ + (1/4)cosecθ = 1 और 0 ≤ θ ≤ 90° है, तो θ का मान ज्ञात कीजिए।","o":["45°","30°","60°","0°"],"f":"NTPC CBT-II (13/06/2022) (Shift-01)","a":1,"s":"sinθ + 1/(4sinθ) = 1 → 4sin²θ − 4sinθ + 1 = 0 → (2sinθ − 1)² = 0\nsinθ = 1/2 → θ = 30°"},{"no":97,"t":"TYPE-V(E)","q":"(3 − 4sin²θ)/cos²θ + 2tan²θ बराबर हैं:","o":["0","3 tan²θ","3+tan²θ","3"],"f":"RRB Tech. G-III 24/12/2024 (Shift-03)","a":2,"s":"(3 − 4sin²θ)/cos²θ = (3cos²θ − sin²θ)/cos²θ = 3 − tan²θ\n3 − tan²θ + 2tan²θ = 3 + tan²θ"},{"no":101,"t":"TYPE-V(E)","q":"tan⁶A + 3tan²A sec²A + 1 का मान ज्ञात कीजिए।","o":["sec⁶A","sec⁴A + tan²A","sec⁵A","sec⁴A"],"f":"Group-D 22/09/2022 (Shift-03)","a":0,"s":"t = tan²A रखें, sec²A = 1 + t\nt³ + 3t(1 + t) + 1 = (1 + t)³ = sec⁶A"},{"no":105,"t":"TYPE-V(F)","q":"यदि sinA + sin²A = 1 है, तो cos⁴A + cos⁶A का मान ज्ञात कीजिए।","o":["1","cosA","sinA","0"],"f":"","a":2,"s":"sinA + sin²A = 1 → sinA = 1 − sin²A = cos²A, और sinA(1 + sinA) = 1\ncos⁴A + cos⁶A = sin²A + sin³A = sin²A(1 + sinA) = sin²A × 1/sinA = sinA"},{"no":107,"t":"TYPE-V(G)","q":"सरल कीजिए: cosθ/(1 + sinθ) + (1 + sinθ)/cosθ","o":["2cosecθ","2sinθ","2secθ","2cosθ"],"f":"RRB NTPC G CBT-1, 22/03/2026 (Shift-02)","a":2,"s":"cosθ/(1+sinθ) + (1+sinθ)/cosθ = (cos²θ + (1+sinθ)²)/(cosθ(1+sinθ))\nअंश = cos²θ + 1 + 2sinθ + sin²θ = 2(1 + sinθ)\n= 2(1 + sinθ)/(cosθ(1+sinθ)) = 2secθ"},{"no":106,"t":"TYPE-V(G)","q":"व्यंजक √((1+sinθ)/(1−sinθ)) निम्नलिखित में से किसके बराबर है?","o":["cosecθ + cotθ","secθ + tanθ","secθ − tanθ","secθ − cotθ"],"f":"RRB Group D 15/12/2025 (Shift-02)","a":1,"s":"√((1+sinθ)/(1−sinθ)) = (1 + sinθ)/√(1 − sin²θ) = (1 + sinθ)/cosθ\n= 1/cosθ + sinθ/cosθ = secθ + tanθ"},{"no":110,"t":"TYPE-V(G)","q":"सरल कीजिए: √((1+sinA)/(1−sinA)) + √((1−sinA)/(1+sinA))","o":["2 cosA","2 secA","2 cosecA","2 sinA"],"f":"RRB NTPC G CBT-1 24/06/2025 (Shift-02)","a":1,"s":"√((1+sinA)/(1−sinA)) = (1 + sinA)/cosA = secA + tanA\n√((1−sinA)/(1+sinA)) = (1 − sinA)/cosA = secA − tanA\nदोनों जोड़ने पर = 2secA\n(मूल फाइल में इसका key 2 cosecA था, वह गलत था — सही उत्तर 2 secA है)"},{"no":113,"t":"TYPE-VI","q":"यदि acosθ + b sinθ = 5 और bcosθ − asinθ = 3 है, तो a और b के बीच संबंध ___ है।","o":["1/a² + 1/b² = 2","a² − b² = 16","a² + b² = 34","1/a² − 1/b² = 1"],"f":"RRB NTPC 11/04/2021 (Shift-03)","a":2,"s":"(a cosθ + b sinθ)² = 25, (b cosθ − a sinθ)² = 9\nजोड़ने पर a²(cos²θ + sin²θ) + b²(sin²θ + cos²θ) = 34\na² + b² = 34"},{"no":116,"t":"TYPE-VII","q":"दिए गए व्यंजक का मान ज्ञात कीजिए। cosA/(1−tanA) + sin²A/(sinA−cosA) + 2sinA − cosA.","o":["3sinA","sinA","3cosA","cosA"],"f":"RRB Tech. G-I 19/12/2024 (Shift-02)","a":0,"s":"cosA/(1 − tanA) = cos²A/(cosA − sinA)\nsin²A/(sinA − cosA) = −sin²A/(cosA − sinA)\nयोग = (cos²A − sin²A)/(cosA − sinA) = cosA + sinA\ncosA + sinA + 2sinA − cosA = 3sinA"},{"no":119,"t":"TYPE-VII","q":"यदि sinθ + cosθ = p और secθ + cosecθ = q है, तो q(p² − 1) का मान ज्ञात कीजिए।","o":["p²","p² + 1","2p","p"],"f":"RRB NTPC 13/03/2021 (Shift-01)","a":2,"s":"q = secθ + cosecθ = (sinθ + cosθ)/(sinθ·cosθ) = p/(sinθcosθ)\np² − 1 = 2sinθcosθ\nq(p² − 1) = p × 2sinθcosθ/(sinθcosθ) = 2p"},{"no":122,"t":"TYPE-VIII","q":"यदि m = acos³β और n = b sin³β है, तो (m/a)^(2/3) + (n/b)^(2/3) का मान ज्ञात कीजिए।","o":["3","0","1","2"],"f":"RRB NTPC G CBT-I 24/06/2025 (Shift-03)","a":2,"s":"m/a = cos³β → (m/a) का घनमूल = cosβ, वर्ग = cos²β\nn/b = sin³β → वर्ग = sin²β\ncos²β + sin²β = 1"},{"no":126,"t":"TYPE-VIII","q":"यदि cotθ = 3/4 हैं, तो sin3θ का मान ज्ञात कीजिए।","o":["44/125","117/125","81/125","−117/125"],"f":"RRB NTPC G CBT-I 06/06/2025 (Shift-03)","a":0,"s":"cotθ = 3/4 → sinθ = 4/5, cosθ = 3/5\nsin3θ = 3sinθ − 4sin³θ = 12/5 − 4 × 64/125\n= (300 − 256)/125 = 44/125"},{"no":132,"t":"TYPE-IX(A)","q":"यदि cotA = 3/4 और A एक न्यून कोण है, तो sin2A − cos3A का मान ज्ञात कीजिए।","o":["3/125","141/125","237/125","273/125"],"f":"RRB NTPC G CBT-1 17/03/2026 (Shift-01)","a":2,"s":"cotA = 3/4 → sinA = 4/5, cosA = 3/5\nsin2A = 2sinAcosA = 24/25\ncos3A = 4cos³A − 3cosA = 108/125 − 225/125 = −117/125\nsin2A − cos3A = 120/125 + 117/125 = 237/125"},{"no":134,"t":"TYPE-IX(A)","q":"सरल कीजिए: (1−cos2θ)/sin2θ","o":["tanθ","cotθ","sinθ","cosecθ"],"f":"RRB Group D, 01/12/2025 (Shift-03)","a":0,"s":"(1 − cos2θ)/sin2θ = 2sin²θ/(2sinθcosθ) = sinθ/cosθ = tanθ"},{"no":137,"t":"TYPE-IX(A)","q":"(1 − tan²A)/(1 + tan²A) का मान ज्ञात करें?","o":["cos2A","cos²A","sin2A","1"],"f":"RRB NTPC 22/01/2021 (Shift-03)","a":0,"s":"cos2A = cos²A − sin²A = (1 − tan²A)/(1 + tan²A)\nमान = cos2A"},{"no":138,"t":"TYPE-IX(A)","q":"निम्नलिखित व्यंजक का मान क्या हैं? (cos3x + cosx)/(sin3x − sinx)","o":["tanx","sinx","cosx","cotx"],"f":"RRB NTPC 31/01/2021 (Shift-03)","a":3,"s":"cos3x + cosx = 2cos2x·cosx; sin3x − sinx = 2cos2x·sinx\nभाग देने पर = cotx"},{"no":139,"t":"TYPE-IX(A)","q":"sin15° sin30° sin75° का मान ज्ञात करें?","o":["1/2","1/8","3/2","1/4"],"f":"RRB NTPC 27/02/2021 (Shift-03)","a":1,"s":"sin15°·sin75° = sin15°·cos15° = (1/2)sin30° = 1/4\n1/4 × sin30° = 1/4 × 1/2 = 1/8"},{"no":141,"t":"TYPE-IX(B)","q":"tan15° का मान क्या है?","o":["2 − √3","√3 − 2","−√3 − 2","2 + √3"],"f":"RRB NTPC 24/07/2021 (Shift-01)","a":0,"s":"tan15° = tan(45° − 30°) = (1 − 1/√3)/(1 + 1/√3) = (√3 − 1)/(√3 + 1)\n= (√3 − 1)²/2 = 2 − √3"},{"no":145,"t":"TYPE-IX(B)","q":"यदि sinα = 1/√5 और cosβ = 3/√10 है, तो α + β का मान ज्ञात कीजिए?","o":["30°","45°","90°","60°"],"f":"RRB NTPC 12/03/2021 (Shift-01)","a":1,"s":"sinα = 1/√5 → cosα = 2/√5; cosβ = 3/√10 → sinβ = 1/√10\nsin(α+β) = (1/√5)(3/√10) + (2/√5)(1/√10) = 5/√50 = 1/√2\nα + β = 45°"},{"no":147,"t":"TYPE-IX(B)","q":"यदि tanα = 5/3 और tanβ = 4 है, तो α + β का मान ज्ञात कीजिए?","o":["135°","145°","125°","160°"],"f":"RRB NTPC 19/03/2021 (Shift-03)","a":0,"s":"tan(α+β) = (5/3 + 4)/(1 − (5/3)×4) = (17/3)/(−17/3) = −1\nα + β = 135°"},{"no":149,"t":"TYPE-IX(C)","q":"tan100° + tan125° + tan100° tan125° का मान क्या है?","o":["1/2","1","0","−1"],"f":"RRB NTPC 11/03/2021 (Shift-01)","a":1,"s":"100° + 125° = 225° → tan225° = 1\ntan(A + B) = (tanA + tanB)/(1 − tanA tanB) = 1\nयोग + गुणनफल = 1"},{"no":150,"t":"TYPE-IX(C)","q":"निम्नलिखित को हल कीजिए: sin2x + 2sin4x + sin6x","o":["4 cos²x sin4x","4 cos²x sinx","2 cos²x sin4x","4 sin²x sin4x"],"f":"","a":0,"s":"sin2x + sin6x = 2sin4x·cos2x\nव्यंजक = 2sin4x cos2x + 2sin4x = 2sin4x(cos2x + 1)\ncos2x + 1 = 2cos²x → 4cos²x sin4x"},{"no":156,"t":"TYPE-IX(E)","q":"11 sin²θ + 12cos²θ का न्यूनतम मान क्या है?","o":["12","0","11","1"],"f":"RRB NTPC 04/02/2021 (Shift-01)","a":2,"s":"11sin²θ + 12cos²θ = 11(sin²θ + cos²θ) + cos²θ = 11 + cos²θ\ncos²θ का न्यूनतम मान 0 → न्यूनतम 11"},{"no":155,"t":"TYPE-IX(E)","q":"sinx + cosx का अधिकतम मान क्या है?","o":["1/4","1","√2","1/√2"],"f":"RRB NTPC 27/02/2021 (Shift-03)","a":2,"s":"a sinx + b cosx का अधिकतम मान = √(a² + b²)\nsinx + cosx का अधिकतम मान = √2"}];
 var QS = ALLQ.slice(SETS[0][0], SETS[0][1]);
 var TOTAL_TIME = 2100;
 var PER_Q = 70;
@@ -690,6 +552,43 @@ function updateTimer() {
   }
 }
 
+
+function mathfmt(s){
+  var out = esc(s);
+  var dates = [];
+  out = out.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g, function(m){ dates.push(m); return '\u0001' + (dates.length - 1) + '\u0001'; });
+  out = out.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+  out = out.replace(/\^(\d+)/g, '<sup>$1</sup>');
+  out = out.replace(/\{\{([^{}]*?)\|([^{}]*?)\}\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
+  out = out.replace(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
+  out = out.replace(/√\s*(\d+(?:\.\d+)?)/g, '√<span style="border-top:1.2px solid currentColor;padding-top:1px">$1</span>');
+  out = out.replace(/\[\[([\s\S]*?)\]\]/g, '<span style="white-space:nowrap">$1</span>');
+  out = out.replace(/\u0001(\d+)\u0001/g, function(m, k){ return dates[k]; });
+  return out;
+}
+function dtHtml(tb){
+  var cols = tb.head.length, cls = 'dt' + (cols >= 9 ? ' c9' : (cols >= 7 ? ' c7' : (cols >= 6 ? ' c6' : '')));
+  var h = '<div class="dtwrap"><table class="' + cls + '"><tr>';
+  tb.head.forEach(function(c, k){ h += '<td class="' + (k === 0 ? 'lb' : '') + '">' + mathfmt(c) + '</td>'; });
+  h += '</tr>';
+  (tb.rows || []).forEach(function(r){
+    h += '<tr>';
+    r.forEach(function(c, k){ h += '<td class="' + (k === 0 ? 'lb' : '') + '">' + mathfmt(c) + '</td>'; });
+    h += '</tr>';
+  });
+  if (tb.total) {
+    h += '<tr><td class="lb">' + mathfmt(tb.total[0]) + '</td><td colspan="' + Math.max(1, cols - 1) + '">' + mathfmt(tb.total[1]) + '</td></tr>';
+  }
+  h += '</table></div>';
+  return h;
+}
+function qHtml(q, noTag){
+  var h = mathfmt(q.q).replace(/\n/g, '<br>');
+  if (q.tb) { h += dtHtml(q.tb); }
+  if (q.f && !noTag) { h += '<div class="qtag">' + esc(q.f) + '</div>'; }
+  return h;
+}
+
 function render() {
   var q = QS[i];
   V[i] = true;
@@ -697,7 +596,7 @@ function render() {
   var dq = document.getElementById('dqno'); if (dq) { dq.textContent = 'Question No. ' + (i + 1) + (q._o ? ' · मूल प्रश्न ' + q._o : ''); }
   var dqt = document.getElementById('dqtime'); if (dqt) { dqt.textContent = fmtMS(T[i]); }
   document.getElementById('qtime').textContent = fmtMS(T[i]);
-  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('qtext').innerHTML = qHtml(q);
   var box = document.getElementById('opts');
   box.innerHTML = '';
   q.o.forEach(function (v, j) {
@@ -708,7 +607,7 @@ function render() {
     n.className = 'num';
     n.textContent = (j + 1) + '.';
     var t = document.createElement('span');
-    t.textContent = v;
+    t.innerHTML = mathfmt(v);
     b.appendChild(n); b.appendChild(t);
     b.onclick = function () { A[i] = (A[i] === j ? -1 : j); render(); };
     box.appendChild(b);
@@ -855,9 +754,9 @@ function openPaper() {
   var body = document.getElementById('paperBody');
   var html = '';
   QS.forEach(function (q, j) {
-    html += '<div class="pq"><b>' + (j + 1) + '. ' + esc(q.q) + '</b>';
+    html += '<div class="pq"><b>' + (j + 1) + '. ' + qHtml(q) + '</b>';
     q.o.forEach(function (o, k) {
-      html += '<div class="po">(' + 'abcd'.charAt(k) + ') ' + esc(o) + '</div>';
+      html += '<div class="po">(' + 'abcd'.charAt(k) + ') ' + mathfmt(o) + '</div>';
     });
     html += '</div>';
   });
@@ -922,12 +821,11 @@ function renderSolutions() {
         '<span style="font-size:12px;color:#6b7280">' + label + '</span>' +
         '<button class="bm" aria-label="बुकमार्क" style="' + (B[j] ? 'color:#2f80ed' : '') + '">' + IC.bookmark + '</button>' +
       '</div>' +
-      '<p class="solq">' + esc(q.q) + '</p>' +
-      '<button class="viewbtn" onclick="toggleSol(' + j + ')">उत्तर देखें &rsaquo;</button>' +
-      '<div class="solbody" id="sol' + j + '" hidden>' +
+      '<div class="solq">' + qHtml(q, true) + '</div>' +
+      '<div class="solbody" id="sol' + j + '">' +
         '<p>आपका उत्तर: ' + (A[j] === -1 ? 'अनुत्तरित' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</p>' +
         '<p>सही उत्तर: (' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</p>' +
-        (q.f ? '<p><b>मुख्य बिंदु:</b></p><p class="kp">' + esc(q.f).replace(/\n/g, '<br>') + '</p>' : '') +
+        (q.s ? '<p><b>हल:</b></p><p class="sol">' + mathfmt(q.s).replace(/\n/g, '<br>') + '</p>' : '') + (q.f ? '<p><b>स्रोत:</b></p><p class="kp">' + esc(q.f) + '</p>' : '') +
       '</div>' +
     '</div>';
   });
