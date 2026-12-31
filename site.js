@@ -173,6 +173,13 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-labelledby", "ny-title");
     overlay.setAttribute("tabindex", "-1");
+    // popup ka apna CSS: style.css cached ho to bhi design wahi rahe
+    if (!document.getElementById('ny-style')) {
+      var st = document.createElement('style');
+      st.id = 'ny-style';
+      st.textContent = "\n.ny{background:#fffdf7;color:#111}\n.ny-scrim{display:none}\n.ny-card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;\n  padding:24px 28px calc(24px + env(safe-area-inset-bottom));position:relative;z-index:3;width:100%;max-width:520px;margin:0 auto}\n.ny-yr{font-size:58px;font-weight:850;letter-spacing:-.04em;line-height:1;color:#111}\n.ny-yr span{color:#e11d48}\n.ny-title{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111;-webkit-text-fill-color:#111;\n  font-size:28px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin:12px 0 10px}\n.ny-line{color:#5b5b66;font-size:14.5px;line-height:1.6;max-width:28ch;margin:0 auto;text-shadow:none}\n.ny-btn{background:#111;color:#fff;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.18);font-size:15px;font-weight:650;\n  margin-top:26px;padding:13px 26px;width:auto;min-width:0}\n.ny-btn:hover{filter:none;box-shadow:0 18px 34px rgba(0,0,0,.22);transform:translateY(-1px)}\n.ny-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;\n  background:rgba(0,0,0,.08);color:#333;font-size:18px;line-height:1;display:grid;place-items:center;z-index:6;font-family:inherit}\n.ny-close:hover{background:rgba(0,0,0,.14)}\n.ny-c{position:absolute;width:10px;height:16px;border-radius:2px;opacity:.9;z-index:1;pointer-events:none}\n@media(min-width:641px){.ny-yr{font-size:74px}.ny-title{font-size:34px}.ny-card{padding:32px 32px 40px}}\n";
+      document.head.appendChild(st);
+    }
     overlay.innerHTML = '<button class="ny-close" id="ny-close" type="button" aria-label="Close">\u00d7</button>' +
       '<div class="ny-card">' +
         '<div class="ny-yr">20<span>2</span>7</div>' +
