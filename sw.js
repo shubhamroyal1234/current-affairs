@@ -1,7 +1,7 @@
 /* Offline shell for the current affairs site.
    Pages and content.json are network-first, so a new day's rows always win when
    the phone is online; the cache is only the fallback when it is not. */
-var CACHE = "ca-v6";
+var CACHE = "ca-v7";
 
 var SHELL = [
   "./",
