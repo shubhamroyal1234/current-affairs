@@ -718,6 +718,13 @@
   "monthlyNotes": [],
   "dailyNotes": [
    {
+    "month": "01 Jan 2027",
+    "title": "Daily current affairs",
+    "href": "files/crazyxyz/daily/CrazyGk-01-Jan-2027-Daily-CA.pdf",
+    "note": "PDF",
+    "added": "2027-01-01"
+   },
+   {
     "month": "31 Dec 2026",
     "title": "Daily current affairs",
     "href": "files/crazyxyz/daily/CrazyGk-31-Dec-2026-Daily-CA.pdf",
@@ -782,6 +789,14 @@
    }
   ],
   "dailyQuiz": [
+   {
+    "date": "01 Jan 2027",
+    "month": "01 Jan 2027",
+    "title": "01 Jan 2027 quiz",
+    "href": "files/crazyxyz/daily-quiz/CrazyGk-01-Jan-2027-Daily-Quiz.html",
+    "note": "10 questions · 40 seconds per question",
+    "added": "2027-01-01"
+   },
    {
     "month": "31 Dec 2026",
     "title": "31 Dec 2026 quiz",
