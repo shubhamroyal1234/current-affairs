@@ -2,6 +2,13 @@
   "parcham": {
     "monthlyNotes": [
       {
+        "month": "November 2026",
+        "title": "Parcham Sawaal · November 2026 (Hindi)",
+        "href": "files/parcham/monthly/parcham-sawaal-nov-2026.pdf",
+        "note": "Objective CA book · PDF",
+        "added": "2027-01-01"
+      },
+      {
         "month": "October 2026",
         "title": "Parcham Sawaal · October 2026 (Hindi)",
         "href": "files/parcham/monthly/parcham-sawaal-oct-2026.pdf",
@@ -212,6 +219,13 @@
       }
     ],
     "monthlyQuiz": [
+      {
+        "month": "November 2026",
+        "title": "Parcham Sawaal · November 2026 (Hindi) · 357 questions",
+        "href": "parcham-sawaal-nov-2026.html",
+        "note": "357 questions · 40 seconds per question",
+        "added": "2027-01-01"
+      },
       {
         "month": "October 2026",
         "title": "Parcham Sawaal · October 2026 (Hindi) · 372 questions",
