@@ -1212,7 +1212,7 @@ function optList(q, j) {
 function jumpSol(j) {
   rTab('solutions');
   setFilter('all');
-  var el = document.getElementById('solcard' + j);
+  var el = document.getElementById('solcard' + j) || document.querySelectorAll('#solList .solcard')[j];
   if (el) {
     el.classList.add('hl');
     el.scrollIntoView({ block: 'center' });
