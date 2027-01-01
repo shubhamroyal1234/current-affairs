@@ -311,77 +311,77 @@
         "month": "November 2026",
         "title": "November 2026 current affairs",
         "href": "files/utkarsh/monthly/nov-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 21 pages · 245 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "October 2026",
         "title": "October 2026 current affairs",
         "href": "files/utkarsh/monthly/oct-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 23 pages · 276 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "September 2026",
         "title": "September 2026 current affairs",
         "href": "files/utkarsh/monthly/sep-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 23 pages · 276 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "August 2026",
         "title": "August 2026 current affairs",
         "href": "files/utkarsh/monthly/aug-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 23 pages · 278 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "July 2026",
         "title": "July 2026 current affairs",
         "href": "files/utkarsh/monthly/jul-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 23 pages · 276 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "June 2026",
         "title": "June 2026 current affairs",
         "href": "files/utkarsh/monthly/jun-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 22 pages · 270 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "May 2026",
         "title": "May 2026 current affairs",
         "href": "files/utkarsh/monthly/may-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 23 pages · 274 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "April 2026",
         "title": "April 2026 current affairs",
         "href": "files/utkarsh/monthly/apr-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 25 pages · 282 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "March 2026",
         "title": "March 2026 current affairs",
         "href": "files/utkarsh/monthly/mar-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 24 pages · 260 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "February 2026",
         "title": "February 2026 current affairs",
         "href": "files/utkarsh/monthly/feb-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 18 pages · 225 प्रश्न",
         "added": "2026-12-23"
       },
       {
         "month": "January 2026",
         "title": "January 2026 current affairs",
         "href": "files/utkarsh/monthly/jan-2026.pdf",
-        "note": "Daily CA, all days · PDF",
+        "note": "PDF · 23 pages · 271 प्रश्न",
         "added": "2026-12-23"
       }
     ],
@@ -556,7 +556,7 @@
       },
       {
         "month": "October 2026",
-        "title": "Full set · 277 questions",
+        "title": "Full set · 276 questions",
         "href": "utkarsh-quiz/oct-2026.html",
         "note": "Every question from the notes · 40 seconds per question",
         "added": "2026-12-23"
@@ -577,14 +577,14 @@
       },
       {
         "month": "July 2026",
-        "title": "Full set · 278 questions",
+        "title": "Full set · 276 questions",
         "href": "utkarsh-quiz/jul-2026.html",
         "note": "Every question from the notes · 40 seconds per question",
         "added": "2026-12-23"
       },
       {
         "month": "June 2026",
-        "title": "Full set · 273 questions",
+        "title": "Full set · 270 questions",
         "href": "utkarsh-quiz/jun-2026.html",
         "note": "Every question from the notes · 40 seconds per question",
         "added": "2026-12-23"
@@ -605,21 +605,21 @@
       },
       {
         "month": "March 2026",
-        "title": "Full set · 261 questions",
+        "title": "Full set · 260 questions",
         "href": "utkarsh-quiz/mar-2026.html",
         "note": "Every question from the notes · 40 seconds per question",
         "added": "2026-12-23"
       },
       {
         "month": "February 2026",
-        "title": "Full set · 239 questions",
+        "title": "Full set · 225 questions",
         "href": "utkarsh-quiz/feb-2026.html",
         "note": "Every question from the notes · 40 seconds per question",
         "added": "2026-12-23"
       },
       {
         "month": "January 2026",
-        "title": "Full set · 273 questions",
+        "title": "Full set · 271 questions",
         "href": "utkarsh-quiz/jan-2026.html",
         "note": "Every question from the notes · 40 seconds per question",
         "added": "2026-12-23"
@@ -965,5 +965,5 @@
     "dailyQuiz": [],
     "monthlyQuiz": []
   },
-  "assetsVersion": "20270101b"
+  "assetsVersion": "20270101c"
 }
