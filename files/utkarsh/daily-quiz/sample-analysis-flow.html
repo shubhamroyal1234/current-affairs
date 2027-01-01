@@ -1081,7 +1081,7 @@ finish = function () {
   var attempted = c + w;
   var acc = attempted ? Math.round(c / attempted * 1000) / 10 : 0;
   var timeUsed = Math.max(0, TOTAL_TIME - s);
-  var avg = QS.length ? Math.round(timeUsed / QS.length) : 0;
+  var avg = QS.length ? Math.max(timeUsed > 0 ? 1 : 0, Math.round(timeUsed / QS.length)) : 0;
   var nameEl = document.getElementById('candidate');
   var name = (nameEl && nameEl.value.trim()) || 'अभ्यर्थी';
 
@@ -1152,7 +1152,7 @@ finish = function () {
 
   document.getElementById('paneSolutions').innerHTML =
     '<div class="fchips">' +
-      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">सभी (' + QS.length + ')</button>' +
       '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">सही (' + c + ')</button>' +
       '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">गलत (' + w + ')</button>' +
       '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">अनुत्तरित (' + u + ')</button>' +
