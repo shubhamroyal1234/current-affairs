@@ -347,6 +347,7 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <ul class="irules" id="irules"></ul>
     <div class="ilang"><span>भाषा</span><span class="hi">हिंदी</span></div>
     <input class="inamefield" id="candidate" placeholder="अभ्यर्थी का नाम (वैकल्पिक)" autocomplete="name" autocapitalize="words">
+<div id="lastattempt" style="display:none;margin:10px 2px 0;font-size:12.5px;color:#6b7280"></div>
     <button class="agreebtn" onclick="startTest()">Agree and Continue</button>
   </div>
 </section>
@@ -453,14 +454,14 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 
 <div class="dlg" id="dlg">
   <div class="dlgbox">
-    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time Left<span class="v blue" id="dTime">00:00:00</span></div>
-    <div class="dlgrow"><span class="ic">&#10004;</span>Attempted<span class="v" id="dAtt">0</span></div>
-    <div class="dlgrow"><span class="ic">&#8854;</span>Unattempted<span class="v" id="dUnatt">0</span></div>
-    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>Marked<span class="v" id="dMark">0</span></div>
-    <div class="dlgq">Are you sure you want to submit the test?</div>
+    <div class="dlgrow"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>बचा समय<span class="v blue" id="dlgTime">00:00:00</span></div>
+    <div class="dlgrow"><span class="ic">&#10004;</span>किए गए<span class="v" id="dlgAtt">0</span></div>
+    <div class="dlgrow"><span class="ic">&#8854;</span>नहीं किए<span class="v" id="dlgUnatt">0</span></div>
+    <div class="dlgrow" style="border-bottom:0"><span class="ic">&#9734;</span>मार्क किए<span class="v" id="dlgMark">0</span></div>
+    <div class="dlgq">टेस्ट सबमिट करना है? सबमिट के बाद पूरा विश्लेषण मिलेगा।</div>
     <div class="dlgbtns">
-      <button class="yes" onclick="confirmSubmit()">Yes</button>
-      <button class="no" onclick="closeDlg()">No</button>
+      <button class="yes" onclick="confirmSubmit()">हाँ, सबमिट</button>
+      <button class="no" onclick="closeDlg()">नहीं</button>
     </div>
   </div>
 </div>
@@ -478,8 +479,8 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
     <button class="iconbtn" onclick="window.scrollTo(0,0)" aria-label="ऊपर">&#9638;</button>
   </div>
   <div class="rtabs">
-    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">Analysis</button>
-    <button id="rtSolutions" onclick="rTab('solutions')">Solutions</button>
+    <button class="active" id="rtAnalysis" onclick="rTab('analysis')">विश्लेषण</button>
+    <button id="rtSolutions" onclick="rTab('solutions')">समाधान</button>
   </div>
   <div class="pane" id="paneAnalysis"></div>
   <div class="pane" id="paneSolutions" style="display:none"></div>
@@ -757,10 +758,10 @@ function askSubmit() {
   if (!started || finished) { return; }
   closeSheet();
   var c = counts();
-  document.getElementById('dTime').textContent = fmtHMS(s);
-  document.getElementById('dAtt').textContent = c.att;
-  document.getElementById('dUnatt').textContent = c.un;
-  document.getElementById('dMark').textContent = c.mk;
+  document.getElementById('dlgTime').textContent = fmtHMS(s);
+  document.getElementById('dlgAtt').textContent = c.att;
+  document.getElementById('dlgUnatt').textContent = c.un;
+  document.getElementById('dlgMark').textContent = c.mk;
   document.getElementById('dlg').classList.add('show');
 }
 function closeDlg() { document.getElementById('dlg').classList.remove('show'); }
@@ -862,7 +863,7 @@ function finish() {
 
   document.getElementById('paneSolutions').innerHTML =
     '<div class="fchips">' +
-      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">All (' + QS.length + ')</button>' +
+      '<button class="fchip active" data-f="all" onclick="setFilter(\'all\')">सभी (' + QS.length + ')</button>' +
       '<button class="fchip" data-f="ok" onclick="setFilter(\'ok\')">Correct (' + c + ')</button>' +
       '<button class="fchip" data-f="no" onclick="setFilter(\'no\')">Incorrect (' + w + ')</button>' +
       '<button class="fchip" data-f="un" onclick="setFilter(\'un\')">Unattempted (' + u + ')</button>' +
@@ -1043,6 +1044,16 @@ function scoreColor(p) { return p >= 60 ? '#1a9c5b' : (p >= 35 ? '#f59e0b' : '#e
 var _fillIntro = fillIntro;
 fillIntro = function () {
   _fillIntro();
+  var hist = attLoad();
+  var box = document.getElementById('lastattempt');
+  if (box) {
+    if (hist.length) {
+      var last = hist[hist.length - 1];
+      box.innerHTML = 'आपका पिछला प्रयास: <b>' + fmtScore(last.score) + '/' + last.total + '</b> · ' +
+        (last.acc || 0) + '% सटीक · ' + attWhen(last.t) + ' · कुल ' + hist.length + ' प्रयास';
+      box.style.display = 'block';
+    } else { box.style.display = 'none'; }
+  }
   var ul = document.getElementById('irules');
   if (ul) {
     ul.innerHTML = ul.innerHTML.replace(
@@ -1116,7 +1127,7 @@ finish = function () {
         '<div class="ringin"><b>' + fmtScore(marks) + '</b><i>/' + QS.length + '</i><s>स्कोर</s></div>' +
       '</div>' +
       '<div class="heroside">' +
-        '<div class="heroname">अभ्यर्थी: ' + esc(name) + '</div>' +
+        '<div class="heroname">' + (name === 'अभ्यर्थी' ? 'अभ्यर्थी' : 'अभ्यर्थी: ' + esc(name)) + '</div>' +
         '<div class="heromsg">' + msg + '</div>' +
         '<div class="herometa">सटीकता <b>' + acc + '%</b> · समय <b>' + fmtHMS(timeUsed) + '</b>' + deltaHtml + '</div>' +
       '</div>' +
