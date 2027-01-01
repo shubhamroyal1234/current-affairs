@@ -647,7 +647,7 @@
       {
         "month": "31 Dec 2026",
         "title": "Daily current affairs (Banking channel)",
-        "href": "files/rojgar-banking/daily/Rojgar-31-Dec-2026-Daily-CA.pdf",
+        "href": "files/rojgar/daily/Rojgar-31-Dec-2026-Daily-CA.pdf",
         "note": "PDF",
         "added": "2026-12-31"
       },
@@ -720,8 +720,8 @@
       {
         "date": "31 Dec 2026",
         "month": "31 Dec 2026",
-        "title": "31 Dec 2026 quiz (Banking channel)",
-        "href": "files/rojgar-banking/daily-quiz/Rojgar-31-Dec-2026-Daily-Quiz.html",
+        "title": "31 Dec 2026 quiz",
+        "href": "files/rojgar/daily-quiz/Rojgar-31-Dec-2026-Daily-Quiz.html",
         "note": "10 questions · 40 seconds per question",
         "added": "2026-12-31"
       },
@@ -965,5 +965,5 @@
     "dailyQuiz": [],
     "monthlyQuiz": []
   },
-  "assetsVersion": "20270101a"
+  "assetsVersion": "20270101b"
 }
