@@ -301,6 +301,13 @@
   "utkarsh": {
     "monthlyNotes": [
       {
+        "month": "December 2026",
+        "title": "Utkarsh Sawaal · December 2026 (Hindi)",
+        "href": "files/utkarsh/monthly/utkarsh-sawaal-dec-2026.pdf",
+        "note": "Objective CA book · PDF",
+        "added": "2027-01-01"
+      },
+      {
         "month": "November 2026",
         "title": "November 2026 current affairs",
         "href": "files/utkarsh/monthly/nov-2026.pdf",
@@ -533,6 +540,13 @@
       }
     ],
     "monthlyQuiz": [
+      {
+        "month": "December 2026",
+        "title": "Utkarsh Sawaal · December 2026 (Hindi) · 256 questions",
+        "href": "utkarsh-sawaal-dec-2026.html",
+        "note": "256 questions · 40 seconds per question",
+        "added": "2027-01-01"
+      },
       {
         "month": "November 2026",
         "title": "Full set · 245 questions",
