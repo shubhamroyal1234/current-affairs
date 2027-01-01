@@ -312,6 +312,27 @@ input#candidate{width:100%;padding:12px;border:1px solid #d5dce6;border-radius:1
 .mkstar{color:#f59e0b;font-size:15px;line-height:1}
 .reattempt.ghost{background:#fff;color:#2f80ed;border:1px solid #2f80ed;margin-top:10px}
 
+
+.banner{background:linear-gradient(100deg,#2f80ed,#1a9c5b);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 12px;text-align:center}
+.banner b{display:block;font-size:17px;font-weight:800}
+.banner span{display:block;font-size:12.5px;opacity:.92;margin-top:3px}
+.ansgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);margin-bottom:14px}
+@media(min-width:560px){.ansgrid{grid-template-columns:repeat(10,1fr)}}
+.agnum{aspect-ratio:1/1;border:0;border-radius:50%;font-size:13.5px;font-weight:800;color:#fff;background:#9aa4b2;display:flex;align-items:center;justify-content:center}
+.agnum.ok{background:#1a9c5b}
+.agnum.no{background:#e0567a}
+.agnum.un{background:#9aa4b2}
+.optlist{margin:0 0 10px}
+.optrow{display:flex;align-items:flex-start;gap:9px;border:1px solid #e2e6ee;border-radius:9px;padding:9px 11px;margin-bottom:7px;font-size:13.5px;line-height:1.45;color:#374151;background:#fff}
+.optrow .onum{width:20px;height:20px;border-radius:50%;background:#eef1f5;color:#6b7280;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+.optrow.ok{border-color:#1a9c5b;background:#e9f8f0;color:#0f6b3e}
+.optrow.ok .onum{background:#1a9c5b;color:#fff}
+.optrow.no{border-color:#e0567a;background:#fdecef;color:#9f1239}
+.optrow.no .onum{background:#e0567a;color:#fff}
+.otag{margin-left:auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#1a9c5b;color:#fff;white-space:nowrap}
+.otag.no{background:#e0567a}
+.solcard.hl{box-shadow:0 0 0 2px #2f80ed}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T31NYGGS8Y"></script>
@@ -798,7 +819,7 @@ function renderSolutions() {
     if (filter === 'over' && !overtime) { return; }
     shown++;
     var label = st === 'ok' ? 'सही' : (st === 'no' ? 'गलत' : 'अनुत्तरित');
-    out += '<div class="solcard">' +
+    out += '<div class="solcard" id="solcard' + j + '">' +
       '<div class="solhead">' +
         '<span class="snum ' + st + '">' + (j + 1) + '</span>' + (q._o ? '<span style="font-size:11px;color:#6b7280;margin-left:2px">मूल ' + q._o + '</span>' : '') +
         '<span class="stime">' + IC.clock + ' ' + fmtMS(T[j] || 0) + '</span>' +
@@ -1121,7 +1142,13 @@ finish = function () {
     '</div>';
   });
 
+  var ansGrid = '';
+  QS.forEach(function (q, j) {
+    var gst = A[j] === -1 ? 'un' : (A[j] === q.a ? 'ok' : 'no');
+    ansGrid += '<button class="agnum ' + gst + '" onclick="jumpSol(' + j + ')" aria-label="प्रश्न ' + (j + 1) + '">' + (j + 1) + '</button>';
+  });
   document.getElementById('paneAnalysis').innerHTML =
+    '<div class="banner"><b>अच्छा प्रयास, ' + esc(name) + '!</b><span>अभ्यास करते रहें, सुधार होता रहेगा।</span></div>' +
     '<div class="scorehero">' +
       '<div class="ring" style="--p:' + pct + ';--rc:' + scoreColor(pct) + '">' +
         '<div class="ringin"><b>' + fmtScore(marks) + '</b><i>/' + QS.length + '</i><s>स्कोर</s></div>' +
@@ -1140,6 +1167,8 @@ finish = function () {
       '<div class="stat"><div class="k">लिया गया समय</div><div class="v" style="font-size:15px">' + fmtHMS(timeUsed) + '</div></div>' +
       '<div class="stat"><div class="k">औसत समय / प्रश्न</div><div class="v" style="font-size:15px">' + avg + '<small> सेकंड</small></div></div>' +
     '</div>' +
+    '<div class="qs-h"><span>आपके उत्तर</span><span>टैप करके समाधान देखें</span></div>' +
+    '<div class="ansgrid">' + ansGrid + '</div>' +
     '<div class="qs-h"><span>सेक्शन-वार</span><span>नेगेटिव 1/3</span></div>' +
     '<table class="sectable"><thead><tr><th>सेक्शन</th><th>प्रश्न</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>अंक</th></tr></thead><tbody>' +
       '<tr><td>करेंट अफेयर्स</td><td>' + QS.length + '</td><td>' + c + '</td><td>' + w + '</td><td>' + u + '</td><td>' + fmtScore(marks) + '</td></tr>' +
@@ -1169,6 +1198,28 @@ finish = function () {
   renderSolutions();
 };
 
+function optList(q, j) {
+  var html = '<div class="optlist">';
+  q.o.forEach(function (o, k) {
+    var cls = '';
+    var tag = '';
+    if (k === q.a) { cls = ' ok'; tag = '<span class="otag">सही उत्तर</span>'; }
+    else if (A[j] === k) { cls = ' no'; tag = '<span class="otag no">आपका उत्तर</span>'; }
+    html += '<div class="optrow' + cls + '"><span class="onum">' + (k + 1) + '</span><span>' + esc(o) + '</span>' + tag + '</div>';
+  });
+  return html + '</div>';
+}
+function jumpSol(j) {
+  rTab('solutions');
+  setFilter('all');
+  var el = document.getElementById('solcard' + j);
+  if (el) {
+    el.classList.add('hl');
+    el.scrollIntoView({ block: 'center' });
+    setTimeout(function () { el.classList.remove('hl'); }, 2200);
+  }
+}
+
 /* question-wise review with your answer vs correct answer */
 renderSolutions = function () {
   var list = document.getElementById('solList');
@@ -1194,9 +1245,7 @@ renderSolutions = function () {
         '<span class="stlabel ' + st + '">' + label + '</span>' +
       '</div>' +
       '<p class="solq">' + esc(q.q) + '</p>' +
-      '<div class="ansrow ' + yourCls + '"><span class="al">आपका उत्तर</span><span class="av">' +
-        (A[j] === -1 ? 'नहीं दिया' : '(' + (A[j] + 1) + ') ' + esc(q.o[A[j]])) + '</span></div>' +
-      '<div class="ansrow ok"><span class="al">सही उत्तर</span><span class="av">(' + (q.a + 1) + ') ' + esc(q.o[q.a]) + '</span></div>' +
+      optList(q, j) +
       (q.f ? '<button class="viewbtn" onclick="toggleSol(' + j + ')">व्याख्या देखें &rsaquo;</button>' +
              '<div class="solbody" id="sol' + j + '" hidden><p class="kp">' + esc(q.f) + '</p></div>' : '') +
     '</div>';
