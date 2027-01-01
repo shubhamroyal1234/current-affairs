@@ -8,4 +8,3 @@
 [data-theme=dark] .btn-class.speedy{--accent:#a78bfa;--accent-ink:#140b2e}
 .class-card.is-off{cursor:default}
 .class-card.is-off:hover{border-color:var(--line);box-shadow:var(--shadow-sm);transform:none}
-
