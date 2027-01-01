@@ -22,18 +22,25 @@
     return map;
   }
 
+  // cache-busting: har note/quiz link ke aage assets version, taaki phone purani PDF cache se na dikhaye
+  var ASSET_V = "";
+  function bust(href) {
+    if (!href || isExternal(href) || !ASSET_V) return href;
+    return href + (href.indexOf("?") >= 0 ? "&" : "?") + "v=" + ASSET_V;
+  }
+
   function itemHtml(item, cls, quizHref, mode) {
     // every Read opens in its own tab, PDFs included, so the notes page stays behind it
     // and the back gesture lands on the notes rather than the browser's start page
     var attrs = ' target="_blank" rel="noopener"';
     var actions;
     if (mode === "quiz") {
-      actions = '<a class="act act-start" href="' + esc(item.href) + '">Start quiz</a>';
+      actions = '<a class="act act-start" href="' + esc(bust(item.href)) + '">Start quiz</a>';
     } else {
       var quiz = quizHref
-        ? '<a class="act act-quiz" href="' + esc(quizHref) + '">Quiz</a>'
+        ? '<a class="act act-quiz" href="' + esc(bust(quizHref)) + '">Quiz</a>'
         : '<span class="act act-quiz is-off" aria-disabled="true" title="No quiz for this one yet">Quiz</span>';
-      actions = '<a class="act act-read" href="' + esc(item.href) + '"' + attrs + ">Read</a>" + quiz;
+      actions = '<a class="act act-read" href="' + esc(bust(item.href)) + '"' + attrs + ">Read</a>" + quiz;
     }
     return '<li class="item" data-cls="' + esc(cls) + '" data-title="' + esc(item.title) + '">' +
       '<span class="item-main">' +
@@ -45,6 +52,7 @@
   }
 
   function paint(C) {
+    ASSET_V = (C && C.assetsVersion) || "";
     Array.prototype.forEach.call(document.querySelectorAll("[data-list]"), function (ul) {
       var parts = ul.getAttribute("data-list").split(".");
       var cls = parts[0], key = parts[1];
