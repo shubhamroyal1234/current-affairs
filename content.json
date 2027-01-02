@@ -804,6 +804,13 @@
     "monthlyNotes": [],
     "dailyNotes": [
       {
+        "month": "02 Jan 2027",
+        "title": "Daily current affairs",
+        "href": "files/crazyxyz/daily/CrazyGk-02-Jan-2027-Daily-CA.pdf",
+        "note": "PDF",
+        "added": "2027-01-02"
+      },
+      {
         "month": "01 Jan 2027",
         "title": "Daily current affairs",
         "href": "files/crazyxyz/daily/CrazyGk-01-Jan-2027-Daily-CA.pdf",
@@ -875,6 +882,14 @@
       }
     ],
     "dailyQuiz": [
+      {
+        "date": "02 Jan 2027",
+        "month": "02 Jan 2027",
+        "title": "02 Jan 2027 quiz",
+        "href": "files/crazyxyz/daily-quiz/CrazyGk-02-Jan-2027-Daily-Quiz.html",
+        "note": "10 questions · 40 seconds per question",
+        "added": "2027-01-02"
+      },
       {
         "date": "01 Jan 2027",
         "month": "01 Jan 2027",
@@ -965,5 +980,5 @@
     "dailyQuiz": [],
     "monthlyQuiz": []
   },
-  "assetsVersion": "20270101d"
+  "assetsVersion": "20270102a"
 }
